@@ -2546,362 +2546,447 @@
     </section>
 
     <!-- ============================================================== -->
-    <!-- SECTION 1.9: THE MATRIX OF A LINEAR TRANSFORMATION             -->
+    <!-- SECTION 1.7: LINEAR INDEPENDENCE                               -->
     <!-- ============================================================== -->
-    <section id="sec1-9" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+    <section id="sec1-7" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-7">
         <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 text-xl md:text-2xl font-extrabold tracking-tight">§ 1.9</span>
-                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">THE MATRIX OF A LINEAR TRANSFORMATION (線性變換的矩陣)</h3>
+                <span class="px-3.5 py-1.5 rounded-xl bg-teal-100 text-teal-900 text-xl md:text-2xl font-extrabold tracking-tight">§ 1.7</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">LINEAR INDEPENDENCE (線性獨立)</h3>
             </div>
-            <span class="text-xs text-slate-500 font-mono">Slides 154–185 (Ch-1-9.pdf)</span>
+            <span class="text-xs text-slate-500 font-mono">Ch-1-7.pdf (Pages 1–25)</span>
         </div>
 
-        <!-- 1. Standard Matrix: THEOREM 10 -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <!-- 1. Homogeneous Vector Equation, Definitions, Linear Dependence Relation & EXAMPLE 1 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                1. Standard Matrix of a Linear Transformation: THEOREM 10 (線性變換的標準矩陣與定理 10)
+                1. Homogeneous Vector Equations, Definitions &amp; Linear Dependence Relation (齊次向量方程、定義與線性相依關係)
             </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The <strong>homogeneous equations（齊次方程）</strong> in Section 1.5 can be studied from a different perspective by writing them as <strong>vector equations（向量方程）</strong>. In this way, the focus shifts from the unknown solutions of $Ax = 0$ to the vectors that appear in the vector equations.
+                For instance, consider the equation
+                $$x_{1}\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} + x_{2}\begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix} + x_{3}\begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix} \tag{1}$$
+                This equation has a <strong>trivial solution（平凡解）</strong>, of course, where $x_{1} = x_{2} = x_{3} = 0$. As in Section 1.5, the main issue is whether the trivial solution is the only one.
+            </p>
 
-            <!-- THEOREM 10 -->
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3">
-                <div class="font-bold text-teal-950 text-base">THEOREM 10（定理 10：標準矩陣的存在性與唯一性）</div>
-                <p class="text-sm text-slate-800 leading-relaxed">
-                    Let $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ be a linear transformation. Then there exists a unique matrix $A$ such that
-                    $$T(x) = Ax \quad \text{for all } x \text{ in } \mathbb{R}^{n}$$
-                    In fact, $A$ is the $m\times n$ matrix whose $j$th column is the vector $T(e_{j})$, where $e_{j}$ is the $j$th column of the identity matrix in $\mathbb{R}^{n}$:
-                    $$A = \begin{bmatrix} T(e_{1}) & \cdots & T(e_{n}) \end{bmatrix} \tag{3}$$
-                    The matrix $A$ in (3) is called the <strong>standard matrix（標準矩陣）</strong> for the linear transformation $T$.
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">DEFINITION（定義：線性獨立與線性相依）</div>
+                <p>
+                    An indexed set of vectors $\{v_{1}, \dots, v_{p}\}$ in $\mathbb{R}^{n}$ is said to be <strong>linearly independent（線性獨立的）</strong> if the vector equation
+                    $$x_{1}v_{1} + x_{2}v_{2} + \cdots + x_{p}v_{p} = 0$$
+                    has only the trivial solution. The set $\{v_{1}, \dots, v_{p}\}$ is said to be <strong>linearly dependent（線性相依的）</strong> if there exist weights $c_{1}, \dots, c_{p}$, not all zero, such that
+                    $$c_{1}v_{1} + c_{2}v_{2} + \cdots + c_{p}v_{p} = 0 \tag{2}$$
                 </p>
+            </div>
 
-                <!-- Collapsible PROOF of Theorem 10 -->
-                <div class="border border-teal-200/80 rounded-lg overflow-hidden bg-white">
-                    <button onclick="toggleCard('proof1-9-10')" class="w-full px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-xs sm:text-sm font-semibold text-slate-800 transition">
-                        <span>THEOREM 10 PROOF（證明：利用 $x = I_{n}x = x_{1}e_{1}+\cdots+x_{n}e_{n}$ 與線性性推導）</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
-                    </button>
-                    <div id="proof1-9-10" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        <p><strong>PROOF:</strong> Write $x = I_{n}x = \begin{bmatrix} e_{1} & \cdots & e_{n} \end{bmatrix}x = x_{1}e_{1}+\cdots+x_{n}e_{n}$, and use the linearity of $T$ to compute:
-                            $$T(x) = T(x_{1}e_{1}+\cdots+x_{n}e_{n}) = x_{1}T(e_{1})+\cdots+x_{n}T(e_{n}) = \begin{bmatrix} T(e_{1}) & \cdots & T(e_{n}) \end{bmatrix}\begin{bmatrix} x_{1} \\ \vdots \\ x_{n} \end{bmatrix} = Ax$$
-                        </p>
-                    </div>
+            <p class="text-base text-slate-700 leading-relaxed">
+                Equation (2) is called a <strong>linear dependence relation（線性相依關係）</strong> among $v_{1}, \dots, v_{p}$ when the weights are not all zero. An indexed set is linearly dependent if and only if it is not linearly independent. For brevity, we may say that $v_{1}, \dots, v_{p}$ are linearly dependent when we mean that $\{v_{1}, \dots, v_{p}\}$ is a linearly dependent set. We use analogous terminology for linearly independent sets.
+            </p>
+
+            <!-- Collapsible EXAMPLE 1 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-7-1')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 1（範例 1：判定 $\{v_1, v_2, v_3\}$ 是否線性獨立並求線性相依關係 $10v_1 - 5v_2 + 5v_3 = 0$）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-7-1" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 1</strong> Let $v_{1} = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$, $v_{2} = \begin{bmatrix} 4 \\ 5 \\ 6 \end{bmatrix}$, and $v_{3} = \begin{bmatrix} 2 \\ 1 \\ 0 \end{bmatrix}$.
+                    </p>
+                    <p><strong>a.</strong> Determine if the set $\{v_{1}, v_{2}, v_{3}\}$ is linearly independent.</p>
+                    <p><strong>b.</strong> If possible, find a linear dependence relation among $v_{1}$, $v_{2}$, and $v_{3}$.</p>
+                    <p>
+                        <strong>SOLUTION:</strong>
+                        <strong>a.</strong> We must determine if there is a nontrivial solution of equation (1) above. Row operations on the associated augmented matrix show that
+                        $$\begin{bmatrix} 1 & 4 & 2 & 0 \\ 2 & 5 & 1 & 0 \\ 3 & 6 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 1 & 4 & 2 & 0 \\ 0 & -3 & -3 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
+                        Clearly, $x_{1}$ and $x_{2}$ are <strong>basic variables（基本變數）</strong>, and $x_{3}$ is <strong>free（自由變數）</strong>. Each nonzero value of $x_{3}$ determines a nontrivial solution of (1). Hence $v_{1}$, $v_{2}$, $v_{3}$ are linearly dependent (and not linearly independent).
+                    </p>
+                    <p>
+                        <strong>b.</strong> To find a linear dependence relation among $v_{1}$, $v_{2}$, and $v_{3}$, completely row reduce the augmented matrix and write the new system:
+                        $$\begin{bmatrix} 1 & 0 & -2 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}, \quad \text{so} \quad x_{1} - 2x_{3} = 0, \quad x_{2} + x_{3} = 0$$
+                        Thus $x_{1} = 2x_{3}$, $x_{2} = -x_{3}$, and $x_{3}$ is free. Choose any nonzero value for $x_{3}$—say, $x_{3} = 5$. Then $x_{1} = 10$ and $x_{2} = -5$. Substitute these values into equation (1) and obtain
+                        $$10v_{1} - 5v_{2} + 5v_{3} = 0$$
+                        This is one (out of infinitely many) possible linear dependence relations among $v_{1}$, $v_{2}$, and $v_{3}$.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Linear Independence of Matrix Columns & EXAMPLE 2 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                2. Linear Independence of Matrix Columns &amp; EXAMPLE 2 (矩陣行的線性獨立性與範例 2)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                Suppose that we begin with a matrix $A = \begin{bmatrix} a_{1} & \cdots & a_{n} \end{bmatrix}$ instead of a set of vectors. The matrix equation $Ax = 0$ can be written as
+                $$x_{1}a_{1} + x_{2}a_{2} + \cdots + x_{n}a_{n} = 0$$
+                Each linear dependence relation among the columns of $A$ corresponds to a nontrivial solution of $Ax = 0$. Thus we have the following important fact.
+            </p>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-base font-semibold text-slate-900 leading-relaxed">
+                The columns of a matrix $A$ are linearly independent if and only if the equation $Ax = 0$ has only the trivial solution. (3)
+            </div>
+
+            <!-- Collapsible EXAMPLE 2 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-7-2')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 2（範例 2：判定矩陣 $A = \begin{bmatrix} 0 & 1 & 4 \\ 1 & 2 & -1 \\ 5 & 8 & 0 \end{bmatrix}$ 的行是否線性獨立）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-7-2" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-2.5 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 2</strong> Determine if the columns of the matrix
+                        $$A = \begin{bmatrix} 0 & 1 & 4 \\ 1 & 2 & -1 \\ 5 & 8 & 0 \end{bmatrix}$$
+                        are linearly independent.
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong> To study $Ax = 0$, row reduce the augmented matrix:
+                        $$\begin{bmatrix} 0 & 1 & 4 & 0 \\ 1 & 2 & -1 & 0 \\ 5 & 8 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 1 & 2 & -1 & 0 \\ 0 & 1 & 4 & 0 \\ 0 & -2 & 5 & 0 \end{bmatrix} \sim \begin{bmatrix} 1 & 2 & -1 & 0 \\ 0 & 1 & 4 & 0 \\ 0 & 0 & 13 & 0 \end{bmatrix}$$
+                        At this point, it is clear that there are three basic variables and no free variables. So the equation $Ax = 0$ has only the trivial solution, and the columns of $A$ are linearly independent.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Sets of One or Two Vectors, EXAMPLE 3 & FIGURE 1 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                3. Sets of One or Two Vectors, EXAMPLE 3 &amp; FIGURE 1 (一或兩個向量的集合、範例 3 與圖 1)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                A set containing only one vector—say, $v$—is linearly independent if and only if $v \neq 0$. This is because the vector equation $x_{1}v = 0$ has only the trivial solution when $v \neq 0$. The zero vector is linearly dependent because $x_{1}0 = 0$ has many nontrivial solutions.
+            </p>
+
+            <!-- Collapsible EXAMPLE 3 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-7-3')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 3（範例 3：判定兩向量集合 $\{v_1, v_2\}$ 是否線性獨立）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-7-3" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-2.5 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 3</strong> Determine if the following sets of vectors are linearly independent.
+                        <strong>a.</strong> $v_{1} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}$, $v_{2} = \begin{bmatrix} 6 \\ 2 \end{bmatrix}$ &nbsp;&nbsp;
+                        <strong>b.</strong> $v_{1} = \begin{bmatrix} 3 \\ 2 \end{bmatrix}$, $v_{2} = \begin{bmatrix} 6 \\ 2 \end{bmatrix}$
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong>
+                        <strong>a.</strong> Notice that $v_{2}$ is a multiple of $v_{1}$, namely, $v_{2} = 2v_{1}$. Hence $-2v_{1} + v_{2} = 0$, which shows that $\{v_{1}, v_{2}\}$ is linearly dependent.
+                    </p>
+                    <p>
+                        <strong>b.</strong> The vectors $v_{1}$ and $v_{2}$ are certainly not multiples of one another. Could they be linearly dependent? Suppose $c$ and $d$ satisfy
+                        $$cv_{1} + dv_{2} = 0$$
+                        If $c \neq 0$, then we can solve for $v_{1}$ in terms of $v_{2}$, namely, $v_{1} = (-d/c)v_{2}$. This result is impossible because $v_{1}$ is not a multiple of $v_{2}$. So $c$ must be zero. Similarly, $d$ must also be zero. Thus $\{v_{1}, v_{2}\}$ is a linearly independent set.
+                    </p>
                 </div>
             </div>
 
-            <!-- Collapsible EXAMPLE 1, EXAMPLE 2 & EXAMPLE 3 + Rotation Figure 1 SVG -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-9-1')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 1, EXAMPLE 2 &amp; EXAMPLE 3（由 $T(e_1), T(e_2)$ 求公式、伸縮標準矩陣與旋轉標準矩陣及 FIGURE 1）</span>
-                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
-                </button>
-                <div id="ex1-9-1" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2.5 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 1:</strong> Given $T(e_{1})=\begin{bmatrix} 5 \\ -7 \\ 2 \end{bmatrix}$ and $T(e_{2})=\begin{bmatrix} -3 \\ 8 \\ 0 \end{bmatrix}$, $T(x)=x_{1}T(e_{1})+x_{2}T(e_{2})=\begin{bmatrix} 5x_{1}-3x_{2} \\ -7x_{1}+8x_{2} \\ 2x_{1}+0 \end{bmatrix}$, standard matrix $A=\begin{bmatrix} 5 & -3 \\ -7 & 8 \\ 2 & 0 \end{bmatrix}$.</p>
-                    <p><strong>EXAMPLE 2:</strong> Dilation $T(x)=3x$ on $\mathbb{R}^{2}$ has $T(e_{1})=\begin{bmatrix} 3 \\ 0 \end{bmatrix}$, $T(e_{2})=\begin{bmatrix} 0 \\ 3 \end{bmatrix}$, so $A=\begin{bmatrix} 3 & 0 \\ 0 & 3 \end{bmatrix}$.</p>
-                    <p><strong>EXAMPLE 3:</strong> Counterclockwise rotation about the origin through angle $\varphi$ in $\mathbb{R}^{2}$ sends $\begin{bmatrix} 1 \\ 0 \end{bmatrix}\mapsto \begin{bmatrix} \cos\varphi \\ \sin\varphi \end{bmatrix}$ and $\begin{bmatrix} 0 \\ 1 \end{bmatrix}\mapsto \begin{bmatrix} -\sin\varphi \\ \cos\varphi \end{bmatrix}$, giving standard matrix:
-                        $$A = \begin{bmatrix} \cos\varphi & -\sin\varphi \\ \sin\varphi & \cos\varphi \end{bmatrix}$$
-                    </p>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The arguments in Example 3 show that you can always decide by inspection when a set of two vectors is linearly dependent. Row operations are unnecessary. Simply check whether at least one of the vectors is a scalar times the other. (The test applies only to sets of two vectors.)
+            </p>
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-base text-slate-800 leading-relaxed">
+                <p>
+                    A set of two vectors $\{v_{1}, v_{2}\}$ is <strong>linearly dependent（線性相依的）</strong> if at least one of the vectors is a multiple of the other. The set is <strong>linearly independent（線性獨立的）</strong> if and only if neither of the vectors is a multiple of the other.
+                </p>
+                <p>
+                    In geometric terms, two vectors are linearly dependent if and only if they lie on the same line through the origin. Figure 1 shows the vectors from Example 3.
+                </p>
+            </div>
 
-                    <!-- SVG Figure 1: Rotation transformation -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+            <!-- SVG Figure 1: Linearly dependent vs Linearly independent in R^2 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                <p class="text-sm font-semibold text-slate-600">FIGURE 1（兩向量集合幾何判別：左為線性相依共線；右為線性獨立不共線）</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center">
                         <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <marker id="rot19" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                <marker id="ld17a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
                                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
                                 </marker>
                             </defs>
-                            <line x1="20" y1="125" x2="215" y2="125" stroke="#334155" stroke-width="1.2" />
-                            <line x1="110" y1="150" x2="110" y2="15" stroke="#334155" stroke-width="1.2" />
-                            <!-- e1=(160,125), e2=(110,75) -->
-                            <line x1="110" y1="125" x2="160" y2="125" stroke="#64748b" stroke-width="1.5" marker-end="url(#rot19)" />
-                            <line x1="110" y1="125" x2="110" y2="75" stroke="#64748b" stroke-width="1.5" marker-end="url(#rot19)" />
-                            <!-- Rotated e1=(145,88), Rotated e2=(73,90) -->
-                            <line x1="110" y1="125" x2="145" y2="88" stroke="#0284c7" stroke-width="1.8" marker-end="url(#rot19)" />
-                            <line x1="110" y1="125" x2="73" y2="90" stroke="#0d9488" stroke-width="1.8" marker-end="url(#rot19)" />
-                            <path d="M 135 125 A 25 25 0 0 0 128 106" fill="none" stroke="#0f172a" stroke-width="1.2" />
-                            <text x="136" y="116" font-size="11" font-style="italic" font-family="serif">φ</text>
-                            <text x="148" y="84" font-size="10.5" font-family="serif">(cos φ, sin φ)</text>
-                            <text x="16" y="88" font-size="10.5" font-family="serif">(−sin φ, cos φ)</text>
+                            <line x1="20" y1="138" x2="220" y2="138" stroke="#334155" stroke-width="1.3" />
+                            <line x1="55" y1="152" x2="55" y2="16" stroke="#334155" stroke-width="1.3" />
+                            <text x="223" y="142" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">1</tspan></text>
+                            <text x="62" y="21" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">2</tspan></text>
+                            <!-- Line through origin: (3,1) -> (115, 114), (6,2) -> (175, 90) -->
+                            <line x1="55" y1="138" x2="205" y2="78" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="3,2" />
+                            <line x1="55" y1="138" x2="112" y2="115" stroke="#0284c7" stroke-width="1.8" marker-end="url(#ld17a)" />
+                            <line x1="55" y1="138" x2="171" y2="92" stroke="#0284c7" stroke-width="1.8" marker-end="url(#ld17a)" />
+                            <text x="115" y="107" font-size="11.5" font-family="serif">(3, 1)</text>
+                            <text x="174" y="84" font-size="11.5" font-family="serif">(6, 2)</text>
                         </svg>
-                        <div class="text-xs text-slate-600">FIGURE 1 A rotation transformation</div>
+                        <div class="text-xs text-slate-600 font-medium">Linearly dependent</div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center">
+                        <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <marker id="ld17b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                                </marker>
+                            </defs>
+                            <line x1="20" y1="138" x2="220" y2="138" stroke="#334155" stroke-width="1.3" />
+                            <line x1="55" y1="152" x2="55" y2="16" stroke="#334155" stroke-width="1.3" />
+                            <text x="223" y="142" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">1</tspan></text>
+                            <text x="62" y="21" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">2</tspan></text>
+                            <!-- (3,2) -> (115, 90); (6,2) -> (175, 90) -->
+                            <line x1="55" y1="138" x2="112" y2="92" stroke="#0284c7" stroke-width="1.8" marker-end="url(#ld17b)" />
+                            <line x1="55" y1="138" x2="171" y2="92" stroke="#0d9488" stroke-width="1.8" marker-end="url(#ld17b)" />
+                            <text x="116" y="84" font-size="11.5" font-family="serif">(3, 2)</text>
+                            <text x="175" y="84" font-size="11.5" font-family="serif">(6, 2)</text>
+                        </svg>
+                        <div class="text-xs text-slate-600 font-medium">Linearly independent</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 2. Geometric Linear Transformations of R^2 (Unit Square & Tables 1–4) -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <!-- 4. Sets of Two or More Vectors, THEOREM 7, EXAMPLE 4 & FIGURE 2 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                2. Geometric Linear Transformations of $\mathbb{R}^{2}$: Unit Square &amp; Tables 1–4 ($\mathbb{R}^2$ 幾何線性變換：單位正方形與表 1–4)
+                4. Sets of Two or More Vectors, THEOREM 7, EXAMPLE 4 &amp; FIGURE 2 (兩個或以上向量的集合、定理 7、範例 4 與圖 2)
             </h4>
-            <p class="text-sm text-slate-700 leading-relaxed">
-                Instead of showing only the images of $e_{1}$ and $e_{2}$, Tables 1–4 show what a transformation does to the <strong>unit square（單位正方形）</strong> (Figure 2).
+            <p class="text-base text-slate-700 leading-relaxed">
+                The proof of the next theorem is similar to the solution of Example 3. Details are given at the end of this section.
             </p>
 
-            <!-- SVG Figure 2: The unit square -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
-                <svg viewBox="0 0 180 135" class="w-full max-w-[180px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="15" y1="105" x2="160" y2="105" stroke="#334155" stroke-width="1.2" />
-                    <line x1="45" y1="120" x2="45" y2="15" stroke="#334155" stroke-width="1.2" />
-                    <rect x="45" y="65" width="40" height="40" fill="#bae6fd" fill-opacity="0.7" stroke="#0284c7" stroke-width="1.6" />
-                    <text x="85" y="118" text-anchor="middle" font-size="11" font-family="serif">1</text>
-                    <text x="34" y="69" text-anchor="middle" font-size="11" font-family="serif">1</text>
-                    <text x="155" y="118" font-size="11" font-style="italic" font-family="serif">x₁</text>
-                    <text x="52" y="22" font-size="11" font-style="italic" font-family="serif">x₂</text>
-                </svg>
-                <div class="text-xs text-slate-600">FIGURE 2 The unit square</div>
+            <!-- THEOREM 7 -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 7 — Characterization of Linearly Dependent Sets（定理 7：線性相依集的特徵描述）</div>
+                <p>
+                    An indexed set $S = \{v_{1}, \dots, v_{p}\}$ of two or more vectors is linearly dependent if and only if at least one of the vectors in $S$ is a linear combination of the others. In fact, if $S$ is linearly dependent and $v_{1} \neq 0$, then some $v_{j}$ (with $j &gt; 1$) is a linear combination of the preceding vectors, $v_{1}, \dots, v_{j-1}$.
+                </p>
             </div>
 
-            <!-- Collapsible Tables 1–4 with SVGs -->
+            <!-- Collapsible EXAMPLE 4 -->
             <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('tables1-9-1')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>TABLES 1–4（表 1 反射 Reflections、表 2 壓縮與擴張 Contractions &amp; Expansions、表 3 剪力 Shears、表 4 投影 Projections）</span>
+                <button onclick="toggleCard('ex1-7-4')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 4（範例 4：$\mathbb{R}^3$ 中 $u, v$ 生成的 $x_1x_2$-平面與 $\{u, v, w\}$ 線性相依性及 FIGURE 2）</span>
                     <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
                 </button>
-                <div id="tables1-9-1" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-4 bg-white leading-relaxed">
-                    <!-- TABLE 1: Reflections -->
-                    <div class="space-y-2">
-                        <div class="font-bold text-teal-950">TABLE 1 Reflections（反射）</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Through $x_1$-axis: $\begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 150 110" class="w-full max-w-[150px] h-auto">
-                                    <line x1="10" y1="55" x2="140" y2="55" stroke="#334155" stroke-width="1" />
-                                    <line x1="40" y1="100" x2="40" y2="10" stroke="#334155" stroke-width="1" />
-                                    <rect x="40" y="25" width="30" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="40" y="55" width="30" height="30" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
+                <div id="ex1-7-4" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 4</strong> Let $u = \begin{bmatrix} 3 \\ 1 \\ 0 \end{bmatrix}$ and $v = \begin{bmatrix} 1 \\ 6 \\ 0 \end{bmatrix}$. Describe the set spanned by $u$ and $v$, and explain why a vector $w$ is in $\operatorname{Span}\{u, v\}$ if and only if $\{u, v, w\}$ is linearly dependent.
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong> The vectors $u$ and $v$ are linearly independent because neither vector is a multiple of the other, and so they span a plane in $\mathbb{R}^{3}$. (See Section 1.3.) In fact, $\operatorname{Span}\{u, v\}$ is the $x_{1}x_{2}$-plane (with $x_{3} = 0$). If $w$ is a linear combination of $u$ and $v$, then $\{u, v, w\}$ is linearly dependent, by Theorem 7. Conversely, suppose that $\{u, v, w\}$ is linearly dependent. By Theorem 7, some vector in $\{u, v, w\}$ is a linear combination of the preceding vectors (since $u \neq 0$). That vector must be $w$, since $v$ is not a multiple of $u$. So $w$ is in $\operatorname{Span}\{u, v\}$. See Figure 2.
+                    </p>
+
+                    <!-- SVG Figure 2: Linear dependence in R^3 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+                        <p class="text-xs font-semibold text-slate-600">FIGURE 2 Linear dependence in $\mathbb{R}^{3}$（$\mathbb{R}^3$ 中的線性相依與生成平面）</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center">
+                                <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <marker id="ld17r3a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                                        </marker>
+                                    </defs>
+                                    <polygon points="35,105 125,65 205,100 115,140" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
+                                    <line x1="120" y1="102" x2="120" y2="18" stroke="#334155" stroke-width="1.2" />
+                                    <line x1="120" y1="102" x2="220" y2="120" stroke="#334155" stroke-width="1.2" />
+                                    <line x1="120" y1="102" x2="32" y2="148" stroke="#334155" stroke-width="1.2" />
+                                    <line x1="120" y1="102" x2="165" y2="85" stroke="#0284c7" stroke-width="1.7" marker-end="url(#ld17r3a)" />
+                                    <line x1="120" y1="102" x2="92" y2="122" stroke="#0284c7" stroke-width="1.7" marker-end="url(#ld17r3a)" />
+                                    <line x1="120" y1="102" x2="145" y2="112" stroke="#0d9488" stroke-width="1.8" marker-end="url(#ld17r3a)" />
+                                    <text x="168" y="83" font-size="11" font-weight="bold" font-family="serif">u</text>
+                                    <text x="82" y="125" font-size="11" font-weight="bold" font-family="serif">v</text>
+                                    <text x="148" y="116" font-size="11" font-weight="bold" font-family="serif" fill="#0f766e">w</text>
                                 </svg>
+                                <div class="text-xs text-slate-600 text-center">Linearly dependent, $w$ in $\operatorname{Span}\{u, v\}$</div>
                             </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Through $x_2$-axis: $\begin{bmatrix} -1 & 0 \\ 0 & 1 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 150 110" class="w-full max-w-[150px] h-auto">
-                                    <line x1="10" y1="80" x2="140" y2="80" stroke="#334155" stroke-width="1" />
-                                    <line x1="75" y1="102" x2="75" y2="10" stroke="#334155" stroke-width="1" />
-                                    <rect x="75" y="50" width="30" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="45" y="50" width="30" height="30" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
+
+                            <div class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center">
+                                <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <marker id="ld17r3b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                                        </marker>
+                                    </defs>
+                                    <polygon points="35,112 125,72 205,107 115,147" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
+                                    <line x1="120" y1="109" x2="120" y2="18" stroke="#334155" stroke-width="1.2" />
+                                    <line x1="120" y1="109" x2="220" y2="127" stroke="#334155" stroke-width="1.2" />
+                                    <line x1="120" y1="109" x2="32" y2="155" stroke="#334155" stroke-width="1.2" />
+                                    <line x1="120" y1="109" x2="165" y2="92" stroke="#0284c7" stroke-width="1.7" marker-end="url(#ld17r3b)" />
+                                    <line x1="120" y1="109" x2="92" y2="129" stroke="#0284c7" stroke-width="1.7" marker-end="url(#ld17r3b)" />
+                                    <line x1="120" y1="109" x2="146" y2="44" stroke="#0d9488" stroke-width="1.8" marker-end="url(#ld17r3b)" />
+                                    <text x="168" y="90" font-size="11" font-weight="bold" font-family="serif">u</text>
+                                    <text x="82" y="132" font-size="11" font-weight="bold" font-family="serif">v</text>
+                                    <text x="150" y="42" font-size="11" font-weight="bold" font-family="serif" fill="#0f766e">w</text>
                                 </svg>
-                            </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Through $x_2 = x_1$: $\begin{bmatrix} 0 & 1 \\ 1 & 0 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 150 110" class="w-full max-w-[150px] h-auto">
-                                    <line x1="15" y1="85" x2="135" y2="85" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="102" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <line x1="25" y1="95" x2="105" y2="15" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
-                                    <rect x="35" y="55" width="30" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="35" y="55" width="30" height="30" fill="#99f6e4" fill-opacity="0.5" stroke="#0d9488" stroke-width="1.2" />
-                                </svg>
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Through $x_2 = -x_1$: $\begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 150 110" class="w-full max-w-[150px] h-auto">
-                                    <line x1="15" y1="55" x2="135" y2="55" stroke="#334155" stroke-width="1" />
-                                    <line x1="75" y1="102" x2="75" y2="12" stroke="#334155" stroke-width="1" />
-                                    <line x1="25" y1="102" x2="125" y2="12" stroke="#64748b" stroke-width="1" stroke-dasharray="3,2" />
-                                    <rect x="75" y="25" width="26" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="49" y="55" width="26" height="30" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
-                                </svg>
-                            </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Through origin: $\begin{bmatrix} -1 & 0 \\ 0 & -1 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 150 110" class="w-full max-w-[150px] h-auto">
-                                    <line x1="15" y1="55" x2="135" y2="55" stroke="#334155" stroke-width="1" />
-                                    <line x1="75" y1="102" x2="75" y2="12" stroke="#334155" stroke-width="1" />
-                                    <rect x="75" y="25" width="26" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="49" y="55" width="26" height="30" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
-                                </svg>
+                                <div class="text-xs text-slate-600 text-center">Linearly independent, $w$ not in $\operatorname{Span}\{u, v\}$</div>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
 
-                    <!-- TABLE 2: Contractions and Expansions -->
-                    <div class="space-y-2">
-                        <div class="font-bold text-teal-950">TABLE 2 Contractions and Expansions（壓縮與擴張）</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Horizontal contraction/expansion: $\begin{bmatrix} k & 0 \\ 0 & 1 \end{bmatrix}$ ($k&gt;0$)</div>
-                                <svg viewBox="0 0 170 100" class="w-full max-w-[170px] h-auto">
-                                    <line x1="15" y1="82" x2="155" y2="82" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="95" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <rect x="35" y="52" width="26" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="78" y="52" width="52" height="30" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
-                                    <text x="104" y="94" text-anchor="middle" font-size="10" font-family="serif">k</text>
-                                </svg>
-                            </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Vertical contraction/expansion: $\begin{bmatrix} 1 & 0 \\ 0 & k \end{bmatrix}$ ($k&gt;0$)</div>
-                                <svg viewBox="0 0 170 100" class="w-full max-w-[170px] h-auto">
-                                    <line x1="15" y1="82" x2="155" y2="82" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="95" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <rect x="35" y="52" width="28" height="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                                    <rect x="85" y="34" width="28" height="48" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
-                                    <text x="25" y="58" text-anchor="middle" font-size="10" font-family="serif">k</text>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
+            <p class="text-base text-slate-700 leading-relaxed">
+                Example 4 generalizes to any set $\{u, v, w\}$ in $\mathbb{R}^{3}$ with $u$ and $v$ linearly independent. The set $\{u, v, w\}$ will be linearly dependent if and only if $w$ is in the plane spanned by $u$ and $v$.
+            </p>
+        </div>
 
-                    <!-- TABLE 3: Shears -->
-                    <div class="space-y-2">
-                        <div class="font-bold text-teal-950">TABLE 3 Shears（剪力變換）</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Horizontal shear: $\begin{bmatrix} 1 & k \\ 0 & 1 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 170 100" class="w-full max-w-[170px] h-auto">
-                                    <line x1="15" y1="82" x2="155" y2="82" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="95" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <polygon points="35,82 63,82 95,52 67,52" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
-                                    <text x="82" y="46" font-size="10" font-family="serif">k</text>
-                                </svg>
-                            </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Vertical shear: $\begin{bmatrix} 1 & 0 \\ k & 1 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 170 100" class="w-full max-w-[170px] h-auto">
-                                    <line x1="15" y1="82" x2="155" y2="82" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="95" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <polygon points="35,82 63,82 63,34 35,52" fill="#99f6e4" stroke="#0d9488" stroke-width="1.2" />
-                                    <text x="70" y="42" font-size="10" font-family="serif">k</text>
-                                </svg>
-                            </div>
-                        </div>
-                    </div>
+        <!-- 5. THEOREM 8, FIGURE 3, Warning, EXAMPLE 5 & FIGURE 4 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                5. THEOREM 8 ($p &gt; n$), FIGURE 3, Warning, EXAMPLE 5 &amp; FIGURE 4 (定理 8、圖 3、警告與範例 5)
+            </h4>
 
-                    <!-- TABLE 4: Projections -->
-                    <div class="space-y-2">
-                        <div class="font-bold text-teal-950">TABLE 4 Projections（投影變換）</div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Projection onto $x_1$-axis: $\begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 170 100" class="w-full max-w-[170px] h-auto">
-                                    <line x1="15" y1="82" x2="155" y2="82" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="95" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <rect x="35" y="52" width="32" height="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="2,2" />
-                                    <line x1="35" y1="82" x2="67" y2="82" stroke="#0d9488" stroke-width="3" />
-                                </svg>
-                            </div>
-                            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                                <div class="font-semibold text-xs mb-1">Projection onto $x_2$-axis: $\begin{bmatrix} 0 & 0 \\ 0 & 1 \end{bmatrix}$</div>
-                                <svg viewBox="0 0 170 100" class="w-full max-w-[170px] h-auto">
-                                    <line x1="15" y1="82" x2="155" y2="82" stroke="#334155" stroke-width="1" />
-                                    <line x1="35" y1="95" x2="35" y2="12" stroke="#334155" stroke-width="1" />
-                                    <rect x="35" y="52" width="32" height="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.1" stroke-dasharray="2,2" />
-                                    <line x1="35" y1="52" x2="35" y2="82" stroke="#0d9488" stroke-width="3" />
-                                </svg>
-                            </div>
-                        </div>
+            <!-- THEOREM 8 -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 8（定理 8：向量個數超過分量數必線性相依 $p &gt; n$）</div>
+                <p class="text-base text-slate-800 leading-relaxed">
+                    If a set contains more vectors than there are entries in each vector, then the set is linearly dependent. That is, any set $\{v_{1}, \dots, v_{p}\}$ in $\mathbb{R}^{n}$ is linearly dependent if $p &gt; n$.
+                </p>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong>PROOF:</strong> Let $A = \begin{bmatrix} v_{1} & \cdots & v_{p} \end{bmatrix}$. Then $A$ is $n \times p$, and the equation $Ax = 0$ corresponds to a system of $n$ equations in $p$ unknowns. If $p &gt; n$, there are more variables than equations, so there must be a free variable. Hence $Ax = 0$ has a nontrivial solution, and the columns of $A$ are linearly dependent. See Figure 3 for a matrix version of this theorem.
+                </p>
+
+                <!-- SVG Figure 3: Matrix version when p > n -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col items-center space-y-1.5">
+                    <svg viewBox="0 0 250 125" class="w-full max-w-[250px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 34 18 L 27 18 L 27 102 L 34 102" fill="none" stroke="#1e293b" stroke-width="1.6" />
+                        <path d="M 206 18 L 213 18 L 213 102 L 206 102" fill="none" stroke="#1e293b" stroke-width="1.6" />
+                        <text x="50" y="38" font-size="14" font-weight="bold" fill="#0284c7">*</text>
+                        <text x="78" y="38" font-size="13">*</text>
+                        <text x="106" y="38" font-size="13">*</text>
+                        <text x="134" y="38" font-size="13">*</text>
+                        <text x="162" y="38" font-size="13">*</text>
+                        <text x="190" y="38" font-size="13">*</text>
+
+                        <text x="50" y="64" font-size="13">0</text>
+                        <text x="78" y="64" font-size="14" font-weight="bold" fill="#0284c7">*</text>
+                        <text x="106" y="64" font-size="13">*</text>
+                        <text x="134" y="64" font-size="13">*</text>
+                        <text x="162" y="64" font-size="13">*</text>
+                        <text x="190" y="64" font-size="13">*</text>
+
+                        <text x="50" y="90" font-size="13">0</text>
+                        <text x="78" y="90" font-size="13">0</text>
+                        <text x="106" y="90" font-size="14" font-weight="bold" fill="#0284c7">*</text>
+                        <text x="134" y="90" font-size="13">*</text>
+                        <text x="162" y="90" font-size="13">*</text>
+                        <text x="190" y="90" font-size="13">*</text>
+
+                        <text x="14" y="65" font-size="12.5" font-style="italic" font-family="serif">n</text>
+                        <text x="120" y="118" text-anchor="middle" font-size="12.5" font-style="italic" font-family="serif">p &gt; n</text>
+                    </svg>
+                    <div class="text-xs text-slate-600">FIGURE 3 If $p &gt; n$, the columns are linearly dependent.</div>
+                </div>
+            </div>
+
+            <div class="bg-red-50/70 border border-red-200 rounded-xl p-4 text-sm sm:text-base text-red-950 leading-relaxed">
+                <strong>Warning（警告）：</strong> Theorem 8 says nothing about the case in which the number of vectors in the set does not exceed the number of entries in each vector.
+            </div>
+
+            <!-- Collapsible EXAMPLE 5 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-7-5')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 5（範例 5：$\mathbb{R}^2$ 中三個非純量倍向量必線性相依與 FIGURE 4）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-7-5" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 5</strong> The vectors $\begin{bmatrix} 2 \\ 1 \end{bmatrix}$, $\begin{bmatrix} 4 \\ -1 \end{bmatrix}$, $\begin{bmatrix} -2 \\ 2 \end{bmatrix}$ are linearly dependent by Theorem 8, because there are three vectors in the set and there are only two entries in each vector. Notice, however, that none of the vectors is a multiple of one of the other vectors. See Figure 4.
+                    </p>
+
+                    <!-- SVG Figure 4: A linearly dependent set in R^2 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col items-center space-y-1.5">
+                        <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <marker id="ld17f4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                                </marker>
+                            </defs>
+                            <line x1="20" y1="100" x2="220" y2="100" stroke="#334155" stroke-width="1.3" />
+                            <line x1="110" y1="152" x2="110" y2="16" stroke="#334155" stroke-width="1.3" />
+                            <text x="223" y="104" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">1</tspan></text>
+                            <text x="117" y="21" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">2</tspan></text>
+                            <!-- Origin at (110, 100); scale 22px per unit -->
+                            <!-- (2, 1) -> (154, 78) -->
+                            <line x1="110" y1="100" x2="151" y2="79.5" stroke="#0284c7" stroke-width="1.8" marker-end="url(#ld17f4)" />
+                            <!-- (4, -1) -> (198, 122) -->
+                            <line x1="110" y1="100" x2="195" y2="120.5" stroke="#0d9488" stroke-width="1.8" marker-end="url(#ld17f4)" />
+                            <!-- (-2, 2) -> (66, 56) -->
+                            <line x1="110" y1="100" x2="68.5" y2="58.5" stroke="#0284c7" stroke-width="1.8" marker-end="url(#ld17f4)" />
+                            <text x="155" y="75" font-size="11.5" font-family="serif">(2, 1)</text>
+                            <text x="172" y="136" font-size="11.5" font-family="serif">(4, −1)</text>
+                            <text x="36" y="52" font-size="11.5" font-family="serif">(−2, 2)</text>
+                        </svg>
+                        <div class="text-xs text-slate-600">FIGURE 4 A linearly dependent set in $\mathbb{R}^{2}$.</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- 3. Onto & One-to-One Mappings, THEOREM 11 & THEOREM 12 -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <!-- 6. THEOREM 9, EXAMPLE 6 & Proof of Theorem 7 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                3. Onto &amp; One-to-One Mappings, THEOREM 11 &amp; THEOREM 12 (映成、一對一、定理 11 與定理 12)
+                6. THEOREM 9, EXAMPLE 6 &amp; Proof of Theorem 7 (定理 9、範例 6 與定理 7 證明)
             </h4>
 
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">DEFINITIONS — ONTO &amp; ONE-TO-ONE（定義：映成 onto 與一對一 one-to-one）</div>
+            <!-- THEOREM 9 -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 9（定理 9：含零向量的向量集合必線性相依）</div>
                 <p>
-                    A mapping $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ is said to be <strong>onto $\mathbb{R}^{m}$（映成 $\mathbb{R}^m$ 的）</strong> if each $b$ in $\mathbb{R}^{m}$ is the image of at least one $x$ in $\mathbb{R}^{n}$ (i.e., the range of $T$ is all of the codomain $\mathbb{R}^{m}$, or for each $b\in\mathbb{R}^{m}$, $T(x)=b$ has at least one solution — an existence question).
+                    If a set $S = \{v_{1}, \dots, v_{p}\}$ in $\mathbb{R}^{n}$ contains the zero vector, then the set is linearly dependent.
                 </p>
-                <p>
-                    A mapping $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ is said to be <strong>one-to-one（一對一的）</strong> if each $b$ in $\mathbb{R}^{m}$ is the image of at most one $x$ in $\mathbb{R}^{n}$ (i.e., for each $b\in\mathbb{R}^{m}$, $T(x)=b$ has either a unique solution or none at all — a uniqueness question).
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    <strong>PROOF:</strong> By renumbering the vectors, we may suppose $v_{1} = 0$. Then the equation $1v_{1} + 0v_{2} + \cdots + 0v_{p} = 0$ shows that $S$ is linearly dependent.
                 </p>
             </div>
 
-            <!-- SVG Figures 3 & 4: Onto and One-to-One mapping diagrams -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <p class="text-xs font-semibold text-slate-600">FIGURE 3 &amp; FIGURE 4（映成 onto 與一對一 one-to-one 集合對應圖示）</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                        <svg viewBox="0 0 220 125" class="w-full max-w-[220px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="48" cy="60" rx="28" ry="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
-                            <ellipse cx="165" cy="60" rx="34" ry="42" fill="#bae6fd" stroke="#0d9488" stroke-width="1.2" />
-                            <text x="48" y="115" text-anchor="middle" font-size="10.5">ℝⁿ (Onto)</text>
-                            <text x="165" y="115" text-anchor="middle" font-size="10.5">Range = ℝᵐ</text>
-                        </svg>
-                        <div class="text-xs text-slate-600">FIGURE 3 Is range of T all of $\mathbb{R}^m$?</div>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                        <svg viewBox="0 0 220 125" class="w-full max-w-[220px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="48" cy="60" rx="28" ry="42" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
-                            <ellipse cx="165" cy="60" rx="34" ry="42" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" />
-                            <circle cx="48" cy="44" r="2.8" fill="#0f172a" />
-                            <circle cx="48" cy="74" r="2.8" fill="#0f172a" />
-                            <circle cx="165" cy="58" r="3" fill="#0d9488" />
-                            <line x1="51" y1="44" x2="161" y2="57" stroke="#0284c7" stroke-width="1.2" />
-                            <line x1="51" y1="74" x2="161" y2="59" stroke="#0284c7" stroke-width="1.2" />
-                            <text x="108" y="115" text-anchor="middle" font-size="10.5">Not one-to-one if multiple preimages</text>
-                        </svg>
-                        <div class="text-xs text-slate-600">FIGURE 4 At most one preimage?</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- THEOREM 11 -->
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3">
-                <div class="font-bold text-teal-950 text-base">THEOREM 11（定理 11：線性變換一對一與 $T(x)=0$ 僅有平凡解的等價性）</div>
-                <p class="text-sm text-slate-800 leading-relaxed">
-                    Let $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ be a linear transformation. Then $T$ is one-to-one if and only if the equation $T(x)=0$ has only the trivial solution.
-                </p>
-
-                <!-- Collapsible PROOF of Theorem 11 -->
-                <div class="border border-teal-200/80 rounded-lg overflow-hidden bg-white">
-                    <button onclick="toggleCard('proof1-9-11')" class="w-full px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-xs sm:text-sm font-semibold text-slate-800 transition">
-                        <span>THEOREM 11 PROOF（證明：利用 $T(0)=0$ 與 $T(u-v)=T(u)-T(v)=0$）</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
-                    </button>
-                    <div id="proof1-9-11" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        <p><strong>PROOF:</strong> Since $T$ is linear, $T(0)=0$. If $T$ is one-to-one, then $T(x)=0$ has at most one solution and hence only the trivial solution. If $T$ is not one-to-one, then there is a $b$ that is the image of at least two different vectors in $\mathbb{R}^{n}$—say, $u$ and $v$, with $T(u)=b$ and $T(v)=b$. Since $T$ is linear, $T(u-v)=T(u)-T(v)=b-b=0$. The vector $u-v$ is not zero since $u\neq v$, so $T(x)=0$ has more than one solution.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- THEOREM 12 -->
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3">
-                <div class="font-bold text-teal-950 text-base">THEOREM 12（定理 12：標準矩陣的行與映成、一對一之等價關係）</div>
-                <p class="text-sm text-slate-800 leading-relaxed">
-                    Let $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ be a linear transformation, and let $A$ be the standard matrix for $T$. Then:
-                    <strong>a.</strong> $T$ maps $\mathbb{R}^{n}$ onto $\mathbb{R}^{m}$ if and only if the columns of $A$ span $\mathbb{R}^{m}$;
-                    <strong>b.</strong> $T$ is one-to-one if and only if the columns of $A$ are linearly independent.
-                </p>
-
-                <!-- Collapsible PROOF of Theorem 12 -->
-                <div class="border border-teal-200/80 rounded-lg overflow-hidden bg-white">
-                    <button onclick="toggleCard('proof1-9-12')" class="w-full px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-xs sm:text-sm font-semibold text-slate-800 transition">
-                        <span>THEOREM 12 PROOF（證明：(a) 連結 Theorem 4；(b) 連結 Theorem 11 與 Section 1.7）</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
-                    </button>
-                    <div id="proof1-9-12" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                        <p><strong>PROOF:</strong> (a) By Theorem 4 in Section 1.4, the columns of $A$ span $\mathbb{R}^{m}$ if and only if for each $b$ in $\mathbb{R}^{m}$ the equation $Ax=b$ is consistent—in other words, if and only if for every $b$, $T(x)=b$ has at least one solution, which holds if and only if $T$ maps $\mathbb{R}^{n}$ onto $\mathbb{R}^{m}$. (b) The equations $T(x)=0$ and $Ax=0$ are the same except for notation. By Theorem 11, $T$ is one-to-one if and only if $Ax=0$ has only the trivial solution, which happens if and only if the columns of $A$ are linearly independent (Section 1.7, boxed statement (3)).</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Collapsible EXAMPLE 4 & EXAMPLE 5 + Span{a1, a2} Figure SVG -->
+            <!-- Collapsible EXAMPLE 6 -->
             <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-9-4')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 4 &amp; EXAMPLE 5（範例 4 映成但非一對一；範例 5 一對一但非映成 $\mathbb{R}^3$ 與平面圖示）</span>
+                <button onclick="toggleCard('ex1-7-6')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 6（範例 6：目測檢驗三個向量集合的線性相依／獨立性）</span>
                     <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
                 </button>
-                <div id="ex1-9-4" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2.5 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 4:</strong> For $A=\begin{bmatrix} 1 & -4 & 8 & 1 \\ 0 & 2 & -1 & 3 \\ 0 & 0 & 0 & 5 \end{bmatrix}$ (in echelon form), $A$ has a pivot position in every row ($3$ rows), so $T:\mathbb{R}^{4}\rightarrow\mathbb{R}^{3}$ maps $\mathbb{R}^{4}$ onto $\mathbb{R}^{3}$ by Theorem 4. With $4$ variables and $3$ basic variables, there is a free variable, so $T$ is not one-to-one.</p>
-                    <p><strong>EXAMPLE 5:</strong> Let $T(x_{1},x_{2})=(3x_{1}+x_{2}, 5x_{1}+7x_{2}, x_{1}+3x_{2})$. Standard matrix is $A=\begin{bmatrix} 3 & 1 \\ 5 & 7 \\ 1 & 3 \end{bmatrix}$ (4). The two columns of $A$ are not multiples of each other, so they are linearly independent and $T$ is one-to-one by Theorem 12(b). Because $A$ is $3\times 2$ and has only $2$ columns, it cannot have $3$ pivot positions, so its columns do not span $\mathbb{R}^{3}$ and $T$ is not onto $\mathbb{R}^{3}$.</p>
+                <div id="ex1-7-6" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-2.5 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 6</strong> Determine by inspection if the given set is linearly dependent.
+                        <strong>a.</strong> $\begin{bmatrix} 1 \\ 7 \\ 6 \end{bmatrix}, \begin{bmatrix} 2 \\ 0 \\ 9 \end{bmatrix}, \begin{bmatrix} 3 \\ 1 \\ 5 \end{bmatrix}, \begin{bmatrix} 4 \\ 1 \\ 8 \end{bmatrix}$ &nbsp;&nbsp;
+                        <strong>b.</strong> $\begin{bmatrix} 2 \\ 3 \\ 5 \end{bmatrix}, \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix}, \begin{bmatrix} 1 \\ 1 \\ 8 \end{bmatrix}$ &nbsp;&nbsp;
+                        <strong>c.</strong> $\begin{bmatrix} -2 \\ 4 \\ 6 \\ 10 \end{bmatrix}, \begin{bmatrix} 3 \\ -6 \\ -9 \\ 15 \end{bmatrix}$
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong>
+                        <strong>a.</strong> The set contains four vectors, each of which has only three entries. So the set is linearly dependent by Theorem 8.
+                    </p>
+                    <p>
+                        <strong>b.</strong> Theorem 8 does not apply here because the number of vectors does not exceed the number of entries in each vector. Since the zero vector is in the set, the set is linearly dependent by Theorem 9.
+                    </p>
+                    <p>
+                        <strong>c.</strong> Compare the corresponding entries of the two vectors. The second vector seems to be $-3/2$ times the first vector. This relation holds for the first three pairs of entries, but fails for the fourth pair. Thus neither of the vectors is a multiple of the other, and hence they are linearly independent.
+                    </p>
+                </div>
+            </div>
 
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
-                        <svg viewBox="0 0 240 155" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <polygon points="45,88 155,32 205,98 95,154" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
-                            <line x1="115" y1="95" x2="115" y2="14" stroke="#334155" stroke-width="1.2" />
-                            <line x1="115" y1="95" x2="225" y2="112" stroke="#334155" stroke-width="1.2" />
-                            <line x1="115" y1="95" x2="35" y2="145" stroke="#334155" stroke-width="1.2" />
-                            <text x="62" y="76" font-size="11.5" font-weight="bold" font-family="serif" fill="#0369a1">Span{a₁, a₂}</text>
-                        </svg>
-                        <div class="text-xs text-slate-600">The transformation $T$ is not onto $\mathbb{R}^{3}$ (range is a plane in $\mathbb{R}^{3}$).</div>
-                    </div>
+            <!-- Proof of Theorem 7 -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 7 — Characterization of Linearly Dependent Sets（定理 7 完整證明）</div>
+                <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                    An indexed set $S = \{v_{1}, \dots, v_{p}\}$ of two or more vectors is linearly dependent if and only if at least one of the vectors in $S$ is a linear combination of the others. In fact, if $S$ is linearly dependent and $v_{1} \neq 0$, then some $v_{j}$ (with $j &gt; 1$) is a linear combination of the preceding vectors, $v_{1}, \dots, v_{j-1}$.
+                </p>
+                <div class="bg-white border border-teal-200/80 rounded-lg p-4 text-sm sm:text-base text-slate-700 space-y-2.5 leading-relaxed">
+                    <p>
+                        <strong>PROOF OF THEOREM 7 (Characterization of Linearly Dependent Sets):</strong> If some $v_{j}$ in $S$ equals a linear combination of the other vectors, then $v_{j}$ can be subtracted from both sides of the equation, producing a linear dependence relation with a nonzero weight $(-1)$ on $v_{j}$. [For instance, if $v_{1} = c_{2}v_{2} + c_{3}v_{3}$, then $0 = (-1)v_{1} + c_{2}v_{2} + c_{3}v_{3} + 0v_{4} + \cdots + 0v_{p}$.] Thus $S$ is linearly dependent.
+                    </p>
+                    <p>
+                        Conversely, suppose $S$ is linearly dependent. If $v_{1}$ is zero, then it is a (trivial) linear combination of the other vectors in $S$. Otherwise, $v_{1} \neq 0$, and there exist weights $c_{1}, \dots, c_{p}$, not all zero, such that
+                        $$c_{1}v_{1} + c_{2}v_{2} + \cdots + c_{p}v_{p} = 0$$
+                        Let $j$ be the largest subscript for which $c_{j} \neq 0$. If $j = 1$, then $c_{1}v_{1} = 0$, which is impossible because $v_{1} \neq 0$. So $j &gt; 1$, and
+                        $$c_{1}v_{1} + \cdots + c_{j}v_{j} + 0v_{j+1} + \cdots + 0v_{p} = 0$$
+                        $$c_{j}v_{j} = -c_{1}v_{1} - \cdots - c_{j-1}v_{j-1}$$
+                        $$v_{j} = \left(-\frac{c_{1}}{c_{j}}\right)v_{1} + \cdots + \left(-\frac{c_{j-1}}{c_{j}}\right)v_{j-1}$$
+                    </p>
                 </div>
             </div>
         </div>
