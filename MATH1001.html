@@ -2286,199 +2286,251 @@
     <!-- ============================================================== -->
     <!-- SECTION 1.8: INTRODUCTION TO LINEAR TRANSFORMATIONS            -->
     <!-- ============================================================== -->
-    <section id="sec1-8" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+    <section id="sec1-8" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-7">
         <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 text-xl md:text-2xl font-extrabold tracking-tight">§ 1.8</span>
-                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">INTRODUCTION TO LINEAR TRANSFORMATIONS (線性變換導論)</h3>
+                <span class="px-3.5 py-1.5 rounded-xl bg-teal-100 text-teal-900 text-xl md:text-2xl font-extrabold tracking-tight">§ 1.8</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">INTRODUCTION TO LINEAR TRANSFORMATIONS (線性變換簡介)</h3>
             </div>
-            <span class="text-xs text-slate-500 font-mono">Slides 208–230 (Ch-1-8.pdf)</span>
+            <span class="text-xs text-slate-500 font-mono">Ch-1-8.pdf (Pages 1–23)</span>
         </div>
 
-        <!-- 1. Transformations, Domain, Codomain, Image, Range & Matrix Transformations -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <!-- 1. Transforming Vectors via Matrix Multiplication & FIGURE 1 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                1. Transformations, Domain, Codomain, Image, Range &amp; Matrix Transformations (變換、定義域、餘域、像、值域與矩陣變換)
+                1. Transforming Vectors via Matrix Multiplication &amp; FIGURE 1 (透過矩陣乘法變換向量與圖 1)
             </h4>
-            <p class="text-sm text-slate-700 leading-relaxed">
-                A <strong>transformation (or function or mapping)（變換／函數／映射）</strong> $T$ from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ is a rule that assigns to each vector $x$ in $\mathbb{R}^{n}$ a vector $T(x)$ in $\mathbb{R}^{m}$. The set $\mathbb{R}^{n}$ is called the <strong>domain（定義域）</strong> of $T$, and $\mathbb{R}^{m}$ is called the <strong>codomain（餘域）</strong> of $T$. The notation $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ indicates that the domain of $T$ is $\mathbb{R}^{n}$ and the codomain is $\mathbb{R}^{m}$. For $x$ in $\mathbb{R}^{n}$, the vector $T(x)$ in $\mathbb{R}^{m}$ is called the <strong>image（像）</strong> of $x$ (under the action of $T$). The set of all images $T(x)$ is called the <strong>range（值域）</strong> of $T$.
+            <p class="text-base text-slate-700 leading-relaxed">
+                The difference between a matrix equation $Ax=b$ and the associated vector equation
+                $$x_{1}a_{1}+\cdot\cdot\cdot+x_{n}a_{n}=b$$
+                is merely a matter of notation. However, a matrix equation $Ax=b$ can arise in linear algebra (and in applications such as computer graphics and signal processing) in a way that is not directly connected with linear combinations of vectors. This happens when we think of the matrix $A$ as an object that "acts" on a vector $x$ by multiplication to produce a new vector called $Ax$.
             </p>
-            <p class="text-sm text-slate-700 leading-relaxed">
-                For a <strong>matrix transformation（矩陣變換）</strong> $x \mapsto Ax$ where $A$ is $m\times n$, the domain of $T$ is $\mathbb{R}^{n}$ (when $A$ has $n$ columns) and the codomain is $\mathbb{R}^{m}$ (when each column of $A$ has $m$ entries). The range of $T$ is the set of all linear combinations of the columns of $A$, because each image $T(x)$ is of the form $Ax$.
+            <p class="text-base text-slate-700 leading-relaxed">
+                For instance, the equations
+                $$\begin{bmatrix} 4 & -3 & 1 & 3 \\ 2 & 0 & 5 & 1 \end{bmatrix}\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix} = \begin{bmatrix} 5 \\ 8 \end{bmatrix} \quad (\text{where } A=\begin{bmatrix} 4 & -3 & 1 & 3 \\ 2 & 0 & 5 & 1 \end{bmatrix},\ x=\begin{bmatrix} 1 \\ 1 \\ 1 \\ 1 \end{bmatrix},\ b=\begin{bmatrix} 5 \\ 8 \end{bmatrix})$$
+                and
+                $$\begin{bmatrix} 4 & -3 & 1 & 3 \\ 2 & 0 & 5 & 1 \end{bmatrix}\begin{bmatrix} 1 \\ 4 \\ -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix} \quad (\text{where } A=\begin{bmatrix} 4 & -3 & 1 & 3 \\ 2 & 0 & 5 & 1 \end{bmatrix},\ u=\begin{bmatrix} 1 \\ 4 \\ -1 \\ 3 \end{bmatrix},\ 0=\begin{bmatrix} 0 \\ 0 \end{bmatrix})$$
+                say that multiplication by $A$ transforms $x$ into $b$ and transforms $u$ into the zero vector. See Figure 1.
             </p>
 
-            <!-- SVG Figures 1 & 2: Transforming vectors & Domain, Codomain, Range -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <p class="text-xs font-semibold text-slate-600">FIGURE 1 &amp; FIGURE 2（矩陣乘法作用與定義域 $\mathbb{R}^n$、餘域 $\mathbb{R}^m$、值域 Range）</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                        <svg viewBox="0 0 240 140" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <marker id="t18a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
-                                </marker>
-                            </defs>
-                            <ellipse cx="55" cy="70" rx="34" ry="52" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
-                            <ellipse cx="185" cy="70" rx="34" ry="52" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.2" />
-                            <circle cx="55" cy="48" r="3" fill="#0f172a" />
-                            <circle cx="55" cy="92" r="3" fill="#0f172a" />
-                            <circle cx="185" cy="48" r="3" fill="#0f172a" />
-                            <circle cx="185" cy="92" r="3" fill="#0f172a" />
-                            <line x1="59" y1="48" x2="180" y2="48" stroke="#0284c7" stroke-width="1.5" marker-end="url(#t18a)" />
-                            <line x1="59" y1="92" x2="180" y2="92" stroke="#0284c7" stroke-width="1.5" marker-end="url(#t18a)" />
-                            <text x="43" y="51" font-size="11.5" font-weight="bold" font-family="serif">x</text>
-                            <text x="43" y="95" font-size="11.5" font-weight="bold" font-family="serif">u</text>
-                            <text x="193" y="51" font-size="11.5" font-weight="bold" font-family="serif">b</text>
-                            <text x="193" y="95" font-size="11.5" font-weight="bold" font-family="serif">0</text>
-                            <text x="55" y="134" text-anchor="middle" font-size="11.5" font-family="serif">ℝ⁴</text>
-                            <text x="185" y="134" text-anchor="middle" font-size="11.5" font-family="serif">ℝ²</text>
-                        </svg>
-                        <div class="text-xs text-slate-600 font-medium">FIGURE 1 Transforming vectors</div>
-                    </div>
-
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                        <svg viewBox="0 0 240 140" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <marker id="t18b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
-                                </marker>
-                            </defs>
-                            <ellipse cx="52" cy="68" rx="34" ry="50" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.2" />
-                            <ellipse cx="182" cy="68" rx="40" ry="52" fill="#f1f5f9" stroke="#475569" stroke-width="1.2" />
-                            <ellipse cx="182" cy="74" rx="22" ry="30" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2" />
-                            <circle cx="55" cy="70" r="3" fill="#0f172a" />
-                            <circle cx="182" cy="74" r="3" fill="#0f172a" />
-                            <path d="M 59 66 Q 120 32 177 70" fill="none" stroke="#0284c7" stroke-width="1.5" marker-end="url(#t18b)" />
-                            <text x="43" y="74" font-size="11.5" font-weight="bold" font-family="serif">x</text>
-                            <text x="188" y="78" font-size="11" font-weight="bold" font-family="serif">T(x)</text>
-                            <text x="120" y="34" text-anchor="middle" font-size="11.5" font-style="italic" font-family="serif">T</text>
-                            <text x="52" y="132" text-anchor="middle" font-size="11">Domain ℝⁿ</text>
-                            <text x="182" y="132" text-anchor="middle" font-size="11">Codomain ℝᵐ</text>
-                        </svg>
-                        <div class="text-xs text-slate-600 font-medium">FIGURE 2 Domain, codomain &amp; range</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Collapsible EXAMPLE 1, EXAMPLE 2 & EXAMPLE 3 -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-8-1')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 1, EXAMPLE 2 &amp; EXAMPLE 3（像、唯一原像、值域判定、三維投影與二維剪力變換）</span>
-                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
-                </button>
-                <div id="ex1-8-1" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2.5 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 1:</strong> For $A=\begin{bmatrix} 1 & -3 \\ 3 & 5 \\ -1 & 7 \end{bmatrix}$, $u=\begin{bmatrix} 2 \\ -1 \end{bmatrix}$, $b=\begin{bmatrix} 3 \\ 2 \\ -5 \end{bmatrix}$, $c=\begin{bmatrix} 3 \\ 2 \\ 5 \end{bmatrix}$, $T(x)=Ax$:
-                        (a) $T(u)=Au=\begin{bmatrix} 5 \\ 1 \\ -9 \end{bmatrix}$.
-                        (b) Solving $Ax=b$ gives $x=\begin{bmatrix} 1.5 \\ -0.5 \end{bmatrix}$.
-                        (c) Unique solution, so there is exactly one $x$ whose image is $b$.
-                        (d) Row reducing $\begin{bmatrix} 1 & -3 & 3 \\ 3 & 5 & 2 \\ -1 & 7 & 5 \end{bmatrix}$ leads to $0=-35$, inconsistent, so $c$ is not in the range of $T$.
-                    </p>
-                    <p><strong>EXAMPLE 2:</strong> $A=\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ projects $\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} \mapsto \begin{bmatrix} x_{1} \\ x_{2} \\ 0 \end{bmatrix}$ onto the $x_{1}x_{2}$-plane (Figure 3).</p>
-                    <p><strong>EXAMPLE 3:</strong> $A=\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$ gives a <strong>shear transformation（剪力變換）</strong> on $\mathbb{R}^{2}$: for a $2\times 2$ square with vertices $(0,0),(2,0),(2,2),(0,2)$, $\begin{bmatrix} 0 \\ 2 \end{bmatrix}\mapsto \begin{bmatrix} 6 \\ 2 \end{bmatrix}$ and $\begin{bmatrix} 2 \\ 2 \end{bmatrix}\mapsto \begin{bmatrix} 8 \\ 2 \end{bmatrix}$, forming a parallelogram (Figure 4).</p>
-
-                    <!-- SVG Figures 3 & 4 -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                            <svg viewBox="0 0 210 135" class="w-full max-w-[210px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                                <polygon points="30,85 110,45 175,75 95,115" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
-                                <line x1="105" y1="80" x2="105" y2="15" stroke="#334155" stroke-width="1.2" />
-                                <circle cx="105" cy="36" r="3" fill="#0f172a" />
-                                <circle cx="105" cy="80" r="3" fill="#0d9488" />
-                                <line x1="105" y1="36" x2="105" y2="77" stroke="#0284c7" stroke-width="1.4" stroke-dasharray="3,2" />
-                                <text x="112" y="39" font-size="11" font-family="serif">(x₁,x₂,x₃)</text>
-                                <text x="112" y="88" font-size="11" font-family="serif">(x₁,x₂,0)</text>
-                            </svg>
-                            <div class="text-xs text-slate-600">FIGURE 3 Projection onto $x_1x_2$-plane</div>
-                        </div>
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                            <svg viewBox="0 0 230 135" class="w-full max-w-[230px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="20" y1="108" x2="215" y2="108" stroke="#334155" stroke-width="1.2" />
-                                <line x1="40" y1="122" x2="40" y2="15" stroke="#334155" stroke-width="1.2" />
-                                <!-- Square [0,2]x[0,2]: (40,108)->(76,108)->(76,72)->(40,72) -->
-                                <rect x="40" y="72" width="36" height="36" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4" />
-                                <!-- Sheared parallelogram: (40,108)->(76,108)->(184,72)->(148,72) -->
-                                <polygon points="40,108 76,108 184,72 148,72" fill="#99f6e4" fill-opacity="0.7" stroke="#0d9488" stroke-width="1.5" />
-                                <text x="76" y="121" text-anchor="middle" font-size="10.5" font-family="serif">2</text>
-                                <text x="184" y="121" text-anchor="middle" font-size="10.5" font-family="serif">8</text>
-                                <text x="30" y="75" font-size="10.5" font-family="serif">2</text>
-                            </svg>
-                            <div class="text-xs text-slate-600">FIGURE 4 Shear transformation</div>
-                        </div>
-                    </div>
-                </div>
+            <!-- FIGURE 1 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <img src="png/MATH1001_img/planes-2.png" alt="FIGURE 1 Transforming vectors via matrix multiplication" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                <div class="text-sm text-slate-600 text-center">FIGURE 1 Transforming vectors via matrix multiplication.</div>
             </div>
         </div>
 
-        <!-- 2. Linear Transformations Definition & Properties -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <!-- 2. Transformation, Domain, Codomain, Image, Range & FIGURE 2 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                2. Linear Transformations Definition &amp; Linearity Identities (線性變換定義與線性恆等式)
+                2. Transformation, Domain, Codomain, Image, Range &amp; FIGURE 2 (變換、定義域、對應域、像、值域與圖 2)
             </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                From this new point of view, solving the equation $Ax=b$ amounts to finding all vectors $x$ in $\mathbb{R}^{4}$ that are transformed into the vector $b$ in $\mathbb{R}^{2}$ under the "action" of multiplication by $A$.
+            </p>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The correspondence from $x$ to $Ax$ is a function from one set of vectors to another. This concept generalizes the common notion of a function as a rule that transforms one real number into another.
+            </p>
 
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">DEFINITION — LINEAR TRANSFORMATION（定義：線性變換）</div>
-                <p>A transformation (or mapping) $T$ is <strong>linear（線性的）</strong> if:</p>
-                <ol class="list-roman pl-5 space-y-1">
-                    <li>$T(u+v) = T(u) + T(v)$ for all $u, v$ in the domain of $T$;</li>
-                    <li>$T(cu) = cT(u)$ for all scalars $c$ and all $u$ in the domain of $T$.</li>
-                </ol>
-                <p class="text-xs sm:text-sm text-slate-700">
-                    Every matrix transformation is a linear transformation. Furthermore, if $T$ is a linear transformation, then
-                    $$T(0) = 0 \quad (3), \qquad T(cu+dv) = cT(u) + dT(v) \quad (4)$$
-                    for all vectors $u, v$ in the domain of $T$ and all scalars $c, d$, and by repeated application:
-                    $$T(c_{1}v_{1}+\cdots+c_{p}v_{p}) = c_{1}T(v_{1})+\cdots+c_{p}T(v_{p}) \quad (5)$$
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">TRANSFORMATION / FUNCTION / MAPPING（變換／函數／映射）</div>
+                <p>
+                    A <strong>transformation（變換）</strong> (or <strong>function（函數）</strong> or <strong>mapping（映射）</strong>) $T$ from $\mathbb{R}^{n}$ to $\mathbb{R}^{m}$ is a rule that assigns to each vector $x$ in $\mathbb{R}^{n}$ a vector $T(x)$ in $\mathbb{R}^{m}$. The set $\mathbb{R}^{n}$ is called the <strong>domain（定義域）</strong> of $T$, and $\mathbb{R}^{m}$ is called the <strong>codomain（對應域）</strong> of $T$. The notation $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$ indicates that the domain of $T$ is $\mathbb{R}^{n}$ and the codomain is $\mathbb{R}^{m}$. For $x$ in $\mathbb{R}^{n}$, the vector $T(x)$ in $\mathbb{R}^{m}$ is called the <strong>image（像）</strong> of $x$ (under the action of $T$). The set of all images $T(x)$ is called the <strong>range（值域）</strong> of $T$. See Figure 2.
                 </p>
             </div>
 
-            <!-- Collapsible EXAMPLE 4 & EXAMPLE 5 + Figures 5 & 6 -->
+            <!-- FIGURE 2 -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-2">
+                <img src="png/MATH1001_img/planes-2.png" alt="FIGURE 2 Domain, codomain, and range of T" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                <div class="text-sm text-slate-600 text-center">FIGURE 2 Domain, codomain, and range of $T:\mathbb{R}^{n}\rightarrow\mathbb{R}^{m}$.</div>
+            </div>
+        </div>
+
+        <!-- 3. Matrix Transformations, EXAMPLE 1, EXAMPLE 2, FIGURE 3, EXAMPLE 3 & FIGURE 4 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                3. Matrix Transformations &amp; EXAMPLES 1–3 (矩陣變換與範例 1–3)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The rest of this section focuses on mappings associated with matrix multiplication. For each $x$ in $\mathbb{R}^{n}$, $T(x)$ is computed as $Ax$, where $A$ is an $m\times n$ matrix. For simplicity, we sometimes denote such a matrix transformation by $x\mapsto Ax$. Observe that the domain of $T$ is $\mathbb{R}^{n}$ when $A$ has $n$ columns and the codomain of $T$ is $\mathbb{R}^{m}$ when each column of $A$ has $m$ entries. The range of $T$ is the set of all linear combinations of the columns of $A$, because each image $T(x)$ is of the form $Ax$.
+            </p>
+
+            <!-- Collapsible EXAMPLE 1 -->
             <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-8-4')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 4 &amp; EXAMPLE 5（範例 4 伸縮變換 $r=3$；範例 5 $90^\circ$ 逆時針旋轉變換與圖示）</span>
+                <button onclick="toggleCard('ex1-8-1')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 1（範例 1：計算 $T(u)$、解 $T(x)=b$ 唯一性與判定 $c$ 是否在值域內）</span>
                     <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
                 </button>
-                <div id="ex1-8-4" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2.5 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 4:</strong> For $T(x)=rx$ on $\mathbb{R}^{2}$ ($0\le r\le 1$ is a <strong>contraction 壓縮</strong>, $r&gt;1$ is a <strong>dilation 擴張／伸縮</strong>), with $r=3$, $T(cu+dv)=3(cu+dv)=c(3u)+d(3v)=cT(u)+dT(v)$, so $T$ is linear (Figure 5).</p>
-                    <p><strong>EXAMPLE 5:</strong> For $T(x) = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \end{bmatrix} = \begin{bmatrix} -x_{2} \\ x_{1} \end{bmatrix}$, with $u=\begin{bmatrix} 4 \\ 1 \end{bmatrix}$, $v=\begin{bmatrix} 2 \\ 3 \end{bmatrix}$, $u+v=\begin{bmatrix} 6 \\ 4 \end{bmatrix}$:
-                        $T(u)=\begin{bmatrix} -1 \\ 4 \end{bmatrix}$, $T(v)=\begin{bmatrix} -3 \\ 2 \end{bmatrix}$, $T(u+v)=\begin{bmatrix} -4 \\ 6 \end{bmatrix} = T(u)+T(v)$, a counterclockwise rotation about the origin through $90^{\circ}$ (Figure 6).
+                <div id="ex1-8-1" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 1</strong> Let
+                        $$A=\begin{bmatrix} 1 & -3 \\ 3 & 5 \\ -1 & 7 \end{bmatrix}, \quad u=\begin{bmatrix} 2 \\ -1 \end{bmatrix}, \quad b=\begin{bmatrix} 3 \\ 2 \\ -5 \end{bmatrix}, \quad c=\begin{bmatrix} 3 \\ 2 \\ 5 \end{bmatrix}$$
+                        and define a transformation $T:\mathbb{R}^{2}\rightarrow\mathbb{R}^{3}$ by $T(x)=Ax$, so that
+                        $$T(x)=Ax=\begin{bmatrix} 1 & -3 \\ 3 & 5 \\ -1 & 7 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \end{bmatrix}=\begin{bmatrix} x_{1}-3x_{2} \\ 3x_{1}+5x_{2} \\ -x_{1}+7x_{2} \end{bmatrix}$$
                     </p>
+                    <p><strong>a.</strong> Find $T(u)$, the image of $u$ under the transformation $T$.</p>
+                    <p><strong>b.</strong> Find an $x$ in $\mathbb{R}^{2}$ whose image under $T$ is $b$.</p>
+                    <p><strong>c.</strong> Is there more than one $x$ whose image under $T$ is $b$?</p>
+                    <p><strong>d.</strong> Determine if $c$ is in the range of the transformation $T$.</p>
+                    <p>
+                        <strong>SOLUTION:</strong>
+                        <strong>a.</strong> Compute
+                        $$T(u)=Au=\begin{bmatrix} 1 & -3 \\ 3 & 5 \\ -1 & 7 \end{bmatrix}\begin{bmatrix} 2 \\ -1 \end{bmatrix}=\begin{bmatrix} 5 \\ 1 \\ -9 \end{bmatrix}$$
+                    </p>
+                    <p>
+                        <strong>b.</strong> Solve $T(x)=b$ for $x$. That is, solve $Ax=b$, or
+                        $$\begin{bmatrix} 1 & -3 \\ 3 & 5 \\ -1 & 7 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \end{bmatrix}=\begin{bmatrix} 3 \\ 2 \\ -5 \end{bmatrix} \tag{1}$$
+                        Using the method discussed in Section 1.4, row reduce the augmented matrix:
+                        $$\begin{bmatrix} 1 & -3 & 3 \\ 3 & 5 & 2 \\ -1 & 7 & -5 \end{bmatrix} \sim \begin{bmatrix} 1 & -3 & 3 \\ 0 & 14 & -7 \\ 0 & 4 & -2 \end{bmatrix} \sim \begin{bmatrix} 1 & -3 & 3 \\ 0 & 1 & -.5 \\ 0 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 1 & 0 & 1.5 \\ 0 & 1 & -.5 \\ 0 & 0 & 0 \end{bmatrix} \tag{2}$$
+                        Hence $x_{1}=1.5$, $x_{2}=-.5$, and $x=\begin{bmatrix} 1.5 \\ -.5 \end{bmatrix}$. The image of this $x$ under $T$ is the given vector $b$.
+                    </p>
+                    <p>
+                        <strong>c.</strong> Any $x$ whose image under $T$ is $b$ must satisfy equation (1). From (2), it is clear that equation (1) has a unique solution. So there is exactly one $x$ whose image is $b$.
+                    </p>
+                    <p>
+                        <strong>d.</strong> The vector $c$ is in the range of $T$ if $c$ is the image of some $x$ in $\mathbb{R}^{2}$, that is, if
+                        $$c=T(x)$$
+                        for some $x$. This is just another way of asking if the system $Ax=c$ is consistent. To find the answer, row reduce the augmented matrix:
+                        $$\begin{bmatrix} 1 & -3 & 3 \\ 3 & 5 & 2 \\ -1 & 7 & 5 \end{bmatrix} \sim \begin{bmatrix} 1 & -3 & 3 \\ 0 & 14 & -7 \\ 0 & 4 & 8 \end{bmatrix} \sim \begin{bmatrix} 1 & -3 & 3 \\ 0 & 1 & 2 \\ 0 & 14 & -7 \end{bmatrix} \sim \begin{bmatrix} 1 & -3 & 3 \\ 0 & 1 & 2 \\ 0 & 0 & -35 \end{bmatrix}$$
+                        The third equation, $0=-35$, shows that the system is inconsistent. So $c$ is not in the range of $T$.
+                    </p>
+                </div>
+            </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                            <svg viewBox="0 0 210 130" class="w-full max-w-[210px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <marker id="dilArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
-                                    </marker>
-                                </defs>
-                                <line x1="20" y1="100" x2="195" y2="100" stroke="#334155" stroke-width="1.2" />
-                                <line x1="45" y1="115" x2="45" y2="15" stroke="#334155" stroke-width="1.2" />
-                                <line x1="45" y1="100" x2="90" y2="75" stroke="#0284c7" stroke-width="1.8" marker-end="url(#dilArr)" />
-                                <line x1="45" y1="100" x2="180" y2="25" stroke="#0d9488" stroke-width="2" marker-end="url(#dilArr)" />
-                                <text x="94" y="72" font-size="11" font-weight="bold" font-family="serif">u</text>
-                                <text x="155" y="24" font-size="11" font-weight="bold" font-family="serif">T(u)</text>
-                            </svg>
-                            <div class="text-xs text-slate-600">FIGURE 5 Dilation transformation</div>
-                        </div>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The question in Example 1(c) is a uniqueness problem for a system of linear equations, translated here into the language of matrix transformations: Is $b$ the image of a unique $x$ in $\mathbb{R}^{n}$? Similarly, Example 1(d) is an existence problem: Does there exist an $x$ whose image is $c$?
+            </p>
 
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                            <svg viewBox="0 0 210 130" class="w-full max-w-[210px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <marker id="rotArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
-                                    </marker>
-                                </defs>
-                                <line x1="20" y1="105" x2="195" y2="105" stroke="#334155" stroke-width="1.2" />
-                                <line x1="105" y1="120" x2="105" y2="15" stroke="#334155" stroke-width="1.2" />
-                                <!-- u=(155,85) -> T(u)=(85,35) -->
-                                <line x1="105" y1="105" x2="155" y2="85" stroke="#0284c7" stroke-width="1.7" marker-end="url(#rotArr)" />
-                                <line x1="105" y1="105" x2="85" y2="35" stroke="#0d9488" stroke-width="1.8" marker-end="url(#rotArr)" />
-                                <text x="158" y="84" font-size="11" font-weight="bold" font-family="serif">u</text>
-                                <text x="64" y="34" font-size="11" font-weight="bold" font-family="serif">T(u)</text>
-                            </svg>
-                            <div class="text-xs text-slate-600">FIGURE 6 Rotation transformation</div>
-                        </div>
+            <!-- Collapsible EXAMPLE 2 & FIGURE 3 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-8-2')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 2（範例 2：投影變換 Projection Transformation 與 FIGURE 3）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-8-2" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 2</strong> If $A=\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$, then the transformation $x\mapsto Ax$ projects points in $\mathbb{R}^{3}$ onto the $x_{1}x_{2}$-plane because
+                        $$\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} \mapsto \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} x_{1} \\ x_{2} \\ 0 \end{bmatrix}$$
+                        See Figure 3.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-2">
+                        <img src="png/MATH1001_img/planes-2.png" alt="FIGURE 3 A projection transformation" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">FIGURE 3 A projection transformation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible EXAMPLE 3 & FIGURE 4 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-8-3')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 3（範例 3：剪切變換 Shear Transformation 與 FIGURE 4）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-8-3" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 3</strong> Let $A=\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}$. The transformation $T:\mathbb{R}^{2}\rightarrow\mathbb{R}^{2}$ defined by $T(x)=Ax$ is called a <strong>shear transformation（剪切變換）</strong>. It can be shown that if $T$ acts on each point in the $2\times 2$ square shown in Figure 4, then the set of images forms the shaded parallelogram. The key idea is to show that $T$ maps line segments onto line segments (as shown in Exercise 27) and then to check that the corners of the square map onto the vertices of the parallelogram. For instance, the image of the point $u=\begin{bmatrix} 0 \\ 2 \end{bmatrix}$ is
+                        $$T(u)=\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 0 \\ 2 \end{bmatrix}=\begin{bmatrix} 6 \\ 2 \end{bmatrix}$$
+                        and the image of $\begin{bmatrix} 2 \\ 2 \end{bmatrix}$ is
+                        $$\begin{bmatrix} 1 & 3 \\ 0 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 2 \end{bmatrix}=\begin{bmatrix} 8 \\ 2 \end{bmatrix}$$
+                        $T$ deforms the square as if the top of the square were pushed to the right while the base is held fixed. Shear transformations appear in physics, geology, and crystallography.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-2">
+                        <img src="png/MATH1001_img/planes-2.png" alt="FIGURE 4 A shear transformation" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">FIGURE 4 A shear transformation.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Linear Transformations, Definition, Properties (3)-(5), EXAMPLE 4, FIGURE 5, EXAMPLE 5 & FIGURE 6 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                4. Linear Transformations, Properties &amp; EXAMPLES 4–5 (線性變換、性質與範例 4–5)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                Theorem 5 in Section 1.4 shows that if $A$ is $m\times n$, then the transformation $x\mapsto Ax$ has the properties
+                $$A(u+v)=Au+Av \quad \text{and} \quad A(cu)=cAu$$
+                for all $u, v$ in $\mathbb{R}^{n}$ and all scalars $c$. These properties, written in function notation, identify the most important class of transformations in linear algebra.
+            </p>
+
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">DEFINITION（定義：線性變換）</div>
+                <p>A transformation (or mapping) $T$ is <strong>linear（線性的）</strong> if:</p>
+                <p><strong>(i)</strong> $T(u+v)=T(u)+T(v)$ for all $u, v$ in the domain of $T$;</p>
+                <p><strong>(ii)</strong> $T(cu)=cT(u)$ for all scalars $c$ and all $u$ in the domain of $T$.</p>
+                <p>
+                    Every matrix transformation is a linear transformation.
+                    Linear transformations preserve the operations of vector addition and scalar multiplication. Property (i) says that the result $T(u+v)$ of first adding $u$ and $v$ in $\mathbb{R}^{n}$ and then applying $T$ is the same as first applying $T$ to $u$ and to $v$ and then adding $T(u)$ and $T(v)$ in $\mathbb{R}^{m}$. These two properties lead easily to the following useful facts.
+                </p>
+            </div>
+
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 space-y-2 text-base text-slate-900 leading-relaxed">
+                <p class="font-semibold">
+                    If $T$ is a linear transformation, then
+                    $$T(0)=0 \tag{3}$$
+                    and
+                    $$T(cu+dv)=c\ T(u)+d\ T(v) \tag{4}$$
+                    for all vectors $u, v$ in the domain of $T$ and all scalars $c, d$.
+                </p>
+                <p class="text-sm sm:text-base text-slate-700">
+                    Property (3) follows from condition (ii) in the definition, because $T(0)=T(0u)=0T(u)=0$. Property (4) requires both (i) and (ii):
+                    $$T(cu+dv)=T(cu)+T(dv)=c\ T(u)+dT(v)$$
+                    Observe that if a transformation satisfies (4) for all $u, v$ and $c, d$, it must be linear. (Set $c=d=1$ for preservation of addition, and set $d=0$ for preservation of scalar multiplication.) Repeated application of (4) produces a useful generalization:
+                    $$T(c_{1}v_{1}+\cdot\cdot\cdot+c_{p}v_{p})=c_{1}T(v_{1})+\cdot\cdot\cdot+c_{p}T(v_{p}) \tag{5}$$
+                </p>
+            </div>
+
+            <!-- Collapsible EXAMPLE 4 & FIGURE 5 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-8-4')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 4（範例 4：收縮與擴張變換 Contraction / Dilation、$r=3$ 證明與 FIGURE 5）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-8-4" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 4</strong> Given a scalar $r$, define $T:\mathbb{R}^{2}\rightarrow\mathbb{R}^{2}$ by $T(x)=rx$. $T$ is called a <strong>contraction（收縮）</strong> when $0\le r\le 1$ and a <strong>dilation（擴張）</strong> when $r&gt;1$. Let $r=3$, and show that $T$ is a linear transformation.
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong> Let $u, v$ be in $\mathbb{R}^{2}$ and let $c, d$ be scalars. Then
+                        $$\begin{aligned}
+                        T(cu+dv) &= 3(cu+dv) && \text{Definition of } T \\
+                        &= 3cu+3dv && \text{Vector arithmetic} \\
+                        &= c(3u)+d(3v) && \\
+                        &= cT(u)+dT(v) &&
+                        \end{aligned}$$
+                        Thus $T$ is a linear transformation because it satisfies (4). See Figure 5.
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-2">
+                        <img src="png/MATH1001_img/planes-2.png" alt="FIGURE 5 A dilation transformation" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">FIGURE 5 A dilation transformation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible EXAMPLE 5 & FIGURE 6 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-8-5')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 5（範例 5：逆時針 $90^\circ$ 旋轉變換 Rotation Transformation 與 FIGURE 6）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-8-5" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 5</strong> Define a linear transformation $T:\mathbb{R}^{2}\rightarrow\mathbb{R}^{2}$ by
+                        $$T(x)=\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \end{bmatrix}=\begin{bmatrix} -x_{2} \\ x_{1} \end{bmatrix}$$
+                        Find the images under $T$ of $u=\begin{bmatrix} 4 \\ 1 \end{bmatrix}$, $v=\begin{bmatrix} 2 \\ 3 \end{bmatrix}$, and $u+v=\begin{bmatrix} 6 \\ 4 \end{bmatrix}$.
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong>
+                        $$T(u)=\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 4 \\ 1 \end{bmatrix}=\begin{bmatrix} -1 \\ 4 \end{bmatrix}, \quad T(v)=\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}=\begin{bmatrix} -3 \\ 2 \end{bmatrix}, \quad T(u+v)=\begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\begin{bmatrix} 6 \\ 4 \end{bmatrix}=\begin{bmatrix} -4 \\ 6 \end{bmatrix}$$
+                        Note that $T(u+v)$ is obviously equal to $T(u)+T(v)$. It appears from Figure 6 that $T$ rotates $u$, $v$, and $u+v$ counterclockwise about the origin through $90^{\circ}$. In fact, $T$ transforms the entire parallelogram determined by $u$ and $v$ into the one determined by $T(u)$ and $T(v)$. (See Exercise 28.)
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col items-center space-y-2">
+                        <img src="png/MATH1001_img/planes-2.png" alt="FIGURE 6 A rotation transformation" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">FIGURE 6 A rotation transformation.</div>
                     </div>
                 </div>
             </div>
