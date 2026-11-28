@@ -1348,146 +1348,314 @@
             </div>
         </div>
     </section>
-
-    <!-- ============================================================== -->
+<!-- ============================================================== -->
     <!-- SECTION 1.4: THE MATRIX EQUATION Ax = b                         -->
     <!-- ============================================================== -->
-    <section id="sec1-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+    <section id="sec1-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-7">
         <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
                 <span class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 text-xl md:text-2xl font-extrabold tracking-tight">§ 1.4</span>
                 <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">THE MATRIX EQUATION $Ax = b$ (矩陣方程 $Ax = b$)</h3>
             </div>
-            <span class="text-xs text-slate-500 font-mono">Slides 186–207 (Ch-1-4.pdf)</span>
+            <span class="text-sm text-slate-500 font-mono">Slides 1–22 (Ch-1-4.pdf)</span>
         </div>
 
-        <!-- 1. Definition of Ax, THEOREM 3 & Existence of Solutions / THEOREM 4 -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                1. Definition of $Ax$, THEOREM 3 &amp; Existence / THEOREM 4 (矩陣向量乘積定義、定理 3 三種等價觀點與定理 4)
+        <!-- 1. Definition of Ax -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-6 bg-teal-500 rounded-full"></span>
+                1. Product of a Matrix $A$ and a Vector $x$: Definition of $Ax$ (矩陣 $A$ 與向量 $x$ 的乘積定義)
             </h4>
-
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">DEFINITION — PRODUCT $Ax$（定義：矩陣 $A$ 與向量 $x$ 的乘積）</div>
-                <p>
-                    If $A$ is an $m\times n$ matrix, with columns $a_{1},\dots,a_{n}$, and if $x$ is in $\mathbb{R}^{n}$, then the product of $A$ and $x$, denoted by $Ax$, is the linear combination of the columns of $A$ using the corresponding entries in $x$ as weights; that is,
-                    $$Ax = \begin{bmatrix} a_{1} & a_{2} & \cdots & a_{n} \end{bmatrix}\begin{bmatrix} x_{1} \\ \vdots \\ x_{n} \end{bmatrix} = x_{1}a_{1} + x_{2}a_{2} + \cdots + x_{n}a_{n}$$
-                    Note that $Ax$ is defined only if the number of columns of $A$ equals the number of entries in $x$.
-                </p>
-            </div>
-
-            <!-- THEOREM 3 -->
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">THEOREM 3（定理 3：矩陣方程、向量方程與線性方程組的等價性）</div>
-                <p>
-                    If $A$ is an $m\times n$ matrix, with columns $a_{1},\dots,a_{n}$, and if $b$ is in $\mathbb{R}^{m}$, the <strong>matrix equation（矩陣方程）</strong> $Ax = b$ (4) has the same solution set as the <strong>vector equation（向量方程）</strong> $x_{1}a_{1}+x_{2}a_{2}+\cdots+x_{n}a_{n}=b$ (5), which, in turn, has the same solution set as the <strong>system of linear equations（線性方程組）</strong> whose augmented matrix is $\begin{bmatrix} a_{1} & a_{2} & \cdots & a_{n} & b \end{bmatrix}$ (6).
-                </p>
-            </div>
-
-            <p class="text-sm text-slate-700 leading-relaxed">
-                The equation $Ax=b$ has a solution if and only if $b$ is a linear combination of the columns of $A$. In general, a set of vectors $\{v_{1},\dots,v_{p}\}$ in $\mathbb{R}^{m}$ <strong>spans (or generates) $\mathbb{R}^{m}$（生成 $\mathbb{R}^m$）</strong> if every vector in $\mathbb{R}^{m}$ is a linear combination of $v_{1},\dots,v_{p}$—that is, if $\operatorname{Span}\{v_{1},\dots,v_{p}\} = \mathbb{R}^{m}$.
+            <p class="text-base text-slate-700 leading-relaxed">
+                A fundamental idea in linear algebra is to view a <strong>linear combination（線性組合）</strong> of vectors as the product of a matrix and a vector. The following definition permits us to rephrase some of the concepts of Section 1.3 in new ways.
             </p>
 
-            <!-- THEOREM 4 -->
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">THEOREM 4（定理 4：解的存在性與生成 $\mathbb{R}^m$ 的邏輯等價命題）</div>
-                <p>Let $A$ be an $m\times n$ matrix. Then the following statements are logically equivalent. That is, for a particular $A$, either they are all true statements or they are all false.</p>
-                <ol class="list-[lower-alpha] pl-5 space-y-1">
-                    <li>For each $b$ in $\mathbb{R}^{m}$, the equation $Ax=b$ has a solution.</li>
-                    <li>Each $b$ in $\mathbb{R}^{m}$ is a linear combination of the columns of $A$.</li>
-                    <li>The columns of $A$ span $\mathbb{R}^{m}$.</li>
-                    <li>$A$ has a pivot position in every row.</li>
-                </ol>
-                <p class="text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                    <strong>Warning:</strong> Theorem 4 is about a <strong>coefficient matrix（係數矩陣）</strong>, not an augmented matrix. If an augmented matrix $\begin{bmatrix} A & b \end{bmatrix}$ has a pivot position in every row, then the equation $Ax=b$ may or may not be consistent.
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">DEFINITION（定義：矩陣 $A$ 與向量 $x$ 的乘積 $Ax$）</div>
+                <p>
+                    If $A$ is an $m \times n$ matrix, with columns $\mathbf{a}_{1}, \dots, \mathbf{a}_{n}$, and if $\mathbf{x}$ is in $\mathbb{R}^{n}$, then the <strong>product of $A$ and $\mathbf{x}$（$A$ 與 $\mathbf{x}$ 的乘積）</strong>, denoted by $A\mathbf{x}$, is the <strong>linear combination（線性組合）</strong> of the columns of $A$ using the corresponding entries in $\mathbf{x}$ as <strong>weights（權重）</strong>; that is,
+                    $$A\mathbf{x} = \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \cdots & \mathbf{a}_{n} \end{bmatrix}\begin{bmatrix} x_{1} \\ \vdots \\ x_{n} \end{bmatrix} = x_{1}\mathbf{a}_{1} + x_{2}\mathbf{a}_{2} + \cdots + x_{n}\mathbf{a}_{n}$$
                 </p>
+                <p class="text-sm sm:text-base text-amber-950 bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+                    <strong>Note:</strong> $A\mathbf{x}$ is defined only if the number of columns of $A$ equals the number of entries in $\mathbf{x}$.
+                </p>
+            </div>
+
+            <!-- Collapsible EXAMPLE 1 & EXAMPLE 2 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-4-1')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 1 &amp; EXAMPLE 2（範例 1：依定義計算 $Ax$；範例 2：將線性組合寫成矩陣乘以向量 $Ax$）</span>
+                    <i class="fa-solid fa-chevron-down text-sm text-teal-700"></i>
+                </button>
+                <div id="ex1-4-1" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <div>
+                        <p class="font-bold text-slate-900 mb-1">EXAMPLE 1</p>
+                        <p>
+                            <strong>a.</strong> $\begin{bmatrix} 1 & 2 & -1 \\ 0 & -5 & 3 \end{bmatrix}\begin{bmatrix} 4 \\ 3 \\ 7 \end{bmatrix} = 4\begin{bmatrix} 1 \\ 0 \end{bmatrix} + 3\begin{bmatrix} 2 \\ -5 \end{bmatrix} + 7\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 0 \end{bmatrix} + \begin{bmatrix} 6 \\ -15 \end{bmatrix} + \begin{bmatrix} -7 \\ 21 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}$
+                        </p>
+                        <p class="mt-2">
+                            <strong>b.</strong> $\begin{bmatrix} 2 & -3 \\ 8 & 0 \\ -5 & 2 \end{bmatrix}\begin{bmatrix} 4 \\ 7 \end{bmatrix} = 4\begin{bmatrix} 2 \\ 8 \\ -5 \end{bmatrix} + 7\begin{bmatrix} -3 \\ 0 \\ 2 \end{bmatrix} = \begin{bmatrix} 8 \\ 32 \\ -20 \end{bmatrix} + \begin{bmatrix} -21 \\ 0 \\ 14 \end{bmatrix} = \begin{bmatrix} -13 \\ 32 \\ -6 \end{bmatrix}$
+                        </p>
+                    </div>
+                    <hr class="border-slate-200">
+                    <div>
+                        <p class="font-bold text-slate-900 mb-1">EXAMPLE 2</p>
+                        <p>
+                            For $\mathbf{v}_{1}, \mathbf{v}_{2}, \mathbf{v}_{3}$ in $\mathbb{R}^{m}$, write the linear combination $3\mathbf{v}_{1} - 5\mathbf{v}_{2} + 7\mathbf{v}_{3}$ as a matrix times a vector.
+                        </p>
+                        <p class="mt-1">
+                            <strong>SOLUTION:</strong> Place $\mathbf{v}_{1}, \mathbf{v}_{2}, \mathbf{v}_{3}$ into the columns of a matrix $A$ and place the weights $3, -5,$ and $7$ into a vector $\mathbf{x}$. That is,
+                            $$3\mathbf{v}_{1} - 5\mathbf{v}_{2} + 7\mathbf{v}_{3} = \begin{bmatrix} \mathbf{v}_{1} & \mathbf{v}_{2} & \mathbf{v}_{3} \end{bmatrix}\begin{bmatrix} 3 \\ -5 \\ 7 \end{bmatrix} = A\mathbf{x}$$
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Matrix Equations & THEOREM 3 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-6 bg-teal-500 rounded-full"></span>
+                2. Matrix Equations &amp; THEOREM 3: Three Equivalent Viewpoints (矩陣方程與定理 3：三種等價觀點)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                Section 1.3 showed how to write a system of linear equations as a vector equation involving a linear combination of vectors. For example, the system
+                $$\begin{aligned}
+                x_{1} + 2x_{2} - x_{3} &= 4 \\
+                -5x_{2} + 3x_{3} &= 1
+                \end{aligned} \tag{1}$$
+                is equivalent to
+                $$x_{1}\begin{bmatrix} 1 \\ 0 \end{bmatrix} + x_{2}\begin{bmatrix} 2 \\ -5 \end{bmatrix} + x_{3}\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 4 \\ 1 \end{bmatrix} \tag{2}$$
+                As in Example 2, the linear combination on the left side is a matrix times a vector, so that (2) becomes
+                $$\begin{bmatrix} 1 & 2 & -1 \\ 0 & -5 & 3 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} 4 \\ 1 \end{bmatrix} \tag{3}$$
+                Equation (3) has the form $A\mathbf{x} = \mathbf{b}$. Such an equation is called a <strong>matrix equation（矩陣方程）</strong>, to distinguish it from a <strong>vector equation（向量方程）</strong> such as is shown in (2). Notice how the matrix in (3) is just the <strong>matrix of coefficients（係數矩陣）</strong> of the system (1). Similar calculations show that any system of linear equations, or any vector equation such as (2), can be written as an equivalent matrix equation in the form $A\mathbf{x} = \mathbf{b}$. This simple observation will be used repeatedly throughout the text.
+            </p>
+
+            <!-- THEOREM 3 -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 3（定理 3：矩陣方程、向量方程與線性方程組的等價性）</div>
+                <p>
+                    If $A$ is an $m \times n$ matrix, with columns $\mathbf{a}_{1}, \dots, \mathbf{a}_{n}$, and if $\mathbf{b}$ is in $\mathbb{R}^{m}$, the <strong>matrix equation（矩陣方程）</strong>
+                    $$A\mathbf{x} = \mathbf{b} \tag{4}$$
+                    has the same solution set as the <strong>vector equation（向量方程）</strong>
+                    $$x_{1}\mathbf{a}_{1} + x_{2}\mathbf{a}_{2} + \cdots + x_{n}\mathbf{a}_{n} = \mathbf{b} \tag{5}$$
+                    which, in turn, has the same solution set as the <strong>system of linear equations（線性方程組）</strong> whose <strong>augmented matrix（增廣矩陣）</strong> is
+                    $$\begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \cdots & \mathbf{a}_{n} & \mathbf{b} \end{bmatrix} \tag{6}$$
+                </p>
+            </div>
+
+            <p class="text-base text-slate-700 leading-relaxed">
+                Theorem 3 provides a powerful tool for gaining insight into problems in linear algebra, because a system of linear equations may now be viewed in three different but equivalent ways: as a <strong>matrix equation（矩陣方程）</strong>, as a <strong>vector equation（向量方程）</strong>, or as a <strong>system of linear equations（線性方程組）</strong>. Whenever you construct a mathematical model of a problem in real life, you are free to choose whichever viewpoint is most natural. Then you may switch from one formulation of a problem to another whenever it is convenient. In any case, the matrix equation (4), the vector equation (5), and the system of equations are all solved in the same way—by row reducing the augmented matrix (6). Other methods of solution will be discussed later.
+            </p>
+        </div>
+
+        <!-- 3. Existence of Solutions & THEOREM 4 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-6 bg-teal-500 rounded-full"></span>
+                3. Existence of Solutions &amp; THEOREM 4 (解的存在性、生成 $\mathbb{R}^m$ 與定理 4)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The definition of $A\mathbf{x}$ leads directly to the following useful fact:
+            </p>
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-base font-semibold text-slate-900 leading-relaxed">
+                The equation $A\mathbf{x} = \mathbf{b}$ has a solution if and only if $\mathbf{b}$ is a linear combination of the columns of $A$.
+            </div>
+            <p class="text-base text-slate-700 leading-relaxed">
+                Section 1.3 considered the existence question, "Is $\mathbf{b}$ in $\operatorname{Span}\{\mathbf{a}_{1}, \dots, \mathbf{a}_{n}\}$?" Equivalently, "Is $A\mathbf{x} = \mathbf{b}$ <strong>consistent（相容的）</strong>?" A harder existence problem is to determine whether the equation $A\mathbf{x} = \mathbf{b}$ is consistent for <em>all</em> possible $\mathbf{b}$.
+            </p>
+
+            <!-- Collapsible EXAMPLE 3 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-4-3')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 3（範例 3：檢驗 $Ax = b$ 是否對所有 $b \in \mathbb{R}^3$ 都相容——相容平面 $b_1 - \frac{1}{2}b_2 + b_3 = 0$）</span>
+                    <i class="fa-solid fa-chevron-down text-sm text-teal-700"></i>
+                </button>
+                <div id="ex1-4-3" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 3</strong> Let $A = \begin{bmatrix} 1 & 3 & 4 \\ -4 & 2 & -6 \\ -3 & -2 & -7 \end{bmatrix}$ and $\mathbf{b} = \begin{bmatrix} b_{1} \\ b_{2} \\ b_{3} \end{bmatrix}$. Is the equation $A\mathbf{x} = \mathbf{b}$ consistent for all possible $b_{1}, b_{2}, b_{3}$?
+                    </p>
+                    <p><strong>SOLUTION:</strong> Row reduce the augmented matrix for $A\mathbf{x} = \mathbf{b}$:</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
+                        $$\begin{bmatrix} 1 & 3 & 4 & b_{1} \\ -4 & 2 & -6 & b_{2} \\ -3 & -2 & -7 & b_{3} \end{bmatrix} \sim \begin{bmatrix} 1 & 3 & 4 & b_{1} \\ 0 & 14 & 10 & b_{2} + 4b_{1} \\ 0 & 7 & 5 & b_{3} + 3b_{1} \end{bmatrix} \sim \begin{bmatrix} 1 & 3 & 4 & b_{1} \\ 0 & 14 & 10 & b_{2} + 4b_{1} \\ 0 & 0 & 0 & b_{3} + 3b_{1} - \frac{1}{2}(b_{2} + 4b_{1}) \end{bmatrix}$$
+                    </div>
+                    <p>
+                        The third entry in column 4 equals $b_{1} - \frac{1}{2}b_{2} + b_{3}$. The equation $A\mathbf{x} = \mathbf{b}$ is not consistent for every $\mathbf{b}$ because some choices of $\mathbf{b}$ can make $b_{1} - \frac{1}{2}b_{2} + b_{3}$ nonzero.
+                    </p>
+                    <p>
+                        The reduced matrix in Example 3 provides a description of all $\mathbf{b}$ for which the equation $A\mathbf{x} = \mathbf{b}$ is consistent: The entries in $\mathbf{b}$ must satisfy
+                        $$b_{1} - \frac{1}{2}b_{2} + b_{3} = 0$$
+                        This is the equation of a plane through the origin in $\mathbb{R}^{3}$. The plane is the set of all linear combinations of the three columns of $A$. See Figure 1.
+                    </p>
+                </div>
             </div>
 
             <!-- SVG Figure 1: Columns of A span a plane through 0 -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <p class="text-xs font-semibold text-slate-600">FIGURE 1 The columns of $A = \begin{bmatrix} a_{1} & a_{2} & a_{3} \end{bmatrix}$ span a plane through $0$（範例 3 對應之生成平面）</p>
+                <p class="text-sm font-semibold text-slate-700">FIGURE 1 The columns of $A = \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}$ span a plane through $\mathbf{0}$（矩陣 $A$ 的三行生成 $\mathbb{R}^3$ 中過原點的平面）</p>
                 <div class="overflow-x-auto">
-                    <svg viewBox="0 0 250 175" class="w-full max-w-[250px] mx-auto text-slate-800" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 320 210" class="w-full max-w-sm mx-auto text-slate-800" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <marker id="ax14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                            <marker id="ax14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                 <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
                             </marker>
                         </defs>
-                        <polygon points="48,92 162,34 212,102 98,160" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
-                        <line x1="120" y1="100" x2="120" y2="14" stroke="#334155" stroke-width="1.2" marker-end="url(#ax14)" />
-                        <line x1="120" y1="100" x2="235" y2="118" stroke="#334155" stroke-width="1.2" marker-end="url(#ax14)" />
-                        <line x1="120" y1="100" x2="35" y2="152" stroke="#334155" stroke-width="1.2" marker-end="url(#ax14)" />
-                        <text x="127" y="18" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">3</tspan></text>
-                        <text x="237" y="124" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">2</tspan></text>
-                        <text x="20" y="159" font-size="12" font-style="italic" font-family="serif">x<tspan dy="3" font-size="9">1</tspan></text>
-                        <text x="64" y="84" font-size="12" font-weight="bold" font-family="serif" fill="#0369a1">Span{a<tspan dy="3" font-size="9">1</tspan><tspan dy="-3">,a</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">,a</tspan><tspan dy="3" font-size="9">3</tspan><tspan dy="-3">}</tspan></text>
+                        <!-- Plane Span{a1, a2, a3} -->
+                        <polygon points="58,112 205,40 272,124 125,196" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.5" />
+                        <!-- Coordinate Axes -->
+                        <line x1="155" y1="120" x2="155" y2="16" stroke="#334155" stroke-width="1.5" marker-end="url(#ax14)" />
+                        <line x1="155" y1="120" x2="298" y2="142" stroke="#334155" stroke-width="1.5" marker-end="url(#ax14)" />
+                        <line x1="155" y1="120" x2="45" y2="184" stroke="#334155" stroke-width="1.5" marker-end="url(#ax14)" />
+                        <!-- Axis Labels -->
+                        <text x="164" y="22" font-size="14" font-style="italic" font-family="serif">x<tspan dy="3" font-size="10">3</tspan></text>
+                        <text x="301" y="148" font-size="14" font-style="italic" font-family="serif">x<tspan dy="3" font-size="10">2</tspan></text>
+                        <text x="27" y="192" font-size="14" font-style="italic" font-family="serif">x<tspan dy="3" font-size="10">1</tspan></text>
+                        <!-- Span label -->
+                        <text x="80" y="98" font-size="14" font-weight="bold" font-family="serif" fill="#0369a1">Span{a<tspan dy="3" font-size="10">1</tspan><tspan dy="-3">, a</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">, a</tspan><tspan dy="3" font-size="10">3</tspan><tspan dy="-3">}</tspan></text>
                     </svg>
                 </div>
             </div>
 
-            <!-- Collapsible EXAMPLE 1, EXAMPLE 2 & EXAMPLE 3 -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-4-1')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 1, EXAMPLE 2 &amp; EXAMPLE 3（計算 $Ax$、改寫線性組合為 $Ax$、判定對所有 $b$ 是否相容 $b_1 - \frac{1}{2}b_2 + b_3 = 0$）</span>
-                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
-                </button>
-                <div id="ex1-4-1" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 1:</strong> (a) $\begin{bmatrix} 1 & 2 & -1 \\ 0 & -5 & 3 \end{bmatrix}\begin{bmatrix} 4 \\ 3 \\ 7 \end{bmatrix} = 4\begin{bmatrix} 1 \\ 0 \end{bmatrix} + 3\begin{bmatrix} 2 \\ -5 \end{bmatrix} + 7\begin{bmatrix} -1 \\ 3 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}$. (b) $\begin{bmatrix} 2 & -3 \\ 8 & 0 \\ -5 & 2 \end{bmatrix}\begin{bmatrix} 4 \\ 7 \end{bmatrix} = \begin{bmatrix} -13 \\ 32 \\ -6 \end{bmatrix}$.</p>
-                    <p><strong>EXAMPLE 2:</strong> $3v_{1}-5v_{2}+7v_{3} = \begin{bmatrix} v_{1} & v_{2} & v_{3} \end{bmatrix}\begin{bmatrix} 3 \\ -5 \\ 7 \end{bmatrix} = Ax$.</p>
-                    <p><strong>EXAMPLE 3:</strong> For $A=\begin{bmatrix} 1 & 3 & 4 \\ -4 & 2 & -6 \\ -3 & -2 & -7 \end{bmatrix}$ and $b=\begin{bmatrix} b_{1} \\ b_{2} \\ b_{3} \end{bmatrix}$, row reducing $\begin{bmatrix} A & b \end{bmatrix}$ gives:
-                        $$\begin{bmatrix} 1 & 3 & 4 & b_{1} \\ -4 & 2 & -6 & b_{2} \\ -3 & -2 & -7 & b_{3} \end{bmatrix} \sim \begin{bmatrix} 1 & 3 & 4 & b_{1} \\ 0 & 14 & 10 & b_{2}+4b_{1} \\ 0 & 7 & 5 & b_{3}+3b_{1} \end{bmatrix} \sim \begin{bmatrix} 1 & 3 & 4 & b_{1} \\ 0 & 14 & 10 & b_{2}+4b_{1} \\ 0 & 0 & 0 & b_{3}+3b_{1}-\frac{1}{2}(b_{2}+4b_{1}) \end{bmatrix}$$
-                        The third entry in column 4 simplifies to $b_{1}-\frac{1}{2}b_{2}+b_{3}$. Thus $Ax=b$ is not consistent for every $b$; consistency holds when $b_{1}-\frac{1}{2}b_{2}+b_{3}=0$ (a plane through the origin in $\mathbb{R}^{3}$).
-                    </p>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The equation $A\mathbf{x} = \mathbf{b}$ in Example 3 fails to be consistent for all $\mathbf{b}$ because the echelon form of $A$ has a row of zeros. If $A$ had a pivot in all three rows, we would not care about the calculations in the augmented column because in this case an echelon form of the augmented matrix could not have a row such as $\begin{bmatrix} 0 & 0 & 0 & 1 \end{bmatrix}$.
+            </p>
+            <p class="text-base text-slate-700 leading-relaxed">
+                In the next theorem, the sentence "The columns of $A$ span $\mathbb{R}^{m}$" means that every $\mathbf{b}$ in $\mathbb{R}^{m}$ is a linear combination of the columns of $A$. In general, a set of vectors $\{\mathbf{v}_{1}, \dots, \mathbf{v}_{p}\}$ in $\mathbb{R}^{m}$ <strong>spans (or generates) $\mathbb{R}^{m}$（生成 $\mathbb{R}^m$）</strong> if every vector in $\mathbb{R}^{m}$ is a linear combination of $\mathbf{v}_{1}, \dots, \mathbf{v}_{p}$—that is, if $\operatorname{Span}\{\mathbf{v}_{1}, \dots, \mathbf{v}_{p}\} = \mathbb{R}^{m}$.
+            </p>
+
+            <!-- THEOREM 4 -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 4（定理 4：解的存在性與生成 $\mathbb{R}^m$ 的邏輯等價命題）</div>
+                <p>
+                    Let $A$ be an $m \times n$ matrix. Then the following statements are <strong>logically equivalent（邏輯等價的）</strong>. That is, for a particular $A$, either they are all true statements or they are all false.
+                </p>
+                <ol class="list-[lower-alpha] pl-6 space-y-1.5 font-medium text-slate-900">
+                    <li>For each $\mathbf{b}$ in $\mathbb{R}^{m}$, the equation $A\mathbf{x} = \mathbf{b}$ has a solution.</li>
+                    <li>Each $\mathbf{b}$ in $\mathbb{R}^{m}$ is a linear combination of the columns of $A$.</li>
+                    <li>The columns of $A$ span $\mathbb{R}^{m}$.</li>
+                    <li>$A$ has a pivot position in every row.</li>
+                </ol>
+                <p class="text-sm sm:text-base text-slate-700">
+                    Theorem 4 is one of the most useful theorems in this chapter. Statements (a), (b), and (c) are equivalent because of the definition of $A\mathbf{x}$ and what it means for a set of vectors to span $\mathbb{R}^{m}$.
+                </p>
+                <div class="bg-red-50/80 border border-red-200 rounded-lg p-3.5 text-sm sm:text-base text-red-950">
+                    <strong>Warning（警告）：</strong> Theorem 4 is about a <strong>coefficient matrix（係數矩陣）</strong>, not an augmented matrix. If an augmented matrix $\begin{bmatrix} A & \mathbf{b} \end{bmatrix}$ has a pivot position in every row, then the equation $A\mathbf{x} = \mathbf{b}$ may or may not be consistent.
                 </div>
             </div>
         </div>
 
-        <!-- 2. Row-Vector Rule, Identity Matrix & THEOREM 5 -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                2. Row-Vector Rule, Identity Matrix $I_{n}$ &amp; THEOREM 5 (列向量規則、單位矩陣與定理 5)
+        <!-- 4. Computation of Ax, Row-Vector Rule & Identity Matrix -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-6 bg-teal-500 rounded-full"></span>
+                4. Computation of $Ax$: Row-Vector Rule &amp; Identity Matrix $I_{n}$ (計算 $Ax$ 的列向量規則與單位矩陣)
             </h4>
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">ROW-VECTOR RULE FOR COMPUTING $Ax$（計算 $Ax$ 的列向量規則）</div>
-                <p>If the product $Ax$ is defined, then the $i$th entry in $Ax$ is the sum of the products of corresponding entries from row $i$ of $A$ and from the vector $x$.</p>
-                <p class="text-xs sm:text-sm text-slate-700">
-                    The matrix with $1$'s on the diagonal and $0$'s elsewhere is called an <strong>identity matrix（單位矩陣）</strong> and is denoted by $I$ (or $I_{n}$ for $n\times n$), satisfying $I_{n}x = x$ for every $x$ in $\mathbb{R}^{n}$.
-                </p>
-            </div>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The calculations in Example 1 were based on the definition of the product of a matrix $A$ and a vector $\mathbf{x}$. The following simple example leads to a more efficient method for calculating the entries in $A\mathbf{x}$ when working problems by hand.
+            </p>
 
-            <!-- Collapsible EXAMPLE 4 & EXAMPLE 5 -->
+            <!-- Collapsible EXAMPLE 4 -->
             <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-4-4')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 4 &amp; EXAMPLE 5（列向量規則展開與單位矩陣 $I_{3}\begin{bmatrix} r \\ s \\ t \end{bmatrix} = \begin{bmatrix} r \\ s \\ t \end{bmatrix}$）</span>
-                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                <button onclick="toggleCard('ex1-4-4')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 4（範例 4：由行線性組合推導出「列向量內積」快速算法）</span>
+                    <i class="fa-solid fa-chevron-down text-sm text-teal-700"></i>
                 </button>
-                <div id="ex1-4-4" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 4:</strong> $\begin{bmatrix} 2 & 3 & 4 \\ -1 & 5 & -3 \\ 6 & -2 & 8 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} 2x_{1}+3x_{2}+4x_{3} \\ -x_{1}+5x_{2}-3x_{3} \\ 6x_{1}-2x_{2}+8x_{3} \end{bmatrix}$.</p>
-                    <p><strong>EXAMPLE 5:</strong> (a) $\begin{bmatrix} 1 & 2 & -1 \\ 0 & -5 & 3 \end{bmatrix}\begin{bmatrix} 4 \\ 3 \\ 7 \end{bmatrix} = \begin{bmatrix} 1\cdot 4+2\cdot 3+(-1)\cdot 7 \\ 0\cdot 4+(-5)\cdot 3+3\cdot 7 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}$; (b) $\begin{bmatrix} 2 & -3 \\ 8 & 0 \\ -5 & 2 \end{bmatrix}\begin{bmatrix} 4 \\ 7 \end{bmatrix} = \begin{bmatrix} -13 \\ 32 \\ -6 \end{bmatrix}$; (c) $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} r \\ s \\ t \end{bmatrix} = \begin{bmatrix} r \\ s \\ t \end{bmatrix}$.</p>
+                <div id="ex1-4-4" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 4</strong> Compute $A\mathbf{x}$, where $A = \begin{bmatrix} 2 & 3 & 4 \\ -1 & 5 & -3 \\ 6 & -2 & 8 \end{bmatrix}$ and $\mathbf{x} = \begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix}$.
+                    </p>
+                    <p><strong>SOLUTION:</strong> From the definition,</p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
+                        $$\begin{bmatrix} 2 & 3 & 4 \\ -1 & 5 & -3 \\ 6 & -2 & 8 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = x_{1}\begin{bmatrix} 2 \\ -1 \\ 6 \end{bmatrix} + x_{2}\begin{bmatrix} 3 \\ 5 \\ -2 \end{bmatrix} + x_{3}\begin{bmatrix} 4 \\ -3 \\ 8 \end{bmatrix} = \begin{bmatrix} 2x_{1} \\ -x_{1} \\ 6x_{1} \end{bmatrix} + \begin{bmatrix} 3x_{2} \\ 5x_{2} \\ -2x_{2} \end{bmatrix} + \begin{bmatrix} 4x_{3} \\ -3x_{3} \\ 8x_{3} \end{bmatrix} = \begin{bmatrix} 2x_{1} + 3x_{2} + 4x_{3} \\ -x_{1} + 5x_{2} - 3x_{3} \\ 6x_{1} - 2x_{2} + 8x_{3} \end{bmatrix} \tag{7}$$
+                    </div>
+                    <p>
+                        The first entry in the product $A\mathbf{x}$ is a sum of products (sometimes called a <strong>dot product 內積／點積</strong>), using the first row of $A$ and the entries in $\mathbf{x}$. Similarly, the second entry in $A\mathbf{x}$ is calculated by multiplying the entries in the second row of $A$ by the corresponding entries in $\mathbf{x}$ and summing the products, and likewise for the third row.
+                    </p>
                 </div>
             </div>
 
+            <!-- ROW-VECTOR RULE BOX -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">ROW-VECTOR RULE FOR COMPUTING $A\mathbf{x}$（計算 $A\mathbf{x}$ 的列向量規則）</div>
+                <p>
+                    If the product $A\mathbf{x}$ is defined, then the $i$th entry in $A\mathbf{x}$ is the sum of the products of corresponding entries from row $i$ of $A$ and from the vector $\mathbf{x}$.
+                </p>
+            </div>
+
+            <!-- Collapsible EXAMPLE 5 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-4-5')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 5（範例 5：使用列向量規則計算 $Ax$ 及單位矩陣 $I_3 x = x$）</span>
+                    <i class="fa-solid fa-chevron-down text-sm text-teal-700"></i>
+                </button>
+                <div id="ex1-4-5" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-2.5 bg-white leading-relaxed">
+                    <p>
+                        <strong>a.</strong> $\begin{bmatrix} 1 & 2 & -1 \\ 0 & -5 & 3 \end{bmatrix}\begin{bmatrix} 4 \\ 3 \\ 7 \end{bmatrix} = \begin{bmatrix} 1 \cdot 4 + 2 \cdot 3 + (-1) \cdot 7 \\ 0 \cdot 4 + (-5) \cdot 3 + 3 \cdot 7 \end{bmatrix} = \begin{bmatrix} 3 \\ 6 \end{bmatrix}$
+                    </p>
+                    <p>
+                        <strong>b.</strong> $\begin{bmatrix} 2 & -3 \\ 8 & 0 \\ -5 & 2 \end{bmatrix}\begin{bmatrix} 4 \\ 7 \end{bmatrix} = \begin{bmatrix} 2 \cdot 4 + (-3) \cdot 7 \\ 8 \cdot 4 + 0 \cdot 7 \\ (-5) \cdot 4 + 2 \cdot 7 \end{bmatrix} = \begin{bmatrix} -13 \\ 32 \\ -6 \end{bmatrix}$
+                    </p>
+                    <p>
+                        <strong>c.</strong> $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}\begin{bmatrix} r \\ s \\ t \end{bmatrix} = \begin{bmatrix} 1 \cdot r + 0 \cdot s + 0 \cdot t \\ 0 \cdot r + 1 \cdot s + 0 \cdot t \\ 0 \cdot r + 0 \cdot s + 1 \cdot t \end{bmatrix} = \begin{bmatrix} r \\ s \\ t \end{bmatrix}$
+                    </p>
+                </div>
+            </div>
+
+            <p class="text-base text-slate-700 leading-relaxed">
+                By definition, the matrix in Example 5(c) with $1$'s on the diagonal and $0$'s elsewhere is called an <strong>identity matrix（單位矩陣）</strong> and is denoted by $I$. The calculation in part (c) shows that $I\mathbf{x} = \mathbf{x}$ for every $\mathbf{x}$ in $\mathbb{R}^{3}$. There is an analogous $n \times n$ identity matrix, sometimes written as $I_{n}$. As in part (c), $I_{n}\mathbf{x} = \mathbf{x}$ for every $\mathbf{x}$ in $\mathbb{R}^{n}$.
+            </p>
+        </div>
+
+        <!-- 5. Properties of the Matrix-Vector Product Ax: THEOREM 5 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-6 bg-teal-500 rounded-full"></span>
+                5. Properties of the Matrix-Vector Product $Ax$: THEOREM 5 (矩陣向量乘積的線性性質：定理 5)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The facts in the next theorem are important and will be used throughout the text. The proof relies on the definition of $A\mathbf{x}$ and the algebraic properties of $\mathbb{R}^{n}$.
+            </p>
+
             <!-- THEOREM 5 -->
             <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3">
-                <div class="font-bold text-teal-950 text-base">THEOREM 5（定理 5：矩陣向量乘積的線性性質）</div>
-                <p class="text-xs sm:text-sm text-slate-700">If $A$ is an $m\times n$ matrix, $u$ and $v$ are vectors in $\mathbb{R}^{n}$, and $c$ is a scalar, then:
-                    <strong>a.</strong> $A(u+v) = Au + Av$, &nbsp; <strong>b.</strong> $A(cu) = c(Au)$.
+                <div class="font-bold text-teal-950 text-lg">THEOREM 5（定理 5：矩陣向量乘積的線性性質）</div>
+                <p class="text-base text-slate-800 leading-relaxed">
+                    If $A$ is an $m \times n$ matrix, $\mathbf{u}$ and $\mathbf{v}$ are vectors in $\mathbb{R}^{n}$, and $c$ is a scalar, then:
                 </p>
+                <div class="grid sm:grid-cols-2 gap-3 text-base font-medium text-slate-900 bg-white p-4 rounded-lg border border-teal-100">
+                    <div><strong>a.</strong> $A(\mathbf{u} + \mathbf{v}) = A\mathbf{u} + A\mathbf{v}$</div>
+                    <div><strong>b.</strong> $A(c\mathbf{u}) = c(A\mathbf{u})$</div>
+                </div>
 
                 <!-- Collapsible PROOF of Theorem 5 -->
                 <div class="border border-teal-200/80 rounded-lg overflow-hidden bg-white">
-                    <button onclick="toggleCard('proof1-4-5')" class="w-full px-4 py-2.5 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-xs sm:text-sm font-semibold text-slate-800 transition">
-                        <span>THEOREM 5 PROOF（證明：以 $n=3$ 展示線性組合展開與代數性質）</span>
-                        <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                    <button onclick="toggleCard('proof1-4-5')" class="w-full px-4 py-3 bg-slate-50 hover:bg-slate-100 flex items-center justify-between text-left text-sm sm:text-base font-semibold text-slate-800 transition">
+                        <span>THEOREM 5 PROOF（證明：以 $n = 3$ 展示線性組合展開與代數性質）</span>
+                        <i class="fa-solid fa-chevron-down text-sm text-slate-500"></i>
                     </button>
-                    <div id="proof1-4-5" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
-                        <p><strong>PROOF:</strong> For simplicity, take $n=3$, $A=\begin{bmatrix} a_{1} & a_{2} & a_{3} \end{bmatrix}$, and $u,v$ in $\mathbb{R}^{3}$. For (a):
-                            $$A(u+v) = \begin{bmatrix} a_{1} & a_{2} & a_{3} \end{bmatrix}\begin{bmatrix} u_{1}+v_{1} \\ u_{2}+v_{2} \\ u_{3}+v_{3} \end{bmatrix} = (u_{1}+v_{1})a_{1}+(u_{2}+v_{2})a_{2}+(u_{3}+v_{3})a_{3} = (u_{1}a_{1}+u_{2}a_{2}+u_{3}a_{3})+(v_{1}a_{1}+v_{2}a_{2}+v_{3}a_{3}) = Au+Av$$
-                            For (b):
-                            $$A(cu) = \begin{bmatrix} a_{1} & a_{2} & a_{3} \end{bmatrix}\begin{bmatrix} cu_{1} \\ cu_{2} \\ cu_{3} \end{bmatrix} = (cu_{1})a_{1}+(cu_{2})a_{2}+(cu_{3})a_{3} = c(u_{1}a_{1})+c(u_{2}a_{2})+c(u_{3}a_{3}) = c(u_{1}a_{1}+u_{2}a_{2}+u_{3}a_{3}) = c(Au)$$
+                    <div id="proof1-4-5" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 leading-relaxed">
+                        <p>
+                            <strong>PROOF:</strong> For simplicity, take $n = 3$, $A = \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}$, and $\mathbf{u}, \mathbf{v}$ in $\mathbb{R}^{3}$. (The proof of the general case is similar.) For $i = 1, 2, 3$, let $u_{i}$ and $v_{i}$ be the $i$th entries in $\mathbf{u}$ and $\mathbf{v}$, respectively. To prove statement (a), compute $A(\mathbf{u} + \mathbf{v})$ as a linear combination of the columns of $A$ using the entries in $\mathbf{u} + \mathbf{v}$ as weights:
                         </p>
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
+                            $$\begin{aligned}
+                            A(\mathbf{u} + \mathbf{v}) &= \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}\begin{bmatrix} u_{1} + v_{1} \\ u_{2} + v_{2} \\ u_{3} + v_{3} \end{bmatrix} \\
+                            &= (u_{1} + v_{1})\mathbf{a}_{1} + (u_{2} + v_{2})\mathbf{a}_{2} + (u_{3} + v_{3})\mathbf{a}_{3} \\
+                            &= (u_{1}\mathbf{a}_{1} + u_{2}\mathbf{a}_{2} + u_{3}\mathbf{a}_{3}) + (v_{1}\mathbf{a}_{1} + v_{2}\mathbf{a}_{2} + v_{3}\mathbf{a}_{3}) \\
+                            &= A\mathbf{u} + A\mathbf{v}
+                            \end{aligned}$$
+                        </div>
+                        <p>
+                            To prove statement (b), compute $A(c\mathbf{u})$ as a linear combination of the columns of $A$ using the entries in $c\mathbf{u}$ as weights:
+                        </p>
+                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
+                            $$\begin{aligned}
+                            A(c\mathbf{u}) &= \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}\begin{bmatrix} cu_{1} \\ cu_{2} \\ cu_{3} \end{bmatrix} = (cu_{1})\mathbf{a}_{1} + (cu_{2})\mathbf{a}_{2} + (cu_{3})\mathbf{a}_{3} \\
+                            &= c(u_{1}\mathbf{a}_{1}) + c(u_{2}\mathbf{a}_{2}) + c(u_{3}\mathbf{a}_{3}) \\
+                            &= c(u_{1}\mathbf{a}_{1} + u_{2}\mathbf{a}_{2} + u_{3}\mathbf{a}_{3}) \\
+                            &= c(A\mathbf{u})
+                            \end{aligned}$$
+                        </div>
                     </div>
                 </div>
             </div>
