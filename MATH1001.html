@@ -1649,183 +1649,326 @@
             </div>
         </div>
     </section>
-
-    <!-- ============================================================== -->
-    <!-- SECTION 1.5: SOLUTION SETS OF LINEAR SYSTEMS                   -->
-    <!-- ============================================================== -->
-    <section id="sec1-5" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+    
+    <!--1.5 SOLUTION SETS OF LINEAR SYSTEMS-->
+    <section id="sec1-5" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-7">
         <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-3">
                 <span class="px-3 py-1.5 rounded-xl bg-teal-100 text-teal-900 text-xl md:text-2xl font-extrabold tracking-tight">§ 1.5</span>
                 <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">SOLUTION SETS OF LINEAR SYSTEMS (線性方程組的解集)</h3>
             </div>
-            <span class="text-xs text-slate-500 font-mono">Slides 108–128 (Ch-1-5.pdf)</span>
+            <span class="text-xs text-slate-500 font-mono">Slides 1–21 (Ch-1-5_3.pdf)</span>
         </div>
 
-        <!-- 1. Homogeneous Linear Systems & Parametric Vector Form -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+        <!-- 1. Homogeneous Linear Systems -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                1. Homogeneous Linear Systems &amp; Parametric Vector Form (齊次線性方程組與參數向量形式)
+                1. Homogeneous Linear Systems (齊次線性方程組)
             </h4>
-            <p class="text-sm text-slate-700 leading-relaxed">
-                A system of linear equations is said to be <strong>homogeneous（齊次的）</strong> if it can be written in the form $Ax=0$, where $A$ is an $m\times n$ matrix and $0$ is the zero vector in $\mathbb{R}^{m}$. Such a system $Ax=0$ always has at least one solution, namely, $x=0$ (the zero vector in $\mathbb{R}^{n}$). This zero solution is usually called the <strong>trivial solution（平凡解）</strong>. A <strong>nontrivial solution（非平凡解）</strong> is a nonzero vector $x$ that satisfies $Ax=0$. By the Existence and Uniqueness Theorem in Section 1.2:
-            </p>
-            <p class="text-sm font-semibold text-teal-950 bg-teal-50/70 border border-teal-200 rounded-lg px-4 py-2.5">
-                The homogeneous equation $Ax=0$ has a nontrivial solution if and only if the equation has at least one free variable.
-            </p>
-            <p class="text-sm text-slate-700 leading-relaxed">
-                The solution set of a homogeneous equation $Ax=0$ can always be expressed explicitly as $\operatorname{Span}\{v_{1},\dots,v_{p}\}$ for suitable vectors $v_{1},\dots,v_{p}$. If the only solution is the zero vector, then the solution set is $\operatorname{Span}\{0\}$. When a solution set is described explicitly with vectors, we say that the solution is in <strong>parametric vector form（參數向量形式）</strong> (such as $x = tv$, $t\in\mathbb{R}$ for a line, or $x = su + tv$, $s,t\in\mathbb{R}$ for a plane).
+            <p class="text-base text-slate-700 leading-relaxed">
+                A system of linear equations is said to be <strong>homogeneous（齊次的）</strong> if it can be written in the form
+                $$Ax = 0$$
+                where $A$ is an $m \times n$ matrix and $0$ is the zero vector in $\mathbb{R}^{m}$. Such a system $Ax = 0$ always has at least one solution, namely, $x = 0$ (the zero vector in $\mathbb{R}^{n}$). This zero solution is usually called the <strong>trivial solution（平凡解）</strong>. For a given equation $Ax = 0$, the important question is whether there exists a <strong>nontrivial solution（非平凡解）</strong>, that is, a nonzero vector $x$ that satisfies $Ax = 0$.
             </p>
 
-            <!-- SVG Figures 1 & 2: Line Span{v} and Plane Span{u, v} through origin -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <p class="text-xs font-semibold text-slate-600">FIGURE 1 &amp; FIGURE 2（齊次解集幾何圖示：單一自由變數為過原點直線；兩個自由變數為過原點平面）</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                        <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <marker id="ax15a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
-                                </marker>
-                            </defs>
-                            <line x1="115" y1="95" x2="115" y2="14" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15a)" />
-                            <line x1="115" y1="95" x2="225" y2="112" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15a)" />
-                            <line x1="115" y1="95" x2="35" y2="145" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15a)" />
-                            <line x1="42" y1="146" x2="198" y2="28" stroke="#0d9488" stroke-width="2" />
-                            <circle cx="156" cy="60" r="3.5" fill="#0284c7" />
-                            <text x="163" y="62" font-size="12.5" font-weight="bold" font-family="serif">v</text>
-                            <text x="150" y="32" font-size="12" font-weight="bold" font-family="serif" fill="#0f766e">Span{v}</text>
-                        </svg>
-                        <div class="text-xs text-slate-600 font-medium">FIGURE 1 Homogeneous line solution set</div>
-                    </div>
-
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
-                        <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <marker id="ax15b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
-                                </marker>
-                            </defs>
-                            <polygon points="45,88 155,32 205,98 95,154" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
-                            <line x1="115" y1="95" x2="115" y2="14" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15b)" />
-                            <line x1="115" y1="95" x2="225" y2="112" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15b)" />
-                            <line x1="115" y1="95" x2="35" y2="145" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15b)" />
-                            <circle cx="145" cy="72" r="3.4" fill="#0284c7" />
-                            <circle cx="164" cy="96" r="3.4" fill="#0284c7" />
-                            <text x="148" y="66" font-size="12" font-weight="bold" font-family="serif">u</text>
-                            <text x="168" y="108" font-size="12" font-weight="bold" font-family="serif">v</text>
-                        </svg>
-                        <div class="text-xs text-slate-600 font-medium">FIGURE 2 Homogeneous plane solution set</div>
-                    </div>
-                </div>
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">The Existence and Uniqueness Theorem in Section 1.2（第 1.2 節存在性與唯一性定理推論）</div>
+                <p>
+                    The homogeneous equation $Ax = 0$ has a nontrivial solution if and only if the equation has at least one <strong>free variable（自由變數）</strong>.
+                </p>
             </div>
 
-            <!-- Collapsible EXAMPLE 1 & EXAMPLE 2 -->
+            <!-- Collapsible EXAMPLE 1 -->
             <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-5-1')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 1 &amp; EXAMPLE 2（範例 1 齊次解集 $x = x_{3}\begin{bmatrix} 4/3 \\ 0 \\ 1 \end{bmatrix}$；範例 2 單一方程解集 $x = x_{2}\begin{bmatrix} .3 \\ 1 \\ 0 \end{bmatrix} + x_{3}\begin{bmatrix} .2 \\ 0 \\ 1 \end{bmatrix}$）</span>
+                <button onclick="toggleCard('ex1-5-1')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 1（範例 1：判定齊次系統是否有非平凡解並描述解集，含 FIGURE 1）</span>
                     <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
                 </button>
-                <div id="ex1-5-1" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 1:</strong> For $3x_{1}+5x_{2}-4x_{3}=0$, $-3x_{1}-2x_{2}+4x_{3}=0$, $6x_{1}+x_{2}-8x_{3}=0$, row reducing $\begin{bmatrix} A & 0 \end{bmatrix}$:
-                        $$\begin{bmatrix} 3 & 5 & -4 & 0 \\ -3 & -2 & 4 & 0 \\ 6 & 1 & -8 & 0 \end{bmatrix} \sim \begin{bmatrix} 3 & 5 & -4 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & -9 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 3 & 5 & -4 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 1 & 0 & -\frac{4}{3} & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
-                        Thus $x_{1}=\frac{4}{3}x_{3}$, $x_{2}=0$, with $x_{3}$ free. General solution: $x = x_{3}v$, where $v = \begin{bmatrix} 4/3 \\ 0 \\ 1 \end{bmatrix}$ (a line through $0$ in $\mathbb{R}^{3}$).
+                <div id="ex1-5-1" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 1</strong> Determine if the following homogeneous system has a nontrivial solution. Then describe the solution set.
+                        $$\begin{aligned}
+                        3x_{1} + 5x_{2} - 4x_{3} &= 0 \\
+                        -3x_{1} - 2x_{2} + 4x_{3} &= 0 \\
+                        6x_{1} + x_{2} - 8x_{3} &= 0
+                        \end{aligned}$$
                     </p>
-                    <p><strong>EXAMPLE 2:</strong> For $10x_{1}-3x_{2}-2x_{3}=0$ (1), $x_{1}=.3x_{2}+.2x_{3}$ with $x_{2}, x_{3}$ free. General solution (2):
-                        $$x = x_{2}\begin{bmatrix} .3 \\ 1 \\ 0 \end{bmatrix} + x_{3}\begin{bmatrix} .2 \\ 0 \\ 1 \end{bmatrix} = x_{2}u + x_{3}v \quad (\text{with } x_{2}, x_{3}\text{ free})$$
-                        Solution set is $\operatorname{Span}\{u, v\}$, a plane through the origin.
+                    <p>
+                        <strong>SOLUTION:</strong> Let $A$ be the matrix of coefficients of the system and row reduce the augmented matrix $\begin{bmatrix} A & 0 \end{bmatrix}$ to echelon form:
+                        $$\begin{bmatrix} 3 & 5 & -4 & 0 \\ -3 & -2 & 4 & 0 \\ 6 & 1 & -8 & 0 \end{bmatrix} \sim \begin{bmatrix} 3 & 5 & -4 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & -9 & 0 & 0 \end{bmatrix} \sim \begin{bmatrix} 3 & 5 & -4 & 0 \\ 0 & 3 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
+                        Since $x_{3}$ is a free variable, $Ax = 0$ has nontrivial solutions (one for each choice of $x_{3}$).
+                    </p>
+                    <p>
+                        To describe the solution set, continue the row reduction of $\begin{bmatrix} A & 0 \end{bmatrix}$ to reduced echelon form:
+                        $$\begin{bmatrix} 1 & 0 & -\frac{4}{3} & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
+                    </p>
+                    <p>
+                        Solve for the basic variables $x_{1}$ and $x_{2}$ and obtain $x_{1} = \frac{4}{3}x_{3}$, $x_{2} = 0$, with $x_{3}$ free. As a vector, the general solution of $Ax = 0$ has the form
+                        $$x = \begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} \frac{4}{3}x_{3} \\ 0 \\ x_{3} \end{bmatrix} = x_{3}\begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix} = x_{3}v, \quad \text{where} \quad v = \begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix}$$
+                        Here $x_{3}$ is factored out of the expression for the general solution vector. This shows that every solution of $Ax = 0$ in this case is a scalar multiple of $v$. The trivial solution is obtained by choosing $x_{3} = 0$. Geometrically, the solution set is a line through $0$ in $\mathbb{R}^{3}$. See Figure 1.
+                    </p>
+
+                    <!-- FIGURE 1 -->
+                    <figure class="my-3 text-center">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+                            <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="ax15f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                                    </marker>
+                                </defs>
+                                <line x1="115" y1="95" x2="115" y2="14" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f1)" />
+                                <line x1="115" y1="95" x2="225" y2="112" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f1)" />
+                                <line x1="115" y1="95" x2="35" y2="145" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f1)" />
+                                <line x1="42" y1="146" x2="198" y2="28" stroke="#0d9488" stroke-width="2" />
+                                <circle cx="156" cy="60" r="3.5" fill="#0284c7" />
+                                <text x="163" y="62" font-size="12.5" font-weight="bold" font-family="serif">v</text>
+                                <text x="150" y="32" font-size="12" font-weight="bold" font-family="serif" fill="#0f766e">Span{v}</text>
+                                <text x="108" y="18" font-size="11.5" font-style="italic" font-family="serif">x₃</text>
+                                <text x="224" y="124" font-size="11.5" font-style="italic" font-family="serif">x₂</text>
+                                <text x="26" y="156" font-size="11.5" font-style="italic" font-family="serif">x₁</text>
+                                <text x="104" y="108" font-size="11.5" font-family="serif">0</text>
+                            </svg>
+                        </div>
+                        <figcaption class="text-xs text-slate-600 mt-1.5">FIGURE 1 Span{v} as a line through 0 in $\mathbb{R}^{3}$</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <p class="text-base text-slate-700 leading-relaxed">
+                Notice that a nontrivial solution $x$ can have some zero entries so long as not all of its entries are zero.
+            </p>
+
+            <!-- Collapsible EXAMPLE 2 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-5-2')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 2（範例 2：單一齊次線性方程的解集與平面圖示，含 FIGURE 2）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-5-2" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 2</strong> A single linear equation can be treated as a very simple system of equations. Describe all solutions of the homogeneous "system"
+                        $$10x_{1} - 3x_{2} - 2x_{3} = 0 \tag{1}$$
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong> There is no need for matrix notation. Solve for the basic variable $x_{1}$ in terms of the free variables. The general solution is $x_{1} = .3x_{2} + .2x_{3}$, with $x_{2}$ and $x_{3}$ free. As a vector, the general solution is
+                        $$x = \begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} .3x_{2} + .2x_{3} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} .3x_{2} \\ x_{2} \\ 0 \end{bmatrix} + \begin{bmatrix} .2x_{3} \\ 0 \\ x_{3} \end{bmatrix} = x_{2}\begin{bmatrix} .3 \\ 1 \\ 0 \end{bmatrix} + x_{3}\begin{bmatrix} .2 \\ 0 \\ 1 \end{bmatrix} \quad (\text{with } x_{2}, x_{3} \text{ free}) \tag{2}$$
+                        Here $\begin{bmatrix} .3 \\ 1 \\ 0 \end{bmatrix}$ corresponds to $u$ and $\begin{bmatrix} .2 \\ 0 \\ 1 \end{bmatrix}$ corresponds to $v$. This calculation shows that every solution of (1) is a linear combination of the vectors $u$ and $v$, shown in (2). That is, the solution set is $\operatorname{Span}\{u, v\}$. Since neither $u$ nor $v$ is a scalar multiple of the other, the solution set is a plane through the origin. See Figure 2.
+                    </p>
+
+                    <!-- FIGURE 2 -->
+                    <figure class="my-3 text-center">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+                            <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="ax15f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                                    </marker>
+                                </defs>
+                                <polygon points="45,88 155,32 205,98 95,154" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.2" />
+                                <line x1="115" y1="95" x2="115" y2="14" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f2)" />
+                                <line x1="115" y1="95" x2="225" y2="112" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f2)" />
+                                <line x1="115" y1="95" x2="35" y2="145" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f2)" />
+                                <circle cx="145" cy="72" r="3.4" fill="#0284c7" />
+                                <circle cx="164" cy="96" r="3.4" fill="#0284c7" />
+                                <text x="148" y="66" font-size="12" font-weight="bold" font-family="serif">u</text>
+                                <text x="168" y="108" font-size="12" font-weight="bold" font-family="serif">v</text>
+                                <text x="108" y="18" font-size="11.5" font-style="italic" font-family="serif">x₃</text>
+                                <text x="224" y="124" font-size="11.5" font-style="italic" font-family="serif">x₂</text>
+                                <text x="26" y="156" font-size="11.5" font-style="italic" font-family="serif">x₁</text>
+                            </svg>
+                        </div>
+                        <figcaption class="text-xs text-slate-600 mt-1.5">FIGURE 2 Span{u, v} as a plane through the origin</figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <p class="text-base text-slate-700 leading-relaxed">
+                Examples 1 and 2, along with the exercises, illustrate the fact that the solution set of a homogeneous equation $Ax = 0$ can always be expressed explicitly as $\operatorname{Span}\{v_{1},\dots,v_{p}\}$ for suitable vectors $v_{1},\dots,v_{p}$. If the only solution is the zero vector, then the solution set is $\operatorname{Span}\{0\}$. If the equation $Ax = 0$ has only one free variable, the solution set is a line through the origin, as in Figure 1. A plane through the origin, as in Figure 2, provides a good mental image for the solution set of $Ax = 0$ when there are two or more free variables. Note, however, that a similar figure can be used to visualize $\operatorname{Span}\{u, v\}$ even when $u$ and $v$ do not arise as solutions of $Ax = 0$. See Figure 11 in Section 1.3.
+            </p>
+        </div>
+
+        <!-- 2. Parametric Vector Form -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                2. Parametric Vector Form (參數向量形式)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                The original equation (1) for the plane in Example 2 is an <strong>implicit description（隱式描述）</strong> of the plane. Solving this equation amounts to finding an <strong>explicit description（顯式描述）</strong> of the plane as the set spanned by $u$ and $v$. Equation (2) is called a <strong>parametric vector equation（參數向量方程）</strong> of the plane. Sometimes such an equation is written as
+                $$x = su + tv \quad (s, t \text{ in } \mathbb{R})$$
+                to emphasize that the <strong>parameters（參數）</strong> vary over all real numbers. In Example 1, the equation $x = x_{3}v$ (with $x_{3}$ free), or $x = tv$ (with $t$ in $\mathbb{R}$), is a parametric vector equation of a line. Whenever a solution set is described explicitly with vectors as in Examples 1 and 2, we say that the solution is in <strong>parametric vector form（參數向量形式）</strong>.
+            </p>
+        </div>
+
+        <!-- 3. Solutions of Nonhomogeneous Systems, Translation & THEOREM 6 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
+                3. Solutions of Nonhomogeneous Systems, Translation &amp; THEOREM 6 (非齊次系統的解、平移與定理 6)
+            </h4>
+            <p class="text-base text-slate-700 leading-relaxed">
+                When a <strong>nonhomogeneous linear system（非齊次線性方程組）</strong> has many solutions, the general solution can be written in parametric vector form as one vector plus an arbitrary linear combination of vectors that satisfy the corresponding homogeneous system.
+            </p>
+
+            <!-- Collapsible EXAMPLE 3 -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <button onclick="toggleCard('ex1-5-3')" class="w-full px-4 py-3.5 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-base text-teal-950 transition">
+                    <span>EXAMPLE 3（範例 3：求非齊次系統 $Ax = b$ 的參數向量形式 $x = p + x_{3}v$）</span>
+                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
+                </button>
+                <div id="ex1-5-3" class="toggle-content p-4 sm:p-5 text-sm sm:text-base text-slate-700 space-y-3 bg-white leading-relaxed">
+                    <p>
+                        <strong>EXAMPLE 3</strong> Describe all solutions of $Ax = b$, where
+                        $$A = \begin{bmatrix} 3 & 5 & -4 \\ -3 & -2 & 4 \\ 6 & 1 & -8 \end{bmatrix} \quad \text{and} \quad b = \begin{bmatrix} 7 \\ -1 \\ -4 \end{bmatrix}$$
+                    </p>
+                    <p>
+                        <strong>SOLUTION:</strong> Here $A$ is the matrix of coefficients from Example 1. Row operations on $\begin{bmatrix} A & b \end{bmatrix}$ produce
+                        $$\begin{bmatrix} 3 & 5 & -4 & 7 \\ -3 & -2 & 4 & -1 \\ 6 & 1 & -8 & -4 \end{bmatrix} \sim \begin{bmatrix} 1 & 0 & -\frac{4}{3} & -1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix}, \qquad \begin{aligned} x_{1} - \frac{4}{3}x_{3} &= -1 \\ x_{2} &= 2 \\ 0 &= 0 \end{aligned}$$
+                    </p>
+                    <p>
+                        Thus $x_{1} = -1 + \frac{4}{3}x_{3}$, $x_{2} = 2$, and $x_{3}$ is free. As a vector, the general solution of $Ax = b$ has the form
+                        $$x = \begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} -1 + \frac{4}{3}x_{3} \\ 2 \\ x_{3} \end{bmatrix} = \begin{bmatrix} -1 \\ 2 \\ 0 \end{bmatrix} + \begin{bmatrix} \frac{4}{3}x_{3} \\ 0 \\ x_{3} \end{bmatrix} = \begin{bmatrix} -1 \\ 2 \\ 0 \end{bmatrix} + x_{3}\begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix}$$
+                        where $p = \begin{bmatrix} -1 \\ 2 \\ 0 \end{bmatrix}$ and $v = \begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix}$.
                     </p>
                 </div>
             </div>
-        </div>
 
-        <!-- 2. Solutions of Nonhomogeneous Systems & THEOREM 6 -->
-        <div class="space-y-3">
-            <h4 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <span class="w-2 h-5 bg-teal-500 rounded-full"></span>
-                2. Solutions of Nonhomogeneous Systems, Translation &amp; THEOREM 6 (非齊次方程組的解集、平移幾何意義與定理 6)
-            </h4>
-            <p class="text-sm text-slate-700 leading-relaxed">
-                When a nonhomogeneous linear system has many solutions, the general solution can be written in parametric vector form as one vector plus an arbitrary linear combination of vectors that satisfy the corresponding homogeneous system.
-                Geometrically, given $v$ and $p$ in $\mathbb{R}^{2}$ or $\mathbb{R}^{3}$, adding $p$ to $v$ <strong>translates（平移）</strong> $v$ by $p$ to $v+p$, and translating each point on a line $L$ through $0$ and $v$ by $p$ produces a parallel line through $p$ described by $x = p + tv$ ($t\in\mathbb{R}$) (3). Here $p$ is a <strong>particular solution（特解）</strong> of $Ax=b$.
+            <p class="text-base text-slate-700 leading-relaxed">
+                The equation $x = p + x_{3}v$, or, writing $t$ as a general parameter,
+                $$x = p + tv \quad (t \text{ in } \mathbb{R}) \tag{3}$$
+                describes the solution set of $Ax = b$ in parametric vector form. Recall from Example 1 that the solution set of $Ax = 0$ has the parametric vector equation
+                $$x = tv \quad (t \text{ in } \mathbb{R}) \tag{4}$$
+                [with the same $v$ that appears in (3)]. Thus the solutions of $Ax = b$ are obtained by adding the vector $p$ to the solutions of $Ax = 0$. The vector $p$ itself is just one <strong>particular solution（特解）</strong> of $Ax = b$ [corresponding to $t = 0$ in (3)].
+            </p>
+            <p class="text-base text-slate-700 leading-relaxed">
+                To describe the solution set of $Ax = b$ geometrically, we can think of vector addition as a <strong>translation（平移）</strong>. Given $v$ and $p$ in $\mathbb{R}^{2}$ or $\mathbb{R}^{3}$, the effect of adding $p$ to $v$ is to move $v$ in a direction parallel to the line through $p$ and $0$. We say that $v$ is translated by $p$ to $v + p$. See Figure 3. If each point on a line $L$ in $\mathbb{R}^{2}$ or $\mathbb{R}^{3}$ is translated by a vector $p$, the result is a line parallel to $L$. See Figure 4.
             </p>
 
-            <!-- SVG Figures 3, 4, 5, 6 -->
+            <!-- FIGURE 3 & FIGURE 4 -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-                <p class="text-xs font-semibold text-slate-600">FIGURE 3–6（向量平移 $v+p$、平移直線 $L+p$ 與非齊次／齊次解集的平行關係）</p>
+                <p class="text-sm font-semibold text-slate-600">FIGURE 3 &amp; FIGURE 4（向量平移 $v + p$ 與平移直線 $L + p$）</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
+                    <figure class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center">
                         <svg viewBox="0 0 230 155" class="w-full max-w-[230px] h-auto" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <marker id="trArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                <marker id="trArr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
                                     <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
                                 </marker>
                             </defs>
                             <polygon points="35,115 105,65 195,45 125,95" fill="#bae6fd" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.2" stroke-dasharray="3,2" />
-                            <line x1="35" y1="115" x2="105" y2="65" stroke="#0284c7" stroke-width="1.8" marker-end="url(#trArr)" />
-                            <line x1="35" y1="115" x2="125" y2="95" stroke="#64748b" stroke-width="1.6" marker-end="url(#trArr)" />
+                            <line x1="35" y1="115" x2="105" y2="65" stroke="#0284c7" stroke-width="1.8" marker-end="url(#trArr3)" />
+                            <line x1="35" y1="115" x2="125" y2="95" stroke="#64748b" stroke-width="1.6" marker-end="url(#trArr3)" />
                             <circle cx="195" cy="45" r="3.6" fill="#0d9488" />
                             <text x="110" y="62" font-size="12" font-weight="bold" font-family="serif">v</text>
                             <text x="130" y="106" font-size="12" font-weight="bold" font-family="serif">p</text>
                             <text x="172" y="38" font-size="12" font-weight="bold" font-family="serif">v + p</text>
                         </svg>
-                        <div class="text-xs text-slate-600 font-medium">FIGURE 3 &amp; 4 Translation by p</div>
-                    </div>
+                        <figcaption class="text-xs text-slate-600 mt-1">FIGURE 3 Adding p to v translates v to v + p.</figcaption>
+                    </figure>
 
-                    <div class="bg-white border border-slate-200 rounded-lg p-2.5 flex flex-col items-center">
+                    <figure class="bg-white border border-slate-200 rounded-lg p-3 flex flex-col items-center">
                         <svg viewBox="0 0 230 155" class="w-full max-w-[230px] h-auto" xmlns="http://www.w3.org/2000/svg">
                             <defs>
-                                <marker id="ax15p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
-                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                                <marker id="trArr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
                                 </marker>
                             </defs>
-                            <!-- Ax = 0 line through origin (85, 115) -->
-                            <line x1="35" y1="135" x2="155" y2="87" stroke="#0284c7" stroke-width="1.8" />
-                            <!-- Ax = b parallel line translated by p -->
-                            <line x1="75" y1="92" x2="195" y2="44" stroke="#0d9488" stroke-width="2" />
-                            <circle cx="115" cy="76" r="3.6" fill="#0f172a" />
-                            <line x1="85" y1="115" x2="115" y2="76" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" />
-                            <text x="122" y="74" font-size="12" font-weight="bold" font-family="serif">p</text>
-                            <text x="155" y="42" font-size="12" font-weight="bold" font-family="serif" fill="#0f766e">Ax = b</text>
-                            <text x="148" y="102" font-size="12" font-weight="bold" font-family="serif" fill="#0369a1">Ax = 0</text>
+                            <line x1="35" y1="125" x2="165" y2="75" stroke="#0284c7" stroke-width="1.8" />
+                            <line x1="75" y1="90" x2="205" y2="40" stroke="#0d9488" stroke-width="2" />
+                            <circle cx="115" cy="74" r="3.5" fill="#0f172a" />
+                            <line x1="75" y1="110" x2="115" y2="74" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" />
+                            <text x="168" y="78" font-size="12" font-weight="bold" font-family="serif" fill="#0369a1">L</text>
+                            <text x="195" y="35" font-size="12" font-weight="bold" font-family="serif" fill="#0f766e">L + p</text>
+                            <text x="122" y="72" font-size="12" font-weight="bold" font-family="serif">p</text>
                         </svg>
-                        <div class="text-xs text-slate-600 font-medium">FIGURE 5 &amp; 6 Parallel solution sets</div>
-                    </div>
+                        <figcaption class="text-xs text-slate-600 mt-1">FIGURE 4 Translated line.</figcaption>
+                    </figure>
                 </div>
             </div>
+
+            <p class="text-base text-slate-700 leading-relaxed">
+                Suppose $L$ is the line through $0$ and $v$, described by equation (4). Adding $p$ to each point on $L$ produces the translated line described by equation (3). Note that $p$ is on the line in equation (3). We call (3) the equation of the line through $p$ parallel to $v$. Thus the solution set of $Ax = b$ is a line through $p$ parallel to the solution set of $Ax = 0$. Figure 5 illustrates this case.
+            </p>
+
+            <!-- FIGURE 5 -->
+            <figure class="my-3 text-center">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+                    <svg viewBox="0 0 240 160" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="trArr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7" />
+                            </marker>
+                        </defs>
+                        <line x1="35" y1="132" x2="165" y2="82" stroke="#0284c7" stroke-width="1.8" />
+                        <line x1="78" y1="95" x2="208" y2="45" stroke="#0d9488" stroke-width="2" />
+                        <circle cx="118" cy="80" r="3.6" fill="#0f172a" />
+                        <circle cx="155" cy="86" r="3.2" fill="#0284c7" />
+                        <line x1="85" y1="113" x2="118" y2="80" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3,2" />
+                        <text x="124" y="76" font-size="12" font-weight="bold" font-family="serif">p</text>
+                        <text x="158" y="83" font-size="11.5" font-weight="bold" font-family="serif">tv</text>
+                        <text x="165" y="102" font-size="11.5" font-weight="bold" font-family="serif">v</text>
+                        <text x="192" y="38" font-size="11.5" font-weight="bold" font-family="serif" fill="#0f766e">Ax = b (p + tv)</text>
+                        <text x="155" y="114" font-size="11.5" font-weight="bold" font-family="serif" fill="#0369a1">Ax = 0</text>
+                    </svg>
+                </div>
+                <figcaption class="text-xs text-slate-600 mt-1.5">FIGURE 5 Parallel solution sets of $Ax = b$ and $Ax = 0$.</figcaption>
+            </figure>
 
             <!-- THEOREM 6 -->
-            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2 text-sm text-slate-800 leading-relaxed">
-                <div class="font-bold text-teal-950 text-base">THEOREM 6（定理 6：相容非齊次方程組 $Ax=b$ 解集與齊次解集的平移關係）</div>
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-3 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">THEOREM 6（定理 6：相容非齊次方程組解集與齊次解集的平移關係）</div>
                 <p>
-                    Suppose the equation $Ax=b$ is consistent for some given $b$, and let $p$ be a solution. Then the solution set of $Ax=b$ is the set of all vectors of the form
+                    Suppose the equation $Ax = b$ is consistent for some given $b$, and let $p$ be a solution. Then the solution set of $Ax = b$ is the set of all vectors of the form
                     $$w = p + v_{h}$$
-                    where $v_{h}$ is any solution of the homogeneous equation $Ax=0$.
+                    where $v_{h}$ is any solution of the homogeneous equation $Ax = 0$.
                 </p>
-                <p class="text-xs sm:text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3">
-                    <strong>Warning:</strong> Theorem 6 and Figure 6 apply only to an equation $Ax=b$ that has at least one nonzero solution $p$. When $Ax=b$ has no solution, the solution set is empty.
+                <p class="text-sm sm:text-base text-slate-700">
+                    Theorem 6 says that if $Ax = b$ has a solution, then the solution set is obtained by translating the solution set of $Ax = 0$, using any particular solution $p$ of $Ax = b$ for the translation. Figure 6 illustrates the case in which there are two free variables. Even when $n &gt; 3$, our mental image of the solution set of a consistent system $Ax = b$ (with $b \neq 0$) is either a single nonzero point or a line or plane not passing through the origin.
                 </p>
-                <div class="bg-white border border-teal-200/80 rounded-lg p-3.5 text-xs sm:text-sm space-y-1">
-                    <div class="font-bold text-teal-950">WRITING A SOLUTION SET (OF A CONSISTENT SYSTEM) IN PARAMETRIC VECTOR FORM（四步驟）</div>
-                    <p>1. Row reduce the augmented matrix to reduced echelon form. &nbsp; 2. Express each basic variable in terms of any free variables appearing in an equation. &nbsp; 3. Write a typical solution $x$ as a vector whose entries depend on the free variables, if any. &nbsp; 4. Decompose $x$ into a linear combination of vectors (with numeric entries) using the free variables as parameters.</p>
-                </div>
+                <p class="text-sm sm:text-base text-amber-950 bg-amber-50 border border-amber-200 rounded-lg p-3.5">
+                    <strong>Warning:</strong> Theorem 6 and Figure 6 apply only to an equation $Ax = b$ that has at least one nonzero solution $p$. When $Ax = b$ has no solution, the solution set is empty.
+                </p>
             </div>
 
-            <!-- Collapsible EXAMPLE 3 -->
-            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                <button onclick="toggleCard('ex1-5-3')" class="w-full px-4 py-3 bg-teal-50/70 hover:bg-teal-100/70 flex items-center justify-between text-left font-semibold text-sm text-teal-950 transition">
-                    <span>EXAMPLE 3（範例 3：求非齊次方程組 $Ax=b$ 參數向量形式 $x = p + x_{3}v$）</span>
-                    <i class="fa-solid fa-chevron-down text-xs text-teal-700"></i>
-                </button>
-                <div id="ex1-5-3" class="toggle-content p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white leading-relaxed">
-                    <p><strong>EXAMPLE 3:</strong> For $A=\begin{bmatrix} 3 & 5 & -4 \\ -3 & -2 & 4 \\ 6 & 1 & -8 \end{bmatrix}$ and $b=\begin{bmatrix} 7 \\ -1 \\ -4 \end{bmatrix}$, row reducing $\begin{bmatrix} A & b \end{bmatrix}$ gives:
-                        $$\begin{bmatrix} 3 & 5 & -4 & 7 \\ -3 & -2 & 4 & -1 \\ 6 & 1 & -8 & -4 \end{bmatrix} \sim \begin{bmatrix} 1 & 0 & -\frac{4}{3} & -1 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix}$$
-                        Thus $x_{1}=-1+\frac{4}{3}x_{3}$, $x_{2}=2$, and $x_{3}$ is free. As a vector:
-                        $$x = \begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} -1+\frac{4}{3}x_{3} \\ 2 \\ x_{3} \end{bmatrix} = \begin{bmatrix} -1 \\ 2 \\ 0 \end{bmatrix} + x_{3}\begin{bmatrix} \frac{4}{3} \\ 0 \\ 1 \end{bmatrix} = p + x_{3}v$$
-                        In general parameter $t\in\mathbb{R}$, $x = p + tv$ (3).
-                    </p>
+            <!-- FIGURE 6 -->
+            <figure class="my-3 text-center">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+                    <svg viewBox="0 0 240 165" class="w-full max-w-[240px] h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <marker id="ax15f6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+                            </marker>
+                        </defs>
+                        <!-- Homogeneous plane Ax = 0 -->
+                        <polygon points="40,105 140,55 185,115 85,160" fill="#bae6fd" fill-opacity="0.55" stroke="#0284c7" stroke-width="1.2" />
+                        <!-- Translated plane Ax = b -->
+                        <polygon points="58,72 158,22 203,82 103,127" fill="#99f6e4" fill-opacity="0.6" stroke="#0d9488" stroke-width="1.3" />
+                        <line x1="115" y1="100" x2="115" y2="14" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f6)" />
+                        <line x1="115" y1="100" x2="225" y2="116" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f6)" />
+                        <line x1="115" y1="100" x2="35" y2="148" stroke="#334155" stroke-width="1.2" marker-end="url(#ax15f6)" />
+                        <circle cx="132" cy="76" r="3.5" fill="#0f172a" />
+                        <text x="138" y="73" font-size="12" font-weight="bold" font-family="serif">p</text>
+                        <text x="176" y="42" font-size="11.5" font-weight="bold" font-family="serif" fill="#0f766e">Ax = b</text>
+                        <text x="165" y="128" font-size="11.5" font-weight="bold" font-family="serif" fill="#0369a1">Ax = 0</text>
+                        <text x="108" y="18" font-size="11.5" font-style="italic" font-family="serif">x₃</text>
+                        <text x="224" y="128" font-size="11.5" font-style="italic" font-family="serif">x₂</text>
+                        <text x="26" y="158" font-size="11.5" font-style="italic" font-family="serif">x₁</text>
+                    </svg>
                 </div>
+                <figcaption class="text-xs text-slate-600 mt-1.5">FIGURE 6 Parallel solution sets of $Ax = b$ and $Ax = 0$.</figcaption>
+            </figure>
+
+            <!-- WRITING A SOLUTION SET IN PARAMETRIC VECTOR FORM -->
+            <div class="bg-teal-50/40 border border-teal-200 rounded-xl p-5 space-y-2.5 text-base text-slate-800 leading-relaxed">
+                <div class="font-bold text-teal-950 text-lg">WRITING A SOLUTION SET (OF A CONSISTENT SYSTEM) IN PARAMETRIC VECTOR FORM（將相容系統的解集寫成參數向量形式）</div>
+                <ol class="list-decimal pl-6 space-y-1.5 text-sm sm:text-base text-slate-800">
+                    <li>Row reduce the augmented matrix to reduced echelon form.</li>
+                    <li>Express each basic variable in terms of any free variables appearing in an equation.</li>
+                    <li>Write a typical solution $x$ as a vector whose entries depend on the free variables, if any.</li>
+                    <li>Decompose $x$ into a linear combination of vectors (with numeric entries) using the free variables as parameters.</li>
+                </ol>
             </div>
         </div>
     </section>
