@@ -1348,7 +1348,8 @@
             </div>
         </div>
     </section>
-<!-- ============================================================== -->
+    
+    <!-- ============================================================== -->
     <!-- SECTION 1.4: THE MATRIX EQUATION Ax = b                         -->
     <!-- ============================================================== -->
     <section id="sec1-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-7">
@@ -1493,27 +1494,7 @@
             <!-- SVG Figure 1: Columns of A span a plane through 0 -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
                 <p class="text-sm font-semibold text-slate-700">FIGURE 1 The columns of $A = \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}$ span a plane through $\mathbf{0}$（矩陣 $A$ 的三行生成 $\mathbb{R}^3$ 中過原點的平面）</p>
-                <div class="overflow-x-auto">
-                    <svg viewBox="0 0 320 210" class="w-full max-w-sm mx-auto text-slate-800" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <marker id="ax14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
-                            </marker>
-                        </defs>
-                        <!-- Plane Span{a1, a2, a3} -->
-                        <polygon points="58,112 205,40 272,124 125,196" fill="#bae6fd" fill-opacity="0.65" stroke="#0284c7" stroke-width="1.5" />
-                        <!-- Coordinate Axes -->
-                        <line x1="155" y1="120" x2="155" y2="16" stroke="#334155" stroke-width="1.5" marker-end="url(#ax14)" />
-                        <line x1="155" y1="120" x2="298" y2="142" stroke="#334155" stroke-width="1.5" marker-end="url(#ax14)" />
-                        <line x1="155" y1="120" x2="45" y2="184" stroke="#334155" stroke-width="1.5" marker-end="url(#ax14)" />
-                        <!-- Axis Labels -->
-                        <text x="164" y="22" font-size="14" font-style="italic" font-family="serif">x<tspan dy="3" font-size="10">3</tspan></text>
-                        <text x="301" y="148" font-size="14" font-style="italic" font-family="serif">x<tspan dy="3" font-size="10">2</tspan></text>
-                        <text x="27" y="192" font-size="14" font-style="italic" font-family="serif">x<tspan dy="3" font-size="10">1</tspan></text>
-                        <!-- Span label -->
-                        <text x="80" y="98" font-size="14" font-weight="bold" font-family="serif" fill="#0369a1">Span{a<tspan dy="3" font-size="10">1</tspan><tspan dy="-3">, a</tspan><tspan dy="3" font-size="10">2</tspan><tspan dy="-3">, a</tspan><tspan dy="3" font-size="10">3</tspan><tspan dy="-3">}</tspan></text>
-                    </svg>
-                </div>
+                <img src="png/MATH1001/螢幕截圖 2026-11-28 下午10.47.13.png" alt="3D planes diagram" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
             </div>
 
             <p class="text-base text-slate-700 leading-relaxed">
@@ -1568,9 +1549,15 @@
                     <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
                         $$\begin{bmatrix} 2 & 3 & 4 \\ -1 & 5 & -3 \\ 6 & -2 & 8 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = x_{1}\begin{bmatrix} 2 \\ -1 \\ 6 \end{bmatrix} + x_{2}\begin{bmatrix} 3 \\ 5 \\ -2 \end{bmatrix} + x_{3}\begin{bmatrix} 4 \\ -3 \\ 8 \end{bmatrix} = \begin{bmatrix} 2x_{1} \\ -x_{1} \\ 6x_{1} \end{bmatrix} + \begin{bmatrix} 3x_{2} \\ 5x_{2} \\ -2x_{2} \end{bmatrix} + \begin{bmatrix} 4x_{3} \\ -3x_{3} \\ 8x_{3} \end{bmatrix} = \begin{bmatrix} 2x_{1} + 3x_{2} + 4x_{3} \\ -x_{1} + 5x_{2} - 3x_{3} \\ 6x_{1} - 2x_{2} + 8x_{3} \end{bmatrix} \tag{7}$$
                     </div>
+                    
                     <p>
-                        The first entry in the product $A\mathbf{x}$ is a sum of products (sometimes called a <strong>dot product 內積／點積</strong>), using the first row of $A$ and the entries in $\mathbf{x}$. Similarly, the second entry in $A\mathbf{x}$ is calculated by multiplying the entries in the second row of $A$ by the corresponding entries in $\mathbf{x}$ and summing the products, and likewise for the third row.
+                        The first entry in the product $A\mathbf{x}$ is a sum of products (sometimes called a <strong>dot product 內積／點積</strong>), using the first row of $A$ and the entries in $\mathbf{x}$. That is,
+                        $$\begin{bmatrix} 2 & 3 & 4 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} 2x_{1} + 3x_{2} + 4x_{3} \end{bmatrix}$$
+                        This matrix shows how to compute the first entry in $A\mathbf{x}$ directly, without writing down all the calculations shown in (7). Similarly, the second entry in $A\mathbf{x}$ can be calculated at once by multiplying the entries in the second row of $A$ by the corresponding entries in $\mathbf{x}$ and then summing the resulting products:
+                        $$\begin{bmatrix} -1 & 5 & -3 \end{bmatrix}\begin{bmatrix} x_{1} \\ x_{2} \\ x_{3} \end{bmatrix} = \begin{bmatrix} -x_{1} + 5x_{2} - 3x_{3} \end{bmatrix}$$
+                        Likewise, the third entry in $A\mathbf{x}$ can be calculated from the third row of $A$ and the entries in $\mathbf{x}$.
                     </p>
+                    
                 </div>
             </div>
 
@@ -1637,14 +1624,7 @@
                         <p>
                             <strong>PROOF:</strong> For simplicity, take $n = 3$, $A = \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}$, and $\mathbf{u}, \mathbf{v}$ in $\mathbb{R}^{3}$. (The proof of the general case is similar.) For $i = 1, 2, 3$, let $u_{i}$ and $v_{i}$ be the $i$th entries in $\mathbf{u}$ and $\mathbf{v}$, respectively. To prove statement (a), compute $A(\mathbf{u} + \mathbf{v})$ as a linear combination of the columns of $A$ using the entries in $\mathbf{u} + \mathbf{v}$ as weights:
                         </p>
-                        <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 overflow-x-auto">
-                            $$\begin{aligned}
-                            A(\mathbf{u} + \mathbf{v}) &= \begin{bmatrix} \mathbf{a}_{1} & \mathbf{a}_{2} & \mathbf{a}_{3} \end{bmatrix}\begin{bmatrix} u_{1} + v_{1} \\ u_{2} + v_{2} \\ u_{3} + v_{3} \end{bmatrix} \\
-                            &= (u_{1} + v_{1})\mathbf{a}_{1} + (u_{2} + v_{2})\mathbf{a}_{2} + (u_{3} + v_{3})\mathbf{a}_{3} \\
-                            &= (u_{1}\mathbf{a}_{1} + u_{2}\mathbf{a}_{2} + u_{3}\mathbf{a}_{3}) + (v_{1}\mathbf{a}_{1} + v_{2}\mathbf{a}_{2} + v_{3}\mathbf{a}_{3}) \\
-                            &= A\mathbf{u} + A\mathbf{v}
-                            \end{aligned}$$
-                        </div>
+                        <img src="png/MATH1001/螢幕截圖 2026-11-28 下午10.49.03.png" alt="3D planes diagram" class="mx-auto h-auto block rounded-lg" style="width: 450px; max-width: 100%;" />
                         <p>
                             To prove statement (b), compute $A(c\mathbf{u})$ as a linear combination of the columns of $A$ using the entries in $c\mathbf{u}$ as weights:
                         </p>
