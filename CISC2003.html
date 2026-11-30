@@ -2427,810 +2427,1071 @@ public static double power(double x, int n) {
                 Tree Structures（樹結構）
             </h2>
         </div>
-
-        <!-- Part 1: List Abstractions (Slides 1 - 24) -->
-        <div id="sec-tree-list-abstractions" class="space-y-5">
+    
+        <!-- Slides 1 - 11: List Abstractions & Positional Lists -->
+        <div id="sec-tree-slides-1-11" class="space-y-5">
             <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
-                List Abstractions（列表抽象 — Slides 1 - 24）
+                List Abstractions &amp; Positional Lists（Slides 1 - 11）
             </h3>
-
+    
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-img-slide1')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>List Abstractions 示意圖（Slide 1）</span>
+                <button type="button" onclick="toggleCard('t-img-s1-s10')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 1 - 10 示意圖（收銀抽屜／Position 節點／Doubly-Linked List／插入與刪除）</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-img-slide1" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div id="t-img-s1-s10" class="toggle-content hidden p-4 bg-white border-t border-slate-200 space-y-4">
                     <div class="space-y-2">
-                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.15.04.png" alt="List Abstractions cash register illustration" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                        <div class="text-sm text-slate-600 text-center">List Abstractions（列表抽象示意圖 — Slide 1）</div>
+                        <img src="png/CISC2003/tree-s1.png" alt="Slide 1 cash register drawer" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 1 — List Abstractions</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s4.png" alt="Slide 4 Position node prev element next" class="mx-auto h-auto block rounded-lg" style="width: 380px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 4 — Position Node</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s9.png" alt="Slide 9 Doubly-linked list positional list" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 9 — Positional List Implementation</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s10.png" alt="Slide 10 Insertion into doubly-linked list" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 10 — Insertion</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s11.png" alt="Slide 11 Deletion from doubly-linked list" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 11 — Deletion</div>
                     </div>
                 </div>
             </div>
-
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Linearly Ordered Sequence &amp; Arbitrary Positions（線性有序序列與任意位置操作 — Slides 1 - 2）</p>
-                    <p class="text-slate-700">Stack, queue, and deque abstract data types represent a <strong class="text-indigo-700">linearly ordered sequence（線性有序序列）</strong> of elements.</p>
-                    <p class="pl-4 text-slate-700">We will explore an abstract data type that represent a linear sequence of elements, but with more general support for adding or removing elements at arbitrary positions（支援在任意位置插入或移除元素）。</p>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Positional Lists &amp; Position（位置列表與位置 — Slides 2 - 4）</p>
-                    <p class="text-slate-700">To provide for a general abstraction of a sequence of elements with the ability to identify the location of an element, we define a positional list ADT.</p>
-                    <p class="pl-4 text-slate-700">E.g., A word processor uses the abstraction of a cursor to describe a position within the document without explicit use of an integer index, allowing operations such as “delete the character at the cursor” or “insert a new character just after the cursor.”</p>
-                    <p class="text-slate-700 pt-1">A <strong class="text-indigo-700">position</strong> acts as a marker or token within the broader positional list.</p>
-                    <p class="pl-4 text-slate-700">A position <code class="text-indigo-700 font-semibold">p</code> is unaffected by changes elsewhere in a list; the only way in which a position becomes invalid is if an explicit command is issued to delete it（只有明確刪除該位置時才會失效）。</p>
-                    <p class="pl-4 text-slate-700">A position instance is a simple object, supporting only the following method：</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">p.getElement()</code>：Return the element stored at position <code class="text-slate-900">p</code>（回傳位置 <code class="text-slate-900">p</code> 所儲存的元素）。</p>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-2.5">
-                    <p class="font-bold text-indigo-900 text-lg">Positional List ADT（位置列表抽象數據類型 — Slides 4 - 6）</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm md:text-base">
-                        <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                            <p class="font-semibold text-slate-900">Accessor methods（存取方法 — Slide 4）</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">first()</code>：Returns the position of the first element of L (or null if empty).</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">last()</code>：Returns the position of the last element of L (or null if empty).</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">before(p)</code>：Returns the position of L immediately before position p (or null if p is the first position).</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">after(p)</code>：Returns the position of L immediately after position p (or null if p is the last position).</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">isEmpty()</code>：Returns true if list L does not contain any elements.</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">size()</code>：Returns the number of elements in list L.</p>
+    
+            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
+                <!-- Slide 1 -->
+                <div class="space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 1 — List Abstractions</p>
+                    <div class="pl-5 space-y-2">
+                        <p>Stack, queue, and deque abstract data types represent a <strong class="text-rose-700">linearly ordered sequence</strong> of elements</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p>We will explore an abstract data type that represent a linear sequence of elements, but with more general support for <strong class="text-rose-700">adding or removing elements at arbitrary positions</strong>.</p>
                         </div>
-                        <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                            <p class="font-semibold text-slate-900">Update methods（更新方法 — Slide 5）</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">addFirst(e)</code>：Inserts a new element e at the front of the list, returning the position of the new element.</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">addLast(e)</code>：Inserts a new element e at the back of the list, returning the position of the new element.</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">addBefore(p, e)</code>：Inserts a new element e in the list, just before position p, returning the position of the new element.</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">addAfter(p, e)</code>：Inserts a new element e in the list, just after position p, returning the position of the new element.</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">set(p, e)</code>：Replaces the element at position p with element e, returning the element formerly at position p.</p>
-                            <p class="pl-3 text-slate-700"><code class="text-indigo-700 font-semibold">remove(p)</code>：Removes and returns the element at position p in the list, invalidating the position.</p>
+                    </div>
+                </div>
+    
+                <!-- Slides 2 - 3 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 2 - 3 — Positional Lists</p>
+                    <div class="pl-5 space-y-2">
+                        <p>To provide for a general abstraction of a sequence of elements with the ability to identify the location of an element, we define a positional list ADT.</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p>E.g., A word processor uses the abstraction of a cursor to describe a position within the document without explicit use of an integer index, allowing operations such as “delete the character at the cursor” or “insert a new character just after the cursor.”</p>
+                        </div>
+                        <p class="pt-1">A position acts as a marker or token within the broader positional list.</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p>A position <code class="text-indigo-700 font-semibold">p</code> is unaffected by changes elsewhere in a list; the only way in which a position becomes invalid is if an explicit command is issued to delete it.</p>
+                            <p>A position instance is a simple object, supporting only the following method:</p>
+                            <div class="pl-6 space-y-1">
+                                <p><code class="text-indigo-700 font-semibold">p.getElement()</code>: Return the element stored at position <code class="text-slate-900">p</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slides 4 - 6 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 4 - 6 — Positional List ADT</p>
+                    <div class="pl-5 space-y-2.5">
+                        <p class="font-semibold text-slate-900">Accessor methods:</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p><code class="text-indigo-700 font-semibold">first()</code>: Returns the position of the first element of L (or null if empty).</p>
+                            <p><code class="text-indigo-700 font-semibold">last()</code>: Returns the position of the last element of L (or null if empty).</p>
+                            <p><code class="text-indigo-700 font-semibold">before(p)</code>: Returns the position of L immediately before position p (or null if p is the first position).</p>
+                            <p><code class="text-indigo-700 font-semibold">after(p)</code>: Returns the position of L immediately after position p (or null if p is the last position).</p>
+                            <p><code class="text-indigo-700 font-semibold">isEmpty()</code>: Returns true if list L does not contain any elements.</p>
+                            <p><code class="text-indigo-700 font-semibold">size()</code>: Returns the number of elements in list L.</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Update methods:</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p><code class="text-indigo-700 font-semibold">addFirst(e)</code>: Inserts a new element e at the front of the list, returning the position of the new element.</p>
+                            <p><code class="text-indigo-700 font-semibold">addLast(e)</code>: Inserts a new element e at the back of the list, returning the position of the new element.</p>
+                            <p><code class="text-indigo-700 font-semibold">addBefore(p, e)</code>: Inserts a new element e in the list, just before position p, returning the position of the new element.</p>
+                            <p><code class="text-indigo-700 font-semibold">addAfter(p, e)</code>: Inserts a new element e in the list, just after position p, returning the position of the new element.</p>
+                            <p><code class="text-indigo-700 font-semibold">set(p, e)</code>: Replaces the element at position p with element e, returning the element formerly at position p.</p>
+                            <p><code class="text-indigo-700 font-semibold">remove(p)</code>: Removes and returns the element at position p in the list, invalidating the position.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slides 9 - 11 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 9 - 11 — Positional List Implementation</p>
+                    <div class="pl-5 space-y-2">
+                        <p>The most natural way to implement a positional list is with a doubly-linked list.</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p>Uses <code class="text-indigo-700 font-semibold">header</code> and <code class="text-indigo-700 font-semibold">trailer</code> sentinels surrounding nodes/positions and elements.</p>
+                            <p>Insertion: Insert a new node, <code class="text-indigo-700 font-semibold">q</code>, between <code class="text-indigo-700 font-semibold">p</code> and its successor.</p>
+                            <p>Deletion: Remove a node, <code class="text-indigo-700 font-semibold">p</code>, from a doubly-linked list.</p>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Example (Slide 7) -->
+    
+            <!-- Slide 7 Example Table -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-ex-pos-seq')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Example: Sequence of Positional List Operations（位置列表操作序列範例 — Slide 7）</span>
+                <button type="button" onclick="toggleCard('t-s7-table')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slide 7 — Example: Sequence of Positional List Operations</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-ex-pos-seq" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div id="t-s7-table" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
                     <div class="overflow-x-auto rounded-lg border border-slate-200">
                         <table class="w-full text-left border-collapse text-sm md:text-base">
                             <thead>
                                 <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                                    <th class="py-2.5 px-3.5 font-mono font-semibold">Method</th>
-                                    <th class="py-2.5 px-3.5 font-semibold">Return Value</th>
-                                    <th class="py-2.5 px-3.5 font-semibold">List Contents</th>
+                                    <th class="py-2.5 px-3.5 font-mono">Method</th>
+                                    <th class="py-2.5 px-3.5">Return Value</th>
+                                    <th class="py-2.5 px-3.5">List Contents</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 text-slate-700">
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addLast(8)</td><td class="py-2 px-3.5 font-mono">p</td><td class="py-2 px-3.5">$(8_p)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">first()</td><td class="py-2 px-3.5 font-mono">p</td><td class="py-2 px-3.5">$(8_p)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addAfter(p, 5)</td><td class="py-2 px-3.5 font-mono">q</td><td class="py-2 px-3.5">$(8_p, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">before(q)</td><td class="py-2 px-3.5 font-mono">p</td><td class="py-2 px-3.5">$(8_p, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addBefore(q, 3)</td><td class="py-2 px-3.5 font-mono">r</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">r.getElement()</td><td class="py-2 px-3.5 font-mono">3</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">after(p)</td><td class="py-2 px-3.5 font-mono">r</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">before(p)</td><td class="py-2 px-3.5 font-mono text-slate-500">null</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addFirst(9)</td><td class="py-2 px-3.5 font-mono">s</td><td class="py-2 px-3.5">$(9_s, 8_p, 3_r, 5_q)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">remove(last())</td><td class="py-2 px-3.5 font-mono">5</td><td class="py-2 px-3.5">$(9_s, 8_p, 3_r)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">set(p, 7)</td><td class="py-2 px-3.5 font-mono">8</td><td class="py-2 px-3.5">$(9_s, 7_p, 3_r)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">remove(q)</td><td class="py-2 px-3.5 font-mono text-rose-600">"error"</td><td class="py-2 px-3.5">$(9_s, 7_p, 3_r)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">addLast(8)</td><td class="py-2 px-3.5 font-mono">p</td><td class="py-2 px-3.5">$(8_p)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">first()</td><td class="py-2 px-3.5 font-mono">p</td><td class="py-2 px-3.5">$(8_p)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">addAfter(p, 5)</td><td class="py-2 px-3.5 font-mono">q</td><td class="py-2 px-3.5">$(8_p, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">before(q)</td><td class="py-2 px-3.5 font-mono">p</td><td class="py-2 px-3.5">$(8_p, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">addBefore(q, 3)</td><td class="py-2 px-3.5 font-mono">r</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">r.getElement()</td><td class="py-2 px-3.5 font-mono">3</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">after(p)</td><td class="py-2 px-3.5 font-mono">r</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">before(p)</td><td class="py-2 px-3.5 font-mono text-slate-500">null</td><td class="py-2 px-3.5">$(8_p, 3_r, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">addFirst(9)</td><td class="py-2 px-3.5 font-mono">s</td><td class="py-2 px-3.5">$(9_s, 8_p, 3_r, 5_q)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">remove(last())</td><td class="py-2 px-3.5 font-mono">5</td><td class="py-2 px-3.5">$(9_s, 8_p, 3_r)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">set(p, 7)</td><td class="py-2 px-3.5 font-mono">8</td><td class="py-2 px-3.5">$(9_s, 7_p, 3_r)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">remove(q)</td><td class="py-2 px-3.5 font-mono text-rose-600">"error"</td><td class="py-2 px-3.5">$(9_s, 7_p, 3_r)$</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-
-            <!-- Slide 8 Traversal -->
+    
+            <!-- Slide 8 Traversal Code -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-code-guests')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Traversing a Positional List（遍歷位置列表程式碼 — Slide 8）</span>
+                <button type="button" onclick="toggleCard('t-s8-code')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slide 8 — Traversing a Positional List (Code)</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-code-guests" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div id="t-s8-code" class="toggle-content hidden p-4 bg-white border-t border-slate-200 space-y-3">
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code>Position&lt;String&gt; cursor = guests.first();
-<span class="text-purple-400">while</span> (cursor != <span class="text-orange-300">null</span>) {
-    System.out.println(cursor.getElement());
-    cursor = guests.after(cursor); <span class="text-emerald-400">// advance to the next position (if any)</span>
-}</code></pre>
-                    <p class="pl-2 text-slate-700">Traverses a list, named <code class="text-indigo-700 font-semibold">guests</code>, that stores string elements, and prints each element while traversing from the beginning of the list to the end（從頭到尾遍歷 guests 列表並印出各元素）。</p>
+    <span class="text-purple-400">while</span> (cursor != <span class="text-orange-300">null</span>) {
+        System.out.println(cursor.getElement());
+        cursor = guests.after(cursor); <span class="text-emerald-400">// advance to the next position (if any)</span>
+    }</code></pre>
+                    <p class="pl-4 text-slate-700">Traverses a list, named <code class="text-indigo-700 font-semibold">guests</code>, that stores string elements, and prints each element while traversing from the beginning of the list to the end.</p>
                 </div>
             </div>
-
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Positional List Implementation: Doubly-Linked List（位置列表實作：雙向鏈結串列 — Slides 9 - 11）</p>
-                    <p class="text-slate-700">The most natural way to implement a positional list is with a <strong class="text-indigo-700">doubly-linked list（雙向鏈結串列）</strong>, using <code class="text-indigo-700 font-semibold">header</code> and <code class="text-indigo-700 font-semibold">trailer</code> sentinels around nodes/positions and elements（Slide 9）。</p>
-                    <p class="pl-4 text-slate-700">Insertion（Slide 10）：Insert a new node, <code class="text-indigo-700 font-semibold">q</code>, between <code class="text-indigo-700 font-semibold">p</code> and its successor（在 <code class="text-slate-900">p</code> 與其後繼節點之間插入新節點 <code class="text-slate-900">q</code>）。</p>
-                    <p class="pl-4 text-slate-700">Deletion（Slide 11）：Remove a node, <code class="text-indigo-700 font-semibold">p</code>, from a doubly-linked list（從雙向鏈結串列中移除節點 <code class="text-slate-900">p</code>）。</p>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">instanceof Operator in Java（Java 中的 instanceof 運算子 — Slide 22）</p>
-                    <p class="text-slate-700">The java <code class="text-indigo-700 font-semibold">instanceof</code> operator is used to test whether the object is an instance of the specified type.</p>
-                    <p class="pl-4 text-slate-700">The <code class="text-indigo-700 font-semibold">instanceof</code> in java is also known as type comparison operator because it compares the instance with type.</p>
-                    <p class="pl-4 text-slate-700">It returns either true or false. If we apply the <code class="text-indigo-700 font-semibold">instanceof</code> operator with any variable that has null value, it returns false.</p>
-                </div>
-            </div>
-
-            <!-- Slides 12 - 21 Interfaces & LinkedPositionalList Implementation -->
+        </div>
+    
+        <!-- Slides 12 - 23: Interfaces, LinkedPositionalList & Performance -->
+        <div id="sec-tree-slides-12-23" class="space-y-5 pt-4 border-t border-slate-200">
+            <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+                Interfaces, LinkedPositionalList Implementation &amp; Performance（Slides 12 - 23）
+            </h3>
+    
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-code-pos-impl')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Position, PositionalList &amp; LinkedPositionalList Code（介面與雙向鏈結實作程式碼 — Slides 12 - 21）</span>
+                <button type="button" onclick="toggleCard('t-s12-21-code')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 12 - 21 — Position, PositionalList &amp; LinkedPositionalList (Code)</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-code-pos-impl" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div id="t-s12-21-code" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 12: Position interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">Position</span>&lt;E&gt; {
-    <span class="text-emerald-400">/** Returns the element stored at this position. @throws IllegalStateException if position no longer valid */</span>
-    E <span class="text-amber-300">getElement</span>() <span class="text-sky-400">throws</span> IllegalStateException;
-}
-
-<span class="text-emerald-400">// Slides 13-14: PositionalList interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">PositionalList</span>&lt;E&gt; {
-    <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
-    <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
-    Position&lt;E&gt; <span class="text-amber-300">first</span>();
-    Position&lt;E&gt; <span class="text-amber-300">last</span>();
-    Position&lt;E&gt; <span class="text-amber-300">before</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    Position&lt;E&gt; <span class="text-amber-300">after</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    Position&lt;E&gt; <span class="text-amber-300">addFirst</span>(E e);
-    Position&lt;E&gt; <span class="text-amber-300">addLast</span>(E e);
-    Position&lt;E&gt; <span class="text-amber-300">addBefore</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    Position&lt;E&gt; <span class="text-amber-300">addAfter</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-}
-
-<span class="text-emerald-400">// Slides 15-21: LinkedPositionalList implementation</span>
-<span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedPositionalList</span>&lt;E&gt; <span class="text-sky-400">implements</span> PositionalList&lt;E&gt; {
-    <span class="text-sky-400">private static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; <span class="text-sky-400">implements</span> Position&lt;E&gt; {
-        <span class="text-sky-400">private</span> E element;
-        <span class="text-sky-400">private</span> Node&lt;E&gt; prev;
-        <span class="text-sky-400">private</span> Node&lt;E&gt; next;
-        <span class="text-sky-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; p, Node&lt;E&gt; n) { element = e; prev = p; next = n; }
-        <span class="text-sky-400">public</span> E <span class="text-amber-300">getElement</span>() <span class="text-sky-400">throws</span> IllegalStateException {
-            <span class="text-purple-400">if</span> (next == <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Position no longer valid"</span>);
-            <span class="text-purple-400">return</span> element;
+    <span class="text-sky-400">public interface</span> <span class="text-amber-300">Position</span>&lt;E&gt; {
+        E <span class="text-amber-300">getElement</span>() <span class="text-sky-400">throws</span> IllegalStateException;
+    }
+    
+    <span class="text-emerald-400">// Slides 13-14: PositionalList interface</span>
+    <span class="text-sky-400">public interface</span> <span class="text-amber-300">PositionalList</span>&lt;E&gt; {
+        <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
+        Position&lt;E&gt; <span class="text-amber-300">first</span>();
+        Position&lt;E&gt; <span class="text-amber-300">last</span>();
+        Position&lt;E&gt; <span class="text-amber-300">before</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        Position&lt;E&gt; <span class="text-amber-300">after</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        Position&lt;E&gt; <span class="text-amber-300">addFirst</span>(E e);
+        Position&lt;E&gt; <span class="text-amber-300">addLast</span>(E e);
+        Position&lt;E&gt; <span class="text-amber-300">addBefore</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        Position&lt;E&gt; <span class="text-amber-300">addAfter</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+    }
+    
+    <span class="text-emerald-400">// Slides 15-21: LinkedPositionalList</span>
+    <span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedPositionalList</span>&lt;E&gt; <span class="text-sky-400">implements</span> PositionalList&lt;E&gt; {
+        <span class="text-sky-400">private static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; <span class="text-sky-400">implements</span> Position&lt;E&gt; {
+            <span class="text-sky-400">private</span> E element;
+            <span class="text-sky-400">private</span> Node&lt;E&gt; prev;
+            <span class="text-sky-400">private</span> Node&lt;E&gt; next;
+            <span class="text-sky-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; p, Node&lt;E&gt; n) { element = e; prev = p; next = n; }
+            <span class="text-sky-400">public</span> E <span class="text-amber-300">getElement</span>() <span class="text-sky-400">throws</span> IllegalStateException {
+                <span class="text-purple-400">if</span> (next == <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Position no longer valid"</span>);
+                <span class="text-purple-400">return</span> element;
+            }
+            <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getPrev</span>() { <span class="text-purple-400">return</span> prev; }
+            <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getNext</span>() { <span class="text-purple-400">return</span> next; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setElement</span>(E e) { element = e; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setPrev</span>(Node&lt;E&gt; p) { prev = p; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setNext</span>(Node&lt;E&gt; n) { next = n; }
         }
-        <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getPrev</span>() { <span class="text-purple-400">return</span> prev; }
-        <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getNext</span>() { <span class="text-purple-400">return</span> next; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setElement</span>(E e) { element = e; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setPrev</span>(Node&lt;E&gt; p) { prev = p; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setNext</span>(Node&lt;E&gt; n) { next = n; }
-    }
-    <span class="text-sky-400">private</span> Node&lt;E&gt; header;
-    <span class="text-sky-400">private</span> Node&lt;E&gt; trailer;
-    <span class="text-sky-400">private int</span> size = <span class="text-orange-300">0</span>;
-    <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedPositionalList</span>() {
-        header = <span class="text-purple-400">new</span> Node&lt;&gt;(<span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        trailer = <span class="text-purple-400">new</span> Node&lt;&gt;(<span class="text-orange-300">null</span>, header, <span class="text-orange-300">null</span>);
-        header.setNext(trailer);
-    }
-    <span class="text-sky-400">private</span> Node&lt;E&gt; <span class="text-amber-300">validate</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        <span class="text-purple-400">if</span> (!(p <span class="text-purple-400">instanceof</span> Node)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Invalid p"</span>);
-        Node&lt;E&gt; node = (Node&lt;E&gt;) p;
-        <span class="text-purple-400">if</span> (node.getNext() == <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p is no longer in the list"</span>);
-        <span class="text-purple-400">return</span> node;
-    }
-    <span class="text-sky-400">private</span> Position&lt;E&gt; <span class="text-amber-300">position</span>(Node&lt;E&gt; node) {
-        <span class="text-purple-400">if</span> (node == header || node == trailer) <span class="text-purple-400">return null</span>;
-        <span class="text-purple-400">return</span> node;
-    }
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
-    <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size == <span class="text-orange-300">0</span>; }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">first</span>() { <span class="text-purple-400">return</span> position(header.getNext()); }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">last</span>() { <span class="text-purple-400">return</span> position(trailer.getPrev()); }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">before</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> position(node.getPrev());
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">after</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> position(node.getNext());
-    }
-    <span class="text-sky-400">private</span> Position&lt;E&gt; <span class="text-amber-300">addBetween</span>(E e, Node&lt;E&gt; pred, Node&lt;E&gt; succ) {
-        Node&lt;E&gt; newest = <span class="text-purple-400">new</span> Node&lt;&gt;(e, pred, succ);
-        pred.setNext(newest);
-        succ.setPrev(newest);
-        size++;
-        <span class="text-purple-400">return</span> newest;
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addFirst</span>(E e) { <span class="text-purple-400">return</span> addBetween(e, header, header.getNext()); }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addLast</span>(E e) { <span class="text-purple-400">return</span> addBetween(e, trailer.getPrev(), trailer); }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addBefore</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> addBetween(e, node.getPrev(), node);
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addAfter</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> addBetween(e, node, node.getNext());
-    }
-    <span class="text-sky-400">public</span> E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        E answer = node.getElement();
-        node.setElement(e);
-        <span class="text-purple-400">return</span> answer;
-    }
-    <span class="text-sky-400">public</span> E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        Node&lt;E&gt; predecessor = node.getPrev();
-        Node&lt;E&gt; successor = node.getNext();
-        predecessor.setNext(successor);
-        successor.setPrev(predecessor);
-        size--;
-        E answer = node.getElement();
-        node.setElement(<span class="text-orange-300">null</span>);
-        node.setNext(<span class="text-orange-300">null</span>);
-        node.setPrev(<span class="text-orange-300">null</span>);
-        <span class="text-purple-400">return</span> answer;
-    }
-}</code></pre>
+        <span class="text-sky-400">private</span> Node&lt;E&gt; header;
+        <span class="text-sky-400">private</span> Node&lt;E&gt; trailer;
+        <span class="text-sky-400">private int</span> size = <span class="text-orange-300">0</span>;
+        <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedPositionalList</span>() {
+            header = <span class="text-purple-400">new</span> Node&lt;&gt;(<span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+            trailer = <span class="text-purple-400">new</span> Node&lt;&gt;(<span class="text-orange-300">null</span>, header, <span class="text-orange-300">null</span>);
+            header.setNext(trailer);
+        }
+        <span class="text-sky-400">private</span> Node&lt;E&gt; <span class="text-amber-300">validate</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            <span class="text-purple-400">if</span> (!(p <span class="text-purple-400">instanceof</span> Node)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Invalid p"</span>);
+            Node&lt;E&gt; node = (Node&lt;E&gt;) p;
+            <span class="text-purple-400">if</span> (node.getNext() == <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p is no longer in the list"</span>);
+            <span class="text-purple-400">return</span> node;
+        }
+        <span class="text-sky-400">private</span> Position&lt;E&gt; <span class="text-amber-300">position</span>(Node&lt;E&gt; node) {
+            <span class="text-purple-400">if</span> (node == header || node == trailer) <span class="text-purple-400">return null</span>;
+            <span class="text-purple-400">return</span> node;
+        }
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size == <span class="text-orange-300">0</span>; }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">first</span>() { <span class="text-purple-400">return</span> position(header.getNext()); }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">last</span>() { <span class="text-purple-400">return</span> position(trailer.getPrev()); }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">before</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> position(node.getPrev());
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">after</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> position(node.getNext());
+        }
+        <span class="text-sky-400">private</span> Position&lt;E&gt; <span class="text-amber-300">addBetween</span>(E e, Node&lt;E&gt; pred, Node&lt;E&gt; succ) {
+            Node&lt;E&gt; newest = <span class="text-purple-400">new</span> Node&lt;&gt;(e, pred, succ);
+            pred.setNext(newest);
+            succ.setPrev(newest);
+            size++;
+            <span class="text-purple-400">return</span> newest;
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addFirst</span>(E e) { <span class="text-purple-400">return</span> addBetween(e, header, header.getNext()); }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addLast</span>(E e) { <span class="text-purple-400">return</span> addBetween(e, trailer.getPrev(), trailer); }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addBefore</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> addBetween(e, node.getPrev(), node);
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addAfter</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> addBetween(e, node, node.getNext());
+        }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            E answer = node.getElement();
+            node.setElement(e);
+            <span class="text-purple-400">return</span> answer;
+        }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            Node&lt;E&gt; predecessor = node.getPrev();
+            Node&lt;E&gt; successor = node.getNext();
+            predecessor.setNext(successor);
+            successor.setPrev(predecessor);
+            size--;
+            E answer = node.getElement();
+            node.setElement(<span class="text-orange-300">null</span>);
+            node.setNext(<span class="text-orange-300">null</span>);
+            node.setPrev(<span class="text-orange-300">null</span>);
+            <span class="text-purple-400">return</span> answer;
+        }
+    }</code></pre>
                 </div>
             </div>
-
-            <!-- Slide 23 Performance -->
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-pos-perf')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>The Performance of a Linked Positional List（雙向鏈結位置列表效能表 — Slide 23）</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
-                </button>
-                <div id="t-pos-perf" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <div class="overflow-x-auto rounded-lg border border-slate-200">
-                        <table class="w-full text-left border-collapse text-sm md:text-base">
-                            <thead>
-                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                                    <th class="py-2.5 px-3.5 font-mono font-semibold">Method</th>
-                                    <th class="py-2.5 px-3.5 font-semibold">Running Time</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200 text-slate-700">
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">first(), last()</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">before(p), after(p)</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addFirst(e), addLast(e)</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addBefore(p, e), addAfter(p, e)</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">set(p, e)</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">remove(p)</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                            </tbody>
-                        </table>
+    
+            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
+                <!-- Slide 22 -->
+                <div class="space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 22 — instanceof Operator</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p>The java <code class="text-indigo-700 font-semibold">instanceof</code> operator is used to test whether the object is an instance of the specified type.</p>
+                        <p>The <code class="text-indigo-700 font-semibold">instanceof</code> in java is also known as type comparison operator because it compares the instance with type.</p>
+                        <p>It returns either true or false. If we apply the <code class="text-indigo-700 font-semibold">instanceof</code> operator with any variable that has null value, it returns false.</p>
+                    </div>
+                </div>
+    
+                <!-- Slide 23 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 23 — The Performance of a Linked Positional List</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p><code class="text-indigo-700 font-semibold">size()</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">isEmpty()</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">first(), last()</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">before(p), after(p)</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">addFirst(e), addLast(e)</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">addBefore(p, e), addAfter(p, e)</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">set(p, e)</code> → $O(1)$</p>
+                        <p><code class="text-indigo-700 font-semibold">remove(p)</code> → $O(1)$</p>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Part 2: General Trees, Tree ADT, Depth & Height (Slides 24 - 45) -->
-        <div id="sec-tree-general-adt" class="space-y-5 pt-4 border-t border-slate-200">
+    
+        <!-- Slides 24 - 44: General Trees, Tree ADT, Depth & Height -->
+        <div id="sec-tree-slides-24-44" class="space-y-5 pt-4 border-t border-slate-200">
             <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
-                General Trees, Tree ADT, Depth &amp; Height（一般樹、樹抽象數據類型、深度與高度 — Slides 24 - 45）
+                General Trees, Tree ADT, Depth &amp; Height（Slides 24 - 44）
             </h3>
-
+    
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-img-slide35-gen')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Tree Terminology &amp; Height 示意圖（Slides 35 - 36）</span>
+                <button type="button" onclick="toggleCard('t-img-s24-s36')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 24 - 36 示意圖（Mammal 樹／組織樹／Book 樹／A-K 術語／Height）</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-img-slide35-gen" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div id="t-img-s24-s36" class="toggle-content hidden p-4 bg-white border-t border-slate-200 space-y-4">
                     <div class="space-y-2">
-                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.15.19.png" alt="Tree structure diagram" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                        <div class="text-sm text-slate-600 text-center">Tree Structure（樹結構示意圖 — Slides 24 - 36）</div>
+                        <img src="png/CISC2003/tree-s24.png" alt="Slide 24 Mammal Dog Pig Cat tree" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 24 — Mammal Tree</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s25.png" alt="Slide 25 Computers R US organization tree" class="mx-auto h-auto block rounded-lg" style="width: 520px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 25 — What is a Tree</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s32.png" alt="Slide 32 Book hierarchy tree" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 32 — Ordered Tree Book Example</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s34.png" alt="Slide 34 Tree terminology A to K" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 34 — Tree Terminology</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s35.png" alt="Slide 35 Height of tree" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 35 — Height of Tree</div>
                     </div>
                 </div>
             </div>
-
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">What is a Tree &amp; Hierarchical Structure（何謂樹與階層結構 — Slides 24 - 27）</p>
-                    <p class="text-slate-700">In computer science, a tree is an abstract model of a hierarchical structure（階層結構的抽象模型）。</p>
-                    <p class="pl-4 text-slate-700">A tree consists of nodes with a parent-child relation（由具有父子關係的節點組成）。</p>
-                    <p class="pl-4 text-slate-700">Applications：</p>
-                    <p class="pl-8 text-slate-700">Organization charts（組織架構圖）</p>
-                    <p class="pl-8 text-slate-700">File systems（檔案系統）</p>
-                    <p class="pl-8 text-slate-700">Programming environments（程式設計環境）</p>
-                    <p class="text-slate-700 pt-1">A tree is an abstract data type that stores elements hierarchically.</p>
-                    <p class="pl-4 text-slate-700">With the exception of the top element, each element in a tree has a parent element and zero or more children elements（除頂端元素外，每個元素都有一個父元素及零或多個子元素）。</p>
-                    <p class="pl-4 text-slate-700">We typically call the top element the <strong class="text-indigo-700">root（根節點）</strong> of the tree.</p>
+    
+            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
+                <!-- Slides 24 - 28 -->
+                <div class="space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 24 - 28 — What is a Tree &amp; Tree Definitions</p>
+                    <div class="pl-5 space-y-2">
+                        <p>In computer science, a tree is an abstract model of a hierarchical structure.</p>
+                        <div class="pl-6 space-y-1 text-slate-700">
+                            <p>A tree consists of nodes with a parent-child relation.</p>
+                            <p>Applications:</p>
+                            <div class="pl-6 space-y-1">
+                                <p>Organization charts</p>
+                                <p>File systems</p>
+                                <p>Programming environments</p>
+                            </div>
+                        </div>
+    
+                        <p class="pt-1">A tree is an abstract data type that stores elements hierarchically.</p>
+                        <div class="pl-6 space-y-1 text-slate-700">
+                            <p>With the exception of the top element, each element in a tree has a parent element and zero or more children elements.</p>
+                            <p>We typically call the top element the root of the tree.</p>
+                        </div>
+    
+                        <p class="pt-1">Formal Tree Definition (Slide 27): Formally, we define a tree <code class="text-indigo-700 font-semibold">T</code> as a set of nodes storing elements such that the nodes have a parent-child relationship that satisfies the following properties:</p>
+                        <div class="pl-6 space-y-1 text-slate-700">
+                            <p>If <code class="text-slate-900">T</code> is nonempty, it has a special node, called the root of <code class="text-slate-900">T</code>, that has no parent.</p>
+                            <p>Each node <code class="text-slate-900">v</code> of <code class="text-slate-900">T</code> different from the root has a unique parent node <code class="text-slate-900">w</code>; every node with parent <code class="text-slate-900">w</code> is a child of <code class="text-slate-900">w</code>.</p>
+                        </div>
+    
+                        <p class="pt-1">Empty &amp; Recursive Tree Definition (Slide 28): According to our definition, a tree can be empty, meaning that it does not have any nodes.</p>
+                        <div class="pl-6 space-y-1 text-slate-700">
+                            <p>This convention also allows us to define a tree recursively such that a tree <code class="text-slate-900">T</code> is either empty or consists of a node <code class="text-slate-900">r</code>, called the root of <code class="text-slate-900">T</code>, and a (possibly empty) set of subtrees whose roots are the children of <code class="text-slate-900">r</code>.</p>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Formal &amp; Recursive Tree Definition（正式與遞歸樹定義 — Slides 27 - 28）</p>
-                    <p class="text-slate-700">Formally, we define a tree <code class="text-indigo-700 font-semibold">T</code> as a set of nodes storing elements such that the nodes have a parent-child relationship that satisfies the following properties：</p>
-                    <p class="pl-4 text-slate-700">If <code class="text-slate-900">T</code> is nonempty, it has a special node, called the <strong class="text-slate-900">root</strong> of <code class="text-slate-900">T</code>, that has no parent.</p>
-                    <p class="pl-4 text-slate-700">Each node <code class="text-slate-900">v</code> of <code class="text-slate-900">T</code> different from the root has a unique parent node <code class="text-slate-900">w</code>; every node with parent <code class="text-slate-900">w</code> is a child of <code class="text-slate-900">w</code>.</p>
-                    <p class="text-slate-700 pt-1">According to our definition, a tree can be empty, meaning that it does not have any nodes（允許空樹）。</p>
-                    <p class="pl-4 text-slate-700">This convention also allows us to define a tree recursively such that a tree <code class="text-slate-900">T</code> is either empty or consists of a node <code class="text-slate-900">r</code>, called the root of <code class="text-slate-900">T</code>, and a (possibly empty) set of subtrees whose roots are the children of <code class="text-slate-900">r</code>.</p>
+    
+                <!-- Slides 29 - 33 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 29 - 33 — Node Relationships, Ordered Trees &amp; Unordered Trees</p>
+                    <div class="pl-5 space-y-2">
+                        <p class="font-semibold text-slate-900">Other Node Relationships (Slide 29):</p>
+                        <div class="pl-6 space-y-1 text-slate-700">
+                            <p>Two nodes that are children of the same parent are siblings.</p>
+                            <p>A node <code class="text-slate-900">v</code> is external if <code class="text-slate-900">v</code> has no children. External nodes are also known as leaves.</p>
+                            <p>A node <code class="text-slate-900">v</code> is internal if it has one or more children.</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Ordered Trees (Slides 30 - 32):</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p>A tree is ordered if there is a meaningful linear order among the children of each node; that is, we purposefully identify the children of a node as being the first, second, third, and so on.</p>
+                            <div class="pl-6 space-y-1">
+                                <p>Such an order is usually visualized by arranging siblings left to right, according to their order.</p>
+                            </div>
+                            <p>Ordered Tree examples:</p>
+                            <div class="pl-6 space-y-1">
+                                <p>The components of a structured document, such as a book, are hierarchically organized as a tree whose internal nodes are parts, chapters, and sections, and whose leaves are paragraphs, tables, figures, and so on.</p>
+                                <p>A family tree that describes generational relationships, is often modeled as an ordered tree, with siblings ordered according to their birth.</p>
+                            </div>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Unordered Tree (Slide 33):</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p>An organizational chart for a company, is typically considered an unordered tree, there is no particular significance to the order among the subclasses of a parent class.</p>
+                            <p>A computer's file system, although an operating system often displays entries of a directory in a particular order (e.g., alphabetical, chronological), such an order is not typically inherent to the file system's representation.</p>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Node Relationships, Ordered &amp; Unordered Trees（節點關係、有序樹與無序樹 — Slides 29 - 34）</p>
-                    <p class="pl-4 text-slate-700">Two nodes that are children of the same parent are <strong class="text-indigo-700">siblings（兄弟節點）</strong>（Slide 29）。</p>
-                    <p class="pl-4 text-slate-700">A node <code class="text-slate-900">v</code> is <strong class="text-indigo-700">external（外部節點）</strong> if <code class="text-slate-900">v</code> has no children. External nodes are also known as <strong class="text-slate-900">leaves（葉節點）</strong>（Slide 29）。</p>
-                    <p class="pl-4 text-slate-700">A node <code class="text-slate-900">v</code> is <strong class="text-indigo-700">internal（內部節點）</strong> if it has one or more children（Slide 29）。</p>
-                    <p class="text-slate-700 pt-1"><strong class="text-indigo-700">Ordered Trees（有序樹 — Slides 30 - 32）</strong>：A tree is ordered if there is a meaningful linear order among the children of each node; that is, we purposefully identify the children of a node as being the first, second, third, and so on. Such an order is usually visualized by arranging siblings left to right, according to their order.</p>
-                    <p class="pl-4 text-slate-700">Ordered Tree examples：</p>
-                    <p class="pl-8 text-slate-700">The components of a structured document, such as a book, are hierarchically organized as a tree whose internal nodes are parts, chapters, and sections, and whose leaves are paragraphs, tables, figures, and so on.</p>
-                    <p class="pl-8 text-slate-700">A family tree that describes generational relationships, is often modeled as an ordered tree, with siblings ordered according to their birth.</p>
-                    <p class="text-slate-700 pt-1"><strong class="text-indigo-700">Unordered Tree（無序樹 — Slide 33）</strong>：</p>
-                    <p class="pl-4 text-slate-700">An organizational chart for a company, is typically considered an unordered tree, there is no particular significance to the order among the subclasses of a parent class.</p>
-                    <p class="pl-4 text-slate-700">A computer's file system, although an operating system often displays entries of a directory in a particular order (e.g., alphabetical, chronological), such an order is not typically inherent to the file system's representation.</p>
+    
+                <!-- Slides 34 - 36 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 34 - 36 — Tree Terminology</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p>Root: node without parent (A)</p>
+                        <p>Internal node: node with at least one child (A, B, C, F)</p>
+                        <p>External node (a.k.a. leaf): node without children (E, I, J, K, G, H, D)</p>
+                        <p>Ancestors of a node: parent, grandparent, grand-grandparent, etc.</p>
+                        <p>Depth of a node: number of ancestors</p>
+                        <p>Height of a tree: maximum depth of any node (3)</p>
+                        <p>Descendant of a node: child, grandchild, grand-grandchild, etc.</p>
+                        <p>Subtree: tree consisting of a node and its descendants</p>
+                    </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Tree Terminology &amp; Depth / Height（樹術語、深度與高度 — Slides 34 - 36, 43 - 45）</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Root</strong>：node without parent (A).</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Internal node</strong>：node with at least one child (A, B, C, F).</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">External node (a.k.a. leaf)</strong>：node without children (E, I, J, K, G, H, D).</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Ancestors of a node</strong>：parent, grandparent, grand-grandparent, etc.</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Depth of a node</strong>：number of ancestors（Slides 34, 43：The depth of p is the number of ancestors of p, other than p itself. The depth of the root of T is 0. Recursively: if p is the root, depth is 0; otherwise, 1 + depth(parent(p)).）</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Height of a tree</strong>：maximum depth of any node (3 in Slide 34; illustrated in Slide 36).</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Descendant of a node</strong>：child, grandchild, grand-grandchild, etc.</p>
-                    <p class="pl-4 text-slate-700"><strong class="text-slate-900">Subtree</strong>：tree consisting of a node and its descendants.</p>
-                    <p class="text-slate-700 pt-1">Running time of <code class="text-indigo-700 font-semibold">depth(p)</code>（Slide 44）：</p>
-                    <p class="pl-4 text-slate-700">The running time of <code class="text-slate-900">depth(p)</code> for position p is $O(d_p + 1)$, where $d_p$ denotes the depth of p in the tree.</p>
-                    <p class="pl-4 text-slate-700">Algorithm <code class="text-slate-900">depth(p)</code> runs in $O(n)$ worst-case time, where n is the total number of positions of T, because a position of T may have depth $n-1$ if all nodes form a single branch.</p>
-                    <p class="pl-4 text-slate-700">Characterize the running time in terms of the parameter $d_p$ as this parameter may be much smaller than n.</p>
+    
+                <!-- Slides 36 - 41 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 36 - 41 — Tree ADT, Iterators, Iterable &amp; for-each Loop</p>
+                    <div class="pl-5 space-y-2">
+                        <p>We use positions to abstract nodes.</p>
+                        <div class="pl-6 space-y-1.5 text-slate-700">
+                            <p class="font-semibold text-slate-900">Generic methods (Slide 36):</p>
+                            <div class="pl-6 space-y-1">
+                                <p><code class="text-indigo-700 font-semibold">integer size()</code>: returns the number of positions in the tree</p>
+                                <p><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>: returns true if the tree does not contain any position</p>
+                                <p><code class="text-indigo-700 font-semibold">Iterator iterator()</code>: returns an iterator for all elements in the tree</p>
+                                <p><code class="text-indigo-700 font-semibold">Iterable positions()</code>: returns an iterable collection of all positions of the tree</p>
+                            </div>
+    
+                            <p class="font-semibold text-slate-900 pt-1">Iterators (<code class="text-slate-900">java.util.Iterator</code> interface, Slide 37):</p>
+                            <div class="pl-6 space-y-1">
+                                <p>An iterator is a software design pattern that abstracts the process of scanning through a sequence of elements, one element at a time.</p>
+                                <p><code class="text-indigo-700 font-semibold">hasNext()</code>: Returns true if there is at least one additional element in the sequence, and false otherwise.</p>
+                                <p><code class="text-indigo-700 font-semibold">next()</code>: Returns the next element in the sequence.</p>
+                                <p>A single iterator instance supports only one pass through a collection; calls to next can be made until all elements have been reported, but there is no way to "reset" the iterator back to the beginning of the sequence.</p>
+                            </div>
+    
+                            <p class="font-semibold text-slate-900 pt-1">The Iterable Interface (Slide 38):</p>
+                            <div class="pl-6 space-y-1">
+                                <p>Java defines a parameterized interface, named <code class="text-indigo-700 font-semibold">Iterable</code>, that includes the following single method: <code class="text-indigo-700 font-semibold">iterator()</code>: Returns an iterator of the elements in the collection.</p>
+                                <p>Each call to <code class="text-slate-900">iterator()</code> returns a new iterator instance, thereby allowing multiple (even simultaneous) traversals of a collection.</p>
+                            </div>
+    
+                            <p class="font-semibold text-slate-900 pt-1">The for-each Loop (Slide 39):</p>
+                            <div class="pl-6 space-y-1">
+                                <p>Java's <code class="text-indigo-700 font-semibold">Iterable</code> class also plays a fundamental role in support of the "for-each" loop syntax: <code class="text-slate-900">for (ElementType variable : collection)</code>.</p>
+                                <p>Equivalent to obtaining <code class="text-slate-900">Iterator&lt;ElementType&gt; iter = collection.iterator()</code> and looping while <code class="text-slate-900">iter.hasNext()</code> with <code class="text-slate-900">iter.next()</code>.</p>
+                            </div>
+    
+                            <p class="font-semibold text-slate-900 pt-1">Accessor methods (Slide 40):</p>
+                            <div class="pl-6 space-y-1">
+                                <p><code class="text-indigo-700 font-semibold">position root()</code>: returns the position of the root</p>
+                                <p><code class="text-indigo-700 font-semibold">position parent(p)</code>: returns the position of the parent of position p</p>
+                                <p><code class="text-indigo-700 font-semibold">Iterable children(p)</code>: returns an iterable collection containing the children of position p</p>
+                                <p><code class="text-indigo-700 font-semibold">Integer numChildren(p)</code>: returns the number of children of position p</p>
+                            </div>
+    
+                            <p class="font-semibold text-slate-900 pt-1">Query methods (Slide 41):</p>
+                            <div class="pl-6 space-y-1">
+                                <p><code class="text-indigo-700 font-semibold">boolean isInternal(p)</code>: returns true if position p has at least one child</p>
+                                <p><code class="text-indigo-700 font-semibold">boolean isExternal(p)</code>: returns true if position p does not have any children</p>
+                                <p><code class="text-indigo-700 font-semibold">boolean isRoot(p)</code>: returns true if position p is the root of the tree</p>
+                                <p>If an invalid position is sent as a parameter to any method of a tree, <code class="text-slate-900">IllegalArgumentException</code> is thrown.</p>
+                                <p>Additional update methods may be defined by data structures implementing the Tree ADT.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Tree ADT, Iterators, Iterable &amp; for-each Loop（樹 ADT、迭代器、Iterable 與 for-each 迴圈 — Slides 36 - 42）</p>
-                    <p class="text-slate-700">We use positions to abstract nodes（Slide 36）。</p>
-                    <p class="pl-4 text-slate-700">Generic methods（Slide 36）：</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>：returns the number of positions in the tree</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>：returns true if the tree does not contain any position</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">Iterator iterator()</code>：returns an iterator for all elements in the tree</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">Iterable positions()</code>：returns an iterable collection of all positions of the tree</p>
-                    <p class="pl-4 text-slate-700">Iterators (<code class="text-slate-900">java.util.Iterator</code> interface, Slide 37)：abstracts scanning through a sequence one element at a time using <code class="text-indigo-700 font-semibold">hasNext()</code> and <code class="text-indigo-700 font-semibold">next()</code>; supports only one pass without resetting.</p>
-                    <p class="pl-4 text-slate-700">The <code class="text-indigo-700 font-semibold">Iterable</code> interface（Slide 38）：defines <code class="text-slate-900">iterator()</code> returning a new iterator instance on each call, enabling multiple or simultaneous traversals.</p>
-                    <p class="pl-4 text-slate-700">The <code class="text-indigo-700 font-semibold">for-each</code> loop（Slide 39）：<code class="text-slate-900">for (ElementType variable : collection)</code> is equivalent to iterating with <code class="text-slate-900">collection.iterator()</code> via <code class="text-slate-900">hasNext()</code> and <code class="text-slate-900">next()</code>.</p>
-                    <p class="pl-4 text-slate-700">Accessor methods（Slide 40）：</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">position root()</code>：returns the position of the root</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">position parent(p)</code>：returns the position of the parent of position p</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">Iterable children(p)</code>：returns an iterable collection containing the children of position p</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">Integer numChildren(p)</code>：returns the number of children of position p</p>
-                    <p class="pl-4 text-slate-700">Query methods（Slide 41）：</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isInternal(p)</code>：returns true if position p has at least one child</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isExternal(p)</code>：returns true if position p does not have any children</p>
-                    <p class="pl-8 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isRoot(p)</code>：returns true if position p is the root of the tree</p>
-                    <p class="pl-4 text-slate-700">If an invalid position is sent as a parameter to any method of a tree, <code class="text-slate-900">IllegalArgumentException</code> is thrown; additional update methods may be defined by implementing data structures（Slide 41）。</p>
+    
+                <!-- Slides 43 - 44 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 43 - 44 — Computing Depth and Height</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p>The depth of p is the number of ancestors of p, other than p itself.</p>
+                        <p>The depth of the root of T is 0.</p>
+                        <p>The depth of p can also be recursively defined as follows:</p>
+                        <div class="pl-6 space-y-1">
+                            <p>If p is the root, then the depth of p is 0.</p>
+                            <p>Otherwise, the depth of p is one plus the depth of the parent of p.</p>
+                        </div>
+                        <p class="pt-1">The running time of <code class="text-indigo-700 font-semibold">depth(p)</code> for position p is $O(d_p + 1)$, where $d_p$ denotes the depth of p in the tree.</p>
+                        <p>Algorithm <code class="text-indigo-700 font-semibold">depth(p)</code> runs in $O(n)$ worst-case time, where n is the total number of positions of T, because a position of T may have depth $n-1$ if all nodes form a single branch.</p>
+                        <p>Characterize the running time in terms of the parameter $d_p$ as this parameter may be much smaller than n.</p>
+                    </div>
                 </div>
             </div>
-
+    
             <!-- Slides 42 & 44 Code -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-code-tree-adt-depth')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Tree Interface &amp; depth Method Code（Tree 介面與 depth 程式碼 — Slides 42, 44）</span>
+                <button type="button" onclick="toggleCard('t-s42-44-code')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 42 &amp; 44 — Tree Interface &amp; depth Method (Code)</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-code-tree-adt-depth" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div id="t-s42-44-code" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 42: Tree interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">Tree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Iterable&lt;E&gt; {
-    Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    Position&lt;E&gt; <span class="text-amber-300">root</span>();
-    Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">children</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    <span class="text-sky-400">int</span> <span class="text-amber-300">numChildren</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    <span class="text-sky-400">boolean</span> <span class="text-amber-300">isInternal</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
-    <span class="text-sky-400">boolean</span> <span class="text-amber-300">isExternal</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    <span class="text-sky-400">boolean</span> <span class="text-amber-300">isRoot</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
-    Iterator&lt;E&gt; <span class="text-amber-300">iterator</span>();
-    Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">positions</span>();
-}
-
-<span class="text-emerald-400">// Slide 44: Computing depth</span>
-<span class="text-emerald-400">/** Returns the number of levels separating Position p from the root. */</span>
-<span class="text-sky-400">public int</span> <span class="text-amber-300">depth</span>(Position&lt;E&gt; p) {
-    <span class="text-purple-400">if</span> (isRoot(p))
-        <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>;
-    <span class="text-purple-400">else</span>
-        <span class="text-purple-400">return</span> <span class="text-orange-300">1</span> + depth(parent(p));
-}</code></pre>
+    <span class="text-sky-400">public interface</span> <span class="text-amber-300">Tree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Iterable&lt;E&gt; {
+        Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        Position&lt;E&gt; <span class="text-amber-300">root</span>();
+        Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">children</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        <span class="text-sky-400">int</span> <span class="text-amber-300">numChildren</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isInternal</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isExternal</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isRoot</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
+        Iterator&lt;E&gt; <span class="text-amber-300">iterator</span>();
+        Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">positions</span>();
+    }
+    
+    <span class="text-emerald-400">// Slide 44: depth</span>
+    <span class="text-emerald-400">/** Returns the number of levels separating Position p from the root. */</span>
+    <span class="text-sky-400">public int</span> <span class="text-amber-300">depth</span>(Position&lt;E&gt; p) {
+        <span class="text-purple-400">if</span> (isRoot(p))
+            <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>;
+        <span class="text-purple-400">else</span>
+            <span class="text-purple-400">return</span> <span class="text-orange-300">1</span> + depth(parent(p));
+    }</code></pre>
                 </div>
             </div>
         </div>
-
-        <!-- Part 3: Binary Trees & Linked Binary Tree Implementation (Slides 45 - 74) -->
-        <div id="sec-tree-binary-impl" class="space-y-5 pt-4 border-t border-slate-200">
+    
+        <!-- Slides 45 - 74: Binary Trees & Linked Binary Tree Implementation -->
+        <div id="sec-tree-slides-45-74" class="space-y-5 pt-4 border-t border-slate-200">
             <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
-                Binary Trees &amp; Linked Binary Tree Implementation（二元樹與鏈結二元樹實作 — Slides 45 - 74）
+                Binary Trees &amp; Linked Binary Tree Implementation（Slides 45 - 74）
             </h3>
-
+    
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-img-slide48-expr')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Arithmetic Expression Tree 示意圖（Slide 48）</span>
+                <button type="button" onclick="toggleCard('t-img-s45-s61')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 45 - 61 示意圖（Binary Tree／表達式樹／決策樹／Proper 性質／Linked 結構／attach）</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-img-slide48-expr" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div id="t-img-s45-s61" class="toggle-content hidden p-4 bg-white border-t border-slate-200 space-y-4">
                     <div class="space-y-2">
-                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.15.30.png" alt="Binary tree diagram" class="mx-auto h-auto block rounded-lg" style="width: 400px; max-width: 100%;" />
-                        <div class="text-sm text-slate-600 text-center">Binary Trees（二元樹示意圖 — Slides 45 - 51）</div>
+                        <img src="png/CISC2003/tree-s45.png" alt="Slide 45 Binary tree A to I" class="mx-auto h-auto block rounded-lg" style="width: 400px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 45 — Binary Trees</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s48.png" alt="Slide 48 Arithmetic expression tree" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 48 — Arithmetic Expression Tree</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s49.png" alt="Slide 49 Decision tree dining" class="mx-auto h-auto block rounded-lg" style="width: 520px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 49 — Decision Tree</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s51.png" alt="Slide 51 Properties of proper binary trees" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 51 — Proper Binary Trees</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s58.png" alt="Slide 58 Linked structure for binary trees" class="mx-auto h-auto block rounded-lg" style="width: 680px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 58 — Linked Structure for Binary Trees</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s61.png" alt="Slide 61 attach T1 and T2 to leaf p" class="mx-auto h-auto block rounded-lg" style="width: 680px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 61 — attach(p, T1, T2)</div>
                     </div>
                 </div>
             </div>
-
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Binary Trees &amp; Proper Binary Trees（二元樹與完美二元樹 — Slides 45 - 47）</p>
-                    <p class="text-slate-700">A binary tree is an ordered tree with the following properties（Slide 45）：</p>
-                    <p class="pl-4 text-slate-700">1. Every node has at most two children.</p>
-                    <p class="pl-4 text-slate-700">2. Each child node is labeled as being either a left child or a right child.</p>
-                    <p class="pl-4 text-slate-700">3. A left child precedes a right child in the order of children of a node.</p>
-                    <p class="text-slate-700 pt-1">A binary tree is <strong class="text-indigo-700">proper（完美二元樹）</strong> if each node has either zero or two children（Slide 46）。</p>
-                    <p class="pl-4 text-slate-700">Some people also refer to such trees as being full binary trees. Thus, in a proper binary tree, every internal node has exactly two children.</p>
-                    <p class="pl-4 text-slate-700">A binary tree that is not proper is improper.</p>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Applications &amp; Recursive Definition（應用與遞歸定義 — Slides 48 - 50）</p>
-                    <p class="text-slate-700">Application: Arithmetic Expression Tree（算術表達式樹 — Slide 48）：</p>
-                    <p class="pl-4 text-slate-700">Binary tree associated with an arithmetic expression.</p>
-                    <p class="pl-8 text-slate-700">internal nodes: operators</p>
-                    <p class="pl-8 text-slate-700">external nodes: operands</p>
-                    <p class="pl-4 text-slate-700">Example: arithmetic expression tree for the expression $(2 \times (a - 1) + (3 \times b))$.</p>
-                    <p class="text-slate-700 pt-1">Application: Decision Tree（決策樹 — Slide 49）：</p>
-                    <p class="pl-4 text-slate-700">Binary tree associated with a decision process.</p>
-                    <p class="pl-8 text-slate-700">internal nodes: questions with yes/no answer</p>
-                    <p class="pl-8 text-slate-700">external nodes: decisions</p>
-                    <p class="pl-4 text-slate-700">Example: dining decision（Want a fast meal? → How about coffee? / On expense account? → Starbucks, Chipotle, Gracie's, Café Paragon）。</p>
-                    <p class="text-slate-700 pt-1">A Recursive Proper Binary Tree Definition（遞歸定義 — Slide 50）：</p>
-                    <p class="pl-4 text-slate-700">A binary tree is either：</p>
-                    <p class="pl-8 text-slate-700">An empty tree.</p>
-                    <p class="pl-8 text-slate-700">A nonempty tree having a root node r, which stores an element, and two binary trees that are respectively the left and right subtrees of r.</p>
-                    <p class="pl-4 text-slate-700">We note that one or both of those subtrees can be empty by this definition.</p>
-                </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Properties of Proper Binary Trees（完美二元樹的性質 — Slide 51）</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm md:text-base text-slate-700">
-                        <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1">
-                            <p class="font-semibold text-slate-900">Notation（符號）</p>
-                            <p class="pl-3"><code class="text-indigo-700 font-semibold">n</code>：number of nodes</p>
-                            <p class="pl-3"><code class="text-indigo-700 font-semibold">e</code>：number of external nodes</p>
-                            <p class="pl-3"><code class="text-indigo-700 font-semibold">i</code>：number of internal nodes</p>
-                            <p class="pl-3"><code class="text-indigo-700 font-semibold">h</code>：height</p>
+    
+            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
+                <!-- Slides 45 - 47 -->
+                <div class="space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 45 - 47 — Binary Trees &amp; Proper Binary Trees</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p>A binary tree is an ordered tree with the following properties:</p>
+                        <div class="pl-6 space-y-1">
+                            <p>1. Every node has at most two children.</p>
+                            <p>2. Each child node is labeled as being either a left child or a right child.</p>
+                            <p>3. A left child precedes a right child in the order of children of a node.</p>
                         </div>
-                        <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1">
-                            <p class="font-semibold text-slate-900">Properties（性質）</p>
-                            <p class="pl-3">$e = i + 1$</p>
-                            <p class="pl-3">$n = 2e - 1$</p>
-                            <p class="pl-3">$h \le i$</p>
-                            <p class="pl-3">$h \le (n - 1)/2$</p>
-                            <p class="pl-3">$e \le 2^h$</p>
-                            <p class="pl-3">$h \ge \log_2 e$</p>
-                            <p class="pl-3">$h \ge \log_2(n + 1) - 1$</p>
+                        <p class="pt-1">A binary tree is <strong class="text-indigo-700">proper（完美二元樹）</strong> if each node has either zero or two children.</p>
+                        <div class="pl-6 space-y-1">
+                            <p>Some people also refer to such trees as being full binary trees. Thus, in a proper binary tree, every internal node has exactly two children.</p>
+                            <p>A binary tree that is not proper is improper.</p>
                         </div>
                     </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">BinaryTree ADT, Linked Structure, Updates &amp; Factory Method（二元樹 ADT、鏈結實作、更新操作與工廠方法 — Slides 52 - 72）</p>
-                    <p class="text-slate-700">The BinaryTree ADT extends the Tree ADT, i.e., it inherits all the methods of the Tree ADT（Slides 52 - 53）：</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">position left(p)</code>：returns the position of the left child of p</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">position right(p)</code>：returns the position of the right child of p</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">position sibling(p)</code>：returns the position of the sibling of p</p>
-                    <p class="pl-4 text-slate-700">The above methods return null when there is no left, right, or sibling of p, respectively; update methods may be defined by implementing data structures（Slide 53）。</p>
-                    <p class="text-slate-700 pt-1">Implementing Trees: Linked Structure for Binary Trees（Slide 58）：each node stores <code class="text-slate-900">parent</code>, <code class="text-slate-900">element</code>, <code class="text-slate-900">left</code>, and <code class="text-slate-900">right</code>, while the tree tracks <code class="text-slate-900">root</code> and <code class="text-slate-900">size</code>.</p>
-                    <p class="text-slate-700 pt-1">Operations for Updating a Linked Binary Tree（Slides 59 - 61）：</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addRoot(e)</code>：Creates a root for an empty tree, storing e as the element, and returns the position of that root; an error occurs if the tree is not empty.</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addLeft(p, e)</code>：Creates a left child of position p, storing element e, and returns the position of the new node; an error occurs if p already has a left child.</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addRight(p, e)</code>：Creates a right child of position p, storing element e, and returns the position of the new node; an error occurs if p already has a right child.</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">set(p, e)</code>：Replaces the element stored at position p with element e, and returns the previously stored element.</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">attach(p, T1, T2)</code>：Attaches the internal structure of trees T1 and T2 as the respective left and right subtrees of leaf position p and resets T1 and T2 to empty trees; an error condition occurs if p is not a leaf（Slide 61 示意接枝）。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">remove(p)</code>：Removes the node at position p, replacing it with its child (if any), and returns the element that had been stored at p; an error occurs if p has two children.</p>
-                    <p class="pl-4 text-slate-700">Above each can be implemented in $O(1)$ worst-case time（Slide 60）。</p>
-                    <p class="text-slate-700 pt-1">Factory Method（Slide 64）：</p>
-                    <p class="pl-4 text-slate-700">Factory method is a creational design pattern which solves the problem of creating product objects without specifying their concrete classes.</p>
-                    <p class="pl-4 text-slate-700">Factory Method defines a method, which should be used for creating objects instead of direct constructor call.</p>
-                    <p class="text-slate-700 pt-1">Defunct Node Convention in <code class="text-indigo-700 font-semibold">remove</code>（Slide 66）：</p>
-                    <p class="pl-4 text-slate-700">The <code class="text-slate-900">remove</code> method intentionally sets the parent field of a deleted node to refer to itself, in accordance with our conventional representation of a defunct node (as detected within the <code class="text-slate-900">validate</code> method). It resets all other fields to null, to aid in garbage collection.</p>
+    
+                <!-- Slides 48 - 50 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 48 - 50 — Applications &amp; Recursive Definition</p>
+                    <div class="pl-5 space-y-2 text-slate-700">
+                        <p class="font-semibold text-slate-900">Application: Arithmetic Expression Tree (Slide 48):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>Binary tree associated with an arithmetic expression</p>
+                            <div class="pl-6 space-y-0.5">
+                                <p>internal nodes: operators</p>
+                                <p>external nodes: operands</p>
+                            </div>
+                            <p>Example: arithmetic expression tree for the expression $(2 \times (a - 1) + (3 \times b))$</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Application: Decision Tree (Slide 49):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>Binary tree associated with a decision process</p>
+                            <div class="pl-6 space-y-0.5">
+                                <p>internal nodes: questions with yes/no answer</p>
+                                <p>external nodes: decisions</p>
+                            </div>
+                            <p>Example: dining decision</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">A Recursive Proper Binary Tree Definition (Slide 50):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>A binary tree is either:</p>
+                            <div class="pl-6 space-y-0.5">
+                                <p>An empty tree.</p>
+                                <p>A nonempty tree having a root node r, which stores an element, and two binary trees that are respectively the left and right subtrees of r.</p>
+                            </div>
+                            <p>We note that one or both of those subtrees can be empty by this definition.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slide 51 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 51 — Properties of Proper Binary Trees</p>
+                    <div class="pl-5 space-y-2 text-slate-700">
+                        <p class="font-semibold text-slate-900">Notation:</p>
+                        <div class="pl-6 space-y-1">
+                            <p><code class="text-indigo-700 font-semibold">n</code>: number of nodes</p>
+                            <p><code class="text-indigo-700 font-semibold">e</code>: number of external nodes</p>
+                            <p><code class="text-indigo-700 font-semibold">i</code>: number of internal nodes</p>
+                            <p><code class="text-indigo-700 font-semibold">h</code>: height</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Properties:</p>
+                        <div class="pl-6 space-y-1">
+                            <p>$e = i + 1$</p>
+                            <p>$n = 2e - 1$</p>
+                            <p>$h \le i$</p>
+                            <p>$h \le (n - 1)/2$</p>
+                            <p>$e \le 2^h$</p>
+                            <p>$h \ge \log_2 e$</p>
+                            <p>$h \ge \log_2(n + 1) - 1$</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slides 52 - 53 & 58 - 61 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 52 - 53 &amp; 58 - 61 — BinaryTree ADT &amp; Update Operations</p>
+                    <div class="pl-5 space-y-2 text-slate-700">
+                        <p>The BinaryTree ADT extends the Tree ADT, i.e., it inherits all the methods of the Tree ADT:</p>
+                        <div class="pl-6 space-y-1">
+                            <p><code class="text-indigo-700 font-semibold">position left(p)</code>: returns the position of the left child of p</p>
+                            <p><code class="text-indigo-700 font-semibold">position right(p)</code>: returns the position of the right child of p</p>
+                            <p><code class="text-indigo-700 font-semibold">position sibling(p)</code>: returns the position of the sibling of p</p>
+                            <p>The above methods return null when there is no left, right, or sibling of p, respectively</p>
+                            <p>Update methods may be defined by implementing data structures implementing the BinaryTree ADT</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Operations for Updating a Linked Binary Tree (Slides 59 - 61):</p>
+                        <div class="pl-6 space-y-1.5">
+                            <p><code class="text-indigo-700 font-semibold">addRoot(e)</code>: Creates a root for an empty tree, storing e as the element, and returns the position of that root; an error occurs if the tree is not empty.</p>
+                            <p><code class="text-indigo-700 font-semibold">addLeft(p, e)</code>: Creates a left child of position p, storing element e, and returns the position of the new node; an error occurs if p already has a left child.</p>
+                            <p><code class="text-indigo-700 font-semibold">addRight(p, e)</code>: Creates a right child of position p, storing element e, and returns the position of the new node; an error occurs if p already has a right child.</p>
+                            <p><code class="text-indigo-700 font-semibold">set(p, e)</code>: Replaces the element stored at position p with element e, and returns the previously stored element.</p>
+                            <p><code class="text-indigo-700 font-semibold">attach(p, T1, T2)</code>: Attaches the internal structure of trees T1 and T2 as the respective left and right subtrees of leaf position p and resets T1 and T2 to empty trees; an error condition occurs if p is not a leaf.</p>
+                            <p><code class="text-indigo-700 font-semibold">remove(p)</code>: Removes the node at position p, replacing it with its child (if any), and returns the element that had been stored at p; an error occurs if p has two children.</p>
+                            <p class="font-medium text-indigo-800">Above each can be implemented in $O(1)$ worst-case time.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slides 64 & 66 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 64 &amp; 66 — Factory Method &amp; Defunct Node Convention</p>
+                    <div class="pl-5 space-y-2 text-slate-700">
+                        <p class="font-semibold text-slate-900">Factory Method (Slide 64):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>Factory method is a creational design pattern which solves the problem of creating product objects without specifying their concrete classes</p>
+                            <p>Factory Method defines a method, which should be used for creating objects instead of direct constructor call</p>
+                        </div>
+    
+                        <p class="font-semibold text-slate-900 pt-1">Defunct Node in remove (Slide 66):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>The <code class="text-slate-900">remove</code> method intentionally sets the parent field of a deleted node to refer to itself, in accordance with our conventional representation of a defunct node (as detected within the <code class="text-slate-900">validate</code> method). It resets all other fields to null, to aid in garbage collection.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
-
+    
             <!-- Slides 54 - 57 & 62 - 72 Code -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-code-bintree-impl')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>BinaryTree, AbstractTree, AbstractBinaryTree &amp; LinkedBinaryTree Code（二元樹介面與實作程式碼 — Slides 54 - 57, 62 - 72）</span>
+                <button type="button" onclick="toggleCard('t-s54-72-code')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 54 - 57 &amp; 62 - 72 — BinaryTree, AbstractTree, AbstractBinaryTree &amp; LinkedBinaryTree (Code)</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-code-bintree-impl" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div id="t-s54-72-code" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 54: BinaryTree interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">BinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Tree&lt;E&gt; {
-    Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-    Position&lt;E&gt; <span class="text-amber-300">sibling</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
-}
-
-<span class="text-emerald-400">// Slide 55: AbstractTree</span>
-<span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractTree</span>&lt;E&gt; <span class="text-sky-400">implements</span> Tree&lt;E&gt; {
-    <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isInternal</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> numChildren(p) &gt; <span class="text-orange-300">0</span>; }
-    <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isExternal</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> numChildren(p) == <span class="text-orange-300">0</span>; }
-    <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isRoot</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> p == root(); }
-    <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size() == <span class="text-orange-300">0</span>; }
-}
-
-<span class="text-emerald-400">// Slides 56-57: AbstractBinaryTree</span>
-<span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractTree&lt;E&gt; <span class="text-sky-400">implements</span> BinaryTree&lt;E&gt; {
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">sibling</span>(Position&lt;E&gt; p) {
-        Position&lt;E&gt; parent = parent(p);
-        <span class="text-purple-400">if</span> (parent == <span class="text-orange-300">null</span>) <span class="text-purple-400">return null</span>;
-        <span class="text-purple-400">if</span> (p == left(parent)) <span class="text-purple-400">return</span> right(parent);
-        <span class="text-purple-400">else</span> <span class="text-purple-400">return</span> left(parent);
+    <span class="text-sky-400">public interface</span> <span class="text-amber-300">BinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Tree&lt;E&gt; {
+        Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
+        Position&lt;E&gt; <span class="text-amber-300">sibling</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException;
     }
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">numChildren</span>(Position&lt;E&gt; p) {
-        <span class="text-sky-400">int</span> count = <span class="text-orange-300">0</span>;
-        <span class="text-purple-400">if</span> (left(p) != <span class="text-orange-300">null</span>) count++;
-        <span class="text-purple-400">if</span> (right(p) != <span class="text-orange-300">null</span>) count++;
-        <span class="text-purple-400">return</span> count;
+    
+    <span class="text-emerald-400">// Slide 55: AbstractTree</span>
+    <span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractTree</span>&lt;E&gt; <span class="text-sky-400">implements</span> Tree&lt;E&gt; {
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isInternal</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> numChildren(p) &gt; <span class="text-orange-300">0</span>; }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isExternal</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> numChildren(p) == <span class="text-orange-300">0</span>; }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isRoot</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> p == root(); }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size() == <span class="text-orange-300">0</span>; }
     }
-    <span class="text-sky-400">public</span> Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">children</span>(Position&lt;E&gt; p) {
-        List&lt;Position&lt;E&gt;&gt; snapshot = <span class="text-purple-400">new</span> ArrayList&lt;&gt;(<span class="text-orange-300">2</span>);
-        <span class="text-purple-400">if</span> (left(p) != <span class="text-orange-300">null</span>) snapshot.add(left(p));
-        <span class="text-purple-400">if</span> (right(p) != <span class="text-orange-300">null</span>) snapshot.add(right(p));
-        <span class="text-purple-400">return</span> snapshot;
-    }
-}
-
-<span class="text-emerald-400">// Slides 62-72: LinkedBinaryTree</span>
-<span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractBinaryTree&lt;E&gt; {
-    <span class="text-sky-400">protected static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; <span class="text-sky-400">implements</span> Position&lt;E&gt; {
-        <span class="text-sky-400">private</span> E element;
-        <span class="text-sky-400">private</span> Node&lt;E&gt; parent;
-        <span class="text-sky-400">private</span> Node&lt;E&gt; left;
-        <span class="text-sky-400">private</span> Node&lt;E&gt; right;
-        <span class="text-sky-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; above, Node&lt;E&gt; leftChild, Node&lt;E&gt; rightChild) {
-            element = e; parent = above; left = leftChild; right = rightChild;
+    
+    <span class="text-emerald-400">// Slides 56-57: AbstractBinaryTree</span>
+    <span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractTree&lt;E&gt; <span class="text-sky-400">implements</span> BinaryTree&lt;E&gt; {
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">sibling</span>(Position&lt;E&gt; p) {
+            Position&lt;E&gt; parent = parent(p);
+            <span class="text-purple-400">if</span> (parent == <span class="text-orange-300">null</span>) <span class="text-purple-400">return null</span>;
+            <span class="text-purple-400">if</span> (p == left(parent)) <span class="text-purple-400">return</span> right(parent);
+            <span class="text-purple-400">else</span> <span class="text-purple-400">return</span> left(parent);
         }
-        <span class="text-sky-400">public</span> E <span class="text-amber-300">getElement</span>() { <span class="text-purple-400">return</span> element; }
-        <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getParent</span>() { <span class="text-purple-400">return</span> parent; }
-        <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getLeft</span>() { <span class="text-purple-400">return</span> left; }
-        <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getRight</span>() { <span class="text-purple-400">return</span> right; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setElement</span>(E e) { element = e; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setParent</span>(Node&lt;E&gt; parentNode) { parent = parentNode; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setLeft</span>(Node&lt;E&gt; leftChild) { left = leftChild; }
-        <span class="text-sky-400">public void</span> <span class="text-amber-300">setRight</span>(Node&lt;E&gt; rightChild) { right = rightChild; }
-    }
-    <span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">createNode</span>(E e, Node&lt;E&gt; parent, Node&lt;E&gt; left, Node&lt;E&gt; right) {
-        <span class="text-purple-400">return new</span> Node&lt;E&gt;(e, parent, left, right);
-    }
-    <span class="text-sky-400">protected</span> Node&lt;E&gt; root = <span class="text-orange-300">null</span>;
-    <span class="text-sky-400">private int</span> size = <span class="text-orange-300">0</span>;
-    <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedBinaryTree</span>() { }
-    <span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">validate</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        <span class="text-purple-400">if</span> (!(p <span class="text-purple-400">instanceof</span> Node)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Not valid position type"</span>);
-        Node&lt;E&gt; node = (Node&lt;E&gt;) p;
-        <span class="text-purple-400">if</span> (node.getParent() == node) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p is no longer in the tree"</span>);
-        <span class="text-purple-400">return</span> node;
-    }
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">root</span>() { <span class="text-purple-400">return</span> root; }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> node.getParent();
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> node.getLeft();
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> node.getRight();
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRoot</span>(E e) <span class="text-sky-400">throws</span> IllegalStateException {
-        <span class="text-purple-400">if</span> (!isEmpty()) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Tree is not empty"</span>);
-        root = createNode(e, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        size = <span class="text-orange-300">1</span>;
-        <span class="text-purple-400">return</span> root;
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addLeft</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; parent = validate(p);
-        <span class="text-purple-400">if</span> (parent.getLeft() != <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a left child"</span>);
-        Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        parent.setLeft(child);
-        size++;
-        <span class="text-purple-400">return</span> child;
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRight</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; parent = validate(p);
-        <span class="text-purple-400">if</span> (parent.getRight() != <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a right child"</span>);
-        Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        parent.setRight(child);
-        size++;
-        <span class="text-purple-400">return</span> child;
-    }
-    <span class="text-sky-400">public</span> E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        E temp = node.getElement();
-        node.setElement(e);
-        <span class="text-purple-400">return</span> temp;
-    }
-    <span class="text-sky-400">public void</span> <span class="text-amber-300">attach</span>(Position&lt;E&gt; p, LinkedBinaryTree&lt;E&gt; t1, LinkedBinaryTree&lt;E&gt; t2)
-            <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">if</span> (isInternal(p)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p must be a leaf"</span>);
-        size += t1.size() + t2.size();
-        <span class="text-purple-400">if</span> (!t1.isEmpty()) {
-            t1.root.setParent(node);
-            node.setLeft(t1.root);
-            t1.root = <span class="text-orange-300">null</span>;
-            t1.size = <span class="text-orange-300">0</span>;
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">numChildren</span>(Position&lt;E&gt; p) {
+            <span class="text-sky-400">int</span> count = <span class="text-orange-300">0</span>;
+            <span class="text-purple-400">if</span> (left(p) != <span class="text-orange-300">null</span>) count++;
+            <span class="text-purple-400">if</span> (right(p) != <span class="text-orange-300">null</span>) count++;
+            <span class="text-purple-400">return</span> count;
         }
-        <span class="text-purple-400">if</span> (!t2.isEmpty()) {
-            t2.root.setParent(node);
-            node.setRight(t2.root);
-            t2.root = <span class="text-orange-300">null</span>;
-            t2.size = <span class="text-orange-300">0</span>;
+        <span class="text-sky-400">public</span> Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">children</span>(Position&lt;E&gt; p) {
+            List&lt;Position&lt;E&gt;&gt; snapshot = <span class="text-purple-400">new</span> ArrayList&lt;&gt;(<span class="text-orange-300">2</span>);
+            <span class="text-purple-400">if</span> (left(p) != <span class="text-orange-300">null</span>) snapshot.add(left(p));
+            <span class="text-purple-400">if</span> (right(p) != <span class="text-orange-300">null</span>) snapshot.add(right(p));
+            <span class="text-purple-400">return</span> snapshot;
         }
     }
-    <span class="text-sky-400">public</span> E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">if</span> (numChildren(p) == <span class="text-orange-300">2</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p has two children"</span>);
-        Node&lt;E&gt; child = (node.getLeft() != <span class="text-orange-300">null</span> ? node.getLeft() : node.getRight());
-        <span class="text-purple-400">if</span> (child != <span class="text-orange-300">null</span>) child.setParent(node.getParent());
-        <span class="text-purple-400">if</span> (node == root) root = child;
-        <span class="text-purple-400">else</span> {
-            Node&lt;E&gt; parent = node.getParent();
-            <span class="text-purple-400">if</span> (node == parent.getLeft()) parent.setLeft(child);
-            <span class="text-purple-400">else</span> parent.setRight(child);
+    
+    <span class="text-emerald-400">// Slides 62-72: LinkedBinaryTree</span>
+    <span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractBinaryTree&lt;E&gt; {
+        <span class="text-sky-400">protected static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; <span class="text-sky-400">implements</span> Position&lt;E&gt; {
+            <span class="text-sky-400">private</span> E element;
+            <span class="text-sky-400">private</span> Node&lt;E&gt; parent;
+            <span class="text-sky-400">private</span> Node&lt;E&gt; left;
+            <span class="text-sky-400">private</span> Node&lt;E&gt; right;
+            <span class="text-sky-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; above, Node&lt;E&gt; leftChild, Node&lt;E&gt; rightChild) {
+                element = e; parent = above; left = leftChild; right = rightChild;
+            }
+            <span class="text-sky-400">public</span> E <span class="text-amber-300">getElement</span>() { <span class="text-purple-400">return</span> element; }
+            <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getParent</span>() { <span class="text-purple-400">return</span> parent; }
+            <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getLeft</span>() { <span class="text-purple-400">return</span> left; }
+            <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getRight</span>() { <span class="text-purple-400">return</span> right; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setElement</span>(E e) { element = e; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setParent</span>(Node&lt;E&gt; parentNode) { parent = parentNode; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setLeft</span>(Node&lt;E&gt; leftChild) { left = leftChild; }
+            <span class="text-sky-400">public void</span> <span class="text-amber-300">setRight</span>(Node&lt;E&gt; rightChild) { right = rightChild; }
         }
-        size--;
-        E temp = node.getElement();
-        node.setElement(<span class="text-orange-300">null</span>);
-        node.setLeft(<span class="text-orange-300">null</span>);
-        node.setRight(<span class="text-orange-300">null</span>);
-        node.setParent(node);
-        <span class="text-purple-400">return</span> temp;
-    }
-}</code></pre>
+        <span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">createNode</span>(E e, Node&lt;E&gt; parent, Node&lt;E&gt; left, Node&lt;E&gt; right) {
+            <span class="text-purple-400">return new</span> Node&lt;E&gt;(e, parent, left, right);
+        }
+        <span class="text-sky-400">protected</span> Node&lt;E&gt; root = <span class="text-orange-300">null</span>;
+        <span class="text-sky-400">private int</span> size = <span class="text-orange-300">0</span>;
+        <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedBinaryTree</span>() { }
+        <span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">validate</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            <span class="text-purple-400">if</span> (!(p <span class="text-purple-400">instanceof</span> Node)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Not valid position type"</span>);
+            Node&lt;E&gt; node = (Node&lt;E&gt;) p;
+            <span class="text-purple-400">if</span> (node.getParent() == node) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p is no longer in the tree"</span>);
+            <span class="text-purple-400">return</span> node;
+        }
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">root</span>() { <span class="text-purple-400">return</span> root; }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> node.getParent();
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> node.getLeft();
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">return</span> node.getRight();
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRoot</span>(E e) <span class="text-sky-400">throws</span> IllegalStateException {
+            <span class="text-purple-400">if</span> (!isEmpty()) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Tree is not empty"</span>);
+            root = createNode(e, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+            size = <span class="text-orange-300">1</span>;
+            <span class="text-purple-400">return</span> root;
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addLeft</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; parent = validate(p);
+            <span class="text-purple-400">if</span> (parent.getLeft() != <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a left child"</span>);
+            Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+            parent.setLeft(child);
+            size++;
+            <span class="text-purple-400">return</span> child;
+        }
+        <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRight</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; parent = validate(p);
+            <span class="text-purple-400">if</span> (parent.getRight() != <span class="text-orange-300">null</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a right child"</span>);
+            Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+            parent.setRight(child);
+            size++;
+            <span class="text-purple-400">return</span> child;
+        }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            E temp = node.getElement();
+            node.setElement(e);
+            <span class="text-purple-400">return</span> temp;
+        }
+        <span class="text-sky-400">public void</span> <span class="text-amber-300">attach</span>(Position&lt;E&gt; p, LinkedBinaryTree&lt;E&gt; t1, LinkedBinaryTree&lt;E&gt; t2)
+                <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">if</span> (isInternal(p)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p must be a leaf"</span>);
+            size += t1.size() + t2.size();
+            <span class="text-purple-400">if</span> (!t1.isEmpty()) {
+                t1.root.setParent(node);
+                node.setLeft(t1.root);
+                t1.root = <span class="text-orange-300">null</span>;
+                t1.size = <span class="text-orange-300">0</span>;
+            }
+            <span class="text-purple-400">if</span> (!t2.isEmpty()) {
+                t2.root.setParent(node);
+                node.setRight(t2.root);
+                t2.root = <span class="text-orange-300">null</span>;
+                t2.size = <span class="text-orange-300">0</span>;
+            }
+        }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-sky-400">throws</span> IllegalArgumentException {
+            Node&lt;E&gt; node = validate(p);
+            <span class="text-purple-400">if</span> (numChildren(p) == <span class="text-orange-300">2</span>) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p has two children"</span>);
+            Node&lt;E&gt; child = (node.getLeft() != <span class="text-orange-300">null</span> ? node.getLeft() : node.getRight());
+            <span class="text-purple-400">if</span> (child != <span class="text-orange-300">null</span>) child.setParent(node.getParent());
+            <span class="text-purple-400">if</span> (node == root) root = child;
+            <span class="text-purple-400">else</span> {
+                Node&lt;E&gt; parent = node.getParent();
+                <span class="text-purple-400">if</span> (node == parent.getLeft()) parent.setLeft(child);
+                <span class="text-purple-400">else</span> parent.setRight(child);
+            }
+            size--;
+            E temp = node.getElement();
+            node.setElement(<span class="text-orange-300">null</span>);
+            node.setLeft(<span class="text-orange-300">null</span>);
+            node.setRight(<span class="text-orange-300">null</span>);
+            node.setParent(node);
+            <span class="text-purple-400">return</span> temp;
+        }
+    }</code></pre>
                 </div>
             </div>
-
-            <!-- Slide 74 Performance -->
+    
+            <!-- Slide 74 Performance Table -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-bintree-perf')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Performance of the Linked Binary Tree Implementation（鏈結二元樹實作效能表 — Slide 74）</span>
+                <button type="button" onclick="toggleCard('t-s74-perf')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slide 74 — Performance of the Linked Binary Tree Implementation</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-bintree-perf" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div id="t-s74-perf" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
                     <div class="overflow-x-auto rounded-lg border border-slate-200">
                         <table class="w-full text-left border-collapse text-sm md:text-base">
                             <thead>
                                 <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                                    <th class="py-2.5 px-3.5 font-mono font-semibold">Method</th>
-                                    <th class="py-2.5 px-3.5 font-semibold">Running Time</th>
+                                    <th class="py-2.5 px-3.5 font-mono">Method</th>
+                                    <th class="py-2.5 px-3.5">Running Time</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200 text-slate-700">
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size, isEmpty</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">root, parent, left, right, sibling, children, numChildren</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isInternal, isExternal, isRoot</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addRoot, addLeft, addRight, set, attach, remove</td><td class="py-2 px-3.5">$O(1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">depth(p)</td><td class="py-2 px-3.5">$O(d_p + 1)$</td></tr>
-                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">height</td><td class="py-2 px-3.5">$O(n)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">size, isEmpty</td><td class="py-2 px-3.5">$O(1)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">root, parent, left, right, sibling, children, numChildren</td><td class="py-2 px-3.5">$O(1)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">isInternal, isExternal, isRoot</td><td class="py-2 px-3.5">$O(1)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">addRoot, addLeft, addRight, set, attach, remove</td><td class="py-2 px-3.5">$O(1)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">depth(p)</td><td class="py-2 px-3.5">$O(d_p + 1)$</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700">height</td><td class="py-2 px-3.5">$O(n)$</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- Part 4: Tree Traversals, Binary Search Trees & General Tree Traversals (Slides 75 - 85) -->
-        <div id="sec-tree-traversals" class="space-y-5 pt-4 border-t border-slate-200">
+    
+        <!-- Slides 75 - 85: Traversals, Binary Search Trees, General Tree Traversals & Summary -->
+        <div id="sec-tree-slides-75-85" class="space-y-5 pt-4 border-t border-slate-200">
             <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
-                Tree Traversals, Binary Search Trees &amp; General Tree Traversals（樹遍歷、二元搜尋樹與一般樹遍歷 — Slides 75 - 85）
+                Traversals, Binary Search Trees &amp; Summary（Slides 75 - 85）
             </h3>
-
+    
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-img-slide81-bst')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Binary Search Tree 搜尋路徑示意圖（Slide 81）</span>
+                <button type="button" onclick="toggleCard('t-img-s75-s84')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 75 - 84 示意圖（Preorder／Postorder／Inorder／算術表達式／BST／General Tree 遍歷）</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-img-slide81-bst" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div id="t-img-s75-s84" class="toggle-content hidden p-4 bg-white border-t border-slate-200 space-y-4">
                     <div class="space-y-2">
-                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.16.17.png" alt="Binary search tree diagram" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
-                        <div class="text-sm text-slate-600 text-center">Binary Search Trees（二元搜尋樹示意圖 — Slide 81）</div>
+                        <img src="png/CISC2003/tree-s75.png" alt="Slide 75 Preorder traversal Make Money Fast" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 75 — Preorder Traversal</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s76.png" alt="Slide 76 Postorder traversal cs16 directory" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 76 — Postorder Traversal</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s77.png" alt="Slide 77 Inorder traversal binary tree" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 77 — Inorder Traversal</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s81.png" alt="Slide 81 Binary search tree search for 42 and 70" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 81 — Binary Search Tree</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s82.png" alt="Slide 82 Linked structure for general trees" class="mx-auto h-auto block rounded-lg" style="width: 660px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 82 — Linked Structure for General Trees</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s83.png" alt="Slide 83 Preorder traversal of general tree Paper" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 83 — Preorder Traversals of General Trees</div>
+                    </div>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/tree-s84.png" alt="Slide 84 Postorder traversal of general tree Paper" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Slide 84 — Postorder Traversals of General Trees</div>
                     </div>
                 </div>
             </div>
-
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
-                <div class="space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Preorder, Postorder, Inorder &amp; Print Arithmetic Expressions（前序、後序、中序遍歷與列印算術表達式 — Slides 75 - 78）</p>
-                    <p class="text-slate-700"><strong class="text-indigo-700">Preorder Traversal（前序遍歷 — Slide 75）</strong>：</p>
-                    <p class="pl-4 text-slate-700">A traversal visits the nodes of a tree in a systematic manner.</p>
-                    <p class="pl-4 text-slate-700">In a preorder traversal, a node is visited before its descendants.</p>
-                    <p class="pl-4 text-slate-700">Application: print a structured document.</p>
-                    <p class="text-slate-700 pt-1"><strong class="text-indigo-700">Postorder Traversal（後序遍歷 — Slide 76）</strong>：</p>
-                    <p class="pl-4 text-slate-700">In a postorder traversal, a node is visited after its descendants.</p>
-                    <p class="pl-4 text-slate-700">Application: compute space used by files in a directory and its subdirectories.</p>
-                    <p class="text-slate-700 pt-1"><strong class="text-indigo-700">Inorder Traversal (Binary Tree)（中序遍歷 — Slide 77）</strong>：</p>
-                    <p class="pl-4 text-slate-700">In an inorder traversal a node is visited after its left subtree and before its right subtree.</p>
-                    <p class="pl-4 text-slate-700">Application: draw a binary tree（$x(v) = \text{inorder rank of } v$，$y(v) = \text{depth of } v$）。</p>
-                    <p class="text-slate-700 pt-1"><strong class="text-indigo-700">Print Arithmetic Expressions（列印算術表達式 — Slide 78）</strong>：</p>
-                    <p class="pl-4 text-slate-700">Specialization of an inorder traversal：</p>
-                    <p class="pl-8 text-slate-700">print operand or operator when visiting node</p>
-                    <p class="pl-8 text-slate-700">print "(" before traversing left subtree</p>
-                    <p class="pl-8 text-slate-700">print ")" after traversing right subtree</p>
-                    <p class="pl-4 text-slate-700">Example output：$((2 \times (a - 1)) + (3 \times b))$.</p>
+    
+            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
+                <!-- Slide 75 -->
+                <div class="space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 75 — Preorder Traversal（前序遍歷）</p>
+                    <div class="pl-5 space-y-1 text-slate-700">
+                        <p>A traversal visits the nodes of a tree in a systematic manner</p>
+                        <p>In a preorder traversal, a node is visited before its descendants</p>
+                        <p>Application: print a structured document</p>
+                    </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Binary Search Trees（二元搜尋樹 — Slides 80 - 81）</p>
-                    <p class="text-slate-700">When we store an ordered sequence of elements in a binary tree, defining a structure we call a <strong class="text-indigo-700">binary search tree（二元搜尋樹）</strong>（Slide 80）。</p>
-                    <p class="pl-4 text-slate-700">A binary search tree for S is a binary tree T such that, for each internal position p of T：</p>
-                    <p class="pl-8 text-slate-700">Position p stores an element of S, denoted as $e(p)$.</p>
-                    <p class="pl-8 text-slate-700">Elements stored in the left subtree of p (if any) are less than $e(p)$.</p>
-                    <p class="pl-8 text-slate-700">Elements stored in the right subtree of p (if any) are greater than $e(p)$.</p>
-                    <p class="text-slate-700 pt-1">An inorder traversal of a binary search tree T visits the elements in <strong class="text-indigo-700">nondecreasing order（非遞減順序）</strong>（Slide 81）。</p>
-                    <p class="pl-4 text-slate-700">The solid path is traversed when searching (successfully) for 42. The dashed path is traversed when searching (unsuccessfully) for 70.</p>
+    
+                <!-- Slide 76 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 76 — Postorder Traversal（後序遍歷）</p>
+                    <div class="pl-5 space-y-1 text-slate-700">
+                        <p>In a postorder traversal, a node is visited after its descendants</p>
+                        <p>Application: compute space used by files in a directory and its subdirectories</p>
+                    </div>
                 </div>
-
-                <div class="pt-3 border-t border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900 text-lg">Linked Structure for General Trees, General Tree Traversals &amp; Summary（一般樹鏈結、一般樹遍歷與總結 — Slides 82 - 85）</p>
-                    <p class="text-slate-700">Linked Structure for General Trees（Slide 82）：</p>
-                    <p class="pl-4 text-slate-700">have each node store a single container of references to its children（each node stores <code class="text-slate-900">parent</code>, <code class="text-slate-900">element</code>, and <code class="text-slate-900">children</code>）。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">children</code> field of a node can be an array or list of references.</p>
-                    <p class="text-slate-700 pt-1">Preorder Traversals of General Trees（Slide 83） &amp; Postorder Traversals of General Trees（Slide 84）：recursively traverse each child <code class="text-slate-900">c</code> in <code class="text-slate-900">children(p)</code>, visiting <code class="text-slate-900">p</code> before recursion in preorder and after recursion in postorder.</p>
-                    <p class="text-slate-700 pt-1">Summary（Slide 85）：</p>
-                    <p class="pl-4 text-slate-700">Binary tree as ADT (including proper binary)</p>
-                    <p class="pl-4 text-slate-700">Preorder Traversal</p>
-                    <p class="pl-4 text-slate-700">Inorder Traversal</p>
-                    <p class="pl-4 text-slate-700">Postorder Traversal</p>
-                    <p class="pl-4 text-slate-700">Binary Search Trees</p>
+    
+                <!-- Slide 77 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 77 — Inorder Traversal (Binary Tree)（中序遍歷）</p>
+                    <div class="pl-5 space-y-1 text-slate-700">
+                        <p>In an inorder traversal a node is visited after its left subtree and before its right subtree</p>
+                        <p>Application: draw a binary tree</p>
+                        <div class="pl-6 space-y-0.5">
+                            <p>$x(v) = \text{inorder rank of } v$</p>
+                            <p>$y(v) = \text{depth of } v$</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slide 78 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 78 — Print Arithmetic Expressions</p>
+                    <div class="pl-5 space-y-1 text-slate-700">
+                        <p>Specialization of an inorder traversal</p>
+                        <div class="pl-6 space-y-0.5">
+                            <p>print operand or operator when visiting node</p>
+                            <p>print "(" before traversing left subtree</p>
+                            <p>print ")" after traversing right subtree</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slides 80 - 81 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 80 - 81 — Binary Search Trees</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p>When we store an ordered sequence of elements in a binary tree, defining a structure we call a binary search tree.</p>
+                        <p>A binary search tree for S is a binary tree T such that, for each internal position p of T:</p>
+                        <div class="pl-6 space-y-1">
+                            <p>Position p stores an element of S, denoted as $e(p)$</p>
+                            <p>Elements stored in the left subtree of p (if any) are less than $e(p)$.</p>
+                            <p>Elements stored in the right subtree of p (if any) are greater than $e(p)$.</p>
+                        </div>
+                        <p class="pt-1">An inorder traversal of a binary search tree T visits the elements in nondecreasing order.</p>
+                        <div class="pl-6 space-y-1">
+                            <p>The solid path is traversed when searching (successfully) for 42. The dashed path is traversed when searching (unsuccessfully) for 70.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slides 82 - 84 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slides 82 - 84 — Linked Structure for General Trees &amp; Traversals</p>
+                    <div class="pl-5 space-y-1.5 text-slate-700">
+                        <p class="font-semibold text-slate-900">Linked Structure for General Trees (Slide 82):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>have each node store a single container of references to its children</p>
+                            <p><code class="text-indigo-700 font-semibold">children</code> field of a node can be an array or list of references</p>
+                        </div>
+                        <p class="font-semibold text-slate-900 pt-1">Preorder &amp; Postorder Traversals of General Trees (Slides 83 - 84):</p>
+                        <div class="pl-6 space-y-1">
+                            <p>Preorder: perform the "visit" action for position p before recursion, then for each child c in children(p) do preorder(c).</p>
+                            <p>Postorder: for each child c in children(p) do postorder(c), then perform the "visit" action for position p after recursion.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Slide 85 -->
+                <div class="pt-4 border-t border-slate-200 space-y-2">
+                    <p class="font-bold text-indigo-900">Slide 85 — Summary</p>
+                    <div class="pl-5 space-y-1 text-slate-700">
+                        <p>Binary tree as ADT (including proper binary)</p>
+                        <p>Preorder Traversal</p>
+                        <p>Inorder Traversal</p>
+                        <p>Postorder Traversal</p>
+                        <p>Binary Search Trees</p>
+                    </div>
                 </div>
             </div>
-
+    
             <!-- Slides 75 - 78 & 83 - 84 Algorithms -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('t-code-all-traversals')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Traversal &amp; printExpression Algorithms Code（遍歷與列印算術表達式演算法 — Slides 75 - 78, 83 - 84）</span>
+                <button type="button" onclick="toggleCard('t-s75-84-algos')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Slides 75 - 78 &amp; 83 - 84 — Traversal &amp; printExpression Algorithms</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
-                <div id="t-code-all-traversals" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 75: Preorder Traversal</span>
-<span class="text-amber-300">Algorithm preOrder</span>(v)
-    visit(v)
-    <span class="text-purple-400">for each</span> child w of v
-        preOrder(w)
-
-<span class="text-emerald-400">// Slide 76: Postorder Traversal</span>
-<span class="text-amber-300">Algorithm postOrder</span>(v)
-    <span class="text-purple-400">for each</span> child w of v
-        postOrder(w)
-    visit(v)
-
-<span class="text-emerald-400">// Slide 77: Inorder Traversal (Binary Tree)</span>
-<span class="text-amber-300">Algorithm inOrder</span>(v)
-    <span class="text-purple-400">if</span> left(v) != <span class="text-orange-300">null</span>
-        inOrder(left(v))
-    visit(v)
-    <span class="text-purple-400">if</span> right(v) != <span class="text-orange-300">null</span>
-        inOrder(right(v))
-
-<span class="text-emerald-400">// Slide 78: Print Arithmetic Expressions</span>
-<span class="text-amber-300">Algorithm printExpression</span>(v)
-    <span class="text-purple-400">if</span> left(v) != <span class="text-orange-300">null</span>
-        print(<span class="text-rose-300">"("</span>)
-        inOrder(left(v))
-    print(v.element())
-    <span class="text-purple-400">if</span> right(v) != <span class="text-orange-300">null</span>
-        inOrder(right(v))
-        print(<span class="text-rose-300">")"</span>)
-
-<span class="text-emerald-400">// Slide 83: Preorder Traversals of General Trees</span>
-<span class="text-amber-300">Algorithm preorder</span>(p):
-    perform the <span class="text-rose-300">"visit"</span> action <span class="text-sky-400">for</span> position p { this happens before any recursion }
-    <span class="text-purple-400">for each</span> child c <span class="text-purple-400">in</span> children(p) <span class="text-purple-400">do</span>
-        preorder(c) { recursively traverse the subtree rooted at c }
-
-<span class="text-emerald-400">// Slide 84: Postorder Traversals of General Trees</span>
-<span class="text-amber-300">Algorithm postorder</span>(p):
-    <span class="text-purple-400">for each</span> child c <span class="text-purple-400">in</span> children(p) <span class="text-purple-400">do</span>
-        postorder(c) { recursively traverse the subtree rooted at c }
-    perform the <span class="text-rose-300">"visit"</span> action <span class="text-sky-400">for</span> position p { this happens after any recursion }</code></pre>
+                <div id="t-s75-84-algos" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 75</span>
+    <span class="text-amber-300">Algorithm preOrder</span>(v)
+        visit(v)
+        <span class="text-purple-400">for each</span> child w of v
+            preOrder(w)
+    
+    <span class="text-emerald-400">// Slide 76</span>
+    <span class="text-amber-300">Algorithm postOrder</span>(v)
+        <span class="text-purple-400">for each</span> child w of v
+            postOrder(w)
+        visit(v)
+    
+    <span class="text-emerald-400">// Slide 77</span>
+    <span class="text-amber-300">Algorithm inOrder</span>(v)
+        <span class="text-purple-400">if</span> left(v) != <span class="text-orange-300">null</span>
+            inOrder(left(v))
+        visit(v)
+        <span class="text-purple-400">if</span> right(v) != <span class="text-orange-300">null</span>
+            inOrder(right(v))
+    
+    <span class="text-emerald-400">// Slide 78</span>
+    <span class="text-amber-300">Algorithm printExpression</span>(v)
+        <span class="text-purple-400">if</span> left(v) != <span class="text-orange-300">null</span>
+            print(<span class="text-rose-300">"("</span>)
+            inOrder(left(v))
+        print(v.element())
+        <span class="text-purple-400">if</span> right(v) != <span class="text-orange-300">null</span>
+            inOrder(right(v))
+            print(<span class="text-rose-300">")"</span>)
+    
+    <span class="text-emerald-400">// Slide 83</span>
+    <span class="text-amber-300">Algorithm preorder</span>(p):
+        perform the <span class="text-rose-300">"visit"</span> action <span class="text-sky-400">for</span> position p { this happens before any recursion }
+        <span class="text-purple-400">for each</span> child c <span class="text-purple-400">in</span> children(p) <span class="text-purple-400">do</span>
+            preorder(c) { recursively traverse the subtree rooted at c }
+    
+    <span class="text-emerald-400">// Slide 84</span>
+    <span class="text-amber-300">Algorithm postorder</span>(p):
+        <span class="text-purple-400">for each</span> child c <span class="text-purple-400">in</span> children(p) <span class="text-purple-400">do</span>
+            postorder(c) { recursively traverse the subtree rooted at c }
+        perform the <span class="text-rose-300">"visit"</span> action <span class="text-sky-400">for</span> position p { this happens after any recursion }</code></pre>
                 </div>
             </div>
         </div>
