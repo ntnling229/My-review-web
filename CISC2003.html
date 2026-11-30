@@ -2711,20 +2711,20 @@ public static double power(double x, int n) {
     <!-- ===================================================================== -->
     <!-- MODULE 8: FINAL REVIEW                                                -->
     <!-- ===================================================================== -->
-    <div id="sec-final-review" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
+    <section id="sec-final-review" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
         <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
                 <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">§8</span>
                 Final Review（期末複習）
             </h2>
         </div>
-    
+
         <!-- Recursion (Slides 1 - 12) -->
         <div id="sec-fr-recursion" class="space-y-5">
             <h3 class="text-lg md:text-xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
                 Recursion（遞歸）
             </h3>
-    
+
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-img-slide2')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                     <span>Recursion 示意圖（Slide 2）</span>
@@ -2737,7 +2737,7 @@ public static double power(double x, int n) {
                     </div>
                 </div>
             </div>
-    
+
             <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-sm text-slate-800">
                 <div>
                     <p class="font-bold text-indigo-900">Content of a Recursive Method（遞歸方法的內容）</p>
@@ -2748,12 +2748,12 @@ public static double power(double x, int n) {
                         </div>
                         <div class="p-3 bg-white rounded-lg border border-slate-200">
                             <p class="font-semibold text-slate-900">Recursive calls（遞歸調用）</p>
-                            <p class="mt-1">Calls to the current method. </p>
+                            <p class="mt-1">Calls to the current method.</p>
                             <p class="mt-1">Each recursive call should be defined so that it makes progress towards a base case（每次呼叫都要向 base case 收斂，縮小問題規模）。</p>
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="pt-2 border-t border-slate-200">
                     <p class="font-bold text-indigo-900">Recursion vs. Iteration（遞歸與迴圈／條件的關係與特點）</p>
                     <p class="mt-1.5 text-slate-700">■ Any function that can be written with <strong class="text-indigo-700">if-else</strong> and <strong class="text-indigo-700">while</strong> instructions can be represented using recursion（任何可用 if-else 與 while 寫出的邏輯都可改寫為遞歸）。</p>
@@ -2770,14 +2770,14 @@ public static double power(double x, int n) {
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="pt-2 border-t border-slate-200">
                     <p class="font-bold text-indigo-900">Defining Arguments for Recursion（定義遞歸參數）</p>
                     <p class="mt-1.5 text-slate-700">■ This sometimes requires we define additional parameters that are passed to the method（有時需傳入額外狀態／邊界參數以追蹤目前遞歸區間）。</p>
                     <p class="mt-1 pl-4 text-slate-700">For example, we defined the array reversal method as <code class="px-1.5 py-0.5 bg-slate-200 rounded text-slate-900">reverseArray(A, i, j)</code>, not <code class="px-1.5 py-0.5 bg-slate-200 rounded text-slate-900">reverseArray(A)</code>（用 <code class="text-slate-900">i, j</code> 標記目前要反轉的子陣列左右邊界）。</p>
                 </div>
             </div>
-    
+
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-code-reverseArray')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                     <span>reverseArray Code（陣列反轉程式碼 — Slide 5）</span>
@@ -2789,20 +2789,20 @@ public static double power(double x, int n) {
                         <div class="text-sm text-slate-600 text-center">reverseArray（Slide 5 程式碼截圖）</div>
                     </div>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-emerald-400">/** Reverses the contents of subarray data[low] through data[high] inclusive. */</span>
-    <span class="text-sky-400">public static void</span> <span class="text-amber-300">reverseArray</span>(<span class="text-sky-400">int</span>[] data, <span class="text-sky-400">int</span> low, <span class="text-sky-400">int</span> high) {
-        <span class="text-purple-400">if</span> (low &lt; high) {
-            <span class="text-emerald-400">// if at least two elements in subarray</span>
-            <span class="text-sky-400">int</span> temp = data[low];
-            <span class="text-emerald-400">// swap data[low] and data[high]</span>
-            data[low] = data[high];
-            data[high] = temp;
-            reverseArray(data, low + <span class="text-orange-300">1</span>, high  <span class="text-orange-300">1</span>);
-            <span class="text-emerald-400">// recur on the rest</span>
-        }
-    }</code></pre>
+<span class="text-sky-400">public static void</span> <span class="text-amber-300">reverseArray</span>(<span class="text-sky-400">int</span>[] data, <span class="text-sky-400">int</span> low, <span class="text-sky-400">int</span> high) {
+    <span class="text-purple-400">if</span> (low &lt; high) {
+        <span class="text-emerald-400">// if at least two elements in subarray</span>
+        <span class="text-sky-400">int</span> temp = data[low];
+        <span class="text-emerald-400">// swap data[low] and data[high]</span>
+        data[low] = data[high];
+        data[high] = temp;
+        reverseArray(data, low + <span class="text-orange-300">1</span>, high - <span class="text-orange-300">1</span>);
+        <span class="text-emerald-400">// recur on the rest</span>
+    }
+}</code></pre>
                 </div>
             </div>
-    
+
             <!-- Example 1 -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-ex1')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -2835,25 +2835,25 @@ public static double power(double x, int n) {
                         <div class="text-sm text-slate-600 text-center">printCombinations（Slide 9 程式碼截圖）</div>
                     </div>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-purple-400">import</span> java.util.ArrayList;
-    <span class="text-sky-400">public class</span> <span class="text-amber-300">Main</span> {
-        <span class="text-sky-400">static void</span> <span class="text-amber-300">printCombinations</span>(<span class="text-sky-400">int</span> remaining, <span class="text-sky-400">int</span> min, ArrayList&lt;Integer&gt; parts) {
-            <span class="text-purple-400">if</span> (remaining == <span class="text-orange-300">0</span>) {
-                System.out.println(parts);
-                <span class="text-purple-400">return</span>;
-            }
-            <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = min; j &lt;= remaining; j++) { <span class="text-emerald-400">//j=min ensure the results not repeated</span>
-                parts.add(j);
-                printCombinations(remaining - j, j, parts);
-                parts.remove(parts.size() - <span class="text-orange-300">1</span>);
-            }
+<span class="text-sky-400">public class</span> <span class="text-amber-300">Main</span> {
+    <span class="text-sky-400">static void</span> <span class="text-amber-300">printCombinations</span>(<span class="text-sky-400">int</span> remaining, <span class="text-sky-400">int</span> min, ArrayList&lt;Integer&gt; parts) {
+        <span class="text-purple-400">if</span> (remaining == <span class="text-orange-300">0</span>) {
+            System.out.println(parts);
+            <span class="text-purple-400">return</span>;
         }
-        <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
-            printCombinations (<span class="text-orange-300">4</span>, <span class="text-orange-300">1</span>, <span class="text-purple-400">new</span> ArrayList&lt;&gt;());
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = min; j &lt;= remaining; j++) { <span class="text-emerald-400">//j=min ensure the results not repeated</span>
+            parts.add(j);
+            printCombinations(remaining - j, j, parts);
+            parts.remove(parts.size() - <span class="text-orange-300">1</span>);
         }
-    }</code></pre>
+    }
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        printCombinations (<span class="text-orange-300">4</span>, <span class="text-orange-300">1</span>, <span class="text-purple-400">new</span> ArrayList&lt;&gt;());
+    }
+}</code></pre>
                 </div>
             </div>
-    
+
             <!-- Example 2 -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-ex2')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -2875,149 +2875,145 @@ public static double power(double x, int n) {
                     <p>Input: one single number which represents the number of disks on the rod</p>
                     <p>Output: Each line of output consists of a pair (i, j), which represents a move from rod number i to rod number j. The sequence of moves should move the entire stack from rod number 1 to rod number 3</p>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-amber-300">Hanoi</span> (from, tmp, to, n) {
-        <span class="text-purple-400">if</span> (n==<span class="text-orange-300">1</span>) {
-            move(from,to);
-            <span class="text-purple-400">return</span>;
-        }
-        hanoi(from, to, tmp, n-<span class="text-orange-300">1</span>); <span class="text-emerald-400">//Move n - 1 disks (except the largest one) from 1 to 2</span>
-        printf (<span class="text-rose-300">"(%d,%d)"</span>, from, to ); <span class="text-emerald-400">//Move the largest disk from 1 to 3</span>
-        hanoi(tmp, from, to, n-<span class="text-orange-300">1</span>); <span class="text-emerald-400">//Move all the $(n-1)$ disks on 2 to 3</span>
+    <span class="text-purple-400">if</span> (n==<span class="text-orange-300">1</span>) {
+        move(from,to);
         <span class="text-purple-400">return</span>;
-    }</code></pre>
+    }
+    hanoi(from, to, tmp, n-<span class="text-orange-300">1</span>); <span class="text-emerald-400">//Move n - 1 disks (except the largest one) from 1 to 2</span>
+    printf (<span class="text-rose-300">"(%d,%d)"</span>, from, to ); <span class="text-emerald-400">//Move the largest disk from 1 to 3</span>
+    hanoi(tmp, from, to, n-<span class="text-orange-300">1</span>); <span class="text-emerald-400">//Move all the (n-1) disks on 2 to 3</span>
+    <span class="text-purple-400">return</span>;
+}</code></pre>
                 </div>
             </div>
         </div>
-    
+
         <!-- Stacks and Queues (Slides 13 - 27) -->
         <div id="sec-fr-stacks-queues" class="space-y-5 pt-4 border-t border-slate-200">
             <h3 class="text-lg md:text-xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
                 Stacks and Queues（堆棧與隊列）
             </h3>
-    
-                
-                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                    <button type="button" onclick="toggleCard('fr-img-slide11-stacks')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                        <span>Stacks 示意圖（Slide 11）</span>
-                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-                    </button>
-                    <div id="fr-img-slide11-stacks" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-                        <div class="space-y-2">
-                            <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.17.21.png" alt="Stacks illustration" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
-                            <div class="text-sm text-slate-600 text-center">Stacks（堆棧示意圖 — Slide 11）</div>
-                        </div>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('fr-img-slide11-stacks')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
+                    <span>Stacks 示意圖（Slide 11）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
+                </button>
+                <div id="fr-img-slide11-stacks" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.17.21.png" alt="Stacks illustration" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Stacks（堆棧示意圖 — Slide 11）</div>
                     </div>
-                </div>
-                
-                <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900">Stacks &amp; The Stack ADT（堆棧與堆棧抽象數據類型）</p>
-                    <p class="text-slate-700">■ Insertions and deletions follow the <strong class="text-indigo-700">last-in first-out (LIFO)（後進先出）</strong> scheme（最後放入的元素最先取出）。</p>
-                    <p class="text-slate-700">■ Insertions and deletion are at the <strong class="text-indigo-700">top（頂端）</strong> of the stack（只在同一端進行 push 與 pop）。</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs md:text-sm">
-                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                            <p class="font-semibold text-slate-900">■ Main stack operations（核心操作）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">push(object)</code>：inserts an element（壓入頂端）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object pop()</code>：removes and returns the last inserted element（彈出並回傳頂端元素）</p>
-                        </div>
-                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                            <p class="font-semibold text-slate-900">■ Auxiliary stack operations（輔助操作）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object top()</code>：returns the last inserted element without removing it（查看頂端但不移除）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>：returns the number of elements stored（元素數量）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>：indicates whether no elements are stored（是否為空）</p>
-                        </div>
-                    </div>
-                </div>
-            
-                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                    <button type="button" onclick="toggleCard('fr-img-slide16-queues')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                        <span>Queues 示意圖（Slide 16）</span>
-                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-                    </button>
-                    <div id="fr-img-slide16-queues" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-                        <div class="space-y-2">
-                            <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.13.44.png" alt="Queues illustration" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
-                            <div class="text-sm text-slate-600 text-center">Queues（隊列示意圖 — Slide 16）</div>
-                        </div>
-                    </div>
-                </div>
-                
-    
-                <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900">Queues &amp; The Queue ADT（隊列與隊列抽象數據類型）</p>
-                    <p class="text-slate-700">Insertions and deletions follow the <strong class="text-indigo-700">first-in first-out (FIFO)（先進先出）</strong> scheme（最早進入隊列的元素最先離開）。</p>
-                    <p class="text-slate-700">Insertions are at the <strong class="text-indigo-700">rear（隊尾）</strong> of the queue and removals are at the <strong class="text-indigo-700">front（隊首）</strong> of the queue（尾進頭出）。</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs md:text-sm">
-                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                            <p class="font-semibold text-slate-900">■ Main queue operations（核心操作）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">enqueue(object)</code>：inserts an element at the end of the queue（加入隊尾）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object dequeue()</code>：removes and returns the element at the front of the queue（移出並回傳隊首）</p>
-                        </div>
-                        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
-                            <p class="font-semibold text-slate-900">■ Auxiliary queue operations（輔助操作）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object first()</code>：returns the element at the front without removing it（查看隊首但不移除）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>：returns the number of elements stored（元素數量）</p>
-                            <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>：indicates whether no elements are stored（是否為空）</p>
-                    </div>
-                </div>
-    
-                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                    <button type="button" onclick="toggleCard('fr-img-slide19')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                        <span>Using an Array Circularly 示意圖：正常配置與環繞配置（Slide 19）</span>
-                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-                    </button>
-                    <div id="fr-img-slide19" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-                        <div class="space-y-2">
-                            <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.14.01.png" alt="Using an Array Circularly normal and wrapped-around configuration" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
-                            <div class="text-sm text-slate-600 text-center">Using an Array Circularly（循環使用陣列：正常配置與環繞配置 — Slide 19）</div>
-                        </div>
-                    </div>
-                </div>
-    
-                <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
-                    <p class="font-bold text-indigo-900">Using an Array Circularly（循環使用陣列）</p>
-                    <p class="text-slate-700">■ Use an array of size N in a <strong class="text-indigo-700">circular（循環）</strong> fashion（避免元素前移造成 $O(n)$ 開銷）。</p>
-                    <p class="text-slate-700">■ Two variables keep track of the <strong class="text-slate-900">front（隊首）</strong> and <strong class="text-slate-900">size（大小）</strong>：</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">f</code>：index of the front element（隊首元素索引）</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">sz</code>：number of stored elements（目前儲存元素個數）</p>
-                    <p class="text-slate-700">■ When the queue has fewer than N elements, array location <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900">$r=(f+sz)$ mod N</code> is the first empty slot past the rear of the queue（可涵蓋 normal configuration 正常配置與 wrapped-around configuration 環繞配置）。</p>
-                </div>
-    
-                <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                        <p class="font-bold text-indigo-900">Double-Ended Queues (Deque)（雙端隊列）</p>
-                        <p class="text-slate-700">■ Supports <strong class="text-indigo-700">insertion（插入）</strong> and <strong class="text-indigo-700">deletion（刪除）</strong> at both the <strong class="text-slate-900">front（前端）</strong> and the <strong class="text-slate-900">back（後端）</strong> of the queue（結合 Stack 與 Queue 雙端操作特性）。</p>
-                    </div>
-                    
-                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                        <button type="button" onclick="toggleCard('fr-deque-table')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                            <span>Deque Operations Table（雙端隊列操作表 — Slides 20 - 21）</span>
-                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-                        </button>
-                        <div id="fr-deque-table" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                            <div class="overflow-x-auto rounded-lg border border-slate-200">
-                                <table class="w-full text-left border-collapse text-xs md:text-sm">
-                                    <thead>
-                                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                                            <th class="py-2 px-3 font-mono">Operation</th>
-                                            <th class="py-2 px-3">功能說明（Description）</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addFirst(e)</td><td class="py-1.5 px-3">Insert a new element e at the front of the deque（在前端插入元素 $e$）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addLast(e)</td><td class="py-1.5 px-3">Insert a new element e at the back of the deque（在後端插入元素 $e$）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">removeFirst()</td><td class="py-1.5 px-3">Remove and return the first element of the deque (or null if the deque is empty)（移除並回傳前端元素，空則回傳 null）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">removeLast()</td><td class="py-1.5 px-3">Remove and return the last element of the deque (or null if the deque is empty)（移除並回傳後端元素，空則回傳 null）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">first()</td><td class="py-1.5 px-3">Returns the first element of the deque, without removing it (or null if the deque is empty)（查看前端元素不移除）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">last()</td><td class="py-1.5 px-3">Returns the last element of the deque, without removing it (or null if the deque is empty)（查看後端元素不移除）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">size()</td><td class="py-1.5 px-3">Returns the number of elements in the deque（回傳元素個數）。</td></tr>
-                                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-1.5 px-3">Returns a boolean indicating whether the deque is empty（判斷是否為空）。</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    
                 </div>
             </div>
-    
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900">Stacks &amp; The Stack ADT（堆棧與堆棧抽象數據類型）</p>
+                <p class="text-slate-700">■ Insertions and deletions follow the <strong class="text-indigo-700">last-in first-out (LIFO)（後進先出）</strong> scheme（最後放入的元素最先取出）。</p>
+                <p class="text-slate-700">■ Insertions and deletion are at the <strong class="text-indigo-700">top（頂端）</strong> of the stack（只在同一端進行 push 與 pop）。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs md:text-sm">
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                        <p class="font-semibold text-slate-900">■ Main stack operations（核心操作）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">push(object)</code>：inserts an element（壓入頂端）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object pop()</code>：removes and returns the last inserted element（彈出並回傳頂端元素）</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                        <p class="font-semibold text-slate-900">■ Auxiliary stack operations（輔助操作）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object top()</code>：returns the last inserted element without removing it（查看頂端但不移除）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>：returns the number of elements stored（元素數量）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>：indicates whether no elements are stored（是否為空）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('fr-img-slide16-queues')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
+                    <span>Queues 示意圖（Slide 16）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
+                </button>
+                <div id="fr-img-slide16-queues" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.13.44.png" alt="Queues illustration" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Queues（隊列示意圖 — Slide 16）</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900">Queues &amp; The Queue ADT（隊列與隊列抽象數據類型）</p>
+                <p class="text-slate-700">Insertions and deletions follow the <strong class="text-indigo-700">first-in first-out (FIFO)（先進先出）</strong> scheme（最早進入隊列的元素最先離開）。</p>
+                <p class="text-slate-700">Insertions are at the <strong class="text-indigo-700">rear（隊尾）</strong> of the queue and removals are at the <strong class="text-indigo-700">front（隊首）</strong> of the queue（尾進頭出）。</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs md:text-sm">
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                        <p class="font-semibold text-slate-900">■ Main queue operations（核心操作）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">enqueue(object)</code>：inserts an element at the end of the queue（加入隊尾）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object dequeue()</code>：removes and returns the element at the front of the queue（移出並回傳隊首）</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-1">
+                        <p class="font-semibold text-slate-900">■ Auxiliary queue operations（輔助操作）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">object first()</code>：returns the element at the front without removing it（查看隊首但不移除）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>：returns the number of elements stored（元素數量）</p>
+                        <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>：indicates whether no elements are stored（是否為空）</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('fr-img-slide19')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
+                    <span>Using an Array Circularly 示意圖：正常配置與環繞配置（Slide 19）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
+                </button>
+                <div id="fr-img-slide19" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/螢幕截圖 2026-11-30 下午2.14.01.png" alt="Using an Array Circularly normal and wrapped-around configuration" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Using an Array Circularly（循環使用陣列：正常配置與環繞配置 — Slide 19）</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-900">Using an Array Circularly（循環使用陣列）</p>
+                <p class="text-slate-700">■ Use an array of size N in a <strong class="text-indigo-700">circular（循環）</strong> fashion（避免元素前移造成 $O(n)$ 開銷）。</p>
+                <p class="text-slate-700">■ Two variables keep track of the <strong class="text-slate-900">front（隊首）</strong> and <strong class="text-slate-900">size（大小）</strong>：</p>
+                <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">f</code>：index of the front element（隊首元素索引）</p>
+                <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">sz</code>：number of stored elements（目前儲存元素個數）</p>
+                <p class="text-slate-700">■ When the queue has fewer than N elements, array location <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900">$r=(f+sz)$ mod N</code> is the first empty slot past the rear of the queue（可涵蓋 normal configuration 正常配置與 wrapped-around configuration 環繞配置）。</p>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900">Double-Ended Queues (Deque)（雙端隊列）</p>
+                <p class="text-slate-700">■ Supports <strong class="text-indigo-700">insertion（插入）</strong> and <strong class="text-indigo-700">deletion（刪除）</strong> at both the <strong class="text-slate-900">front（前端）</strong> and the <strong class="text-slate-900">back（後端）</strong> of the queue（結合 Stack 與 Queue 雙端操作特性）。</p>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('fr-deque-table')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
+                    <span>Deque Operations Table（雙端隊列操作表 — Slides 20 - 21）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
+                </button>
+                <div id="fr-deque-table" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-left border-collapse text-xs md:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                    <th class="py-2 px-3 font-mono">Operation</th>
+                                    <th class="py-2 px-3">功能說明（Description）</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addFirst(e)</td><td class="py-1.5 px-3">Insert a new element e at the front of the deque（在前端插入元素 $e$）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addLast(e)</td><td class="py-1.5 px-3">Insert a new element e at the back of the deque（在後端插入元素 $e$）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">removeFirst()</td><td class="py-1.5 px-3">Remove and return the first element of the deque (or null if the deque is empty)（移除並回傳前端元素，空則回傳 null）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">removeLast()</td><td class="py-1.5 px-3">Remove and return the last element of the deque (or null if the deque is empty)（移除並回傳後端元素，空則回傳 null）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">first()</td><td class="py-1.5 px-3">Returns the first element of the deque, without removing it (or null if the deque is empty)（查看前端元素不移除）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">last()</td><td class="py-1.5 px-3">Returns the last element of the deque, without removing it (or null if the deque is empty)（查看後端元素不移除）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">size()</td><td class="py-1.5 px-3">Returns the number of elements in the deque（回傳元素個數）。</td></tr>
+                                <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-1.5 px-3">Returns a boolean indicating whether the deque is empty（判斷是否為空）。</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- Example (Stacks & Queues) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-ex-sq')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -3028,39 +3024,39 @@ public static double power(double x, int n) {
                     <p class="text-slate-800">■ Assume you have a stack with operations: push(), pop(), isEmpty(). How would you use these stack operations to simulate a queue, in particular, the operations enqueue() and dequeue()?（利用兩個 LIFO 堆棧反轉元素順序以達成 FIFO）</p>
                     <p class="pl-4 text-slate-600">(Hints: Use two stacks, one of which is the main stack and one is a temporary one.)</p>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-amber-300">Solution1</span>:
-    enqueue(e): s1.push(e)
-    dequeue(): <span class="text-purple-400">While</span> !s1.isEmpty <span class="text-emerald-400">//copy all elements from stack 1 to stack 2</span>
-    {
-        s2.push(s1.pop());
-    }
-    e=s2.pop(); <span class="text-emerald-400">//return value</span>
-    <span class="text-purple-400">While</span> !s2.isEmpty <span class="text-emerald-400">//copy back all elements from stack 2 to stack 1</span>
-    {
-        s1.push(s2.pop());
-    }
-    <span class="text-purple-400">return</span> e;
-    
-    <span class="text-amber-300">Solution2</span>:
-    dequeue(): s1.pop();
-    enqueue(e): <span class="text-purple-400">While</span> !s1.isEmpty <span class="text-emerald-400">//copy all elements from stack 1 to stack 2</span>
-    {
-        s2.push(s1.pop());
-    }
-    s1.push(e);
-    <span class="text-purple-400">While</span> !s2.isEmpty <span class="text-emerald-400">//copy back all elements from stack 2 to stack 1</span>
-    {
-        s1.push(s2.pop());
-    }</code></pre>
+enqueue(e): s1.push(e)
+dequeue(): <span class="text-purple-400">While</span> !s1.isEmpty <span class="text-emerald-400">//copy all elements from stack 1 to stack 2</span>
+{
+    s2.push(s1.pop());
+}
+e=s2.pop(); <span class="text-emerald-400">//return value</span>
+<span class="text-purple-400">While</span> !s2.isEmpty <span class="text-emerald-400">//copy back all elements from stack 2 to stack 1</span>
+{
+    s1.push(s2.pop());
+}
+<span class="text-purple-400">return</span> e;
+
+<span class="text-amber-300">Solution2</span>:
+dequeue(): s1.pop();
+enqueue(e): <span class="text-purple-400">While</span> !s1.isEmpty <span class="text-emerald-400">//copy all elements from stack 1 to stack 2</span>
+{
+    s2.push(s1.pop());
+}
+s1.push(e);
+<span class="text-purple-400">While</span> !s2.isEmpty <span class="text-emerald-400">//copy back all elements from stack 2 to stack 1</span>
+{
+    s1.push(s2.pop());
+}</code></pre>
                 </div>
             </div>
         </div>
-    
+
         <!-- List Abstractions (Slides 28 - 31) -->
         <div id="sec-fr-list-abstractions" class="space-y-5 pt-4 border-t border-slate-200">
             <h3 class="text-lg md:text-xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
                 List Abstractions（列表抽象）
             </h3>
-    
+
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-img-slide28')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                     <span>List Abstractions 示意圖（Slide 28）</span>
@@ -3073,7 +3069,7 @@ public static double power(double x, int n) {
                     </div>
                 </div>
             </div>
-    
+
             <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-800">
                 <p class="text-slate-700">■ Stack, queue, and deque abstract data types represent a <strong class="text-indigo-700">linearly ordered sequence（線性有序序列）</strong> of elements（但只允許在端點操作）。</p>
                 <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1">
@@ -3082,7 +3078,7 @@ public static double power(double x, int n) {
                     <p class="text-slate-700">■ Adding or removing elements at arbitrary positions（支援在指定位置前後插入、修改與移除元素）。</p>
                 </div>
             </div>
-    
+
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-pos-table')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                     <span>Positional Lists Operations Table（位置列表操作表 — Slide 31）</span>
@@ -3116,15 +3112,14 @@ public static double power(double x, int n) {
                     </div>
                 </div>
             </div>
-            
         </div>
-    
+
         <!-- Tree Structures (Slides 32 - 42) -->
         <div id="sec-fr-tree-structures" class="space-y-5 pt-4 border-t border-slate-200">
             <h3 class="text-lg md:text-xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
                 Tree Structures（樹結構）
             </h3>
-    
+
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-img-slide32')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                     <span>Tree Structures 範例（Slide 32）</span>
@@ -3137,7 +3132,7 @@ public static double power(double x, int n) {
                     </div>
                 </div>
             </div>
-    
+
             <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-sm text-slate-800">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
                     <p class="font-bold text-indigo-900">Tree Terminology（樹術語）</p>
@@ -3154,7 +3149,7 @@ public static double power(double x, int n) {
                         <p><strong class="text-indigo-700">Descendant（後代）</strong> of a node：child, grandchild, grand-grandchild, etc.（子孫節點）</p>
                     </div>
                 </div>
-    
+
                 <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                     <button type="button" onclick="toggleCard('fr-img-slide34')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                         <span>Binary Trees 示意圖（Slide 34）</span>
@@ -3167,7 +3162,7 @@ public static double power(double x, int n) {
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
                     <p class="font-bold text-indigo-900">Binary Trees（二元樹）</p>
                     <p class="text-slate-700">■ A <strong class="text-indigo-700">binary tree（二元樹）</strong> is an ordered tree with the following properties：</p>
@@ -3176,7 +3171,7 @@ public static double power(double x, int n) {
                     <p class="pl-4 text-slate-700">3. A left child precedes a right child in the order of children of a node（左子節點排在右子節點之前）。</p>
                     <p class="text-slate-700 pt-1">A binary tree is <strong class="text-indigo-700">proper（完美二元樹／正規二元樹）</strong> if each node has either zero or two children（每個節點不是 0 個就是 2 個子節點）。</p>
                 </div>
-    
+
                 <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                     <button type="button" onclick="toggleCard('fr-img-slide35')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
                         <span>Properties of Proper Binary Trees 示意圖（Slide 35）</span>
@@ -3189,7 +3184,7 @@ public static double power(double x, int n) {
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
                     <p class="font-bold text-indigo-900">Properties of Proper Binary Trees（完美二元樹的性質）</p>
                     <div class="space-y-1.5 text-slate-700">
@@ -3210,7 +3205,7 @@ public static double power(double x, int n) {
                         <p class="pl-6">■ $h\ge log_{2}(n+1)-1$</p>
                     </div>
                 </div>
-    
+
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
                     <p class="font-bold text-indigo-900">Tree traversal &amp; Binary Search Tree（樹遍歷與二元搜尋樹）</p>
                     <p class="text-slate-700">■ <strong class="text-indigo-700">Preorder Traversal（前序遍歷）</strong>：Node → Left → Right（根 → 左 → 右）</p>
@@ -3219,7 +3214,7 @@ public static double power(double x, int n) {
                     <p class="font-bold text-slate-900 pt-1">Binary Search Tree（二元搜尋樹）</p>
                 </div>
             </div>
-    
+
             <!-- Example 1 (Tree) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-tree-ex1')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -3241,7 +3236,7 @@ public static double power(double x, int n) {
                     </div>
                 </div>
             </div>
-    
+
             <!-- Example 2 (Tree) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-tree-ex2')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -3263,7 +3258,7 @@ public static double power(double x, int n) {
                     </div>
                 </div>
             </div>
-    
+
             <!-- Example 3 (Tree) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-tree-ex3')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -3278,7 +3273,7 @@ public static double power(double x, int n) {
                     <p class="text-slate-800">■ Insert, into an initially empty binary search tree, items with the following keys (in this order): 30, 40, 24, 58, 48, 11, 13, 50, 35. Then remove items 24 from the tree.</p>
                 </div>
             </div>
-    
+
             <!-- Example 4 (Tree) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('fr-tree-ex4')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
@@ -3309,27 +3304,7 @@ public static double power(double x, int n) {
                 </div>
             </div>
         </div>
-    </div>
-    
-    <script>
-    if (typeof toggleCard !== 'function') {
-        function toggleCard(id) {
-            const el = document.getElementById(id);
-            if (el) el.classList.toggle('hidden');
-        }
-    }
-    
-    document.querySelectorAll('a[href^="#sec-fr-"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href').slice(1);
-            const targetEl = document.getElementById(targetId);
-            if (targetEl) {
-                e.preventDefault();
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
-    </script>
+    </section>
     
 
 </main>
