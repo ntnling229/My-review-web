@@ -2418,202 +2418,236 @@ public static double power(double x, int n) {
     </section>
 
     <!-- 7. Tree Structures -->
-<section id="sec-tree-structures" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-    <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">7</span>
-            Tree Structures（樹結構）
+<section id="sec-tree-structures" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-6">
+    <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2.5">
+            <span class="bg-indigo-600 text-white px-3 py-1 rounded-lg text-base md:text-lg shadow-sm">7</span>
+            <span>Tree Structures（樹結構）</span>
         </h2>
+        <span class="text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1 rounded-full">
+            按投影片順序整理 · Slides 1 – 85
+        </span>
     </div>
 
-    <!-- Slide 1: Cover -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-slide1')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>List Abstractions 封面示意圖（Slide 1）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-slide1" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-            <div class="space-y-2">
-                <img src="png/TREE_STRUCTURES/Slide_01_Cash_Register.png" alt="List Abstractions cash drawer illustration" class="mx-auto h-auto block rounded-lg" style="width: 400px; max-width: 100%;" />
-                <div class="text-sm text-slate-600 text-center">List Abstractions（列表抽象封面示意圖 — Slide 1）</div>
+    <!-- Slide 1 -->
+    <div class="p-5 bg-gradient-to-br from-slate-50 to-indigo-50/40 rounded-xl border border-slate-200 flex flex-col md:flex-row items-center gap-5">
+        <img src="png/TREE_STRUCTURES/Slide_01_Cash_Register.png" alt="List Abstractions cash drawer illustration" class="h-auto block rounded-lg border border-slate-200 bg-white p-2 shrink-0" style="width: 220px; max-width: 100%;" />
+        <div class="space-y-2 text-sm text-slate-700 flex-1">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-mono font-semibold bg-slate-800 text-white px-2 py-0.5 rounded">Slide 1</span>
+                <span class="font-bold text-indigo-950 text-base">List Abstractions（列表抽象）</span>
             </div>
+            <p class="leading-relaxed">從線性序列抽象（Stack、Queue、Deque）出發，延伸至支援在任意位置插入與刪除的列表與樹狀階層結構。</p>
         </div>
     </div>
 
-    <!-- Slide 2 - 3 -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-800">
-        <p class="text-slate-700">■ Stack, queue, and deque abstract data types represent a <strong class="text-indigo-700">linearly ordered sequence（線性有序序列）</strong> of elements</p>
-        <p class="text-slate-700">We will explore an abstract data type that represent a linear sequence of elements, but with more general support for adding or removing elements at <strong class="text-indigo-700">arbitrary positions（任意位置）</strong>.</p>
-    </div>
-
-    <!-- Slide 3 - 5: Positional Lists -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Positional Lists（位置列表）</p>
-        <p class="text-slate-700">■ To provide for a general abstraction of a sequence of elements with the ability to identify the location of an element, we define a <strong class="text-indigo-700">positional list ADT（位置列表抽象數據類型）</strong>.</p>
-        <p class="text-slate-700">E.g., A word processor uses the abstraction of a <strong class="text-indigo-700">cursor（游標）</strong> to describe a position within the document without explicit use of an integer index, allowing operations such as “delete the character at the cursor” or “insert a new character just after the cursor.”</p>
-        <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5 text-slate-700">
-            <p>A <strong class="text-slate-900">position（位置）</strong> acts as a marker or token within the broader positional list.</p>
-            <p>■ A position <code class="text-indigo-700 font-semibold">p</code> is unaffected by changes elsewhere in a list; the only way in which a position becomes <strong class="text-rose-700">invalid（失效）</strong> is if an explicit command is issued to <strong class="text-rose-700">delete（刪除）</strong> it.</p>
-            <p>■ A position instance is a simple object, supporting only the following method:</p>
-            <p class="pl-4"><code class="text-indigo-700 font-semibold">p.getElement()</code>: Return the element stored at position <code class="font-mono">p</code>.</p>
+    <!-- Slide 2 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 2</span>
+            <span class="font-bold text-slate-900">Linearly Ordered Sequence 與任意位置操作</span>
         </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>Stack、queue 與 deque 抽象數據類型代表元素的<strong class="text-indigo-700">線性有序序列（linearly ordered sequence）</strong>。</li>
+            <li>接下來探討更通用的抽象數據類型：同樣表示元素的線性序列，但更廣泛支援在<strong class="text-indigo-700">任意位置（arbitrary positions）</strong>新增或移除元素。</li>
+        </ul>
     </div>
 
-    <!-- Slide 5: Position Node Diagram -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-slide5')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Position P 節點示意圖（Slide 5）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-slide5" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-            <div class="space-y-2">
-                <img src="png/TREE_STRUCTURES/Slide_05_Position_P.png" alt="Position P with prev, element, next" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                <div class="text-sm text-slate-600 text-center">Position P（位置節點 prev / element / next 示意圖 — Slide 5）</div>
-            </div>
+    <!-- Slide 3 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 3</span>
+            <span class="font-bold text-indigo-950">Positional Lists（位置列表）</span>
         </div>
+        <p class="leading-relaxed">為了在元素序列中精準識別元素所在位置，我們定義<strong class="text-indigo-700">位置列表抽象數據類型（positional list ADT）</strong>。</p>
+        <blockquote class="p-3.5 bg-white rounded-lg border-l-4 border-indigo-500 text-slate-700 leading-relaxed">
+            <strong>範例（Word Processor 游標）：</strong>文書處理器使用<strong class="text-indigo-700">游標（cursor）</strong>抽象來描述文件中的位置，而不需要顯式使用整數索引，從而支援「刪除游標所在字元」或「在游標後插入新字元」等操作。
+        </blockquote>
     </div>
 
-    <!-- Slide 5 - 6: Positional List ADT -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Positional List ADT（位置列表抽象數據類型）</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
-            <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                <p class="font-semibold text-slate-900">■ Accessor methods（存取方法）:</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">first()</code>: Returns the position of the first element of L (or null if empty).</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">last()</code>: Returns the position of the last element of L (or null if empty).</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">before(p)</code>: Returns the position of L immediately before position p (or null if p is the first position).</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">after(p)</code>: Returns the position of L immediately after position p (or null if p is the last position).</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">isEmpty()</code>: Returns true if list L does not contain any elements.</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">size()</code>: Returns the number of elements in list L.</p>
-            </div>
-            <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                <p class="font-semibold text-slate-900">■ Update methods（更新方法 — continuous 續）:</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">addFirst(e)</code>: Inserts a new element e at the front of the list, returning the position of the new element.</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">addLast(e)</code>: Inserts a new element e at the back of the list, returning the position of the new element.</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">addBefore(p, e)</code>: Inserts a new element e in the list, just before position p, returning the position of the new element.</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">addAfter(p, e)</code>: Inserts a new element e in the list, just after position p, returning the position of the new element.</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">set(p, e)</code>: Replaces the element at position p with element e, returning the element formerly at position p.</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">remove(p)</code>: Removes and returns the element at position p in the list, invalidating the position.</p>
-            </div>
+    <!-- Slide 4 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 4</span>
+            <span class="font-bold text-slate-900">Position 的穩定性與失效條件</span>
         </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li><strong>位置（position）</strong>在位置列表中扮演標記（marker）或權杖（token）的角色。</li>
+            <li>位置 <code class="text-indigo-700 font-semibold">p</code> 不會因列表其他位置的變動而受影響；位置變為<strong class="text-rose-700">失效（invalid）</strong>的唯一情況，是發出明確指令將其<strong class="text-rose-700">刪除（delete）</strong>。</li>
+        </ul>
     </div>
 
-    <!-- Slide 7: Array vs Linked Position Diagram -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-slide7')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Array vs. Linked Position 示意圖（Slide 7）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-slide7" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_07_Array_Index.png" alt="Array index a[0] to a[n]" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Array index（陣列索引）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_07_Node_Ref.png" alt="Node reference p and q with element and next" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Node reference（節點參考 p, q）</div>
+    <!-- Slide 5 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 5</span>
+            <span class="font-bold text-indigo-950">Position 物件與節點結構</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 flex-1">
+                <p class="leading-relaxed">Position 實例是簡潔的物件，僅支援以下方法：</p>
+                <div class="p-3 bg-indigo-50/70 rounded-lg border border-indigo-100 font-mono text-xs md:text-sm">
+                    <span class="text-indigo-700 font-bold">p.getElement()</span>
+                    <span class="text-slate-700 font-sans">：回傳儲存在位置 <code class="font-mono">p</code> 的元素。</span>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Slide 8: Example Sequence of Positional List Operations -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-ex-pos-seq')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Example: A sequence of Positional List operations（位置列表操作序列範例 — Slide 8）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-ex-pos-seq" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <div class="overflow-x-auto rounded-lg border border-slate-200">
-                <table class="w-full text-left border-collapse text-xs md:text-sm">
-                    <thead>
-                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                            <th class="py-2 px-3 font-mono font-semibold">Method</th>
-                            <th class="py-2 px-3 font-semibold">Return Value</th>
-                            <th class="py-2 px-3 font-semibold">List Contents</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addLast(8)</td><td class="py-1.5 px-3 font-mono">p</td><td class="py-1.5 px-3">$(8_p)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">first()</td><td class="py-1.5 px-3 font-mono">p</td><td class="py-1.5 px-3">$(8_p)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addAfter(p, 5)</td><td class="py-1.5 px-3 font-mono">q</td><td class="py-1.5 px-3">$(8_p, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">before(q)</td><td class="py-1.5 px-3 font-mono">p</td><td class="py-1.5 px-3">$(8_p, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addBefore(q, 3)</td><td class="py-1.5 px-3 font-mono">r</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">r.getElement()</td><td class="py-1.5 px-3 font-mono">3</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">after(p)</td><td class="py-1.5 px-3 font-mono">r</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">before(p)</td><td class="py-1.5 px-3 font-mono text-slate-500">null</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addFirst(9)</td><td class="py-1.5 px-3 font-mono">s</td><td class="py-1.5 px-3">$(9_s, 8_p, 3_r, 5_q)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">remove(last())</td><td class="py-1.5 px-3 font-mono">5</td><td class="py-1.5 px-3">$(9_s, 8_p, 3_r)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">set(p, 7)</td><td class="py-1.5 px-3 font-mono">8</td><td class="py-1.5 px-3">$(9_s, 7_p, 3_r)$</td></tr>
-                        <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">remove(q)</td><td class="py-1.5 px-3 font-mono text-rose-600">"error"</td><td class="py-1.5 px-3">$(9_s, 7_p, 3_r)$</td></tr>
-                    </tbody>
-                </table>
+            <div class="space-y-1.5 shrink-0">
+                <img src="png/TREE_STRUCTURES/Slide_05_Position_P.png" alt="Position P with prev, element, next" class="mx-auto h-auto block rounded-lg border border-slate-100" style="width: 300px; max-width: 100%;" />
+                <div class="text-xs text-slate-500 text-center">Position P 節點（prev / element / next）</div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 9: Traversing guests -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-traverse')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Traversing guests（遍歷 guests 位置列表 — Slide 9）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-traverse" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code>Position&lt;String&gt; cursor = guests.first();
+    <!-- Slide 6 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 6</span>
+            <span class="font-bold text-indigo-950">Positional List ADT 方法總覽</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs md:text-sm">
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-800 pb-1 border-b border-slate-100">Accessor methods（存取方法）</p>
+                <p><code class="text-indigo-700 font-semibold">first()</code>：回傳列表 L 第一個元素的位置（若為空則回傳 null）。</p>
+                <p><code class="text-indigo-700 font-semibold">last()</code>：回傳列表 L 最後一個元素的位置（若為空則回傳 null）。</p>
+                <p><code class="text-indigo-700 font-semibold">before(p)</code>：回傳 L 中緊接在位置 p 之前的位置（若 p 為首位置則回傳 null）。</p>
+                <p><code class="text-indigo-700 font-semibold">after(p)</code>：回傳 L 中緊接在位置 p 之後的位置（若 p 為末位置則回傳 null）。</p>
+                <p><code class="text-indigo-700 font-semibold">isEmpty()</code>：若列表 L 不含任何元素則回傳 true。</p>
+                <p><code class="text-indigo-700 font-semibold">size()</code>：回傳列表 L 中的元素數量。</p>
+            </div>
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-800 pb-1 border-b border-slate-100">Update methods（更新方法 — 續）</p>
+                <p><code class="text-indigo-700 font-semibold">addFirst(e)</code>：在列表前端插入新元素 e，並回傳新元素的位置。</p>
+                <p><code class="text-indigo-700 font-semibold">addLast(e)</code>：在列表尾端插入新元素 e，並回傳新元素的位置。</p>
+                <p><code class="text-indigo-700 font-semibold">addBefore(p, e)</code>：在位置 p 之前插入新元素 e，並回傳新元素的位置。</p>
+                <p><code class="text-indigo-700 font-semibold">addAfter(p, e)</code>：在位置 p 之後插入新元素 e，並回傳新元素的位置。</p>
+                <p><code class="text-indigo-700 font-semibold">set(p, e)</code>：以元素 e 取代位置 p 的元素，並回傳原本的元素。</p>
+                <p><code class="text-indigo-700 font-semibold">remove(p)</code>：移除並回傳位置 p 的元素，同時使該位置失效。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 7</span>
+            <span class="font-bold text-indigo-950">Array Index 與 Node Reference 比較</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_07_Array_Index.png" alt="Array index a[0] to a[n]" class="mx-auto h-auto block rounded-lg" style="width: 260px; max-width: 100%;" />
+                <div class="text-xs font-medium text-slate-600">Array index（陣列索引 a[0] ... a[n]）</div>
+            </div>
+            <div class="space-y-2 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_07_Node_Ref.png" alt="Node reference p and q with element and next" class="mx-auto h-auto block rounded-lg" style="width: 260px; max-width: 100%;" />
+                <div class="text-xs font-medium text-slate-600">Node reference（節點參考 p 與 q）</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 8</span>
+            <span class="font-bold text-indigo-950">Example: A sequence of Positional List operations（操作序列範例）</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-xs md:text-sm">
+                <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                        <th class="py-2.5 px-3 font-mono font-semibold">Method</th>
+                        <th class="py-2.5 px-3 font-semibold">Return Value</th>
+                        <th class="py-2.5 px-3 font-semibold">List Contents</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700">
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addLast(8)</td><td class="py-1.5 px-3 font-mono">p</td><td class="py-1.5 px-3">$(8_p)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">first()</td><td class="py-1.5 px-3 font-mono">p</td><td class="py-1.5 px-3">$(8_p)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addAfter(p, 5)</td><td class="py-1.5 px-3 font-mono">q</td><td class="py-1.5 px-3">$(8_p, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">before(q)</td><td class="py-1.5 px-3 font-mono">p</td><td class="py-1.5 px-3">$(8_p, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addBefore(q, 3)</td><td class="py-1.5 px-3 font-mono">r</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">r.getElement()</td><td class="py-1.5 px-3 font-mono">3</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">after(p)</td><td class="py-1.5 px-3 font-mono">r</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">before(p)</td><td class="py-1.5 px-3 font-mono text-slate-500">null</td><td class="py-1.5 px-3">$(8_p, 3_r, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">addFirst(9)</td><td class="py-1.5 px-3 font-mono">s</td><td class="py-1.5 px-3">$(9_s, 8_p, 3_r, 5_q)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">remove(last())</td><td class="py-1.5 px-3 font-mono">5</td><td class="py-1.5 px-3">$(9_s, 8_p, 3_r)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">set(p, 7)</td><td class="py-1.5 px-3 font-mono">8</td><td class="py-1.5 px-3">$(9_s, 7_p, 3_r)$</td></tr>
+                    <tr><td class="py-1.5 px-3 font-mono text-indigo-700 font-semibold">remove(q)</td><td class="py-1.5 px-3 font-mono text-rose-600">"error"</td><td class="py-1.5 px-3">$(9_s, 7_p, 3_r)$</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 9</span>
+            <span class="font-bold text-indigo-950">Traversing guests（遍歷 guests 位置列表）</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code>Position&lt;String&gt; cursor = guests.first();
 <span class="text-purple-400">while</span> (cursor != <span class="text-orange-300">null</span>) {
     System.out.println(cursor.getElement());
     cursor = guests.after(cursor);
     <span class="text-emerald-400">// advance to the next position (if any)</span>
 }</code></pre>
-            <p class="text-slate-700">■ Traverses a list, named <code class="font-mono text-slate-900">guests</code>, that stores string elements, and prints each element while traversing from the beginning of the list to the end（從首位置沿 <code class="font-mono">after</code> 逐一走訪到尾端）。</p>
+        <p class="leading-relaxed">遍歷名為 <code class="font-mono text-slate-900">guests</code> 的字串位置列表，從首位置開始逐一印出元素，並透過 <code class="font-mono">after(cursor)</code> 前進至下一個位置直到結尾。</p>
+    </div>
+
+    <!-- Slide 10 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 10</span>
+            <span class="font-bold text-indigo-950">Positional List Implementation（雙向鏈表實作）</span>
+        </div>
+        <p class="leading-relaxed">實作位置列表最自然的方式是使用<strong class="text-indigo-700">雙向鏈表（doubly-linked list）</strong>，讓節點本身即可作為位置標記。</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-center">
+            <img src="png/TREE_STRUCTURES/Slide_10_Positional_DLL.png" alt="Doubly linked list nodes/positions and elements" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
+            <div class="text-xs text-slate-500">Doubly-Linked Positional List 節點與元素對應示意</div>
         </div>
     </div>
 
-    <!-- Slide 10 - 12: Positional List Implementation, Insertion & Deletion -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Positional List Implementation（位置列表的實作 — Slides 10 - 12）</p>
-        <p class="text-slate-700">■ The most natural way to implement a positional list is with a <strong class="text-indigo-700">doubly-linked list（雙向鏈表）</strong>（配合 header 與 trailer 哨兵節點）。</p>
-    </div>
-
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-dll-pos')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Doubly-Linked Positional List, Insertion &amp; Deletion 示意圖（Slides 10 - 12）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-dll-pos" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
-            <div class="space-y-2">
-                <img src="png/TREE_STRUCTURES/Slide_10_Positional_DLL.png" alt="Doubly linked list nodes/positions and elements" class="mx-auto h-auto block rounded-lg" style="width: 680px; max-width: 100%;" />
-                <div class="text-sm text-slate-600 text-center">Positional List with Doubly-Linked List（雙向鏈表節點與元素 — Slide 10）</div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_11_Insertion.png" alt="Insert a new node q between p and its successor" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Insertion: Insert a new node, q, between p and its successor（插入新節點 q — Slide 11）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_12_Deletion.png" alt="Remove a node p from a doubly-linked list" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Deletion: Remove a node, p, from a doubly-linked list（刪除節點 p — Slide 12）</div>
-                </div>
-            </div>
+    <!-- Slide 11 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 11</span>
+            <span class="font-bold text-indigo-950">Insertion in Doubly-Linked List（雙向鏈表插入節點）</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-center">
+            <img src="png/TREE_STRUCTURES/Slide_11_Insertion.png" alt="Insert a new node q between p and its successor" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+            <div class="text-xs text-slate-500">在節點 p 與其後繼節點之間插入新節點 q</div>
         </div>
     </div>
 
-    <!-- Slide 13 - 22: Interfaces & LinkedPositionalList Code -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-pos-list')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Position, PositionalList Interfaces &amp; LinkedPositionalList Implementation（介面與鏈式位置列表實作 — Slides 13 - 22）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-pos-list" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-emerald-400">// Slide 13: Position Interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">Position</span>&lt;E&gt; {
+    <!-- Slide 12 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 12</span>
+            <span class="font-bold text-indigo-950">Deletion in Doubly-Linked List（雙向鏈表移除節點）</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-center">
+            <img src="png/TREE_STRUCTURES/Slide_12_Deletion.png" alt="Remove a node p from a doubly-linked list" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+            <div class="text-xs text-slate-500">從雙向鏈表中移除節點 p 並重新連接前後節點</div>
+        </div>
+    </div>
+
+    <!-- Slide 13 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 13</span>
+            <span class="font-bold text-indigo-950">Position&lt;E&gt; Interface</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public interface</span> <span class="text-amber-300">Position</span>&lt;E&gt; {
     <span class="text-emerald-400">/** Returns the element stored at this position. @throws IllegalStateException if position no longer valid */</span>
     E <span class="text-amber-300">getElement</span>() <span class="text-purple-400">throws</span> IllegalStateException;
-}
+}</code></pre>
+    </div>
 
-<span class="text-emerald-400">// Slides 14 - 15: PositionalList Interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">PositionalList</span>&lt;E&gt; {
+    <!-- Slide 14 - 15 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 14 – 15</span>
+            <span class="font-bold text-indigo-950">PositionalList&lt;E&gt; Interface</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public interface</span> <span class="text-amber-300">PositionalList</span>&lt;E&gt; {
     <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
     <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
     Position&lt;E&gt; <span class="text-amber-300">first</span>();
@@ -2626,10 +2660,16 @@ public static double power(double x, int n) {
     Position&lt;E&gt; <span class="text-amber-300">addAfter</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException;
     E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException;
     E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException;
-}
+}</code></pre>
+    </div>
 
-<span class="text-emerald-400">// Slides 16 - 22: LinkedPositionalList Implementation</span>
-<span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedPositionalList</span>&lt;E&gt; <span class="text-sky-400">implements</span> PositionalList&lt;E&gt; {
+    <!-- Slide 16 - 22 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 16 – 22</span>
+            <span class="font-bold text-indigo-950">LinkedPositionalList&lt;E&gt; 實作（Node、validate、position、存取與更新方法）</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedPositionalList</span>&lt;E&gt; <span class="text-sky-400">implements</span> PositionalList&lt;E&gt; {
     <span class="text-sky-400">private static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; <span class="text-sky-400">implements</span> Position&lt;E&gt; {
         <span class="text-sky-400">private</span> E element;
         <span class="text-sky-400">private</span> Node&lt;E&gt; prev;
@@ -2719,202 +2759,262 @@ public static double power(double x, int n) {
         <span class="text-purple-400">return</span> answer;
     }
 }</code></pre>
+    </div>
+
+    <!-- Slide 23 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 23</span>
+            <span class="font-bold text-slate-900">Java <code class="font-mono text-indigo-700">instanceof</code> 運算子</span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>Java 的 <code class="text-indigo-700 font-semibold">instanceof</code> 運算子用於測試物件是否為指定型別的實例。</li>
+            <li>它亦稱為<strong>型別比較運算子（type comparison operator）</strong>，會回傳 <code class="font-mono">true</code> 或 <code class="font-mono">false</code>。</li>
+            <li>若對值為 <code class="font-mono">null</code> 的變數使用 <code class="font-mono">instanceof</code>，一定會回傳 <code class="font-mono">false</code>。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 24 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 24</span>
+            <span class="font-bold text-indigo-950">The Performance of a Linked Positional List（時間複雜度表）</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-xs md:text-sm">
+                <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                        <th class="py-2.5 px-3 font-semibold">Method</th>
+                        <th class="py-2.5 px-3 font-semibold">Running Time</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700 font-mono">
+                    <tr><td class="py-1.5 px-3">size()</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">isEmpty()</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">first(), last()</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">before(p), after(p)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">addFirst(e), addLast(e)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">addBefore(p, e), addAfter(p, e)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">set(p, e)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">remove(p)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                </tbody>
+            </table>
         </div>
     </div>
 
-    <!-- Slide 23: instanceof -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-sm text-slate-800">
-        <p class="text-slate-700">■ The Java <code class="text-indigo-700 font-semibold">instanceof</code> operator is used to test whether the object is an instance of the specified type（檢查物件是否屬於指定型別）。</p>
-        <p class="text-slate-700">■ The <code class="text-indigo-700 font-semibold">instanceof</code> in Java is also known as <strong class="text-slate-900">type comparison operator（型別比較運算子）</strong> because it compares the instance with type.</p>
-        <p class="text-slate-700">■ It returns either <code class="font-mono">true</code> or <code class="font-mono">false</code>. If we apply the <code class="font-mono">instanceof</code> operator with any variable that has <code class="font-mono">null</code> value, it returns <code class="font-mono">false</code>（對 <code class="font-mono">null</code> 執行 <code class="font-mono">instanceof</code> 恆回傳 <code class="font-mono">false</code>）。</p>
-    </div>
-
-    <!-- Slide 24: Performance Table -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-pos-perf')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>The Performance of a Linked Positional List（鏈式位置列表效能表 — Slide 24）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-pos-perf" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <div class="overflow-x-auto rounded-lg border border-slate-200">
-                <table class="w-full text-left border-collapse text-xs md:text-sm">
-                    <thead>
-                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                            <th class="py-2 px-3 font-semibold">Method</th>
-                            <th class="py-2 px-3 font-semibold">Running Time</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700 font-mono">
-                        <tr><td class="py-1.5 px-3">size()</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">isEmpty()</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">first(), last()</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">before(p), after(p)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">addFirst(e), addLast(e)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">addBefore(p, e), addAfter(p, e)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">set(p, e)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">remove(p)</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                    </tbody>
-                </table>
+    <!-- Slide 25 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 25</span>
+            <span class="font-bold text-indigo-950">What is a Tree（什麼是樹）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <ul class="space-y-1.5 list-disc pl-5 flex-1 leading-relaxed">
+                <li>在計算機科學中，<strong class="text-indigo-700">樹（tree）</strong>是<strong class="text-indigo-700">階層結構（hierarchical structure）</strong>的抽象模型。</li>
+                <li>樹由具有<strong class="text-indigo-700">父子關係（parent-child relation）</strong>的<strong>節點（nodes）</strong>組成。</li>
+                <li>常見應用：組織架構圖（Organization charts）、檔案系統（File systems）、程式設計環境（Programming environments）。</li>
+            </ul>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_25_Mammal_Tree.png" alt="Mammal Dog Pig Cat tree" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Mammal 階層樹範例</div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 25 - 30: What is a Tree & Formal Tree Definition -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-slide25-26')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Mammal 與 Computers "R" US 樹狀結構示意圖（Slides 25 - 26）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-slide25-26" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_25_Mammal_Tree.png" alt="Mammal Dog Pig Cat tree" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Mammal hierarchy（哺乳類階層樹 — Slide 25）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_26_Computers_R_US.png" alt="Computers R US organization tree" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Computers "R" US organization chart（組織架構樹 — Slide 26）</div>
-                </div>
+    <!-- Slide 26 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 26</span>
+            <span class="font-bold text-slate-900">階層結構與 Root 概念</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <ul class="space-y-1.5 list-disc pl-5 flex-1 leading-relaxed">
+                <li>樹是一種以階層方式儲存元素的抽象數據類型。</li>
+                <li>除最頂層元素外，樹中每個元素都有一個<strong>父元素（parent element）</strong>與零或多個<strong>子元素（children elements）</strong>。</li>
+                <li>最頂層元素通常稱為樹的<strong class="text-indigo-700">根節點（root）</strong>。</li>
+            </ul>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_26_Computers_R_US.png" alt="Computers R US organization tree" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Computers "R" US 組織階層樹</div>
             </div>
         </div>
     </div>
 
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">What is a Tree（什麼是樹）</p>
-        <p class="text-slate-700">■ In computer science, a <strong class="text-indigo-700">tree（樹）</strong> is an abstract model of a <strong class="text-indigo-700">hierarchical structure（階層結構）</strong></p>
-        <p class="text-slate-700">A tree consists of <strong class="text-slate-900">nodes（節點）</strong> with a <strong class="text-indigo-700">parent-child relation（父子關係）</strong></p>
-        <div class="pl-4 space-y-1 text-slate-700">
-            <p class="font-semibold text-slate-900">■ Applications（應用場景）:</p>
-            <p class="pl-4">Organization charts（組織架構圖）</p>
-            <p class="pl-4">File systems（檔案系統）</p>
-            <p class="pl-4">Programming environments（程式設計環境）</p>
+    <!-- Slide 27 - 28 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 27 – 28</span>
+            <span class="font-bold text-indigo-950">Formal Tree Definition（樹的形式化定義）</span>
         </div>
-        <p class="text-slate-700 pt-1">A tree is an abstract data type that stores elements hierarchically.</p>
-        <p class="text-slate-700">■ With the exception of the top element, each element in a tree has a <strong class="text-slate-900">parent element（父元素）</strong> and zero or more <strong class="text-slate-900">children elements（子元素）</strong>.</p>
-        <p class="text-slate-700">We typically call the top element the <strong class="text-indigo-700">root（根節點）</strong> of the tree</p>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-900">Formal Tree Definition（樹的形式化定義）</p>
-            <p class="text-slate-700">■ Formally, we define a tree <code class="font-mono text-slate-900">T</code> as a set of nodes storing elements such that the nodes have a parent-child relationship that satisfies the following properties:</p>
-            <p class="pl-4 text-slate-700">If <code class="font-mono">T</code> is nonempty, it has a special node, called the <strong class="text-slate-900">root（根節點）</strong> of <code class="font-mono">T</code>, that has no parent.</p>
-            <p class="pl-4 text-slate-700">Each node <code class="font-mono">v</code> of <code class="font-mono">T</code> different from the root has a unique parent node <code class="font-mono">w</code>; every node with parent <code class="font-mono">w</code> is a child of <code class="font-mono">w</code>.</p>
-            <p class="text-slate-700 pt-1">According to our definition, a tree can be <strong class="text-slate-900">empty（空樹）</strong>, meaning that it does not have any nodes.</p>
-            <p class="text-slate-700">■ This convention also allows us to define a tree <strong class="text-indigo-700">recursively（遞歸定義）</strong> such that a tree <code class="font-mono">T</code> is either empty or consists of a node <code class="font-mono">r</code>, called the root of <code class="font-mono">T</code>, and a (possibly empty) set of <strong class="text-slate-900">subtrees（子樹）</strong> whose roots are the children of <code class="font-mono">r</code>.</p>
-        </div>
+        <p class="leading-relaxed">形式上，樹 <code class="font-mono text-slate-900">T</code> 是儲存元素的節點集合，其父子關係滿足以下性質：</p>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>若 <code class="font-mono">T</code> 非空，則具有一個沒有父節點的特殊節點，稱為 <code class="font-mono">T</code> 的<strong>根節點（root）</strong>。</li>
+            <li><code class="font-mono">T</code> 中除根節點外的每個節點 <code class="font-mono">v</code> 皆有唯一的父節點 <code class="font-mono">w</code>；以 <code class="font-mono">w</code> 為父節點的每個節點都是 <code class="font-mono">w</code> 的子節點。</li>
+        </ul>
     </div>
 
-    <!-- Slide 30 - 34: Other Node Relationships & Ordered / Unordered Trees -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <div class="space-y-1.5">
-            <p class="font-bold text-indigo-900">Other Node Relationships（其他節點關係）</p>
-            <p class="text-slate-700">■ Two nodes that are children of the same parent are <strong class="text-indigo-700">siblings（兄弟節點）</strong>.</p>
-            <p class="text-slate-700">■ A node <code class="font-mono">v</code> is <strong class="text-indigo-700">external（外部節點）</strong> if <code class="font-mono">v</code> has no children. External nodes are also known as <strong class="text-indigo-700">leaves（葉節點）</strong>.</p>
-            <p class="text-slate-700">A node <code class="font-mono">v</code> is <strong class="text-indigo-700">internal（內部節點）</strong> if it has one or more children.</p>
+    <!-- Slide 29 - 30 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 29 – 30</span>
+            <span class="font-bold text-slate-900">空樹與遞歸定義</span>
         </div>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-900">Ordered Trees（有序樹）</p>
-            <p class="text-slate-700">■ A tree is <strong class="text-indigo-700">ordered（有序的）</strong> if there is a meaningful linear order among the children of each node; that is, we purposefully identify the children of a node as being the first, second, third, and so on.</p>
-            <p class="text-slate-700">Such an order is usually visualized by arranging siblings left to right, according to their order.</p>
-            <p class="text-slate-700 pt-1">■ Ordered Tree examples:</p>
-            <p class="pl-4 text-slate-700">The components of a structured document, such as a book, are hierarchically organized as a tree whose internal nodes are parts, chapters, and sections, and whose leaves are paragraphs, tables, figures, and so on.</p>
-            <p class="pl-4 text-slate-700">A family tree that describes generational relationships, is often modeled as an ordered tree, with siblings ordered according to their birth.</p>
-        </div>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="text-slate-700">■ <strong class="text-indigo-700">Unordered Tree（無序樹）</strong>:</p>
-            <p class="pl-4 text-slate-700">An organizational chart for a company, is typically considered an unordered tree, there is no particular significance to the order among the subclasses of a parent class.</p>
-            <p class="pl-4 text-slate-700">A computer's file system, although an operating system often displays entries of a directory in a particular order (e.g., alphabetical, chronological), such an order is not typically inherent to the file system's representation.</p>
-        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>依定義，樹可以是<strong>空樹（empty）</strong>，即不含任何節點。</li>
+            <li><strong>遞歸定義（recursively）</strong>：樹 <code class="font-mono">T</code> 要嘛為空，要嘛由稱為根節點的節點 <code class="font-mono">r</code>，以及以 <code class="font-mono">r</code> 的子節點為根的（可能為空的）<strong>子樹（subtrees）</strong>集合所組成。</li>
+        </ul>
     </div>
 
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-slide33')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Book Ordered Tree 示意圖（Slide 33）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-slide33" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
-            <div class="space-y-2">
-                <img src="png/TREE_STRUCTURES/Slide_33_Book_Tree.png" alt="Structured document Book ordered tree" class="mx-auto h-auto block rounded-lg" style="width: 660px; max-width: 100%;" />
-                <div class="text-sm text-slate-600 text-center">Structured Document Book Tree（結構化文件 Book 有序樹 — Slide 33）</div>
+    <!-- Slide 31 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 31</span>
+            <span class="font-bold text-indigo-950">Other Node Relationships（兄弟、外部/葉節點、內部節點）</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+            <div class="p-3.5 bg-white rounded-xl border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">Siblings（兄弟節點）</p>
+                <p class="text-xs md:text-sm leading-relaxed">擁有同一個父節點的兩個節點。</p>
+            </div>
+            <div class="p-3.5 bg-white rounded-xl border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">External / Leaves（外部／葉節點）</p>
+                <p class="text-xs md:text-sm leading-relaxed">沒有子節點的節點 <code class="font-mono">v</code>。</p>
+            </div>
+            <div class="p-3.5 bg-white rounded-xl border border-slate-200">
+                <p class="font-bold text-indigo-700 mb-1">Internal（內部節點）</p>
+                <p class="text-xs md:text-sm leading-relaxed">擁有一個或多個子節點的節點 <code class="font-mono">v</code>。</p>
             </div>
         </div>
     </div>
 
-    <!-- Slide 35 - 36: Tree Terminology & Height -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Tree Terminology（樹術語 — Slides 35 - 36）</p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs md:text-sm text-slate-700">
-            <div class="p-2.5 bg-white rounded-lg border border-slate-200"><strong class="text-slate-900">Root（根節點）</strong>: node without parent (A)</div>
-            <div class="p-2.5 bg-white rounded-lg border border-slate-200"><strong class="text-slate-900">Internal node（內部節點）</strong>: node with at least one child (A, B, C, F)</div>
-            <div class="p-2.5 bg-white rounded-lg border border-slate-200"><strong class="text-slate-900">External node (a.k.a. leaf)（外部節點／葉節點）</strong>: node without children (E, I, J, K, G, H, D)</div>
-            <div class="p-2.5 bg-white rounded-lg border border-slate-200"><strong class="text-slate-900">Subtree（子樹）</strong>: tree consisting of a node and its descendants</div>
+    <!-- Slide 32 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 32</span>
+            <span class="font-bold text-indigo-950">Ordered Trees（有序樹）</span>
         </div>
-        <div class="space-y-1 text-slate-700">
-            <p><strong class="text-indigo-700">Ancestors of a node（祖先）</strong>: parent, grandparent, grand-grandparent, etc.</p>
-            <p><strong class="text-indigo-700">Depth of a node（節點深度）</strong>: number of ancestors</p>
-            <p>■ <strong class="text-indigo-700">Height of a tree（樹高）</strong>: maximum depth of any node (3)</p>
-            <p><strong class="text-indigo-700">Descendant of a node（後代）</strong>: child, grandchild, grand-grandchild, etc.</p>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>若每個節點的子節點之間存在有意義的線性次序（可明確區分第一、第二、第三個子節點），該樹即為<strong class="text-indigo-700">有序樹（ordered）</strong>。</li>
+            <li>視覺化時通常依順序由左至右排列兄弟節點。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 33 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 33</span>
+            <span class="font-bold text-slate-900">Ordered Tree 範例（結構化文件與家譜）</span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li><strong>結構化文件（如書籍）</strong>：內部節點為篇、章、節，葉節點為段落、表格、圖表等。</li>
+            <li><strong>家譜（Family tree）</strong>：世代關係常以有序樹建模，兄弟姊妹依出生先後排序。</li>
+        </ul>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 text-center space-y-1.5">
+            <img src="png/TREE_STRUCTURES/Slide_33_Book_Tree.png" alt="Structured document Book ordered tree" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
+            <div class="text-xs text-slate-500">Structured Document Book 有序樹示意</div>
         </div>
     </div>
 
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-slide35-36')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Subtree 與 Height of Tree 示意圖（Slides 35 - 36）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-slide35-36" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_35_Subtree_Terminology.png" alt="Tree terminology A to K with C subtree" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Tree nodes &amp; C subtree（節點關係與子樹 — Slide 35）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_36_Height_Of_Tree.png" alt="Electronics R Us tree showing Root and Height of tree" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Root and Height of tree（根節點與樹高 — Slide 36）</div>
-                </div>
+    <!-- Slide 34 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 34</span>
+            <span class="font-bold text-indigo-950">Unordered Tree（無序樹）</span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li><strong>公司組織架構圖</strong>：通常視為無序樹，同一父節點下各子部門／子類別的先後次序沒有特定意義。</li>
+            <li><strong>電腦檔案系統</strong>：作業系統介面雖常按檔名或時間排序顯示，但此排序並非檔案系統結構本身的固有屬性。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 35 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 35</span>
+            <span class="font-bold text-indigo-950">Tree Terminology &amp; Subtree（樹術語與子樹）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 flex-1 text-xs md:text-sm">
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Root（根節點）</strong>：無父節點的節點（A）</div>
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Internal node（內部節點）</strong>：至少有一個子節點（A, B, C, F）</div>
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>External / Leaf（葉節點）</strong>：無子節點（E, I, J, K, G, H, D）</div>
+                <div class="p-3 bg-slate-50 rounded-lg border border-slate-200"><strong>Subtree（子樹）</strong>：由某節點及其所有後代組成的樹</div>
+            </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_35_Subtree_Terminology.png" alt="Tree terminology A to K with C subtree" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">A–K 樹與以 C 為根的子樹</div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 37 - 40: Tree ADT, Iterators, Iterable & for-each -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-sm text-slate-800">
-        <div class="space-y-1.5">
-            <p class="font-bold text-indigo-900">Tree ADT（樹抽象數據類型 — Slide 37）</p>
-            <p class="text-slate-700">■ We use <strong class="text-indigo-700">positions（位置）</strong> to abstract nodes</p>
-            <p class="font-semibold text-slate-900 pt-1">■ Generic methods（通用方法）:</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>: returns the number of positions in the tree</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>: returns true if the tree does not contain any position</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">Iterator iterator()</code>: returns an iterator for all elements in the tree</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">Iterable positions()</code>: returns an iterable collection of all positions of the tree</p>
+    <!-- Slide 36 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 36</span>
+            <span class="font-bold text-indigo-950">Ancestors, Depth, Height of a Tree &amp; Descendant</span>
         </div>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-900">Iterators（迭代器） <code class="font-mono text-slate-800">java.util.Iterator</code> interface（Slide 38）</p>
-            <p class="text-slate-700">■ An <strong class="text-indigo-700">iterator（迭代器）</strong> is a software design pattern that abstracts the process of scanning through a sequence of elements, one element at a time.</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">hasNext()</code>: Returns true if there is at least one additional element in the sequence, and false otherwise.</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">next()</code>: Returns the next element in the sequence.</p>
-            <p class="text-slate-700">A single iterator instance supports only one pass through a collection; calls to <code class="font-mono">next</code> can be made until all elements have been reported, but there is no way to "reset" the iterator back to the beginning of the sequence（單次走訪，無法重設）。</p>
-        </div>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-900">The Iterable Interface（可迭代介面 — Slide 39）</p>
-            <p class="text-slate-700">■ Java defines a parameterized interface, named <code class="text-indigo-700 font-semibold">Iterable</code>, that includes the following single method:</p>
-            <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">iterator()</code>: Returns an iterator of the elements in the collection.</p>
-            <p class="text-slate-700">Each call to <code class="font-mono">iterator()</code> returns a new iterator instance, thereby allowing multiple (even simultaneous) traversals of a collection（每次呼叫產生新的迭代器實例）。</p>
-            <p class="font-mono text-xs text-slate-600">Import Java.util.Iterator</p>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <ul class="space-y-1.5 list-disc pl-5 flex-1 leading-relaxed">
+                <li><strong>Ancestors of a node（祖先）</strong>：父節點、祖父節點、曾祖父節點等。</li>
+                <li><strong>Depth of a node（節點深度）</strong>：該節點的祖先數量。</li>
+                <li><strong class="text-indigo-700">Height of a tree（樹高）</strong>：樹中所有節點的最大深度（圖中為 3）。</li>
+                <li><strong>Descendant of a node（後代）</strong>：子節點、孫節點、曾孫節點等。</li>
+            </ul>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_36_Height_Of_Tree.png" alt="Electronics R Us tree showing Root and Height of tree" class="mx-auto h-auto block rounded-lg" style="width: 380px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Root 與 Height of tree 示意</div>
+            </div>
         </div>
     </div>
 
-    <!-- Slide 40: The for-each Loop -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-foreach')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>The for-each Loop（增強型 for 迴圈對等轉換 — Slide 40）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-foreach" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <p class="text-slate-800">■ Java's <code class="font-mono">Iterable</code> class also plays a fundamental role in support of the "for-each loop syntax:</p>
-            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-purple-400">for</span> (ElementType variable: collection) {
+    <!-- Slide 37 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 37</span>
+            <span class="font-bold text-indigo-950">Tree ADT（樹抽象數據類型）</span>
+        </div>
+        <p class="leading-relaxed">使用<strong>位置（positions）</strong>來抽象化節點，並定義通用方法：</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 bg-white p-4 rounded-xl border border-slate-200 text-xs md:text-sm">
+            <div><code class="text-indigo-700 font-semibold">integer size()</code>：回傳樹中位置的數量</div>
+            <div><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>：若樹不含任何位置則回傳 true</div>
+            <div><code class="text-indigo-700 font-semibold">Iterator iterator()</code>：回傳樹中所有元素的迭代器</div>
+            <div><code class="text-indigo-700 font-semibold">Iterable positions()</code>：回傳樹中所有位置的可迭代集合</div>
+        </div>
+    </div>
+
+    <!-- Slide 38 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 38</span>
+            <span class="font-bold text-indigo-950">Iterators（迭代器）— <code class="font-mono text-indigo-700">java.util.Iterator</code></span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li><strong>迭代器（iterator）</strong>是一種設計模式，用於逐一掃描序列中的元素。</li>
+            <li><code class="text-indigo-700 font-semibold">hasNext()</code>：若序列中至少還有一個元素則回傳 true，否則回傳 false。</li>
+            <li><code class="text-indigo-700 font-semibold">next()</code>：回傳序列中的下一個元素。</li>
+            <li>單一迭代器實例僅支援單次走訪，無法「重設」回到起頭。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 39 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 39</span>
+            <span class="font-bold text-indigo-950">The Iterable Interface（可迭代介面）</span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>Java 定義參數化介面 <code class="text-indigo-700 font-semibold">Iterable</code>，包含單一方法 <code class="text-indigo-700 font-semibold">iterator()</code>，回傳集合元素的迭代器（<code class="font-mono text-xs">import java.util.Iterator;</code>）。</li>
+            <li>每次呼叫 <code class="font-mono">iterator()</code> 都會建立新的迭代器實例，因此可進行多次甚至同時進行的走訪。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 40 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 40</span>
+            <span class="font-bold text-indigo-950">The for-each Loop（for-each 迴圈語法對等）</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-purple-400">for</span> (ElementType variable: collection) {
     loopBody
     <span class="text-emerald-400">// may refer to "variable"</span>
 }
@@ -2925,38 +3025,46 @@ Iterator&lt;ElementType&gt; iter = collection.iterator();
     loopBody
     <span class="text-emerald-400">// may refer to "variable"</span>
 }</code></pre>
+    </div>
+
+    <!-- Slide 41 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 41</span>
+            <span class="font-bold text-indigo-950">Accessor methods（存取方法）</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-xs md:text-sm">
+            <p><code class="text-indigo-700 font-semibold">position root()</code>：回傳根節點的位置</p>
+            <p><code class="text-indigo-700 font-semibold">position parent(p)</code>：回傳位置 p 父節點的位置</p>
+            <p><code class="text-indigo-700 font-semibold">Iterable children(p)</code>：回傳包含位置 p 所有子節點的可迭代集合</p>
+            <p><code class="text-indigo-700 font-semibold">Integer numChildren(p)</code>：回傳位置 p 的子節點數量</p>
         </div>
     </div>
 
-    <!-- Slide 41 - 43: Accessor, Query Methods & Tree<E> Interface -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-800">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
-            <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                <p class="font-semibold text-slate-900">■ Accessor methods（存取方法 — Slide 41）:</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">position root()</code>: returns the position of the root</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">position parent(p)</code>: returns the position of the parent of position p</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">Iterable children(p)</code>: returns an iterable collection containing the children of position p</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">Integer numChildren(p)</code>: returns the number of children of position p</p>
-            </div>
-            <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1.5">
-                <p class="font-semibold text-slate-900">■ Query methods（查詢方法 — Slide 42）:</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isInternal(p)</code>: returns true if position p has at least one child</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isExternal(p)</code>: returns true if position p does not have any children</p>
-                <p class="text-slate-700"><code class="text-indigo-700 font-semibold">boolean isRoot(p)</code>: returns true if position p is the root of the tree</p>
-            </div>
+    <!-- Slide 42 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 42</span>
+            <span class="font-bold text-indigo-950">Query methods、例外與更新方法說明</span>
         </div>
-        <p class="text-slate-700">If an invalid position is sent as a parameter to any method of a tree, <code class="text-rose-700 font-semibold">IllegalArgumentException</code> is thrown.</p>
-        <p class="text-slate-700">■ Additional update methods may be defined by data structures implementing the Tree ADT</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-xs md:text-sm">
+            <p><code class="text-indigo-700 font-semibold">boolean isInternal(p)</code>：若位置 p 至少有一個子節點則回傳 true</p>
+            <p><code class="text-indigo-700 font-semibold">boolean isExternal(p)</code>：若位置 p 沒有任何子節點則回傳 true</p>
+            <p><code class="text-indigo-700 font-semibold">boolean isRoot(p)</code>：若位置 p 為樹的根節點則回傳 true</p>
+        </div>
+        <ul class="space-y-1 list-disc pl-5 leading-relaxed">
+            <li>若將無效位置傳入任何樹方法，會拋出 <code class="text-rose-700 font-semibold">IllegalArgumentException</code>。</li>
+            <li>實作 Tree ADT 的具體資料結構可自行定義額外的更新方法（update methods）。</li>
+        </ul>
     </div>
 
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-tree-iface')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Java Interface: Tree&lt;E&gt;（Tree 介面程式碼 — Slide 43）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-tree-iface" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <p class="text-slate-700 font-mono">java.lang.Iterable</p>
-            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-emerald-400">/** An interface for a tree where nodes can have an arbitrary number of children. */</span>
+    <!-- Slide 43 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 43</span>
+            <span class="font-bold text-indigo-950">Java Interface: <code class="font-mono text-indigo-700">Tree&lt;E&gt;</code></span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-emerald-400">/** An interface for a tree where nodes can have an arbitrary number of children. */</span>
 <span class="text-sky-400">public interface</span> <span class="text-amber-300">Tree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Iterable&lt;E&gt; {
     Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException;
     Position&lt;E&gt; <span class="text-amber-300">root</span>();
@@ -2970,156 +3078,199 @@ Iterator&lt;ElementType&gt; iter = collection.iterator();
     Iterator&lt;E&gt; <span class="text-amber-300">iterator</span>();
     Iterable&lt;Position&lt;E&gt;&gt; <span class="text-amber-300">positions</span>();
 }</code></pre>
+    </div>
+
+    <!-- Slide 44 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 44</span>
+            <span class="font-bold text-indigo-950">Computing Depth（節點深度的定義與遞歸）</span>
         </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>位置 <code class="font-mono">p</code> 的<strong class="text-indigo-700">深度（depth）</strong>是除 <code class="font-mono">p</code> 本身以外的祖先數量；根節點深度為 <code class="font-mono">0</code>。</li>
+            <li>遞歸定義：若 <code class="font-mono">p</code> 為根節點，深度為 <code class="font-mono">0</code>；否則深度為其父節點深度加 <code class="font-mono">1</code>。</li>
+        </ul>
     </div>
 
-    <!-- Slide 44 - 45: Computing Depth and Height -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Computing Depth and Height（計算深度與高度 — Slides 44 - 45）</p>
-        <p class="text-slate-700">■ The <strong class="text-indigo-700">depth（深度）</strong> of <code class="font-mono">p</code> is the number of ancestors of <code class="font-mono">p</code>, other than <code class="font-mono">p</code> itself.</p>
-        <p class="text-slate-700">The depth of the root of <code class="font-mono">T</code> is <code class="font-mono">0</code></p>
-        <p class="text-slate-700">The depth of <code class="font-mono">p</code> can also be recursively defined as follows:</p>
-        <p class="pl-4 text-slate-700">If <code class="font-mono">p</code> is the root, then the depth of <code class="font-mono">p</code> is <code class="font-mono">0</code>.</p>
-        <p class="pl-4 text-slate-700">Otherwise, the depth of <code class="font-mono">p</code> is one plus the depth of the parent of <code class="font-mono">p</code>.</p>
-    </div>
-
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-depth')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>depth(p) 與 Worst-case Structure（深度實作與最壞情況結構 — Slide 45）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-depth" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
-                <div class="space-y-3 flex-1">
-                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-emerald-400">/** Returns the number of levels separating Position p from the root. */</span>
-<span class="text-sky-400">public int</span> <span class="text-amber-300">depth</span>(Position&lt;E&gt; p) {
+    <!-- Slide 45 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 45</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">depth(p)</code> 實作與時間複雜度分析</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2.5 flex-1">
+                <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public int</span> <span class="text-amber-300">depth</span>(Position&lt;E&gt; p) {
     <span class="text-purple-400">if</span> (isRoot(p))
         <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>;
     <span class="text-purple-400">else</span>
         <span class="text-purple-400">return</span> <span class="text-orange-300">1</span> + depth(parent(p));
 }</code></pre>
-                    <p class="text-slate-700">■ The running time of <code class="font-mono text-slate-900">depth(p)</code> for position <code class="font-mono">p</code> is $O(d_p + 1)$, where $d_p$ denotes the depth of <code class="font-mono">p</code> in the tree</p>
-                    <p class="text-slate-700">■ Algorithm <code class="font-mono text-slate-900">depth(p)</code> runs in $O(n)$ worst-case time, where <code class="font-mono">n</code> is the total number of positions of <code class="font-mono">T</code>, because a position of <code class="font-mono">T</code> may have depth $n - 1$ if all nodes form a single branch.</p>
-                    <p class="text-slate-700">■ Characterize the running time in terms of the parameter $d_p$ as this parameter may be much smaller than <code class="font-mono">n</code></p>
-                </div>
-                <div class="space-y-2 shrink-0">
-                    <img src="png/TREE_STRUCTURES/Slide_45_Depth_Worst_Case.png" alt="Worst-case single branch structure for depth(p)" class="mx-auto h-auto block rounded-lg" style="width: 170px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Worst-case Structure（單分支最壞結構 — Slide 45）</div>
-                </div>
+                <p class="leading-relaxed">位置 <code class="font-mono">p</code> 的 <code class="font-mono">depth(p)</code> 執行時間為 $O(d_p + 1)$（$d_p$ 為 <code class="font-mono">p</code> 的深度）。在單分支最壞情況下 $d_p$ 可達 $n - 1$，故最壞時間為 $O(n)$，但以 $d_p$ 參數化更能精準刻劃實際成本。</p>
+            </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_45_Depth_Worst_Case.png" alt="Worst-case single branch structure for depth(p)" class="mx-auto h-auto block rounded-lg" style="width: 150px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">單分支最壞結構</div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 46 - 51: Binary Trees, Proper Binary Trees & Properties -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-sm text-slate-800">
-        <div class="space-y-1.5">
-            <p class="font-bold text-indigo-900">Binary Trees（二元樹 — Slide 46）</p>
-            <p class="text-slate-700">A binary tree is an ordered tree with the following properties:</p>
-            <p class="pl-4 text-slate-700">1. Every node has at most two children（每個節點最多兩個子節點）。</p>
-            <p class="pl-4 text-slate-700">2. Each child node is labeled as being either a <strong class="text-slate-900">left child（左子節點）</strong> or a <strong class="text-slate-900">right child（右子節點）</strong>。</p>
-            <p class="pl-4 text-slate-700">3. A left child precedes a right child in the order of children of a node（左子節點在右子節點之前）。</p>
+    <!-- Slide 46 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 46</span>
+            <span class="font-bold text-indigo-950">Binary Trees（二元樹）</span>
         </div>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="text-slate-700">■ A binary tree is <strong class="text-indigo-700">proper（完美二元樹）</strong> if each node has either zero or two children（每個節點不是 0 個就是 2 個子節點）。</p>
-            <p class="text-slate-700">■ Some people also refer to such trees as being <strong class="text-indigo-700">full binary trees（滿二元樹）</strong>. Thus, in a proper binary tree, every internal node has exactly two children.</p>
-            <p class="text-slate-700">A binary tree that is not proper is <strong class="text-rose-700">improper（非完美／不正規二元樹）</strong>.</p>
-        </div>
-
-        <div class="pt-3 border-t border-slate-200 space-y-1.5">
-            <p class="font-bold text-indigo-900">A Recursive Proper Binary Tree Definition（遞歸定義的二元樹 — Slide 50）</p>
-            <p class="text-slate-700">A binary tree is either:</p>
-            <p class="pl-4 text-slate-700">An empty tree（空樹）。</p>
-            <p class="pl-4 text-slate-700">A nonempty tree having a root node <code class="font-mono">r</code>, which stores an element, and two binary trees that are respectively the left and right subtrees of <code class="font-mono">r</code>（根節點 <code class="font-mono">r</code> 加上左右子樹）。</p>
-            <p class="text-slate-700">■ We note that one or both of those subtrees can be empty by this definition.</p>
-        </div>
-    </div>
-
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-bin-apps')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Binary Tree, Arithmetic Expression Tree, Decision Tree &amp; Proper Binary Trees 示意圖（Slides 46, 48, 49, 51）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-bin-apps" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_46_Binary_Tree_AI.png" alt="Binary tree A to I" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Binary Tree A–I（二元樹 — Slide 46）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_48_Arithmetic_Expression_Tree.png" alt="Arithmetic expression tree for (2*(a-1)+(3*b))" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Application: Arithmetic Expression Tree $(2\times(a-1))+(3\times b)$（算術運算式樹 — Slide 48）</div>
-                </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 flex-1">
+                <p class="font-semibold text-slate-900">二元樹是滿足以下性質的有序樹：</p>
+                <ol class="space-y-1.5 list-decimal pl-5 leading-relaxed">
+                    <li>每個節點最多有兩個子節點。</li>
+                    <li>每個子節點皆標示為<strong>左子節點（left child）</strong>或<strong>右子節點（right child）</strong>。</li>
+                    <li>在子節點順序中，左子節點排在右子節點之前。</li>
+                </ol>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_49_Decision_Tree.png" alt="Decision tree dining decision" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Application: Decision Tree（決策樹 — Slide 49）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_51_Proper_Binary_Trees.png" alt="Proper binary trees diagrams" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Proper Binary Trees（完美二元樹 — Slide 51）</div>
-                </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_46_Binary_Tree_AI.png" alt="Binary tree A to I" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Binary Tree A–I 範例</div>
             </div>
         </div>
     </div>
 
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Properties of Proper Binary Trees（完美二元樹的性質 — Slide 51）</p>
-        <div class="space-y-1 text-slate-700">
-            <p class="font-semibold text-slate-900">Notation（符號說明）:</p>
-            <p class="pl-6">■ <code class="text-indigo-700 font-semibold">n</code>: number of nodes（總節點數）</p>
-            <p class="pl-6">■ <code class="text-indigo-700 font-semibold">e</code>: number of external nodes（外部／葉節點數）</p>
-            <p class="pl-6">■ <code class="text-indigo-700 font-semibold">i</code>: number of internal nodes（內部節點數）</p>
-            <p class="pl-6">■ <code class="text-indigo-700 font-semibold">h</code>: height（樹高）</p>
+    <!-- Slide 47 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 47</span>
+            <span class="font-bold text-indigo-950">Proper / Full Binary Trees 與 Improper Binary Trees</span>
         </div>
-        <div class="space-y-1 text-slate-700">
-            <p class="font-semibold text-slate-900">Properties（性質）:</p>
-            <p class="pl-6">■ $e = i + 1$</p>
-            <p class="pl-6">■ $n = 2e - 1$</p>
-            <p class="pl-6">■ $h \le i$</p>
-            <p class="pl-6">■ $h \le (n - 1)/2$</p>
-            <p class="pl-6">■ $e \le 2^h$</p>
-            <p class="pl-6">■ $h \ge \log_2 e$</p>
-            <p class="pl-6">■ $h \ge \log_2(n + 1) - 1$</p>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>若二元樹中每個節點都有 0 個或 2 個子節點，稱為<strong class="text-indigo-700">完美二元樹（proper binary tree）</strong>，亦有人稱為<strong class="text-indigo-700">滿二元樹（full binary trees）</strong>；因此每個內部節點都恰好有兩個子節點。</li>
+            <li>不是 proper 的二元樹則稱為<strong class="text-rose-700">非完美二元樹（improper）</strong>。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 48 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 48</span>
+            <span class="font-bold text-indigo-950">Application: Arithmetic Expression Tree（算術運算式樹）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <p class="leading-relaxed flex-1">內部節點儲存運算子（如 <code class="font-mono">+</code>、 <code class="font-mono">*</code>、 <code class="font-mono">-</code>），葉節點儲存運算元（如 <code class="font-mono">2</code>、 <code class="font-mono">a</code>、 <code class="font-mono">1</code>、 <code class="font-mono">3</code>、 <code class="font-mono">b</code>），清晰表達巢狀運算優先級。</p>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_48_Arithmetic_Expression_Tree.png" alt="Arithmetic expression tree for (2*(a-1)+(3*b))" class="mx-auto h-auto block rounded-lg" style="width: 320px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">$(2 \times (a - 1)) + (3 \times b)$ 運算式樹</div>
+            </div>
         </div>
     </div>
 
-    <!-- Slide 52 - 57: BinaryTree ADT, Interfaces & Abstract Classes -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">BinaryTree ADT（二元樹抽象數據類型 — Slides 52 - 53）</p>
-        <p class="text-slate-700">■ The BinaryTree ADT extends the Tree ADT, i.e., it inherits all the methods of the Tree ADT</p>
-        <p class="font-semibold text-slate-900">Additional methods（額外方法）:</p>
-        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">position left(p)</code>: returns the position of the left child of p</p>
-        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">position right(p)</code>: returns the position of the right child of p</p>
-        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">position sibling(p)</code>: returns the position of the sibling of p</p>
-        <p class="text-slate-700">■ The above methods return <code class="font-mono">null</code> when there is no left, right, or sibling of <code class="font-mono">p</code>, respectively</p>
-        <p class="text-slate-700">■ Update methods may be defined by data structures implementing the BinaryTree ADT</p>
+    <!-- Slide 49 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 49</span>
+            <span class="font-bold text-indigo-950">Application: Decision Tree（決策樹）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <p class="leading-relaxed flex-1">以二元分支表示條件判斷，從根節點逐步往下評估選項，最終抵達葉節點的決策結果。</p>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_49_Decision_Tree.png" alt="Decision tree dining decision" class="mx-auto h-auto block rounded-lg" style="width: 380px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Decision Tree 決策流程示意</div>
+            </div>
+        </div>
     </div>
 
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-bin-abstract')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>BinaryTree Interface, AbstractTree &amp; AbstractBinaryTree（二元樹介面與抽象基底類別 — Slides 54 - 57）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-bin-abstract" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-emerald-400">// Slide 54: A Binary Tree interface</span>
-<span class="text-sky-400">public interface</span> <span class="text-amber-300">BinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Tree&lt;E&gt; {
+    <!-- Slide 50 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 50</span>
+            <span class="font-bold text-indigo-950">A Recursive Proper Binary Tree Definition（二元樹遞歸定義）</span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>二元樹可以是<strong>空樹（empty tree）</strong>。</li>
+            <li>或是非空樹，包含儲存元素的根節點 <code class="font-mono">r</code>，以及分別作為 <code class="font-mono">r</code> 左右子樹的兩棵二元樹；依此定義，左右子樹之一或兩者皆可為空。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 51 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 51</span>
+            <span class="font-bold text-indigo-950">Properties of Proper Binary Trees（完美二元樹的性質）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-3 flex-1">
+                <div class="grid grid-cols-2 gap-2 text-xs md:text-sm bg-slate-50 p-3 rounded-lg border border-slate-200">
+                    <div><code class="text-indigo-700 font-bold">n</code>：總節點數</div>
+                    <div><code class="text-indigo-700 font-bold">e</code>：外部（葉）節點數</div>
+                    <div><code class="text-indigo-700 font-bold">i</code>：內部節點數</div>
+                    <div><code class="text-indigo-700 font-bold">h</code>：樹高</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs md:text-sm">
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">$e = i + 1$</div>
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">$n = 2e - 1$</div>
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">$h \le i$</div>
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">$h \le (n - 1)/2$</div>
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">$e \le 2^h$</div>
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100">$h \ge \log_2 e$</div>
+                    <div class="p-2.5 bg-indigo-50/50 rounded-lg border border-indigo-100 sm:col-span-2">$h \ge \log_2(n + 1) - 1$</div>
+                </div>
+            </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_51_Proper_Binary_Trees.png" alt="Proper binary trees diagrams" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Proper Binary Trees 結構示意</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 52 - 53 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 52 – 53</span>
+            <span class="font-bold text-indigo-950">BinaryTree ADT 擴充方法</span>
+        </div>
+        <p class="leading-relaxed">BinaryTree ADT 繼承 Tree ADT 的所有方法，並新增：</p>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-xs md:text-sm">
+            <p><code class="text-indigo-700 font-semibold">position left(p)</code>：回傳位置 p 左子節點的位置（無則回傳 null）</p>
+            <p><code class="text-indigo-700 font-semibold">position right(p)</code>：回傳位置 p 右子節點的位置（無則回傳 null）</p>
+            <p><code class="text-indigo-700 font-semibold">position sibling(p)</code>：回傳位置 p 兄弟節點的位置（無則回傳 null）</p>
+        </div>
+        <p class="leading-relaxed">實作 BinaryTree ADT 的資料結構亦可自行定義更新方法。</p>
+    </div>
+
+    <!-- Slide 54 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 54</span>
+            <span class="font-bold text-indigo-950">BinaryTree&lt;E&gt; Interface</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public interface</span> <span class="text-amber-300">BinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> Tree&lt;E&gt; {
     Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException;
     Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException;
     Position&lt;E&gt; <span class="text-amber-300">sibling</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException;
-}
+}</code></pre>
+    </div>
 
-<span class="text-emerald-400">// Slide 55: AbstractTree</span>
-<span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractTree</span>&lt;E&gt; <span class="text-sky-400">implements</span> Tree&lt;E&gt; {
+    <!-- Slide 55 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 55</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">AbstractTree&lt;E&gt;</code> 抽象基底類別</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractTree</span>&lt;E&gt; <span class="text-sky-400">implements</span> Tree&lt;E&gt; {
     <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isInternal</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> numChildren(p) &gt; <span class="text-orange-300">0</span>; }
     <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isExternal</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> numChildren(p) == <span class="text-orange-300">0</span>; }
     <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isRoot</span>(Position&lt;E&gt; p) { <span class="text-purple-400">return</span> p == root(); }
     <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size() == <span class="text-orange-300">0</span>; }
-}
+}</code></pre>
+    </div>
 
-<span class="text-emerald-400">// Slides 56 - 57: AbstractBinaryTree</span>
-<span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractTree&lt;E&gt;
+    <!-- Slide 56 - 57 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 56 – 57</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">AbstractBinaryTree&lt;E&gt;</code> 實作（<code class="font-mono">sibling</code>、<code class="font-mono">numChildren</code>、<code class="font-mono">children</code>）</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public abstract class</span> <span class="text-amber-300">AbstractBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractTree&lt;E&gt;
         <span class="text-sky-400">implements</span> BinaryTree&lt;E&gt; {
     <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">sibling</span>(Position&lt;E&gt; p) {
         Position&lt;E&gt; parent = parent(p);
@@ -3148,73 +3299,55 @@ Iterator&lt;ElementType&gt; iter = collection.iterator();
         <span class="text-purple-400">return</span> snapshot;
     }
 }</code></pre>
+    </div>
+
+    <!-- Slide 58 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 58</span>
+            <span class="font-bold text-indigo-950">Linked Structure for Binary Trees（二元樹鏈式結構）</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 text-center space-y-1.5">
+            <img src="png/TREE_STRUCTURES/Slide_58_Linked_Binary_Tree_Structure.png" alt="Linked structure for binary trees with root, size, and city nodes" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
+            <div class="text-xs text-slate-500">以 <code class="font-mono">root</code>、<code class="font-mono">size</code> 及節點 <code class="font-mono">parent / left / right / element</code> 連結的二元樹</div>
         </div>
     </div>
 
-    <!-- Slide 58 - 61: Linked Structure for Binary Trees & Update Operations -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-linked-bin')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Linked Structure for Binary Trees 與 attach 示意圖（Slides 58, 61）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-linked-bin" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
-            <div class="space-y-2">
-                <img src="png/TREE_STRUCTURES/Slide_58_Linked_Binary_Tree_Structure.png" alt="Linked structure for binary trees with root, size, and city nodes" class="mx-auto h-auto block rounded-lg" style="width: 680px; max-width: 100%;" />
-                <div class="text-sm text-slate-600 text-center">Linked Structure for Binary Trees（二元樹鏈式結構 — Slide 58）</div>
-            </div>
-            <div class="space-y-2">
-                <img src="png/TREE_STRUCTURES/Slide_61_Attach_Subtrees.png" alt="Attaching subtrees T1 and T2 to leaf of T" class="mx-auto h-auto block rounded-lg" style="width: 460px; max-width: 100%;" />
-                <div class="text-sm text-slate-600 text-center">Attaching subtrees T1 and T2（附加左右子樹示意圖 — Slide 61）</div>
-            </div>
+    <!-- Slide 59 - 60 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 59 – 60</span>
+            <span class="font-bold text-indigo-950">Operations for Updating a Linked Binary Tree（更新操作 — 皆為 $O(1)$ 最壞時間）</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1.5 text-xs md:text-sm">
+            <p><code class="text-indigo-700 font-semibold">addRoot(e)</code>：為空樹建立根節點並存入 e，回傳根位置；若樹非空則出錯。</p>
+            <p><code class="text-indigo-700 font-semibold">addLeft(p, e)</code>：建立位置 p 的左子節點並存入 e，回傳新位置；若 p 已有左子節點則出錯。</p>
+            <p><code class="text-indigo-700 font-semibold">addRight(p, e)</code>：建立位置 p 的右子節點並存入 e，回傳新位置；若 p 已有右子節點則出錯。</p>
+            <p><code class="text-indigo-700 font-semibold">set(p, e)</code>：以 e 取代位置 p 的元素，並回傳原本元素。</p>
+            <p><code class="text-indigo-700 font-semibold">attach(p, T1, T2)</code>：將 T1、T2 的內部結構分別接至葉節點 p 的左右子樹並清空 T1、T2；若 p 非葉節點則出錯。</p>
+            <p><code class="text-indigo-700 font-semibold">remove(p)</code>：移除位置 p 的節點並由其唯一子節點（若有）頂替，回傳原元素；若 p 有兩個子節點則出錯。</p>
         </div>
     </div>
 
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Operations for Updating a Linked Binary Tree（更新鏈式二元樹的操作 — Slides 59 - 60）</p>
-        <p class="text-slate-700">■ <code class="text-indigo-700 font-semibold">addRoot(e)</code>: Creates a root for an empty tree, storing e as the element, and returns the position of that root; an error occurs if the tree is not empty.</p>
-        <p class="text-slate-700">■ <code class="text-indigo-700 font-semibold">addLeft(p, e)</code>: Creates a left child of position p, storing element e, and returns the position of the new node; an error occurs if p already has a left child.</p>
-        <p class="text-slate-700">■ <code class="text-indigo-700 font-semibold">addRight(p, e)</code>: Creates a right child of position p, storing element e, and returns the position of the new node; an error occurs if p already has a right child.</p>
-        <p class="text-slate-700">■ <code class="text-indigo-700 font-semibold">set(p, e)</code>: Replaces the element stored at position p with element e, and returns the previously stored element.</p>
-        <p class="text-slate-700">■ <code class="text-indigo-700 font-semibold">attach(p, T1, T2)</code>: Attaches the internal structure of trees T1 and T2 as the respective left and right subtrees of leaf position p and resets T1 and T2 to empty trees; an error condition occurs if p is not a leaf.</p>
-        <p class="text-slate-700">■ <code class="text-indigo-700 font-semibold">remove(p)</code>: Removes the node at position p, replacing it with its child (if any), and returns the element that had been stored at p; an error occurs if p has two children.</p>
-        <p class="text-slate-700 font-medium text-indigo-800">Above each can be implemented in $O(1)$ worst-case time（上述更新操作最壞情況時間複雜度皆為 $O(1)$）</p>
-    </div>
-
-    <!-- Slide 62 - 73: LinkedBinaryTree Implementation, Factory Method & Defunct Node -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Factory Method Pattern（工廠方法模式 — Slide 64）</p>
-        <p class="text-slate-700">■ <strong class="text-indigo-700">Factory method（工廠方法）</strong> is a creational design pattern which solves the problem of creating product objects without specifying their concrete classes</p>
-        <p class="text-slate-700">■ Factory Method defines a method, which should be used for creating objects instead of direct constructor call（透過工廠方法建立物件而非直接呼叫建構子）</p>
-    </div>
-
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-defunct')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Defunct Node 與 remove(p) 示意圖（Slides 66, 73）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-defunct" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_66_Defunct_Node.png" alt="Defunct node parent pointing to itself" class="mx-auto h-auto block rounded-lg" style="width: 240px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">Defunct node: parent refers to itself（失效節點約定 — Slide 66）</div>
-                </div>
-                <div class="space-y-2">
-                    <img src="png/TREE_STRUCTURES/Slide_73_Remove_Node.png" alt="Removing node p from binary tree T" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                    <div class="text-xs text-slate-600 text-center">remove(p) example on tree T（移除節點 p 示意圖 — Slide 73）</div>
-                </div>
-            </div>
-            <p class="text-xs md:text-sm text-slate-700">■ The <code class="font-mono text-slate-900">remove</code> method intentionally sets the <code class="font-mono">parent</code> field of a deleted node to refer to itself, in accordance with our conventional representation of a <strong class="text-rose-700">defunct node（失效節點）</strong> (as detected within the <code class="font-mono">validate</code> method). It resets all other fields to <code class="font-mono">null</code>, to aid in garbage collection（垃圾回收）。</p>
+    <!-- Slide 61 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 61</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">attach(p, T1, T2)</code> 示意圖</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 text-center space-y-1.5">
+            <img src="png/TREE_STRUCTURES/Slide_61_Attach_Subtrees.png" alt="Attaching subtrees T1 and T2 to leaf of T" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+            <div class="text-xs text-slate-500">將子樹 T1 與 T2 附加至樹 T 的葉節點</div>
         </div>
     </div>
 
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-code-lbt')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>LinkedBinaryTree&lt;E&gt; Complete Java Code（鏈式二元樹完整程式碼 — Slides 62 - 63, 65, 67 - 72）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-code-lbt" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono"><code><span class="text-emerald-400">/** Concrete implementation of a binary tree using a node-based, linked structure. */</span>
-<span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractBinaryTree&lt;E&gt; {
+    <!-- Slide 62 - 63 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 62 – 63</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">LinkedBinaryTree&lt;E&gt;</code> 類別宣告、巢狀 <code class="font-mono">Node</code> 與建構子</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedBinaryTree</span>&lt;E&gt; <span class="text-sky-400">extends</span> AbstractBinaryTree&lt;E&gt; {
     <span class="text-sky-400">protected static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; <span class="text-sky-400">implements</span> Position&lt;E&gt; {
         <span class="text-sky-400">private</span> E element;
         <span class="text-sky-400">private</span> Node&lt;E&gt; parent;
@@ -3222,10 +3355,7 @@ Iterator&lt;ElementType&gt; iter = collection.iterator();
         <span class="text-sky-400">private</span> Node&lt;E&gt; right;
 
         <span class="text-sky-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; above, Node&lt;E&gt; leftChild, Node&lt;E&gt; rightChild) {
-            element = e;
-            parent = above;
-            left = leftChild;
-            right = rightChild;
+            element = e; parent = above; left = leftChild; right = rightChild;
         }
         <span class="text-sky-400">public</span> E <span class="text-amber-300">getElement</span>() { <span class="text-purple-400">return</span> element; }
         <span class="text-sky-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getParent</span>() { <span class="text-purple-400">return</span> parent; }
@@ -3237,228 +3367,296 @@ Iterator&lt;ElementType&gt; iter = collection.iterator();
         <span class="text-sky-400">public void</span> <span class="text-amber-300">setRight</span>(Node&lt;E&gt; rightChild) { right = rightChild; }
     }
 
-    <span class="text-emerald-400">/** Factory function to create a new node storing element e. */</span>
-    <span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">createNode</span>(E e, Node&lt;E&gt; parent, Node&lt;E&gt; left, Node&lt;E&gt; right) {
-        <span class="text-purple-400">return new</span> Node&lt;E&gt;(e, parent, left, right);
-    }
-
     <span class="text-sky-400">protected</span> Node&lt;E&gt; root = <span class="text-orange-300">null</span>;
     <span class="text-sky-400">private int</span> size = <span class="text-orange-300">0</span>;
-
     <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedBinaryTree</span>() { }
-
-    <span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">validate</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        <span class="text-purple-400">if</span> (!(p <span class="text-purple-400">instanceof</span> Node))
-            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Not valid position type"</span>);
-        Node&lt;E&gt; node = (Node&lt;E&gt;) p;
-        <span class="text-purple-400">if</span> (node.getParent() == node)
-            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p is no longer in the tree"</span>);
-        <span class="text-purple-400">return</span> node;
-    }
-
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">root</span>() { <span class="text-purple-400">return</span> root; }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> node.getParent();
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> node.getLeft();
-    }
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">return</span> node.getRight();
-    }
-
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRoot</span>(E e) <span class="text-purple-400">throws</span> IllegalStateException {
-        <span class="text-purple-400">if</span> (!isEmpty()) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Tree is not empty"</span>);
-        root = createNode(e, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        size = <span class="text-orange-300">1</span>;
-        <span class="text-purple-400">return</span> root;
-    }
-
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addLeft</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; parent = validate(p);
-        <span class="text-purple-400">if</span> (parent.getLeft() != <span class="text-orange-300">null</span>)
-            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a left child"</span>);
-        Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        parent.setLeft(child);
-        size++;
-        <span class="text-purple-400">return</span> child;
-    }
-
-    <span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRight</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; parent = validate(p);
-        <span class="text-purple-400">if</span> (parent.getRight() != <span class="text-orange-300">null</span>)
-            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a right child"</span>);
-        Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
-        parent.setRight(child);
-        size++;
-        <span class="text-purple-400">return</span> child;
-    }
-
-    <span class="text-sky-400">public</span> E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        E temp = node.getElement();
-        node.setElement(e);
-        <span class="text-purple-400">return</span> temp;
-    }
-
-    <span class="text-sky-400">public void</span> <span class="text-amber-300">attach</span>(Position&lt;E&gt; p, LinkedBinaryTree&lt;E&gt; t1, LinkedBinaryTree&lt;E&gt; t2)
-            <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">if</span> (isInternal(p)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p must be a leaf"</span>);
-        size += t1.size() + t2.size();
-        <span class="text-purple-400">if</span> (!t1.isEmpty()) {
-            t1.root.setParent(node);
-            node.setLeft(t1.root);
-            t1.root = <span class="text-orange-300">null</span>;
-            t1.size = <span class="text-orange-300">0</span>;
-        }
-        <span class="text-purple-400">if</span> (!t2.isEmpty()) {
-            t2.root.setParent(node);
-            node.setRight(t2.root);
-            t2.root = <span class="text-orange-300">null</span>;
-            t2.size = <span class="text-orange-300">0</span>;
-        }
-    }
-
-    <span class="text-sky-400">public</span> E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
-        Node&lt;E&gt; node = validate(p);
-        <span class="text-purple-400">if</span> (numChildren(p) == <span class="text-orange-300">2</span>)
-            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p has two children"</span>);
-        Node&lt;E&gt; child = (node.getLeft() != <span class="text-orange-300">null</span> ? node.getLeft() : node.getRight());
-        <span class="text-purple-400">if</span> (child != <span class="text-orange-300">null</span>)
-            child.setParent(node.getParent());
-        <span class="text-purple-400">if</span> (node == root)
-            root = child;
-        <span class="text-purple-400">else</span> {
-            Node&lt;E&gt; parent = node.getParent();
-            <span class="text-purple-400">if</span> (node == parent.getLeft())
-                parent.setLeft(child);
-            <span class="text-purple-400">else</span>
-                parent.setRight(child);
-        }
-        size--;
-        E temp = node.getElement();
-        node.setElement(<span class="text-orange-300">null</span>);
-        node.setLeft(<span class="text-orange-300">null</span>);
-        node.setRight(<span class="text-orange-300">null</span>);
-        node.setParent(node);
-        <span class="text-purple-400">return</span> temp;
-    }
-}</code></pre>
-        </div>
+    <span class="text-emerald-400">// ...</span></code></pre>
     </div>
 
-    <!-- Slide 74: Performance Table -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-lbt-perf')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Performance of the Linked Binary Tree Implementation（鏈式二元樹效能表 — Slide 74）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-lbt-perf" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <div class="overflow-x-auto rounded-lg border border-slate-200">
-                <table class="w-full text-left border-collapse text-xs md:text-sm">
-                    <thead>
-                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
-                            <th class="py-2 px-3 font-semibold">Method</th>
-                            <th class="py-2 px-3 font-semibold">Running Time</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700 font-mono">
-                        <tr><td class="py-1.5 px-3">size, isEmpty</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">root, parent, left, right, sibling, children, numChildren</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">isInternal, isExternal, isRoot</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">addRoot, addLeft, addRight, set, attach, remove</td><td class="py-1.5 px-3">$O(1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">depth(p)</td><td class="py-1.5 px-3">$O(d_p + 1)$</td></tr>
-                        <tr><td class="py-1.5 px-3">height</td><td class="py-1.5 px-3">$O(n)$</td></tr>
-                    </tbody>
-                </table>
+    <!-- Slide 64 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 64</span>
+            <span class="font-bold text-indigo-950">Factory Method Pattern（工廠方法模式）</span>
+        </div>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li><strong class="text-indigo-700">工廠方法（Factory method）</strong>是一種建立型設計模式，用於在不指定具體類別的情況下建立產品物件。</li>
+            <li>透過定義專門的方法建立物件，而非直接呼叫建構子，方便子類別覆寫與客製節點型別。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 65 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 65</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">createNode</code> 工廠方法與 <code class="font-mono">validate</code> 輔助方法</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">createNode</span>(E e, Node&lt;E&gt; parent, Node&lt;E&gt; left, Node&lt;E&gt; right) {
+    <span class="text-purple-400">return new</span> Node&lt;E&gt;(e, parent, left, right);
+}
+
+<span class="text-sky-400">protected</span> Node&lt;E&gt; <span class="text-amber-300">validate</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    <span class="text-purple-400">if</span> (!(p <span class="text-purple-400">instanceof</span> Node))
+        <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Not valid position type"</span>);
+    Node&lt;E&gt; node = (Node&lt;E&gt;) p;
+    <span class="text-purple-400">if</span> (node.getParent() == node)
+        <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p is no longer in the tree"</span>);
+    <span class="text-purple-400">return</span> node;
+}</code></pre>
+    </div>
+
+    <!-- Slide 66 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 66</span>
+            <span class="font-bold text-indigo-950">Defunct Node 約定（失效節點）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <p class="leading-relaxed flex-1">當節點被移除時，將其 <code class="font-mono">parent</code> 指向自己（<code class="font-mono">node.setParent(node)</code>），作為<strong class="text-rose-700">失效節點（defunct node）</strong>的約定；<code class="font-mono">validate</code> 檢查到 <code class="font-mono">node.getParent() == node</code> 即可判定該位置已不在樹中。</p>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_66_Defunct_Node.png" alt="Defunct node parent pointing to itself" class="mx-auto h-auto block rounded-lg" style="width: 220px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Defunct node：parent 指向自身</div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 75 - 78: Preorder, Postorder, Inorder & Print Arithmetic Expressions -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-traversals-bin')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Preorder, Postorder, Inorder Traversal &amp; Print Arithmetic Expressions（前序、後序、中序遍歷與印出算術運算式 — Slides 75 - 78）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-traversals-bin" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <!-- Slide 75 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Preorder Traversal（前序遍歷 — Slide 75）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <p>■ A traversal visits the nodes of a tree in a systematic manner</p>
-                        <p>In a <strong class="text-indigo-700">preorder traversal（前序遍歷）</strong>, a node is visited before its descendants（先存取節點本身，再遞歸走訪子節點）</p>
-                        <p>■ Application: print a structured document（印出結構化文件）</p>
-                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto font-mono"><code><span class="text-amber-300">Algorithm</span> preOrder(v)
+    <!-- Slide 67 - 68 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 67 – 68</span>
+            <span class="font-bold text-indigo-950">存取方法實作（<code class="font-mono">size</code>、<code class="font-mono">root</code>、<code class="font-mono">parent</code>、<code class="font-mono">left</code>、<code class="font-mono">right</code>）</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
+<span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">root</span>() { <span class="text-purple-400">return</span> root; }
+<span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">parent</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; node = validate(p);
+    <span class="text-purple-400">return</span> node.getParent();
+}
+<span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">left</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; node = validate(p);
+    <span class="text-purple-400">return</span> node.getLeft();
+}
+<span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">right</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; node = validate(p);
+    <span class="text-purple-400">return</span> node.getRight();
+}</code></pre>
+    </div>
+
+    <!-- Slide 69 - 70 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slides 69 – 70</span>
+            <span class="font-bold text-indigo-950">更新方法實作（<code class="font-mono">addRoot</code>、<code class="font-mono">addLeft</code>、<code class="font-mono">addRight</code>、<code class="font-mono">set</code>）</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRoot</span>(E e) <span class="text-purple-400">throws</span> IllegalStateException {
+    <span class="text-purple-400">if</span> (!isEmpty()) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Tree is not empty"</span>);
+    root = createNode(e, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+    size = <span class="text-orange-300">1</span>;
+    <span class="text-purple-400">return</span> root;
+}
+
+<span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addLeft</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; parent = validate(p);
+    <span class="text-purple-400">if</span> (parent.getLeft() != <span class="text-orange-300">null</span>)
+        <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a left child"</span>);
+    Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+    parent.setLeft(child);
+    size++;
+    <span class="text-purple-400">return</span> child;
+}
+
+<span class="text-sky-400">public</span> Position&lt;E&gt; <span class="text-amber-300">addRight</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; parent = validate(p);
+    <span class="text-purple-400">if</span> (parent.getRight() != <span class="text-orange-300">null</span>)
+        <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p already has a right child"</span>);
+    Node&lt;E&gt; child = createNode(e, parent, <span class="text-orange-300">null</span>, <span class="text-orange-300">null</span>);
+    parent.setRight(child);
+    size++;
+    <span class="text-purple-400">return</span> child;
+}
+
+<span class="text-sky-400">public</span> E <span class="text-amber-300">set</span>(Position&lt;E&gt; p, E e) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; node = validate(p);
+    E temp = node.getElement();
+    node.setElement(e);
+    <span class="text-purple-400">return</span> temp;
+}</code></pre>
+    </div>
+
+    <!-- Slide 71 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 71</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">attach</code> 方法實作</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public void</span> <span class="text-amber-300">attach</span>(Position&lt;E&gt; p, LinkedBinaryTree&lt;E&gt; t1, LinkedBinaryTree&lt;E&gt; t2)
+        <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; node = validate(p);
+    <span class="text-purple-400">if</span> (isInternal(p)) <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p must be a leaf"</span>);
+    size += t1.size() + t2.size();
+    <span class="text-purple-400">if</span> (!t1.isEmpty()) {
+        t1.root.setParent(node);
+        node.setLeft(t1.root);
+        t1.root = <span class="text-orange-300">null</span>;
+        t1.size = <span class="text-orange-300">0</span>;
+    }
+    <span class="text-purple-400">if</span> (!t2.isEmpty()) {
+        t2.root.setParent(node);
+        node.setRight(t2.root);
+        t2.root = <span class="text-orange-300">null</span>;
+        t2.size = <span class="text-orange-300">0</span>;
+    }
+}</code></pre>
+    </div>
+
+    <!-- Slide 72 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 72</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">remove(p)</code> 方法實作</span>
+        </div>
+        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-xs md:text-sm"><code><span class="text-sky-400">public</span> E <span class="text-amber-300">remove</span>(Position&lt;E&gt; p) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    Node&lt;E&gt; node = validate(p);
+    <span class="text-purple-400">if</span> (numChildren(p) == <span class="text-orange-300">2</span>)
+        <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"p has two children"</span>);
+    Node&lt;E&gt; child = (node.getLeft() != <span class="text-orange-300">null</span> ? node.getLeft() : node.getRight());
+    <span class="text-purple-400">if</span> (child != <span class="text-orange-300">null</span>)
+        child.setParent(node.getParent());
+    <span class="text-purple-400">if</span> (node == root)
+        root = child;
+    <span class="text-purple-400">else</span> {
+        Node&lt;E&gt; parent = node.getParent();
+        <span class="text-purple-400">if</span> (node == parent.getLeft())
+            parent.setLeft(child);
+        <span class="text-purple-400">else</span>
+            parent.setRight(child);
+    }
+    size--;
+    E temp = node.getElement();
+    node.setElement(<span class="text-orange-300">null</span>);
+    node.setLeft(<span class="text-orange-300">null</span>);
+    node.setRight(<span class="text-orange-300">null</span>);
+    node.setParent(node);
+    <span class="text-purple-400">return</span> temp;
+}</code></pre>
+    </div>
+
+    <!-- Slide 73 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 73</span>
+            <span class="font-bold text-indigo-950"><code class="font-mono text-indigo-700">remove(p)</code> 運作示意與記憶體清理</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <p class="leading-relaxed flex-1">移除節點 <code class="font-mono">p</code> 時，將其子節點接回原父節點（或更新為新 <code class="font-mono">root</code>），並將被移除節點的 <code class="font-mono">element</code>、<code class="font-mono">left</code>、<code class="font-mono">right</code> 設為 <code class="font-mono">null</code> 以利垃圾回收，同時把 <code class="font-mono">parent</code> 指向自己。</p>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_73_Remove_Node.png" alt="Removing node p from binary tree T" class="mx-auto h-auto block rounded-lg" style="width: 380px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">從二元樹 T 移除節點 p 示意</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 74 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 74</span>
+            <span class="font-bold text-indigo-950">Performance of the Linked Binary Tree Implementation（效能表）</span>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+            <table class="w-full text-left border-collapse text-xs md:text-sm">
+                <thead>
+                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                        <th class="py-2.5 px-3 font-semibold">Method</th>
+                        <th class="py-2.5 px-3 font-semibold">Running Time</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-slate-700 font-mono">
+                    <tr><td class="py-1.5 px-3">size, isEmpty</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">root, parent, left, right, sibling, children, numChildren</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">isInternal, isExternal, isRoot</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">addRoot, addLeft, addRight, set, attach, remove</td><td class="py-1.5 px-3">$O(1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">depth(p)</td><td class="py-1.5 px-3">$O(d_p + 1)$</td></tr>
+                    <tr><td class="py-1.5 px-3">height</td><td class="py-1.5 px-3">$O(n)$</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Slide 75 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 75</span>
+            <span class="font-bold text-indigo-950">Preorder Traversal（前序遍歷）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 flex-1">
+                <p class="leading-relaxed">遍歷以有系統的方式存取樹中節點。<strong class="text-indigo-700">前序遍歷（preorder traversal）</strong>會在子孫節點之前先存取節點本身；應用：印出結構化文件。</p>
+                <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto font-mono text-xs md:text-sm"><code><span class="text-amber-300">Algorithm</span> preOrder(v)
     visit(v)
     <span class="text-purple-400">for each</span> child w <span class="text-purple-400">of</span> v
         preorder(w)</code></pre>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_75_Preorder.png" alt="Preorder traversal Make Money Fast tree" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Preorder order 1 to 7（前序遍歷順序 — Slide 75）</div>
-                    </div>
-                </div>
             </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_75_Preorder.png" alt="Preorder traversal Make Money Fast tree" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Preorder 遍歷順序 1 → 7</div>
+            </div>
+        </div>
+    </div>
 
-            <!-- Slide 76 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Postorder Traversal（後序遍歷 — Slide 76）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <p>In a <strong class="text-indigo-700">postorder traversal（後序遍歷）</strong>, a node is visited after its descendants（先遞歸走訪所有子節點，最後存取節點本身）</p>
-                        <p>■ Application: compute space used by files in a directory and its subdirectories（計算目錄與子目錄空間大小）</p>
-                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto font-mono"><code><span class="text-amber-300">Algorithm</span> postOrder(v)
+    <!-- Slide 76 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 76</span>
+            <span class="font-bold text-indigo-950">Postorder Traversal（後序遍歷）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 flex-1">
+                <p class="leading-relaxed"><strong class="text-indigo-700">後序遍歷（postorder traversal）</strong>會在走訪完所有子孫節點後才存取節點本身；應用：計算目錄與其子目錄檔案所占空間。</p>
+                <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto font-mono text-xs md:text-sm"><code><span class="text-amber-300">Algorithm</span> postOrder(v)
     <span class="text-purple-400">for each</span> child w <span class="text-purple-400">of</span> v
         postOrder(w)
     visit(v)</code></pre>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_76_Postorder.png" alt="Postorder traversal cs16 file system tree" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Postorder order 1 to 7（後序遍歷順序 — Slide 76）</div>
-                    </div>
-                </div>
             </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_76_Postorder.png" alt="Postorder traversal cs16 file system tree" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Postorder 遍歷順序 1 → 7</div>
+            </div>
+        </div>
+    </div>
 
-            <!-- Slide 77 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Inorder Traversal (Binary Tree)（中序遍歷 — Slide 77）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <p>In an <strong class="text-indigo-700">inorder traversal（中序遍歷）</strong> a node is visited after its left subtree and before its right subtree（左子樹 → 節點本身 → 右子樹）</p>
-                        <p>■ Application: draw a binary tree（繪製二元樹）</p>
-                        <p class="pl-4">$x(v) =$ inorder rank of <code class="font-mono">v</code></p>
-                        <p class="pl-4">$y(v) =$ depth of <code class="font-mono">v</code></p>
-                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto font-mono"><code><span class="text-amber-300">Algorithm</span> inOrder(v)
+    <!-- Slide 77 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 77</span>
+            <span class="font-bold text-indigo-950">Inorder Traversal (Binary Tree)（中序遍歷與繪製二元樹）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 flex-1">
+                <p class="leading-relaxed"><strong class="text-indigo-700">中序遍歷（inorder traversal）</strong>在左子樹之後、右子樹之前存取節點；應用：繪製二元樹，其中 $x(v) =$ 節點 <code class="font-mono">v</code> 的中序排名，$y(v) =$ 節點 <code class="font-mono">v</code> 的深度。</p>
+                <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto font-mono text-xs md:text-sm"><code><span class="text-amber-300">Algorithm</span> inOrder(v)
     <span class="text-purple-400">if</span> left(v) != <span class="text-orange-300">null</span>
         inOrder(left(v))
     visit(v)
     <span class="text-purple-400">if</span> right(v) != <span class="text-orange-300">null</span>
         inOrder(right(v))</code></pre>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_77_Inorder.png" alt="Inorder traversal binary tree 1 to 9" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Inorder order 1 to 9（中序遍歷順序 — Slide 77）</div>
-                    </div>
-                </div>
             </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_77_Inorder.png" alt="Inorder traversal binary tree 1 to 9" class="mx-auto h-auto block rounded-lg" style="width: 270px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Inorder 遍歷順序 1 → 9</div>
+            </div>
+        </div>
+    </div>
 
-            <!-- Slide 78 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Print Arithmetic Expressions（印出算術運算式 — Slide 78）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <p>Specialization of an inorder traversal（中序遍歷的特例應用）</p>
-                        <p>■ print operand or operator when visiting node</p>
-                        <p>■ print <code class="font-mono">"("</code> before traversing left subtree</p>
-                        <p>■ print <code class="font-mono">")"</code> after traversing right subtree</p>
-                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto font-mono"><code><span class="text-amber-300">Algorithm</span> printExpression(v)
+    <!-- Slide 78 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 78</span>
+            <span class="font-bold text-indigo-950">Print Arithmetic Expressions（印出算術運算式）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <div class="space-y-2 flex-1">
+                <p class="leading-relaxed">中序遍歷的特例應用：走訪左子樹前印出 <code class="font-mono">"("</code>，走訪節點印出運算元或運算子，走訪右子樹後印出 <code class="font-mono">")"</code>。</p>
+                <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto font-mono text-xs md:text-sm"><code><span class="text-amber-300">Algorithm</span> printExpression(v)
     <span class="text-purple-400">if</span> left(v) != <span class="text-orange-300">null</span>
         print(<span class="text-rose-300">"("</span>)
     inOrder(left(v))
@@ -3466,105 +3664,142 @@ Iterator&lt;ElementType&gt; iter = collection.iterator();
     <span class="text-purple-400">if</span> right(v) != <span class="text-orange-300">null</span>
         inOrder(right(v))
         print(<span class="text-rose-300">")"</span>)</code></pre>
-                        <p class="font-semibold text-indigo-800">Output: $((2 \times (a - 1)) + (3 \times b))$</p>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_78_Print_Expression.png" alt="Arithmetic expression tree for ((2*(a-1))+(3*b))" class="mx-auto h-auto block rounded-lg" style="width: 320px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Expression Tree（運算式樹 — Slide 78）</div>
-                    </div>
+                <div class="p-2.5 bg-indigo-50 text-indigo-900 font-semibold rounded-lg border border-indigo-200">
+                    輸出結果：$((2 \times (a - 1)) + (3 \times b))$
                 </div>
+            </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_78_Print_Expression.png" alt="Arithmetic expression tree for ((2*(a-1))+(3*b))" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">運算式樹結構</div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 80 - 81: Binary Search Trees -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Binary Search Trees（二元搜尋樹 — Slide 80）</p>
-        <p class="text-slate-700">When we store an ordered sequence of elements in a binary tree, defining a structure we call a <strong class="text-indigo-700">binary search tree（二元搜尋樹）</strong>.</p>
-        <p class="text-slate-700">A binary search tree for <code class="font-mono">S</code> is a binary tree <code class="font-mono">T</code> such that, for each internal position <code class="font-mono">p</code> of <code class="font-mono">T</code>:</p>
-        <p class="pl-4 text-slate-700">■ Position <code class="font-mono">p</code> stores an element of <code class="font-mono">S</code>, denoted as $e(p)$</p>
-        <p class="pl-4 text-slate-700">■ Elements stored in the left subtree of <code class="font-mono">p</code> (if any) are <strong class="text-indigo-700">less than（小於）</strong> $e(p)$.</p>
-        <p class="pl-4 text-slate-700">■ Elements stored in the right subtree of <code class="font-mono">p</code> (if any) are <strong class="text-indigo-700">greater than（大於）</strong> $e(p)$.</p>
+    <!-- Slide 79 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 79</span>
+            <span class="font-bold text-indigo-950">Ordered Sequence in a Binary Tree</span>
+        </div>
+        <p class="leading-relaxed">當我們將有序元素序列儲存在二元樹中，並依大小關係配置左右子樹時，便形成<strong>二元搜尋樹（binary search tree）</strong>，使搜尋與有序走訪更加高效。</p>
     </div>
 
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-img-bst')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Binary Search Tree 搜尋路徑與中序遍歷示意圖（Slide 81）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-img-bst" class="toggle-content hidden p-4 space-y-2.5 bg-white border-t border-slate-200 text-xs md:text-sm text-slate-700">
-            <img src="png/TREE_STRUCTURES/Slide_81_BST_Search.png" alt="Binary search tree search for 42 and 70" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
-            <p class="text-slate-800 font-medium">An inorder traversal of a binary search tree <code class="font-mono">T</code> visits the elements in <strong class="text-indigo-700">nondecreasing order（非遞減／升冪順序）</strong>（12, 25, 31, 36, 42, 58, 62, 75, 90）。</p>
-            <p>The solid path is traversed when searching (successfully) for <code class="font-mono">42</code>. The dashed path is traversed when searching (unsuccessfully) for <code class="font-mono">70</code>.</p>
+    <!-- Slide 80 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 80</span>
+            <span class="font-bold text-indigo-950">Binary Search Trees（二元搜尋樹定義）</span>
+        </div>
+        <p class="leading-relaxed">序列 <code class="font-mono text-slate-900">S</code> 的二元搜尋樹是一棵二元樹 <code class="font-mono text-slate-900">T</code>，使得對 <code class="font-mono text-slate-900">T</code> 的每個內部位置 <code class="font-mono">p</code>（儲存元素 $e(p)$）：</p>
+        <ul class="space-y-1.5 list-disc pl-5 leading-relaxed">
+            <li>左子樹（若存在）中所有元素皆<strong class="text-indigo-700">小於（less than）</strong> $e(p)$。</li>
+            <li>右子樹（若存在）中所有元素皆<strong class="text-indigo-700">大於（greater than）</strong> $e(p)$。</li>
+        </ul>
+    </div>
+
+    <!-- Slide 81 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 81</span>
+            <span class="font-bold text-indigo-950">BST 搜尋路徑與中序升冪性質</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <ul class="space-y-2 list-disc pl-5 flex-1 leading-relaxed">
+                <li>對二元搜尋樹 <code class="font-mono">T</code> 進行中序遍歷，會依<strong class="text-indigo-700">非遞減順序（nondecreasing order）</strong>存取元素（12, 25, 31, 36, 42, 58, 62, 75, 90）。</li>
+                <li>實線路徑顯示成功搜尋 <code class="font-mono">42</code> 的走訪過程；虛線路徑顯示搜尋 <code class="font-mono">70</code> 失敗的走訪路徑。</li>
+            </ul>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_81_BST_Search.png" alt="Binary search tree search for 42 and 70" class="mx-auto h-auto block rounded-lg" style="width: 380px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">BST 搜尋 42（實線）與 70（虛線）</div>
+            </div>
         </div>
     </div>
 
-    <!-- Slide 82 - 84: General Trees & Traversals -->
-    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-        <button type="button" onclick="toggleCard('tree-general-traversals')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-            <span>Linked Structure for General Trees &amp; Preorder / Postorder Traversals（一般樹鏈式結構與前後序遍歷 — Slides 82 - 84）</span>
-            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">展開 / 收合</span>
-        </button>
-        <div id="tree-general-traversals" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-            <!-- Slide 82 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Linked Structure for General Trees（一般樹的鏈式結構 — Slide 82）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <p>have each node store a single container of references to its children</p>
-                        <p>■ <code class="font-mono">children</code> field of a node can be an array or list of references</p>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_82_General_Tree_Linked.png" alt="Linked structure for general trees" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">General Tree node with parent, children, element（Slide 82）</div>
-                    </div>
-                </div>
+    <!-- Slide 82 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 82</span>
+            <span class="font-bold text-indigo-950">Linked Structure for General Trees（一般樹的鏈式結構）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <ul class="space-y-1.5 list-disc pl-5 flex-1 leading-relaxed">
+                <li>讓每個節點儲存指向其所有子節點的單一容器參考。</li>
+                <li>節點的 <code class="font-mono">children</code> 欄位可使用陣列或串列（list）儲存子節點參考。</li>
+            </ul>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_82_General_Tree_Linked.png" alt="Linked structure for general trees" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">General Tree 節點（parent、children、element）</div>
             </div>
+        </div>
+    </div>
 
-            <!-- Slide 83 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Preorder Traversals of General Trees（一般樹的前序遍歷 — Slide 83）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto font-mono"><code><span class="text-amber-300">Algorithm</span> preorder(p):
+    <!-- Slide 83 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 83</span>
+            <span class="font-bold text-indigo-950">Preorder Traversals of General Trees（一般樹的前序遍歷）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto font-mono text-xs md:text-sm flex-1"><code><span class="text-amber-300">Algorithm</span> preorder(p):
     perform the <span class="text-rose-300">"visit"</span> action <span class="text-purple-400">for</span> position p { <span class="text-emerald-400">this happens before any recursion</span> }
     <span class="text-purple-400">for each</span> child c <span class="text-purple-400">in</span> children(p) <span class="text-purple-400">do</span>
         preorder(c) { <span class="text-emerald-400">recursively traverse the subtree rooted at c</span> }</code></pre>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_83_General_Preorder.png" alt="Preorder traversal of Paper tree" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Preorder path on Paper tree（Slide 83）</div>
-                    </div>
-                </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_83_General_Preorder.png" alt="Preorder traversal of Paper tree" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Paper 樹前序遍歷路徑</div>
             </div>
+        </div>
+    </div>
 
-            <!-- Slide 84 -->
-            <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
-                <p class="font-bold text-indigo-900">Postorder Traversals of General Trees（一般樹的後序遍歷 — Slide 84）</p>
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1.5 flex-1">
-                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg overflow-x-auto font-mono"><code><span class="text-amber-300">Algorithm</span> postorder(p):
+    <!-- Slide 84 -->
+    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm text-slate-700">
+        <div class="flex items-center gap-2">
+            <span class="text-xs font-mono font-semibold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">Slide 84</span>
+            <span class="font-bold text-indigo-950">Postorder Traversals of General Trees（一般樹的後序遍歷）</span>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5 bg-white p-4 rounded-xl border border-slate-200">
+            <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-xl overflow-x-auto font-mono text-xs md:text-sm flex-1"><code><span class="text-amber-300">Algorithm</span> postorder(p):
     <span class="text-purple-400">for each</span> child c <span class="text-purple-400">in</span> children(p) <span class="text-purple-400">do</span>
         postorder(c) { <span class="text-emerald-400">recursively traverse the subtree rooted at c</span> }
     perform the <span class="text-rose-300">"visit"</span> action <span class="text-purple-400">for</span> position p { <span class="text-emerald-400">this happens after any recursion</span> }</code></pre>
-                    </div>
-                    <div class="space-y-2 shrink-0">
-                        <img src="png/TREE_STRUCTURES/Slide_84_General_Postorder.png" alt="Postorder traversal of Paper tree" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Postorder path on Paper tree（Slide 84）</div>
-                    </div>
-                </div>
+            <div class="space-y-1.5 shrink-0 text-center">
+                <img src="png/TREE_STRUCTURES/Slide_84_General_Postorder.png" alt="Postorder traversal of Paper tree" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                <div class="text-xs text-slate-500">Paper 樹後序遍歷路徑</div>
             </div>
         </div>
     </div>
 
     <!-- Slide 85: Summary -->
-    <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 text-sm text-slate-800">
-        <p class="font-bold text-indigo-900">Summary（總結 — Slide 85）</p>
-        <p class="text-slate-700">■ Binary tree as ADT (including proper binary)（二元樹抽象數據類型與完美二元樹）</p>
-        <p class="text-slate-700">Preorder Traversal（前序遍歷）</p>
-        <p class="text-slate-700">Inorder Traversal（中序遍歷）</p>
-        <p class="text-slate-700">Postorder Traversal（後序遍歷）</p>
-        <p class="text-slate-700">Binary Search Trees（二元搜尋樹）</p>
+    <div class="p-6 bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white rounded-2xl border border-indigo-800 space-y-4 shadow-sm">
+        <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xs font-mono font-semibold bg-indigo-500/30 text-indigo-100 border border-indigo-400/30 px-2.5 py-0.5 rounded">Slide 85</span>
+                <h3 class="font-bold text-base md:text-lg tracking-wide">Summary（本章總結）</h3>
+            </div>
+            <span class="text-xs text-indigo-200">Core Takeaways</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs md:text-sm">
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10 space-y-1">
+                <div class="font-bold text-indigo-200">01 · Binary Tree ADT</div>
+                <div class="text-slate-100">二元樹抽象數據類型（包含 proper / full 二元樹性質）</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10 space-y-1">
+                <div class="font-bold text-indigo-200">02 · Preorder Traversal</div>
+                <div class="text-slate-100">前序遍歷（根 → 子樹，適合結構化文件輸出）</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10 space-y-1">
+                <div class="font-bold text-indigo-200">03 · Inorder Traversal</div>
+                <div class="text-slate-100">中序遍歷（左 → 根 → 右，支援運算式與樹繪製）</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10 space-y-1">
+                <div class="font-bold text-indigo-200">04 · Postorder Traversal</div>
+                <div class="text-slate-100">後序遍歷（子樹 → 根，適合目錄空間統計）</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/10 space-y-1 sm:col-span-2 lg:col-span-2">
+                <div class="font-bold text-indigo-200">05 · Binary Search Trees</div>
+                <div class="text-slate-100">二元搜尋樹（左小右大，中序遍歷呈現非遞減有序序列）</div>
+            </div>
+        </div>
     </div>
 </section>
 
