@@ -69,6 +69,578 @@
 
 <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
 
+    <!--1 ============================================================ -->
+    <!-- SECTION #01 - BINARY NUMBER AND NUMBER SYSTEMS                 -->
+    <!-- ============================================================== -->
+    <section id="sec01-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-200 space-y-6">
+        <div class="border-b border-emerald-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-binary text-lg"></i>
+                </span>
+                <span>#01 Binary Number and Number Systems — Complete Study Guide (二進位數與進位制完整複習指南)</span>
+            </h2>
+            <span class="px-3 py-1 rounded-md bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs md:text-sm font-mono font-semibold">2026_1_GEST1009_001 • 5 Pages</span>
+        </div>
+    
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+            本課教材為 <strong>GEST1009 Multimedia Technology in Modern Society</strong> 第 1 課 <strong>Section: #01 Binary Number and Number Systems（Different Number System）</strong>，涵蓋 <strong>十進位、二進位、二進位術語與 SI／IEC 單位（Decimal System 基數 10、MSD 與 LSD、Binary System 基數 2、bit、MSB 與 LSB、下標 $_2$ 與前綴 0b、讀法 one zero one zero、SI 十進位 $1000^k$ vs. IEC 二進位 $1\text{Ki}=2^{10}=1024$、$1\text{Mi}=2^{20}=1024^2$、$1\text{Gi}=2^{30}=1024^3$、$1\text{Ti}=2^{40}=1024^4$）</strong>、<strong>十六進位系統與二／十六進位互轉（Hexadecimal System 基數 16、0–9 與 A–F、下標 $_{16}$ 與前綴 0x、1 hex digit = 4 bits nibble、Hex→Binary 分位轉 4-bit、Binary→Hex 從右向左每 4 bits 分組並於左側補 0）</strong>、<strong>十進位與二／十六進位互轉（位權展開 Binary/Hex → Decimal、短除法 Long division 餘數由下而上 Decimal → Binary/Hex、A–F 換算 10–15）</strong>，以及 <strong>其他數值表示、為何使用十六進位與定長二進位範圍（Unsigned、Signed 與 Two's Complement 如 8-bit $11111011_2 = -5$、IEEE 754 浮點數 $0.15625 = 00111110001000000000000000000000_2$、GDB 與網頁色碼 #9C00FF、n-bit 無號 $0 \sim 2^n-1$ 與有號 $-(2^{n-1}) \sim +(2^{n-1})-1$）</strong>。本課主色採用 <strong>Emerald（翠綠）</strong>，搭配 <strong>Teal</strong> 與 <strong>Lime</strong> 標示重點，與其他課程區隔。
+        </p>
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+            <a href="#part01-1" class="block p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-100/60 transition">
+                <span class="font-extrabold text-emerald-800 text-base block mb-1">1. 十／二進位與 SI／IEC</span>
+                <p class="text-slate-700 text-sm leading-snug">MSD/LSD、MSB/LSB、0b/$_2$ 表示法與 1000 vs. 1024/Ki/Mi。</p>
+            </a>
+            <a href="#part01-2" class="block p-4 bg-teal-50/70 rounded-xl border border-teal-200 hover:border-teal-500 hover:bg-teal-100/60 transition">
+                <span class="font-extrabold text-teal-800 text-base block mb-1">2. 十六進位與二／十六互轉</span>
+                <p class="text-slate-700 text-sm leading-snug">基數 16、0x/$_{16}$、Nibble（4 bits）與從右向左 4-bit 分組。</p>
+            </a>
+            <a href="#part01-3" class="block p-4 bg-lime-50/70 rounded-xl border border-lime-200 hover:border-lime-500 hover:bg-lime-100/60 transition">
+                <span class="font-extrabold text-lime-800 text-base block mb-1">3. 與十進位之雙向轉換</span>
+                <p class="text-slate-700 text-sm leading-snug">次方展開轉十進位、短除法（Long division）餘數由下而上。</p>
+            </a>
+            <a href="#part01-4" class="block p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 hover:border-emerald-500 hover:bg-emerald-100/60 transition">
+                <span class="font-extrabold text-emerald-900 text-base block mb-1">4. 數值型態、Hex 用途與範圍</span>
+                <p class="text-slate-700 text-sm leading-snug">Two's Complement、IEEE 754、GDB 與 4/8/16/32/n-bit 範圍。</p>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 01-1 - DECIMAL, BINARY, BINARY TERMS & SI/IEC NOTATION    -->
+    <!-- ============================================================== -->
+    <section id="part01-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-200 space-y-8">
+        <div class="border-b border-emerald-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Decimal System, Binary System, Binary Terms &amp; SI / IEC Notation</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs md:text-sm font-mono">Page 1</span>
+        </div>
+    
+        <!-- Decimal System -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-emerald-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-emerald-600 rounded-full shrink-0"></span>
+                <span>Different Number System — Decimal System (十進位系統、MSD 與 LSD)</span>
+            </h4>
+    
+            <div class="bg-emerald-50/60 border-l-4 border-emerald-600 border border-emerald-200 rounded-r-xl p-5 space-y-2.5 text-base md:text-[17px] text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5 text-base text-slate-800">
+                    <li><strong class="text-rose-700 font-bold">Decimal System（十進位系統）:</strong> A number system with a <strong class="text-rose-700 font-bold">base 10（基數 10）</strong>.</li>
+                    <li>There are <strong class="text-emerald-950 font-mono font-bold">10 basic digits: 0, 1, 2, ..., 9</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">most significant digit (MSD 最高有效數字)</strong> is the <strong class="text-emerald-950 font-semibold">left-most non-zero digit（最左側非零數字）</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">least significant digit (LSD 最低有效數字)</strong> is the <strong class="text-emerald-950 font-semibold">right-most digit（最右側數字）</strong>.</li>
+                    <li>Another way to look at the significance of a digit:
+                        $$1,495 = 1 \times 10^3 + 4 \times 10^2 + 9 \times 10^1 + 5 \times 10^0$$
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Example: MSD & LSD in 1,495 -->
+                <div class="border border-emerald-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-1-1')" class="w-full px-4 py-3 bg-emerald-100/70 hover:bg-emerald-100 flex items-center justify-between text-left font-bold text-sm text-emerald-950 transition">
+                        <span>EXAMPLE（教材第 1 頁範例：1,495 之 MSD 與 LSD）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-emerald-800"></i>
+                    </button>
+                    <div id="ex01-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1 bg-white">
+                        <p>In the number <strong class="font-mono text-emerald-950">1,495</strong>:</p>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>The <strong class="text-rose-700 font-bold">MSD</strong> is the digit <strong class="font-mono text-rose-700 font-bold">1</strong></li>
+                            <li>The <strong class="text-rose-700 font-bold">LSD</strong> is the digit <strong class="font-mono text-rose-700 font-bold">5</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Binary System & Binary Terms -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+                <span>Binary System &amp; Binary Terms (二進位系統、位元術語、表示法與讀音)</span>
+            </h4>
+    
+            <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Binary System（二進位系統）:</strong> A number system with <strong class="text-rose-700 font-bold">base 2（基數 2）</strong>. There are <strong class="text-teal-950 font-mono font-bold">2 basic digits: 0, and 1</strong>.</li>
+                    <li>Counting in binary: <strong class="font-mono text-emerald-950">0, 1, 10, 11, 100, 101, 110, 111, 1000, ..., 1011, 1100, 1101, ..., 1111, 10000, ...</strong></li>
+                    <li>A binary digit is called a <strong class="text-rose-700 font-bold">bit (Binary digiT 位元)</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">Most significant bit (MSB 最高有效位元)</strong> is the <strong class="text-teal-950 font-semibold">left-most bit（最左側位元）</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">least significant bit (LSB 最低有效位元)</strong> is the <strong class="text-teal-950 font-semibold">right-most bit（最右側位元）</strong>. Of course, <strong class="text-emerald-950 font-semibold">MSB/LSD [MSB/LSB] can also be referred to as MSD/LSD</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Additional Note About Terms for Binary Number:</strong>
+                        <br>— In some binary notation, the <strong class="text-rose-700 font-semibold">leading 0 does have some important meaning</strong>, thus, if the leading 0's [0s] are included in a binary number, then the <strong class="text-teal-950 font-bold">MSB will be 0</strong>.
+                        <br>— A binary number is normally written with a <strong class="text-rose-700 font-semibold">subscript 2</strong> (e.g., <strong class="font-mono">$1010_2$</strong>). The subscript may be skipped if the context is clear (e.g., <code class="font-mono">"for the binary number 10010, ..."</code>).
+                        <br>— In computer programming, a binary number may be written with the <strong class="text-rose-700 font-bold">prefix <code class="font-mono">0b</code></strong>, for example, <strong class="font-mono">$1001_2$</strong> will be written as <strong class="font-mono text-rose-700 font-bold">0b1001</strong>.
+                        <br>— A binary number should be <strong class="text-rose-700 font-semibold">pronounced as ones and zeros</strong> (e.g., <strong class="font-mono">$1010_2$</strong> is <strong class="text-teal-950 font-semibold">one zero one zero, not one thousand and ten</strong>).
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Example: MSB of 01001100_2 -->
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-1-2')" class="w-full px-4 py-3 bg-teal-100/70 hover:bg-teal-100 flex items-center justify-between text-left font-bold text-sm text-teal-950 transition">
+                        <span>EXAMPLE（教材第 1 頁範例：$01001100_2$ 之 MSB）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-teal-800"></i>
+                    </button>
+                    <div id="ex01-1-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1 bg-white">
+                        <p>The <strong class="text-rose-700 font-bold">MSB</strong> for <strong class="font-mono text-teal-950">$01001100_2$</strong> is <strong class="font-mono text-rose-700 font-bold">0</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- SI and IEC Notation -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-emerald-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-emerald-600 rounded-full shrink-0"></span>
+                <span>SI and IEC Notation (國際單位制與國際電工委員會二進位前置詞)</span>
+            </h4>
+    
+            <div class="bg-emerald-50/55 border border-emerald-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">SI（國際單位制）:</strong> International System of Units, it is a system of physical units (SI Units) that is based on the meter, kilogram, second, ampere, kelvin, mole, and candela. In the context of data storage and memory, <strong class="text-emerald-950 font-semibold">SI units are used with decimal (power of 10) units of measurement</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">IEC（國際電工委員會）:</strong> International Electrotechnical Commission (binary prefixes were created in <strong class="text-rose-700 font-mono font-bold">1998</strong>) introduced a system of units to use in the fields of data processing and data transmission, which are <strong class="text-teal-950 font-semibold">based on binary multiples</strong>. For example, <strong class="font-mono text-rose-700">1Ki (kibi)</strong> is <strong class="font-mono">$2^{10} = 1024$</strong>, <strong class="font-mono text-rose-700">1Mi (mebi)</strong> is <strong class="font-mono">$2^{20} = 1024^2$</strong> and so on.</li>
+                    <li>In the past (and also currently), for computer storage, <strong class="font-mono">1K</strong> (and also <strong class="font-mono">1M, 1G</strong>, etc.) may mean:
+                        <br>1. <strong class="text-rose-700 font-mono font-bold">1024</strong>, e.g., <strong class="font-mono">16KByte</strong> will mean <strong class="font-mono text-emerald-950">$16 \times 1024 = 16,384\text{Byte}$</strong>
+                        <br>2. <strong class="text-rose-700 font-mono font-bold">1000</strong>, e.g., <strong class="font-mono">16KByte</strong> will mean <strong class="font-mono text-emerald-950">$16 \times 1000 = 16,000\text{Byte}$</strong>
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">Note:</strong> for measurement of quality [quantity] other than computer storage, <strong class="font-mono">1K</strong> (and also <strong class="font-mono">1M</strong>, etc.) <strong class="text-rose-700 font-semibold">always means 1,000</strong> (and <strong class="font-mono">$1000^2$</strong> for <strong class="font-mono">1M</strong>, etc.). E.g., <strong class="font-mono text-teal-950 font-bold">30KHz</strong> is <strong class="text-rose-700 font-semibold">exactly 30,000Hz</strong>. For <strong class="text-emerald-950 font-bold">IEC</strong>, <strong class="font-mono">1Ki</strong> (and also <strong class="font-mono">1Mi, 1Gi</strong>, etc.) <strong class="text-rose-700 font-semibold">always means 1,024</strong> (and <strong class="font-mono">$1024^2$</strong> for <strong class="font-mono">1Mi</strong>, etc.). E.g., <strong class="font-mono text-teal-950 font-bold">16MiByte</strong> always means <strong class="font-mono text-rose-700 font-bold">$16 \times 1024^2 = 16,777,216\text{ Byte}$</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Table: SI (Normal), SI (Base 2 Computer Storage) & IEC -->
+                <div class="border border-emerald-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl01-1-1')" class="w-full px-4 py-3 bg-emerald-100/70 hover:bg-emerald-100 flex items-center justify-between text-left font-bold text-sm text-emerald-950 transition">
+                        <span>TABLE（教材第 1 頁表格：SI 與 IEC 單位換算對照）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-emerald-800"></i>
+                    </button>
+                    <div id="tbl01-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left font-mono">
+                            <thead>
+                                <tr class="bg-emerald-100 text-emerald-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">SI (Normal)</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">SI (Base 2 Computer Storage)</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">IEC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{K} = 1000$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{K} = 2^{10} = 1024$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">$1\text{Ki} = 2^{10} = 1024$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{M} = 1000^2$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{M} = 2^{20} = 1024^2$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">$1\text{Mi} = 2^{20} = 1024^2$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{G} = 1000^3$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{G} = 2^{30} = 1024^3$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">$1\text{Gi} = 2^{30} = 1024^3$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{T} = 1000^4$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$1\text{T} = 2^{40} = 1024^4$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">$1\text{Ti} = 2^{40} = 1024^4$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 01-2 - HEXADECIMAL & BINARY <-> HEXADECIMAL CONVERSION    -->
+    <!-- ============================================================== -->
+    <section id="part01-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-200 space-y-8">
+        <div class="border-b border-emerald-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-teal-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Hexadecimal System &amp; Conversion Between Hexadecimal and Binary</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-teal-50 text-teal-900 border border-teal-200 text-xs md:text-sm font-mono">Pages 2–3</span>
+        </div>
+    
+        <!-- Hexadecimal System -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+                <span>Hexadecimal System (十六進位系統、數字符號與表示法)</span>
+            </h4>
+    
+            <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-2 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Hexadecimal System（十六進位系統）:</strong> A number system with a <strong class="text-rose-700 font-bold">base 16（基數 16）</strong>.</li>
+                    <li>There are <strong class="text-teal-950 font-mono font-bold">16 base digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F</strong>. <strong class="text-rose-700 font-semibold">A to F (upper-case or lower-case) are digits</strong>.</li>
+                    <li>Counting in hexadecimal: <strong class="font-mono text-emerald-950">0, 1, 2, ..., 9, A, B, ..., F, 10, 11, 12, 13, ..., 19, 1A, 1B, ..., 20, ..., 2E, 2F, 30, ..., 9F, A0, ..., FF, 100</strong>.</li>
+                    <li>Hexadecimal numbers are common with <strong class="text-rose-700 font-mono font-bold">16 as a subscript</strong>, e.g., <strong class="font-mono text-teal-950">$1519_{16}$</strong>.</li>
+                    <li>In computer programming, hexadecimal numbers are written with a <strong class="text-rose-700 font-bold">prefix <code class="font-mono">0x</code></strong>, e.g., <strong class="font-mono text-rose-700 font-bold">0x1F34</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- Conversion: from Hexadecimal to Binary -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-emerald-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-emerald-600 rounded-full shrink-0"></span>
+                <span>Conversion: from Hexadecimal to Binary (十六進位轉二進位：Nibble 4-bit 對應)</span>
+            </h4>
+    
+            <div class="bg-emerald-50/55 border border-emerald-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">One hexadecimal digit corresponds to 4 binary digits</strong>.</li>
+                    <li><strong class="text-emerald-950 font-bold">Conversion Procedure: from Hexadecimal to Binary:</strong>
+                        <br>1. <strong class="text-teal-950 font-semibold">Write the hexadecimal number as separated digits</strong>
+                        <br>2. <strong class="text-rose-700 font-semibold">Convert each hexadecimal digit into a nibble (4 bits binary number)</strong>. (You need to remember the correspondence between the 16 unit hex digits with their 4 corresponding binary digits)
+                        <br>3. <strong class="text-emerald-950 font-semibold">Combine all the nibbles to form one binary number</strong>.
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">Note:</strong> <strong class="text-rose-700 font-semibold">every hexadecimal digit should be represented exactly as 4 binary digits</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Table: Binary <-> Hexadecimal correspondence -->
+                <div class="border border-emerald-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl01-2-1')" class="w-full px-4 py-3 bg-emerald-100/70 hover:bg-emerald-100 flex items-center justify-between text-left font-bold text-sm text-emerald-950 transition">
+                        <span>TABLE（教材第 2 頁表格：二進位與十六進位對應表）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-emerald-800"></i>
+                    </button>
+                    <div id="tbl01-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left font-mono">
+                            <thead>
+                                <tr class="bg-emerald-100 text-emerald-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Binary</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Hexadecimal</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$0000_2$</td><td class="border border-slate-300 px-3 py-1.5">0</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$0001_2$</td><td class="border border-slate-300 px-3 py-1.5">1</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$0010_2$</td><td class="border border-slate-300 px-3 py-1.5">2</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$0011_2$</td><td class="border border-slate-300 px-3 py-1.5">3</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$1001_2$</td><td class="border border-slate-300 px-3 py-1.5">9</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$1010_2$</td><td class="border border-slate-300 px-3 py-1.5">A</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$1011_2$</td><td class="border border-slate-300 px-3 py-1.5">B</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">...</td><td class="border border-slate-300 px-3 py-1.5">...</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$1111_2$</td><td class="border border-slate-300 px-3 py-1.5">F</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$00010000_2$</td><td class="border border-slate-300 px-3 py-1.5">10</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$00010001_2$</td><td class="border border-slate-300 px-3 py-1.5">11</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$00010010_2$</td><td class="border border-slate-300 px-3 py-1.5">12</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$00011111_2$</td><td class="border border-slate-300 px-3 py-1.5">1F</td></tr>
+                                <tr><td class="border border-slate-300 px-3 py-1.5">$00100000_2$</td><td class="border border-slate-300 px-3 py-1.5">20</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Exercise: 1FB9 -> Binary -->
+                <div class="border border-emerald-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-2-1')" class="w-full px-4 py-3 bg-emerald-100/70 hover:bg-emerald-100 flex items-center justify-between text-left font-bold text-sm text-emerald-950 transition">
+                        <span>EXERCISE（教材第 2 頁練習：轉換 1FB9 為二進位）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-emerald-800"></i>
+                    </button>
+                    <div id="ex01-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white font-mono">
+                        <p>Exercise: <strong class="text-teal-950">1FB9</strong> =&gt; <code class="text-slate-900">1</code> (<code class="text-emerald-800">0001</code>), <code class="text-slate-900">F</code> (<code class="text-emerald-800">1111</code>), <code class="text-slate-900">B</code> (<code class="text-emerald-800">1011</code>), <code class="text-slate-900">9</code> (<code class="text-emerald-800">1001</code>)</p>
+                        <p>Result is: <strong class="text-rose-700 font-bold">$0001111110111001_2$</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Conversion Procedure: from Binary to Hexadecimal -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+                <span>Conversion Procedure: from Binary to Hexadecimal (二進位轉十六進位：由右向左每 4 bits 分組)</span>
+            </h4>
+    
+            <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>The procedure is the <strong class="text-rose-700 font-semibold">exact reverse of the procedure for conversion from hexadecimal to binary</strong>:
+                        <br>1. <strong class="text-rose-700 font-semibold">Group the bits into groups of 4-bits, the grouping starts from the right side and proceeds to the left</strong>.
+                        <br>2. <strong class="text-teal-950 font-semibold">If the last group on the left-hand side consists of fewer than 4 bits, add 0 to the left to fill up the space</strong>. Write the hexadecimal number as separated digits.
+                        <br>3. <strong class="text-emerald-950 font-semibold">For each group of 4 bits, convert it into one hexadecimal digit</strong>.
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">Note:</strong> <strong class="text-rose-700 font-semibold">Grouping should always start from the right-hand side so that in case needed, you can add 0's [0s] to the left, which will not change the value of the binary number!</strong></li>
+                </ul>
+    
+                <!-- Collapsible Examples: Binary to Hexadecimal Example 1 & Example 2 -->
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-2-2')" class="w-full px-4 py-3 bg-teal-100/70 hover:bg-teal-100 flex items-center justify-between text-left font-bold text-sm text-teal-950 transition">
+                        <span>EXAMPLES（教材第 2–3 頁範例：Binary to Hexadecimal Example 1 與 Example 2）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-teal-800"></i>
+                    </button>
+                    <div id="ex01-2-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white font-mono">
+                        <div>
+                            <p class="font-sans font-bold text-emerald-950">Example 1 - Convert from Binary to Hexadecimal:</p>
+                            <p>Given: <code class="text-slate-900">011001000010110011111011</code></p>
+                            <p>1. Group: <code class="text-slate-900">0110 0100 0010 1100 1111 1011</code></p>
+                            <p>2. Convert each group: <code class="text-slate-900">0110=&gt;6, 0100=&gt;4, 0010=&gt;2, 1100=&gt;C, 1111=&gt;F, 1011=&gt;B</code></p>
+                            <p>3. Result: <strong class="text-rose-700 font-bold">642CFB</strong></p>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200">
+                            <p class="font-sans font-bold text-emerald-950">Example 2 - Convert from Binary to Hexadecimal (18 bits):</p>
+                            <p>Given: <code class="text-slate-900">011101101010011110</code> (18 bits)</p>
+                            <p>1. Group (padded left with 00): <code class="text-slate-900">0001 1101 1010 1001 1110</code></p>
+                            <p>2. Convert each group: <code class="text-slate-900">0001=&gt;1, 1101=&gt;D, 1010=&gt;A, 1001=&gt;9, 1110=&gt;E</code></p>
+                            <p>3. Result: <strong class="text-rose-700 font-bold">1DA9E</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 01-3 - CONVERTING FROM/TO DECIMAL NUMBER SYSTEM           -->
+    <!-- ============================================================== -->
+    <section id="part01-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-200 space-y-8">
+        <div class="border-b border-emerald-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-lime-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Converting from/to Decimal Number System (與十進位雙向轉換)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-lime-50 text-lime-900 border border-lime-200 text-xs md:text-sm font-mono">Pages 3–4</span>
+        </div>
+    
+        <!-- Converting from Binary to Decimal -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-lime-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-lime-600 rounded-full shrink-0"></span>
+                <span>Converting from Binary to Decimal (二進位轉十進位：位權展開法)</span>
+            </h4>
+    
+            <div class="bg-lime-50/55 border border-lime-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Using the <strong class="text-rose-700 font-bold">binary expansion（二進位展開式）</strong>: Recall that we can express a decimal number as its base-10 expansion, e.g., $1,234 = 1 \times 10^3 + 2 \times 10^2 + 3 \times 10^1 + 4 \times 10^0$. This expansion can also apply to the binary system as well.</li>
+                    <li>For example, the binary number <strong class="font-mono text-emerald-950">$101101_2$</strong> can be expressed as:
+                        $$101101_2 = 1 \times 2^5 + 0 \times 2^4 + 1 \times 2^3 + 1 \times 2^2 + 0 \times 2^1 + 1 \times 2^0$$
+                        In the above expression, the <strong class="text-rose-700 font-semibold">left-hand side is a binary number but the right-hand side is a decimal number!</strong>
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Examples: Binary to Decimal -->
+                <div class="border border-lime-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-3-1')" class="w-full px-4 py-3 bg-lime-100/70 hover:bg-lime-100 flex items-center justify-between text-left font-bold text-sm text-lime-950 transition">
+                        <span>EXAMPLES（教材第 3 頁範例：Binary to Decimal 轉換 $101001_2 = 41_{10}$ 與 $1000011_2 = 67_{10}$）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-lime-800"></i>
+                    </button>
+                    <div id="ex01-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <ol class="list-decimal pl-6 space-y-1.5">
+                            <li>Convert <strong class="font-mono">$101001_2$</strong> to decimal:
+                                <br>Ans: <strong class="text-rose-700 font-mono font-bold">$101001_2 = 1 \times 2^5 + 0 \times 2^4 + 1 \times 2^3 + 0 \times 2^2 + 0 \times 2^1 + 1 \times 2^0 = 32 + 0 + 8 + 0 + 0 + 1 = 41_{10}$</strong>
+                            </li>
+                            <li>Convert <strong class="font-mono">$1000011_2$</strong> to decimal:
+                                <br>Ans: <strong class="text-rose-700 font-mono font-bold">$1000011_2 = 1 \times 2^6 + 0 + 0 + 0 + 0 + 0 + 1 \times 2^1 + 1 \times 2^0 = 64 + 2 + 1 = 67_{10}$</strong>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Converting from Decimal to Binary -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-emerald-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-emerald-600 rounded-full shrink-0"></span>
+                <span>Converting from Decimal to Binary (十進位轉二進位：長除法 Long Division)</span>
+            </h4>
+    
+            <div class="bg-emerald-50/55 border border-emerald-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Procedure: Long division（長除法）:</strong>
+                        <br>— <strong class="text-emerald-950 font-semibold">divide the given number by 2 and record the integer quotient and remainder</strong>
+                        <br>— <strong class="text-teal-950 font-semibold">keep on dividing the integer quotient resulting in the last step by 2 and record the results as in the last step until the quotient is 0</strong>
+                        <br>— <strong class="text-rose-700 font-semibold">combine the remainder (either 0 or 1) from the bottom up to form the binary numbers</strong>
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Example: Convert 23 to binary -->
+                <div class="border border-emerald-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-3-2')" class="w-full px-4 py-3 bg-emerald-100/70 hover:bg-emerald-100 flex items-center justify-between text-left font-bold text-sm text-emerald-950 transition">
+                        <span>EXAMPLE（教材第 3 頁範例：Decimal to Binary — 轉換 23 為二進位 $10111_2$）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-emerald-800"></i>
+                    </button>
+                    <div id="ex01-3-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1 bg-white font-mono">
+                        <p>Convert <strong class="text-emerald-950">23</strong> to binary:</p>
+                        <p><code class="text-slate-900">23 ÷ 2 = 11 remainder 1 (LSB)</code></p>
+                        <p><code class="text-slate-900">11 ÷ 2 = 5  remainder 1</code></p>
+                        <p><code class="text-slate-900">5  ÷ 2 = 2  remainder 1</code></p>
+                        <p><code class="text-slate-900">2  ÷ 2 = 1  remainder 0</code></p>
+                        <p><code class="text-slate-900">1  ÷ 2 = 0  remainder 1 (MSB)</code></p>
+                        <p>Thus <strong class="text-rose-700 font-bold">$23_{10} = 10111_2$</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Converting from/to Hexadecimal and Decimal -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+                <span>Converting from/to Hexadecimal and Decimal (十六進位與十進位雙向轉換)</span>
+            </h4>
+    
+            <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>The conversion method described for binary to/from decimal is a <strong class="text-rose-700 font-semibold">universal method that can be applied to other bases</strong>. <strong class="text-teal-950 font-semibold">Hexadecimal is base 16 number</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Note (Hex to Decimal):</strong> During the conversion, <strong class="text-rose-700 font-semibold">Hexadecimal digits A to F should be written as 10 to 15 in the evaluation process</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Note (Decimal to Hex):</strong> <strong class="text-emerald-950 font-semibold">If the remainder is 10, 11, 12, ..., 15, then they must be written as their corresponding single hex digit A, B, C, ..., F when we form the final result hexadecimal number</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Examples: Hex <-> Decimal -->
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex01-3-3')" class="w-full px-4 py-3 bg-teal-100/70 hover:bg-teal-100 flex items-center justify-between text-left font-bold text-sm text-teal-950 transition">
+                        <span>EXAMPLES（教材第 4 頁範例：Hexadecimal to Decimal 與 Decimal to Hexadecimal）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-teal-800"></i>
+                    </button>
+                    <div id="ex01-3-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                        <div>
+                            <p class="font-bold text-emerald-950">Examples (Convert from hexadecimal to decimal):</p>
+                            <ol class="list-decimal pl-6 space-y-1 font-mono">
+                                <li>Convert <code class="text-slate-900">$201_{16}$</code> to decimal =&gt; <strong class="text-rose-700 font-bold">$2 \times 16^2 + 0 \times 16^1 + 1 \times 16^0 = 512 + 0 + 1 = 513$</strong></li>
+                                <li>Convert <code class="text-slate-900">$1A2C_{16}$</code> to decimal =&gt; <strong class="text-rose-700 font-bold">$1 \times 16^3 + 10 \times 16^2 + 2 \times 16^1 + 12 \times 16^0 = 4096 + 2560 + 32 + 12 = 6700$</strong></li>
+                            </ol>
+                        </div>
+                        <div class="pt-2 border-t border-slate-200 font-mono">
+                            <p class="font-sans font-bold text-emerald-950">Examples (Convert from Decimal to Hexadecimal):</p>
+                            <p>What is the Hexadecimal form of the decimal number <strong class="text-teal-950">451</strong>?</p>
+                            <p><code class="text-slate-900">451 ÷ 16 = 28 remainder 3 (LSD)</code></p>
+                            <p><code class="text-slate-900">28  ÷ 16 = 1  remainder 12 (C)</code></p>
+                            <p><code class="text-slate-900">1   ÷ 16 = 0  remainder 1 (MSD)</code></p>
+                            <p>Thus, the hexadecimal form is <strong class="text-rose-700 font-bold">1C3</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 01-4 - OTHER NUMBER TYPES, WHY HEXADECIMAL & BIT RANGES   -->
+    <!-- ============================================================== -->
+    <section id="part01-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-emerald-200 space-y-8">
+        <div class="border-b border-emerald-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-emerald-700 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Representing Other Types of Numbers, Why Hexadecimal? &amp; Range of Fixed-size Binary Numbers</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs md:text-sm font-mono">Pages 4–5</span>
+        </div>
+    
+        <!-- Representing Other Types of Numbers -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-emerald-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-emerald-600 rounded-full shrink-0"></span>
+                <span>Representing Other Types of Numbers (無號數、有號數／二補數與 IEEE 754 浮點數)</span>
+            </h4>
+    
+            <div class="bg-emerald-50/55 border border-emerald-200 rounded-xl p-5 space-y-2 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Unsigned numbers（無號數）</strong> are numbers that can be <strong class="text-emerald-950 font-semibold">either 0 or positive</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Signed binary numbers (signed numbers 有號二進位數)</strong> can <strong class="text-teal-950 font-semibold">represent both positive and negative values</strong>.</li>
+                    <li>The most common representation of the signed number is <strong class="text-rose-700 font-bold">Two's Complement（二補數）</strong>. For example: In <strong class="text-emerald-950 font-semibold">8-bit two's complement system</strong>, <strong class="text-rose-700 font-mono font-bold">$11111011_2$</strong> is <strong class="text-rose-700 font-mono font-bold">-5</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Real numbers（實數）</strong> are represented by <strong class="text-teal-950 font-bold">IEEE 754 floating-point number notation（IEEE 754 浮點數表示法）</strong>, in which the number <strong class="text-emerald-950 font-mono font-bold">0.15625</strong> is represented as <strong class="text-rose-700 font-mono font-bold break-all">$00111110001000000000000000000000_2$</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- Why Hexadecimal? -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+                <span>Why Hexadecimal? (十六進位表示優勢、除錯器與網頁色碼)</span>
+            </h4>
+    
+            <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Internally, all information is stored as binary data, however, <strong class="text-rose-700 font-bold">hexadecimal has the following presentation advantages</strong>:
+                        <br>— <strong class="text-rose-700 font-semibold">It is easier to read and remember than binary</strong>
+                        <br>— <strong class="text-emerald-950 font-semibold">Hexadecimal numbers are shorter</strong>
+                        <br>— <strong class="text-teal-950 font-semibold">The conversion [conversation] between hex and binary is simple, thus it is commonly used in debuggers to show the contents of memory</strong>.
+                        <br>— <strong class="text-rose-700 font-semibold">A byte of data can be perfectly represented as a hexadecimal number with two digits (i.e., from 00 to FF). This makes it perfect to represent data that is in multiple bytes</strong>.
+                    </li>
+                    <li>For example, a <strong class="text-emerald-950 font-semibold">color in a web page is usually represented as a three-byte number</strong>, which in turn is commonly represented in the form <strong class="text-rose-700 font-mono font-bold">#9C00FF</strong> (will have more details in the following chapters).</li>
+                </ul>
+    
+                <!-- Collapsible Figure: GDB dashboard showing memory addresses and hex bytes (Page 4-5) -->
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig01-4-1')" class="w-full px-4 py-3 bg-teal-100/70 hover:bg-teal-100 flex items-center justify-between text-left font-bold text-sm text-teal-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 4–5 頁插圖：GDB Dashboard 記憶體位址與十六進位機器碼）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-teal-800"></i>
+                    </button>
+                    <div id="fig01-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/01_p4_gdb_dashboard_hex.png" alt="GDB dashboard showing hexadecimal memory addresses, machine code bytes, assembly instructions, and breakpoints" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 GDB dashboard displaying hexadecimal addresses and byte encodings.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Range of Fixed-size Binary Numbers -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-emerald-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-emerald-600 rounded-full shrink-0"></span>
+                <span>Range of Fixed-size Binary Numbers (固定位元數之無號與有號數值範圍)</span>
+            </h4>
+    
+            <div class="bg-emerald-50/55 border border-emerald-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>The <strong class="text-rose-700 font-bold">range of values that can be represented by a binary number is highly dependent on the number of bits used to represent the number</strong>.</li>
+                    <li>The <strong class="text-emerald-950 font-semibold">number of bits used to represent a number is commonly set to a multiple of 8 (so that the number can be stored as a multiple-byte number)</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Table: Bits in a number vs Unsigned & Signed Range -->
+                <div class="border border-emerald-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl01-4-1')" class="w-full px-4 py-3 bg-emerald-100/70 hover:bg-emerald-100 flex items-center justify-between text-left font-bold text-sm text-emerald-950 transition">
+                        <span>TABLE（教材第 5 頁表格：4 / 8 / 16 / 32 / n 位元無號數與有號數範圍）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-emerald-800"></i>
+                    </button>
+                    <div id="tbl01-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left font-mono">
+                            <thead>
+                                <tr class="bg-emerald-100 text-emerald-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Bits in a number</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Range (unsigned number)</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Range (signed number)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5 font-bold">4</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">0 to 15</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">-8 to +7</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5 font-bold">8</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">0 to 255</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">$-128\text{ to }+127$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5 font-bold">16</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">0 to 65,535</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">-32,768 to +32,767</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5 font-bold">32</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">0 to 4,294,967,295</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">-2,147,483,648 to +2,147,483,647</td>
+                                </tr>
+                                <tr class="bg-slate-50 font-bold text-rose-700">
+                                    <td class="border border-slate-300 px-3 py-1.5">$n$</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">$0\text{ to }2^n - 1$</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">$-\left(2^{n-1}\right)\text{ to }+\left(2^{n-1}\right) - 1$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
     <!--2，3 =========================================================== -->
     <!-- SECTION #02, #03 - ENCODING FOR CHARACTERS AND TEXT            -->
     <!-- ============================================================== -->
