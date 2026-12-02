@@ -69,6 +69,543 @@
 
 <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
 
+    <!--2，3 =========================================================== -->
+    <!-- SECTION #02, #03 - ENCODING FOR CHARACTERS AND TEXT            -->
+    <!-- ============================================================== -->
+    <section id="sec02-03-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-6">
+        <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-font text-lg"></i>
+                </span>
+                <span>#02, #03 Encoding for Characters and Text — Complete Study Guide (字元與文字編碼完整複習指南)</span>
+            </h2>
+            <span class="px-3 py-1 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs md:text-sm font-mono font-semibold">2026_1_GEST1009_001 • 5 Pages</span>
+        </div>
+    
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+            本課教材為 <strong>GEST1009 Multimedia Technology in Modern Society</strong> 第 2–3 課 <strong>Section: #02, #03 Encoding for Characters and Text（Representing Characters and Text）</strong>，涵蓋 <strong>編碼系統與 ASCII（Coding System、code point / code position、code space、coding 與 encode 互換、ASCII 7-bit 儲存於 8-bit byte、ASCII art 與等寬字型 monospacing fonts）</strong>、<strong>擴充 ASCII、Code Page 與 CJK（7-bit 擴充至 8-bit 增 128 碼點、Code page 國別／系統差異、CJK 中日韓 16-bit 定長或多位元組變長、Big5 與 GB18030、跨系統編碼不相容與亂碼／斷檔名）</strong>、<strong>Unicode、組合字元與定長／變長編碼（Unicode 15.1 共 149,878 字元、161 種文字、7-bit 至 32-bit、U+2705、Combining characters / combining marks 如 ô $U+00F4$ 或 $o + U+0302$ 與方框 $U+20DE$、$U+0000\sim U+007F$ 相容 ASCII $0\times 00\sim 0\times 7F$、Fixed-length vs. Variable-length encoding、UTF-32 / UTF-16 / UTF-8）</strong>，以及 <strong>UTF-8 位元組長度規則與文字檔 vs. 二進位檔（UTF-8 1～4 bytes 涵蓋 1,112,064 有效碼點、MSB 為 0 則 1 byte、前導位元組連續 1-bit 數目決定長度、首 byte 不以 10.. 開頭、非首 byte 必以 10... 開頭、Text file vs. Binary file 如 .doc/.docx）</strong>。本課主色採用 <strong>Indigo（靛藍）</strong>，搭配 <strong>Blue</strong> 與 <strong>Violet</strong> 標示重點，與其他課程區隔。
+        </p>
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+            <a href="#part02-03-1" class="block p-4 bg-indigo-50/70 rounded-xl border border-indigo-200 hover:border-indigo-500 hover:bg-indigo-100/60 transition">
+                <span class="font-extrabold text-indigo-800 text-base block mb-1">1. 編碼系統與 ASCII</span>
+                <p class="text-slate-700 text-sm leading-snug">Code point、code space、7-bit ASCII（0–127）與 ASCII art。</p>
+            </a>
+            <a href="#part02-03-2" class="block p-4 bg-blue-50/70 rounded-xl border border-blue-200 hover:border-blue-500 hover:bg-blue-100/60 transition">
+                <span class="font-extrabold text-blue-800 text-base block mb-1">2. 擴充 ASCII、Code Page 與 CJK</span>
+                <p class="text-slate-700 text-sm leading-snug">8-bit 擴充、Code page 差異、Big5/GB18030 與編碼不相容。</p>
+            </a>
+            <a href="#part02-03-3" class="block p-4 bg-violet-50/70 rounded-xl border border-violet-200 hover:border-violet-500 hover:bg-violet-100/60 transition">
+                <span class="font-extrabold text-violet-800 text-base block mb-1">3. Unicode、組合字元與 UTF</span>
+                <p class="text-slate-700 text-sm leading-snug">Unicode 15.1、Combining marks、定長／變長與 UTF-32/16/8。</p>
+            </a>
+            <a href="#part02-03-4" class="block p-4 bg-indigo-50/70 rounded-xl border border-indigo-200 hover:border-indigo-500 hover:bg-indigo-100/60 transition">
+                <span class="font-extrabold text-indigo-900 text-base block mb-1">4. UTF-8 長度規則與檔案類型</span>
+                <p class="text-slate-700 text-sm leading-snug">1–4 bytes 前導位元規則、位元組分組與 Text vs. Binary 檔。</p>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 02-03-1 - CODING SYSTEM & ASCII                           -->
+    <!-- ============================================================== -->
+    <section id="part02-03-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-8">
+        <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Coding System, "Coding" vs "Encode" &amp; ASCII (編碼系統與 ASCII)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs md:text-sm font-mono">Pages 1–2</span>
+        </div>
+    
+        <!-- Coding System -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+                <span>Representing Characters and Text — Coding System &amp; Terminology</span>
+            </h4>
+    
+            <div class="bg-indigo-50/60 border-l-4 border-indigo-600 border border-indigo-200 rounded-r-xl p-5 space-y-2.5 text-base md:text-[17px] text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5 text-base text-slate-800">
+                    <li>A <strong class="text-rose-700 font-bold">Coding System（編碼系統）</strong> is a <strong class="text-indigo-950 font-semibold">systematic way to represent information with a set of numbers or symbols（以一組數字或符號系統化表示資訊的方法）</strong>.</li>
+                    <li>Each number that represents a single [signal] piece of information (e.g., a character) is known as <strong class="text-rose-700 font-bold">code point（碼點）</strong> (or <strong class="text-blue-950 font-bold">code position 碼位</strong>).</li>
+                    <li>The set of all possible code points for a coding system is known as the <strong class="text-rose-700 font-bold">code space（碼空間）</strong>.</li>
+                </ul>
+    
+                <div class="pt-2 space-y-1.5 text-sm md:text-base">
+                    <div class="font-extrabold text-indigo-950">Note About the Use of the Word "Coding" and "Encode"</div>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>In our note, both the words <strong class="text-rose-700 font-semibold">coding and encode</strong> mean the <strong class="text-indigo-950 font-semibold">act of representing a piece of information, such as a character, with a symbol or a number</strong>.</li>
+                        <li>In some modern computer literature, the word <strong class="text-blue-950 font-semibold">"coding"</strong> is often used to mean <strong class="text-indigo-950 font-semibold">"writing computer programs."</strong></li>
+                        <li>Throughout the course, we will use <strong class="text-rose-700 font-bold">"coding" and "encode" interchangeably</strong> as they have the same meaning.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    
+        <!-- ASCII -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-blue-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-blue-600 rounded-full shrink-0"></span>
+                <span>ASCII (美國資訊交換標準碼：7-bit 編碼與 8-bit 位元組儲存)</span>
+            </h4>
+    
+            <div class="bg-blue-50/55 border border-blue-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>One of the early generally adopted coding systems for characters is the <strong class="text-rose-700 font-bold">American Standard Code Information Interchange (ASCII)</strong></li>
+                    <li><strong class="text-rose-700 font-bold">ASCII is a 7-bit encoding</strong> for <strong class="text-blue-950 font-semibold">control, alphanumeric, and common punctuation and symbols（控制字元、英數字元以及常見標點與符號）</strong>.</li>
+                    <li>It was designed <strong class="text-rose-700 font-semibold">mainly for the English language</strong>.</li>
+                    <li>Each code point (referred to as an <strong class="text-blue-950 font-bold">ASCII code</strong>) can nicely be <strong class="text-rose-700 font-semibold">represented (or stored) as a byte (an 8-bit number)</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Table: ASCII Table (Dec 0 - 127) -->
+                <div class="border border-blue-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl02-03-1')" class="w-full px-4 py-3 bg-blue-100/70 hover:bg-blue-100 flex items-center justify-between text-left font-bold text-sm text-blue-950 transition">
+                        <span>TABLE（教材第 1–2 頁表格：ASCII 編碼對照表 Dec 0–127 / Hex 00–7F）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-blue-800"></i>
+                    </button>
+                    <div id="tbl02-03-1" class="toggle-content hidden p-4 text-xs text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left font-mono">
+                            <thead>
+                                <tr class="bg-blue-100 text-blue-950">
+                                    <th class="border border-slate-300 px-2 py-1.5">Dec</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Hex</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Char</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Dec</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Hex</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Char</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Dec</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Hex</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Char</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Dec</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Hex</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">Char</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="border border-slate-300 px-2 py-1">0</td><td class="border border-slate-300 px-2 py-1">00</td><td class="border border-slate-300 px-2 py-1">Null</td><td class="border border-slate-300 px-2 py-1">32</td><td class="border border-slate-300 px-2 py-1">20</td><td class="border border-slate-300 px-2 py-1">Space</td><td class="border border-slate-300 px-2 py-1">64</td><td class="border border-slate-300 px-2 py-1">40</td><td class="border border-slate-300 px-2 py-1">@</td><td class="border border-slate-300 px-2 py-1">96</td><td class="border border-slate-300 px-2 py-1">60</td><td class="border border-slate-300 px-2 py-1">`</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">1</td><td class="border border-slate-300 px-2 py-1">01</td><td class="border border-slate-300 px-2 py-1">Start of heading</td><td class="border border-slate-300 px-2 py-1">33</td><td class="border border-slate-300 px-2 py-1">21</td><td class="border border-slate-300 px-2 py-1">!</td><td class="border border-slate-300 px-2 py-1">65</td><td class="border border-slate-300 px-2 py-1">41</td><td class="border border-slate-300 px-2 py-1">A</td><td class="border border-slate-300 px-2 py-1">97</td><td class="border border-slate-300 px-2 py-1">61</td><td class="border border-slate-300 px-2 py-1">a</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">2</td><td class="border border-slate-300 px-2 py-1">02</td><td class="border border-slate-300 px-2 py-1">Start of text</td><td class="border border-slate-300 px-2 py-1">34</td><td class="border border-slate-300 px-2 py-1">22</td><td class="border border-slate-300 px-2 py-1">"</td><td class="border border-slate-300 px-2 py-1">66</td><td class="border border-slate-300 px-2 py-1">42</td><td class="border border-slate-300 px-2 py-1">B</td><td class="border border-slate-300 px-2 py-1">98</td><td class="border border-slate-300 px-2 py-1">62</td><td class="border border-slate-300 px-2 py-1">b</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">3</td><td class="border border-slate-300 px-2 py-1">03</td><td class="border border-slate-300 px-2 py-1">End of text</td><td class="border border-slate-300 px-2 py-1">35</td><td class="border border-slate-300 px-2 py-1">23</td><td class="border border-slate-300 px-2 py-1">#</td><td class="border border-slate-300 px-2 py-1">67</td><td class="border border-slate-300 px-2 py-1">43</td><td class="border border-slate-300 px-2 py-1">C</td><td class="border border-slate-300 px-2 py-1">99</td><td class="border border-slate-300 px-2 py-1">63</td><td class="border border-slate-300 px-2 py-1">c</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">4</td><td class="border border-slate-300 px-2 py-1">04</td><td class="border border-slate-300 px-2 py-1">End of transmit</td><td class="border border-slate-300 px-2 py-1">36</td><td class="border border-slate-300 px-2 py-1">24</td><td class="border border-slate-300 px-2 py-1">$</td><td class="border border-slate-300 px-2 py-1">68</td><td class="border border-slate-300 px-2 py-1">44</td><td class="border border-slate-300 px-2 py-1">D</td><td class="border border-slate-300 px-2 py-1">100</td><td class="border border-slate-300 px-2 py-1">64</td><td class="border border-slate-300 px-2 py-1">d</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">5</td><td class="border border-slate-300 px-2 py-1">05</td><td class="border border-slate-300 px-2 py-1">Enquiry</td><td class="border border-slate-300 px-2 py-1">37</td><td class="border border-slate-300 px-2 py-1">25</td><td class="border border-slate-300 px-2 py-1">%</td><td class="border border-slate-300 px-2 py-1">69</td><td class="border border-slate-300 px-2 py-1">45</td><td class="border border-slate-300 px-2 py-1">E</td><td class="border border-slate-300 px-2 py-1">101</td><td class="border border-slate-300 px-2 py-1">65</td><td class="border border-slate-300 px-2 py-1">e</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">6</td><td class="border border-slate-300 px-2 py-1">06</td><td class="border border-slate-300 px-2 py-1">Acknowledge</td><td class="border border-slate-300 px-2 py-1">38</td><td class="border border-slate-300 px-2 py-1">26</td><td class="border border-slate-300 px-2 py-1">&amp;</td><td class="border border-slate-300 px-2 py-1">70</td><td class="border border-slate-300 px-2 py-1">46</td><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">102</td><td class="border border-slate-300 px-2 py-1">66</td><td class="border border-slate-300 px-2 py-1">f</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">7</td><td class="border border-slate-300 px-2 py-1">07</td><td class="border border-slate-300 px-2 py-1">Audible bell</td><td class="border border-slate-300 px-2 py-1">39</td><td class="border border-slate-300 px-2 py-1">27</td><td class="border border-slate-300 px-2 py-1">'</td><td class="border border-slate-300 px-2 py-1">71</td><td class="border border-slate-300 px-2 py-1">47</td><td class="border border-slate-300 px-2 py-1">G</td><td class="border border-slate-300 px-2 py-1">103</td><td class="border border-slate-300 px-2 py-1">67</td><td class="border border-slate-300 px-2 py-1">g</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">8</td><td class="border border-slate-300 px-2 py-1">08</td><td class="border border-slate-300 px-2 py-1">Backspace</td><td class="border border-slate-300 px-2 py-1">40</td><td class="border border-slate-300 px-2 py-1">28</td><td class="border border-slate-300 px-2 py-1">(</td><td class="border border-slate-300 px-2 py-1">72</td><td class="border border-slate-300 px-2 py-1">48</td><td class="border border-slate-300 px-2 py-1">H</td><td class="border border-slate-300 px-2 py-1">104</td><td class="border border-slate-300 px-2 py-1">68</td><td class="border border-slate-300 px-2 py-1">h</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">9</td><td class="border border-slate-300 px-2 py-1">09</td><td class="border border-slate-300 px-2 py-1">Horizontal tab</td><td class="border border-slate-300 px-2 py-1">41</td><td class="border border-slate-300 px-2 py-1">29</td><td class="border border-slate-300 px-2 py-1">)</td><td class="border border-slate-300 px-2 py-1">73</td><td class="border border-slate-300 px-2 py-1">49</td><td class="border border-slate-300 px-2 py-1">I</td><td class="border border-slate-300 px-2 py-1">105</td><td class="border border-slate-300 px-2 py-1">69</td><td class="border border-slate-300 px-2 py-1">i</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">10</td><td class="border border-slate-300 px-2 py-1">0A</td><td class="border border-slate-300 px-2 py-1">Line feed</td><td class="border border-slate-300 px-2 py-1">42</td><td class="border border-slate-300 px-2 py-1">2A</td><td class="border border-slate-300 px-2 py-1">*</td><td class="border border-slate-300 px-2 py-1">74</td><td class="border border-slate-300 px-2 py-1">4A</td><td class="border border-slate-300 px-2 py-1">J</td><td class="border border-slate-300 px-2 py-1">106</td><td class="border border-slate-300 px-2 py-1">6A</td><td class="border border-slate-300 px-2 py-1">j</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">11</td><td class="border border-slate-300 px-2 py-1">0B</td><td class="border border-slate-300 px-2 py-1">Vertical tab</td><td class="border border-slate-300 px-2 py-1">43</td><td class="border border-slate-300 px-2 py-1">2B</td><td class="border border-slate-300 px-2 py-1">+</td><td class="border border-slate-300 px-2 py-1">75</td><td class="border border-slate-300 px-2 py-1">4B</td><td class="border border-slate-300 px-2 py-1">K</td><td class="border border-slate-300 px-2 py-1">107</td><td class="border border-slate-300 px-2 py-1">6B</td><td class="border border-slate-300 px-2 py-1">k</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">12</td><td class="border border-slate-300 px-2 py-1">0C</td><td class="border border-slate-300 px-2 py-1">Form feed</td><td class="border border-slate-300 px-2 py-1">44</td><td class="border border-slate-300 px-2 py-1">2C</td><td class="border border-slate-300 px-2 py-1">,</td><td class="border border-slate-300 px-2 py-1">76</td><td class="border border-slate-300 px-2 py-1">4C</td><td class="border border-slate-300 px-2 py-1">L</td><td class="border border-slate-300 px-2 py-1">108</td><td class="border border-slate-300 px-2 py-1">6C</td><td class="border border-slate-300 px-2 py-1">l</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">13</td><td class="border border-slate-300 px-2 py-1">0D</td><td class="border border-slate-300 px-2 py-1">Carriage return</td><td class="border border-slate-300 px-2 py-1">45</td><td class="border border-slate-300 px-2 py-1">2D</td><td class="border border-slate-300 px-2 py-1">-</td><td class="border border-slate-300 px-2 py-1">77</td><td class="border border-slate-300 px-2 py-1">4D</td><td class="border border-slate-300 px-2 py-1">M</td><td class="border border-slate-300 px-2 py-1">109</td><td class="border border-slate-300 px-2 py-1">6D</td><td class="border border-slate-300 px-2 py-1">m</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">14</td><td class="border border-slate-300 px-2 py-1">0E</td><td class="border border-slate-300 px-2 py-1">Shift out</td><td class="border border-slate-300 px-2 py-1">46</td><td class="border border-slate-300 px-2 py-1">2E</td><td class="border border-slate-300 px-2 py-1">.</td><td class="border border-slate-300 px-2 py-1">78</td><td class="border border-slate-300 px-2 py-1">4E</td><td class="border border-slate-300 px-2 py-1">N</td><td class="border border-slate-300 px-2 py-1">110</td><td class="border border-slate-300 px-2 py-1">6E</td><td class="border border-slate-300 px-2 py-1">n</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">15</td><td class="border border-slate-300 px-2 py-1">0F</td><td class="border border-slate-300 px-2 py-1">Shift in</td><td class="border border-slate-300 px-2 py-1">47</td><td class="border border-slate-300 px-2 py-1">2F</td><td class="border border-slate-300 px-2 py-1">/</td><td class="border border-slate-300 px-2 py-1">79</td><td class="border border-slate-300 px-2 py-1">4F</td><td class="border border-slate-300 px-2 py-1">O</td><td class="border border-slate-300 px-2 py-1">111</td><td class="border border-slate-300 px-2 py-1">6F</td><td class="border border-slate-300 px-2 py-1">o</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">16</td><td class="border border-slate-300 px-2 py-1">10</td><td class="border border-slate-300 px-2 py-1">Data link escape</td><td class="border border-slate-300 px-2 py-1">48</td><td class="border border-slate-300 px-2 py-1">30</td><td class="border border-slate-300 px-2 py-1">0</td><td class="border border-slate-300 px-2 py-1">80</td><td class="border border-slate-300 px-2 py-1">50</td><td class="border border-slate-300 px-2 py-1">P</td><td class="border border-slate-300 px-2 py-1">112</td><td class="border border-slate-300 px-2 py-1">70</td><td class="border border-slate-300 px-2 py-1">p</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">17</td><td class="border border-slate-300 px-2 py-1">11</td><td class="border border-slate-300 px-2 py-1">Device control 1</td><td class="border border-slate-300 px-2 py-1">49</td><td class="border border-slate-300 px-2 py-1">31</td><td class="border border-slate-300 px-2 py-1">1</td><td class="border border-slate-300 px-2 py-1">81</td><td class="border border-slate-300 px-2 py-1">51</td><td class="border border-slate-300 px-2 py-1">Q</td><td class="border border-slate-300 px-2 py-1">113</td><td class="border border-slate-300 px-2 py-1">71</td><td class="border border-slate-300 px-2 py-1">q</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">18</td><td class="border border-slate-300 px-2 py-1">12</td><td class="border border-slate-300 px-2 py-1">Device control 2</td><td class="border border-slate-300 px-2 py-1">50</td><td class="border border-slate-300 px-2 py-1">32</td><td class="border border-slate-300 px-2 py-1">2</td><td class="border border-slate-300 px-2 py-1">82</td><td class="border border-slate-300 px-2 py-1">52</td><td class="border border-slate-300 px-2 py-1">R</td><td class="border border-slate-300 px-2 py-1">114</td><td class="border border-slate-300 px-2 py-1">72</td><td class="border border-slate-300 px-2 py-1">r</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">19</td><td class="border border-slate-300 px-2 py-1">13</td><td class="border border-slate-300 px-2 py-1">Device control 3</td><td class="border border-slate-300 px-2 py-1">51</td><td class="border border-slate-300 px-2 py-1">33</td><td class="border border-slate-300 px-2 py-1">3</td><td class="border border-slate-300 px-2 py-1">83</td><td class="border border-slate-300 px-2 py-1">53</td><td class="border border-slate-300 px-2 py-1">S</td><td class="border border-slate-300 px-2 py-1">115</td><td class="border border-slate-300 px-2 py-1">73</td><td class="border border-slate-300 px-2 py-1">s</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">20</td><td class="border border-slate-300 px-2 py-1">14</td><td class="border border-slate-300 px-2 py-1">Device control 4</td><td class="border border-slate-300 px-2 py-1">52</td><td class="border border-slate-300 px-2 py-1">34</td><td class="border border-slate-300 px-2 py-1">4</td><td class="border border-slate-300 px-2 py-1">84</td><td class="border border-slate-300 px-2 py-1">54</td><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">116</td><td class="border border-slate-300 px-2 py-1">74</td><td class="border border-slate-300 px-2 py-1">t</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">21</td><td class="border border-slate-300 px-2 py-1">15</td><td class="border border-slate-300 px-2 py-1">Neg. acknowledge</td><td class="border border-slate-300 px-2 py-1">53</td><td class="border border-slate-300 px-2 py-1">35</td><td class="border border-slate-300 px-2 py-1">5</td><td class="border border-slate-300 px-2 py-1">85</td><td class="border border-slate-300 px-2 py-1">55</td><td class="border border-slate-300 px-2 py-1">U</td><td class="border border-slate-300 px-2 py-1">117</td><td class="border border-slate-300 px-2 py-1">75</td><td class="border border-slate-300 px-2 py-1">u</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">22</td><td class="border border-slate-300 px-2 py-1">16</td><td class="border border-slate-300 px-2 py-1">Synchronous idle</td><td class="border border-slate-300 px-2 py-1">54</td><td class="border border-slate-300 px-2 py-1">36</td><td class="border border-slate-300 px-2 py-1">6</td><td class="border border-slate-300 px-2 py-1">86</td><td class="border border-slate-300 px-2 py-1">56</td><td class="border border-slate-300 px-2 py-1">V</td><td class="border border-slate-300 px-2 py-1">118</td><td class="border border-slate-300 px-2 py-1">76</td><td class="border border-slate-300 px-2 py-1">v</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">23</td><td class="border border-slate-300 px-2 py-1">17</td><td class="border border-slate-300 px-2 py-1">End trans. block</td><td class="border border-slate-300 px-2 py-1">55</td><td class="border border-slate-300 px-2 py-1">37</td><td class="border border-slate-300 px-2 py-1">7</td><td class="border border-slate-300 px-2 py-1">87</td><td class="border border-slate-300 px-2 py-1">57</td><td class="border border-slate-300 px-2 py-1">W</td><td class="border border-slate-300 px-2 py-1">119</td><td class="border border-slate-300 px-2 py-1">77</td><td class="border border-slate-300 px-2 py-1">w</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">24</td><td class="border border-slate-300 px-2 py-1">18</td><td class="border border-slate-300 px-2 py-1">Cancel</td><td class="border border-slate-300 px-2 py-1">56</td><td class="border border-slate-300 px-2 py-1">38</td><td class="border border-slate-300 px-2 py-1">8</td><td class="border border-slate-300 px-2 py-1">88</td><td class="border border-slate-300 px-2 py-1">58</td><td class="border border-slate-300 px-2 py-1">X</td><td class="border border-slate-300 px-2 py-1">120</td><td class="border border-slate-300 px-2 py-1">78</td><td class="border border-slate-300 px-2 py-1">x</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">25</td><td class="border border-slate-300 px-2 py-1">19</td><td class="border border-slate-300 px-2 py-1">End of medium</td><td class="border border-slate-300 px-2 py-1">57</td><td class="border border-slate-300 px-2 py-1">39</td><td class="border border-slate-300 px-2 py-1">9</td><td class="border border-slate-300 px-2 py-1">89</td><td class="border border-slate-300 px-2 py-1">59</td><td class="border border-slate-300 px-2 py-1">Y</td><td class="border border-slate-300 px-2 py-1">121</td><td class="border border-slate-300 px-2 py-1">79</td><td class="border border-slate-300 px-2 py-1">y</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">26</td><td class="border border-slate-300 px-2 py-1">1A</td><td class="border border-slate-300 px-2 py-1">Substitution</td><td class="border border-slate-300 px-2 py-1">58</td><td class="border border-slate-300 px-2 py-1">3A</td><td class="border border-slate-300 px-2 py-1">:</td><td class="border border-slate-300 px-2 py-1">90</td><td class="border border-slate-300 px-2 py-1">5A</td><td class="border border-slate-300 px-2 py-1">Z</td><td class="border border-slate-300 px-2 py-1">122</td><td class="border border-slate-300 px-2 py-1">7A</td><td class="border border-slate-300 px-2 py-1">z</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">27</td><td class="border border-slate-300 px-2 py-1">1B</td><td class="border border-slate-300 px-2 py-1">Escape</td><td class="border border-slate-300 px-2 py-1">59</td><td class="border border-slate-300 px-2 py-1">3B</td><td class="border border-slate-300 px-2 py-1">;</td><td class="border border-slate-300 px-2 py-1">91</td><td class="border border-slate-300 px-2 py-1">5B</td><td class="border border-slate-300 px-2 py-1">[</td><td class="border border-slate-300 px-2 py-1">123</td><td class="border border-slate-300 px-2 py-1">7B</td><td class="border border-slate-300 px-2 py-1">{</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">28</td><td class="border border-slate-300 px-2 py-1">1C</td><td class="border border-slate-300 px-2 py-1">File separator</td><td class="border border-slate-300 px-2 py-1">60</td><td class="border border-slate-300 px-2 py-1">3C</td><td class="border border-slate-300 px-2 py-1">&lt;</td><td class="border border-slate-300 px-2 py-1">92</td><td class="border border-slate-300 px-2 py-1">5C</td><td class="border border-slate-300 px-2 py-1">\</td><td class="border border-slate-300 px-2 py-1">124</td><td class="border border-slate-300 px-2 py-1">7C</td><td class="border border-slate-300 px-2 py-1">|</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">29</td><td class="border border-slate-300 px-2 py-1">1D</td><td class="border border-slate-300 px-2 py-1">Group separator</td><td class="border border-slate-300 px-2 py-1">61</td><td class="border border-slate-300 px-2 py-1">3D</td><td class="border border-slate-300 px-2 py-1">=</td><td class="border border-slate-300 px-2 py-1">93</td><td class="border border-slate-300 px-2 py-1">5D</td><td class="border border-slate-300 px-2 py-1">]</td><td class="border border-slate-300 px-2 py-1">125</td><td class="border border-slate-300 px-2 py-1">7D</td><td class="border border-slate-300 px-2 py-1">}</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">30</td><td class="border border-slate-300 px-2 py-1">1E</td><td class="border border-slate-300 px-2 py-1">Record separator</td><td class="border border-slate-300 px-2 py-1">62</td><td class="border border-slate-300 px-2 py-1">3E</td><td class="border border-slate-300 px-2 py-1">&gt;</td><td class="border border-slate-300 px-2 py-1">94</td><td class="border border-slate-300 px-2 py-1">5E</td><td class="border border-slate-300 px-2 py-1">^</td><td class="border border-slate-300 px-2 py-1">126</td><td class="border border-slate-300 px-2 py-1">7E</td><td class="border border-slate-300 px-2 py-1">~</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">31</td><td class="border border-slate-300 px-2 py-1">1F</td><td class="border border-slate-300 px-2 py-1">Unit separator</td><td class="border border-slate-300 px-2 py-1">63</td><td class="border border-slate-300 px-2 py-1">3F</td><td class="border border-slate-300 px-2 py-1">?</td><td class="border border-slate-300 px-2 py-1">95</td><td class="border border-slate-300 px-2 py-1">5F</td><td class="border border-slate-300 px-2 py-1">_</td><td class="border border-slate-300 px-2 py-1">127</td><td class="border border-slate-300 px-2 py-1">7F</td><td class="border border-slate-300 px-2 py-1">DEL</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- ASCII Arts -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+                <span>ASCII Arts (ASCII 藝術與等寬字型要求)</span>
+            </h4>
+    
+            <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>In the <strong class="text-blue-950 font-semibold">'60s to the early '80s</strong>, most computers were only capable of <strong class="text-indigo-950 font-semibold">displaying text (ASCII text)</strong>.</li>
+                    <li>Many artistic people have found ways to <strong class="text-rose-700 font-semibold">use only printable ASCII characters to represent different art designs and sometimes even images</strong>. This art form is referred to as <strong class="text-rose-700 font-bold">ASCII art（ASCII 藝術）</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Note:</strong> to display ASCII art on a modern computer, one needs to use <strong class="text-rose-700 font-bold">monospacing fonts（等寬字型）</strong> (i.e., <strong class="text-indigo-950 font-semibold">fonts in which the width of all characters is the same</strong>).</li>
+                </ul>
+    
+                <!-- Collapsible Figure: ASCII art example (Page 2) -->
+                <div class="border border-indigo-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig02-03-1')" class="w-full px-4 py-3 bg-indigo-100/70 hover:bg-indigo-100 flex items-center justify-between text-left font-bold text-sm text-indigo-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 2 頁插圖：ASCII Art 範例）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-800"></i>
+                    </button>
+                    <div id="fig02-03-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/02_03_p2_ascii_art_example.png" alt="Example of ASCII art made from printable ASCII characters" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 ASCII art character illustration on page 2.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 02-03-2 - EXTENDED ASCII, CODE PAGE & CJK                 -->
+    <!-- ============================================================== -->
+    <section id="part02-03-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-8">
+        <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Beyond ASCII: Extended ASCII, Code Page, CJK &amp; Incompatibility</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-blue-50 text-blue-900 border border-blue-200 text-xs md:text-sm font-mono">Pages 2–3</span>
+        </div>
+    
+        <!-- The Need Beyond ASCII & Extended ASCII and Code Page -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-blue-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-blue-600 rounded-full shrink-0"></span>
+                <span>The Need Beyond ASCII, Extended ASCII &amp; Code Page (擴充 ASCII 與字碼頁限制)</span>
+            </h4>
+    
+            <div class="bg-blue-50/55 border border-blue-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-semibold">ASCII contains only English alphabet characters</strong> and <strong class="text-blue-950 font-semibold">cannot satisfy the needs of some European languages</strong>.</li>
+                    <li>An early attempt for coding international language characters is to <strong class="text-rose-700 font-bold">extend ASCII from 7-bit to 8-bit extended ASCII（將 7-bit ASCII 擴充為 8-bit 擴充 ASCII）</strong> so that we have <strong class="text-rose-700 font-bold">128 more code points</strong> to represent international characters.</li>
+                    <li>However, <strong class="text-rose-700 font-semibold">there is no standard mapping for these 128 extra code points. The mapping depends on the code page used by the system</strong>.</li>
+                    <li>A <strong class="text-rose-700 font-bold">code page（字碼頁）</strong> is a character encoding and as such, it is a <strong class="text-blue-950 font-semibold">specific association of a set of printable characters and control characters with unique numbers</strong>. (A page of code!) <strong class="text-indigo-950 font-semibold">Code page is a general term, it is not limited to extended ASCII and can mean a coding system containing more than 256 code points</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">main problem with code pages is that each nation defines its own code page for its own language. Thus one code point may correspond to multiple different characters depending on which code page is used in the system</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Figure: Active code page examples 850, 708, 19006 (Page 2) -->
+                <div class="border border-blue-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig02-03-2')" class="w-full px-4 py-3 bg-blue-100/70 hover:bg-blue-100 flex items-center justify-between text-left font-bold text-sm text-blue-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 2 頁插圖：Active code page 850、708 與 19006 比較）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-blue-800"></i>
+                    </button>
+                    <div id="fig02-03-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/02_03_p2_code_pages_850_708_19006.png" alt="Comparison of active code pages 850, 708, and 19006 showing identical 7-bit ASCII and different extended ASCII" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Active code pages 850, 708, and 19006 with 7-bit ASCII and extended ASCII mappings.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- CJK & Multiple Encoding Makes Information Incompatible -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+                <span>CJK &amp; Multiple Encoding Makes Information Incompatible (中日韓編碼與跨系統不相容問題)</span>
+            </h4>
+    
+            <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">CJK</strong> is a <strong class="text-indigo-950 font-semibold">collective term for Chinese, Japanese, and Korean languages（中文、日文與韓文的統稱）</strong>.</li>
+                    <li>For these languages, have [they have] a <strong class="text-rose-700 font-semibold">much larger number of characters</strong>. It requires <strong class="text-rose-700 font-bold">at least a 16-bit fixed-length encoding or multi-byte variable-length encoding</strong>.</li>
+                    <li><strong class="text-blue-950 font-semibold">CJK is not a single coding system</strong> but comprises a set of different coding systems, such as <strong class="text-rose-700 font-bold">Big5 and GB18030</strong> for Chinese.</li>
+                    <li><strong class="text-rose-700 font-bold">Multiple Encoding Makes Information Incompatible:</strong> It also <strong class="text-indigo-950 font-semibold">causes broken filenames when files are shared across different system [systems]</strong>. The <strong class="text-rose-700 font-semibold">Internet pushed for a standard encoding across borders</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Example: Message displayed with wrong encoding setting -->
+                <div class="border border-indigo-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex02-03-2')" class="w-full px-4 py-3 bg-indigo-100/70 hover:bg-indigo-100 flex items-center justify-between text-left font-bold text-sm text-indigo-950 transition">
+                        <span>EXAMPLE（教材第 2 頁範例：Message displayed with wrong encoding setting 編碼錯誤亂碼）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-800"></i>
+                    </button>
+                    <div id="ex02-03-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                        <p class="text-slate-900 font-medium">由2021年08月29日08H00至16H00,新型冠狀病毒感染應變協調中心的查詢熱線共接獲96宗查詢。</p>
+                        <p class="font-mono text-rose-700 break-all">¥N2021~08-29608H00Ü16H00iA.s «a-f-r P-VÀ³ÅÜ 60¤¤ Bªºd Bözu¦ @±µÀò96©v-d BiC</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 02-03-3 - UNICODE, COMBINING CHARACTERS & FIXED/VARIABLE  -->
+    <!-- ============================================================== -->
+    <section id="part02-03-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-8">
+        <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-violet-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Unicode, Combining Characters, Fixed/Variable Length &amp; UTF-32/16</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-violet-50 text-violet-900 border border-violet-200 text-xs md:text-sm font-mono">Pages 3–4</span>
+        </div>
+    
+        <!-- Unicode & Entering Unicode -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-violet-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-violet-600 rounded-full shrink-0"></span>
+                <span>Unicode &amp; Entering Unicode (萬國碼版本 15.1、碼位範圍與輸入方式)</span>
+            </h4>
+    
+            <div class="bg-violet-50/55 border border-violet-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Unicode</strong> defines a <strong class="text-violet-950 font-semibold">unique mapping scheme between a number and a character（數字與字元之間的唯一對應方案）</strong>. Unicode provides a <strong class="text-rose-700 font-semibold">unique number for every character, no matter what the platform, no matter what the program, no matter what the language</strong>.</li>
+                    <li>The formation of Unicode is the <strong class="text-indigo-950 font-semibold">collective efforts of International Governments, non-government organizations, and hardware/software companies</strong>.</li>
+                    <li>Unicode specifies the code for every character in every language. As of <strong class="text-rose-700 font-bold">Unicode version 15.1</strong>, there are <strong class="text-rose-700 font-mono font-bold">149,878 characters</strong> with code points, covering <strong class="text-violet-950 font-bold">161 modern and historical scripts</strong>, as well as multiple symbol sets.</li>
+                    <li>The code space is huge and the <strong class="text-rose-700 font-semibold">size of code points varies from 7-bit to 32-bit</strong>.</li>
+                    <li>The list of Unicode can be found at <a href="https://unicode-table.com/en" target="_blank" rel="noopener noreferrer" class="text-indigo-700 underline font-mono">https://unicode-table.com/en</a></li>
+                    <li><strong class="text-rose-700 font-bold">Entering Unicode:</strong> For example, the Unicode for ✅ is <strong class="text-rose-700 font-mono font-bold">U+2705</strong> (where <code class="font-mono">2705</code> is a hexadecimal number). The <strong class="text-violet-950 font-mono font-bold">"U+"</strong> prefix is used to indicate the number represents a Unicode character.
+                        <br>— For the webpage: <strong class="text-rose-700 font-mono">&amp;#x2705;</strong> or <strong class="text-rose-700 font-mono">&amp;#9989;</strong> (the first one is in hex and the second one in decimal)（教材原文印為 `8#×2705` 與 `&#9989;`，此處標示標準 HTML 十六進位實體 `&#x2705;` 與十進位 `&#9989;`）
+                        <br>— For Microsoft Word (and some other software in MS Windows): <strong class="text-indigo-950 font-semibold">enter <code class="font-mono">2705</code> then press <kbd class="px-1.5 py-0.5 bg-white border rounded font-mono text-xs">Alt+x</kbd></strong>
+                        <br>— For the list of Unicode can be found on Wikipedia
+                    </li>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- Combining Characters & Unicode and ASCII -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+                <span>Combining Characters &amp; Unicode and ASCII (組合字元／組合標記與 ASCII 向下相容)</span>
+            </h4>
+    
+            <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>In digital typography, <strong class="text-rose-700 font-bold">combining characters (or combining marks 組合字元或組合標記)</strong> are <strong class="text-indigo-950 font-semibold">characters that are intended to modify other characters（用於修飾其他字元的字元）</strong>.</li>
+                    <li>The most common combining characters in the Latin script are the <strong class="text-violet-950 font-bold">combining diacritical marks（組合變音符號）</strong> (including combining accents, e.g., <code class="font-mono">ô</code>).</li>
+                    <li>Unicode contains many <strong class="text-rose-700 font-semibold">precomposed characters（預組字元）</strong>, but at the same time, provides a set of <strong class="text-indigo-950 font-semibold">combining diacritical characters</strong> so that it is possible to use them to compose characters with diacritical variance.</li>
+                    <li>In the second case (the box case, e.g. <span class="font-mono">8</span> + <span class="font-mono">U+20DE</span>), since it does not correspond to a [an] diacritical variance of a language, it is more combine [common/fitting] to refer to it as the <strong class="text-rose-700 font-bold">combining mark</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Unicode and ASCII:</strong> The <strong class="text-violet-950 font-bold">first 128 characters in Unicode is backward compatible (or simply just say compatible) with ASCII</strong>.
+                        <br>— <strong class="text-slate-900 font-semibold">Note:</strong> <strong class="text-rose-700 font-semibold">backward compatible（向下相容）</strong> means that <strong class="text-indigo-950 font-semibold">if old data (or old format) can be used in a new system, then the new system is said to be backward compatible</strong>.
+                        <br>— <strong class="text-rose-700 font-mono font-bold">Unicode U+0000 to U+007F</strong> represents <strong class="text-violet-950 font-semibold">exactly the same set of characters as ASCII code <code class="font-mono">0x00</code> to <code class="font-mono">0x7F</code></strong>.
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Example: Combining character ô and box U+20DE -->
+                <div class="border border-indigo-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex02-03-3')" class="w-full px-4 py-3 bg-indigo-100/70 hover:bg-indigo-100 flex items-center justify-between text-left font-bold text-sm text-indigo-950 transition">
+                        <span>EXAMPLE（教材第 3 頁範例：ô $U+00F4$ / $o + U+0302$ 與方框組合標記 $U+20DE$）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-800"></i>
+                    </button>
+                    <div id="ex02-03-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <p>Example: the character <strong class="font-mono">ô</strong> as in <strong class="font-mono">rôle</strong>:</p>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Unicode for <strong class="font-mono">ô</strong> is <strong class="text-rose-700 font-mono font-bold">U+00F4</strong> (a precomposed character), but we can create our own with <strong class="font-mono">o + ^ = ô</strong> (input <code class="font-mono">"o"</code> followed by <code class="font-mono">"^"</code> code: <strong class="text-violet-950 font-mono font-bold">U+0302</strong>).</li>
+                            <li>Putting a number in a box: <strong class="font-mono">8 + ⃞</strong> (box symbol is <strong class="text-rose-700 font-mono font-bold">U+20DE</strong>).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Fixed-Length vs Variable-Length Encoding, Schemes Table, UTF-32 & UTF-16 -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-violet-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-violet-600 rounded-full shrink-0"></span>
+                <span>Fixed-Length vs. Variable-Length Encoding, UTF-32 &amp; UTF-16</span>
+            </h4>
+    
+            <div class="bg-violet-50/55 border border-violet-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-blue-950 font-semibold">ASCII is a 7-bit coding system</strong> (i.e., the largest code point in ASCII only requires 7 bits), thus it can be represented/stored nicely in a byte. The <strong class="text-rose-700 font-semibold">bit size of a Unicode code point varies in a large range</strong>. Multiple bytes are required for some code points.</li>
+                    <li><strong class="text-rose-700 font-bold">Fixed-length encoding（定長編碼）</strong> uses a <strong class="text-violet-950 font-semibold">fixed number (of its multiples) of bytes to represent every character</strong>. For example, <strong class="text-rose-700 font-bold">UTF-32</strong> uses <strong class="text-indigo-950 font-mono font-bold">32 bits (4 bytes)</strong> to represent a Unicode character.</li>
+                    <li><strong class="text-rose-700 font-bold">Variable-length encoding（變長編碼）</strong> uses a <strong class="text-violet-950 font-semibold">different number of bytes to represent characters with different code-point ranges</strong>, i.e., characters with a small code-point will be represented with fewer bytes (e.g., one byte) while characters with a large code-point will be represented with more bytes.</li>
+                    <li><strong class="text-rose-700 font-bold">UTF-32:</strong> The <strong class="text-indigo-950 font-semibold">Unicode Transformation Format (UTF)</strong> is a character encoding format that is able to encode all of the possible character code points in Unicode. <strong class="text-rose-700 font-bold">UTF-32 is a fixed-length encoding system for Unicode</strong>. A Unicode character is <strong class="text-violet-950 font-semibold">always represented by a 32-bit number with the same numerical value</strong>. It is <strong class="text-rose-700 font-semibold">not very space efficient because a lot of bytes are used to store <code class="font-mono">00</code></strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">UTF-16:</strong> <strong class="text-violet-950 font-semibold">UTF-16 can be viewed as both a fixed-length and variable-length encoding system</strong> (the majority of the characters are represented as <strong class="text-indigo-950 font-bold">16-bit (two-byte)</strong> code, a relatively small set of characters are represented as <strong class="text-indigo-950 font-bold">32-bit (four-byte)</strong> code).
+                        <br>— Most of the Unicode characters (<strong class="text-rose-700 font-mono">U+0000 to U+D7FF</strong> and <strong class="text-rose-700 font-mono">U+E000 to U+FFFF</strong>) are represented as <strong class="text-violet-950 font-semibold">16-bit numbers with the same numerical value in UTF-16</strong>.
+                        <br>— Some large code points (<strong class="text-rose-700 font-mono">U+D800 to U+DFFF [DFF]</strong> and <strong class="text-rose-700 font-mono">U+010000 to U+10FFFF</strong>) will be represented as <strong class="text-rose-700 font-semibold">32-bit numbers</strong>. These code points are encoded in a special way in which the <strong class="text-indigo-950 font-semibold">UTF-16 code will no longer have the same numerical value as the Unicode they represent</strong>.
+                        <br>— After all, <strong class="text-violet-950 font-semibold">each UTF-16 character is either a 16-bit or 32-bit number</strong>.
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Table: Fixed-length and Variable-length Encoding Schemes for Unicode (Page 3) -->
+                <div class="border border-violet-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl02-03-2')" class="w-full px-4 py-3 bg-violet-100/70 hover:bg-violet-100 flex items-center justify-between text-left font-bold text-sm text-violet-950 transition">
+                        <span>TABLE（教材第 3 頁表格：Unicode 字元於 UTF-32、UTF-16 與 UTF-8 編碼對照）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-violet-800"></i>
+                    </button>
+                    <div id="tbl02-03-2" class="toggle-content hidden p-4 text-xs text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left font-mono">
+                            <thead>
+                                <tr class="bg-violet-100 text-violet-950">
+                                    <th class="border border-slate-300 px-2 py-1.5">Character</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">1</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">A</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">B</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">©</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">天</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">下</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">太</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">平</th>
+                                    <th class="border border-slate-300 px-2 py-1.5">😁</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-2 py-1 font-bold">Unicode</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+0031</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+0041</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+0042</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+00A9</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+5929</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+4E0B</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+592A</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+5E73</td>
+                                    <td class="border border-slate-300 px-2 py-1">U+1F601</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-2 py-1 font-bold">UTF-32</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 00 31</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 00 41</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 00 42</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 00 A9</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 59 29</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 4E 0B</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 59 2A</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 00 5E 73</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 01 F6 01</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-2 py-1 font-bold">UTF-16</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 31</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 41</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 42</td>
+                                    <td class="border border-slate-300 px-2 py-1">00 A9</td>
+                                    <td class="border border-slate-300 px-2 py-1">59 29</td>
+                                    <td class="border border-slate-300 px-2 py-1">4E 0B</td>
+                                    <td class="border border-slate-300 px-2 py-1">59 2A</td>
+                                    <td class="border border-slate-300 px-2 py-1">5E 73</td>
+                                    <td class="border border-slate-300 px-2 py-1">D8 3D DE 01</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-2 py-1 font-bold">UTF-8</td>
+                                    <td class="border border-slate-300 px-2 py-1">31</td>
+                                    <td class="border border-slate-300 px-2 py-1">41</td>
+                                    <td class="border border-slate-300 px-2 py-1">42</td>
+                                    <td class="border border-slate-300 px-2 py-1">C2 A9</td>
+                                    <td class="border border-slate-300 px-2 py-1">E5 A4 A9</td>
+                                    <td class="border border-slate-300 px-2 py-1">E4 B8 8B</td>
+                                    <td class="border border-slate-300 px-2 py-1">E5 A4 AA</td>
+                                    <td class="border border-slate-300 px-2 py-1">E5 B9 B3</td>
+                                    <td class="border border-slate-300 px-2 py-1">F0 9F 98 81</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Examples: UTF-32, UTF-16 & A Look at the Memory Storage (Page 3-4) -->
+                <div class="border border-violet-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex02-03-4')" class="w-full px-4 py-3 bg-violet-100/70 hover:bg-violet-100 flex items-center justify-between text-left font-bold text-sm text-violet-950 transition">
+                        <span>EXAMPLES（教材第 3–4 頁範例：UTF-32 / UTF-16 編碼範例與記憶體儲存字串 "123ABC" / "1AB©天下太平😁"）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-violet-800"></i>
+                    </button>
+                    <div id="ex02-03-4" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white font-mono">
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>UTF-32 examples: Unicode <strong class="text-rose-700">U+0041</strong> =&gt; <strong class="text-indigo-950">00 00 00 41</strong>; Unicode <strong class="text-rose-700">U+4E0B</strong> =&gt; <strong class="text-indigo-950">00 00 4E 0B</strong>.</li>
+                            <li>UTF-16 examples: Unicode <strong class="text-rose-700">U+0041</strong> =&gt; <strong class="text-indigo-950">00 41</strong>; Unicode <strong class="text-rose-700">U+4E0B</strong> =&gt; <strong class="text-indigo-950">4E 0B</strong>.</li>
+                            <li>A Look at the Memory Storage:
+                                <br>— For ASCII with the text string <strong class="text-rose-700">"123ABC"</strong>: <code class="text-slate-900">31 32 33 41 42 43</code>
+                                <br>— For UTF-32 with <strong class="text-rose-700">"1AB©天下太平😁"</strong>: <code class="text-slate-900">00 00 00 31 00 00 00 41 00 00 00 42 00 00 00 A9 00 00 59 29 00 00 4E 0B 00 00 59 2A 00 00 5E 73 00 01 F6 01</code>
+                                <br>— For UTF-16 with <strong class="text-rose-700">"1AB©天下太平😁"</strong>: <code class="text-slate-900">00 31 00 41 00 42 00 A9 59 29 4E 0B 59 2A 5E 73 D8 3D DE 01</code>
+                                <br>— For UTF-8 with <strong class="text-rose-700">"1AB©天下太平😁"</strong>: <code class="text-slate-900">31 41 42 C2 A9 E5 A4 A9 E4 B8 8B E5 A4 AA E5 B9 B3 F0 9F 98 81</code>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 02-03-4 - UTF-8 LENGTH RULES & TEXT VS BINARY FILES       -->
+    <!-- ============================================================== -->
+    <section id="part02-03-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-8">
+        <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-indigo-700 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">UTF-8 Rules, Byte Grouping &amp; Text Files vs. Binary Files</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs md:text-sm font-mono">Pages 4–5</span>
+        </div>
+    
+        <!-- UTF-8 & How UTF-8 Tells the Length of Each Codepoint -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+                <span>UTF-8 &amp; How UTF-8 Tells the Length of Each Codepoint (UTF-8 特性與位元組長度判斷規則)</span>
+            </h4>
+    
+            <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">UTF-8</strong> is a <strong class="text-indigo-950 font-semibold">multi-byte character encoding for Unicode with 8-bit (a byte) as the primary encoding unit</strong>.</li>
+                    <li>A Unicode character may be encoded in <strong class="text-rose-700 font-bold">1 byte, 2 bytes, 3 bytes, or 4 bytes</strong>. The number of bytes used varies depending on the code point size. <strong class="text-violet-950 font-bold">UTF-8 is a variable-length encoding scheme</strong>.</li>
+                    <li>UTF-8 has the following <strong class="text-rose-700 font-bold">advantages over the other encodings</strong>:
+                        <br>— <strong class="text-rose-700 font-semibold">backward-compatible (or compatible) with ASCII</strong>, i.e., if a set of characters are encoded in ASCII, then we can also say that this set of characters is encoded in UTF-8. This is because their codes in this range are the same. Unicode is compatible with ASCII, i.e., the <strong class="text-indigo-950 font-mono">first 127 [128] Unicode (U+0000 to U+007F)</strong> represent the same characters as ASCII does.
+                        <br>— it is capable of encoding <strong class="text-rose-700 font-mono font-bold">all 1,112,064 valid character code points in Unicode</strong>.
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">UTF-8 is the most common encoding for Unicode</strong>.</li>
+                    <li><strong class="text-violet-950 font-bold">How UTF-8 Tells the Length of Each Codepoint?</strong> UTF-8 indicates the length of each codepoint with the following:
+                        <br>1. <strong class="text-rose-700 font-semibold">If the MSB of a leading byte is 0, then it is a one-byte code</strong>.
+                        <br>2. <strong class="text-indigo-950 font-semibold">Otherwise, the storage size (the number of bytes) is equal to the number of 1-bit before the first 0-bit appears in the leading byte (i.e., the first byte)</strong>.
+                        <br>— In addition, in UTF-8, <strong class="text-rose-700 font-semibold">the first byte will never start with bit pattern <code class="font-mono">10..</code> and any non-first byte will always start with <code class="font-mono">10...</code></strong>.
+                    </li>
+                    <li><strong class="text-blue-950 font-bold">Unicode and UTF-8:</strong>
+                        <br>— <strong class="text-rose-700 font-semibold">Unicode</strong> is a coding system for international languages, it defines a <strong class="text-indigo-950 font-semibold">unique mapping between a code point and a character</strong>.
+                        <br>— <strong class="text-violet-950 font-semibold">UTF-8</strong> is a coding system to <strong class="text-indigo-950 font-semibold">store Unicode in binary</strong>.
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Example: Breaking UTF-8 in Groups (completed cleanly) -->
+                <div class="border border-indigo-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex02-03-5')" class="w-full px-4 py-3 bg-indigo-100/70 hover:bg-indigo-100 flex items-center justify-between text-left font-bold text-sm text-indigo-950 transition">
+                        <span>EXAMPLE（教材第 4–5 頁範例：Breaking UTF-8 in Groups 位元組分組解析，含第 5 項完整補全）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-indigo-800"></i>
+                    </button>
+                    <div id="ex02-03-5" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                        <p>Given the following stream of bytes (in Hexadecimal):</p>
+                        <p class="font-mono text-rose-700 font-bold">41 E5 A4 A9 31 E5 B9 B3 C2 A9 F0 9F 98 81 42</p>
+                        <p>Divide the above byte stream into groups of bytes so that each group represents one UTF-8 code:</p>
+                        <ol class="list-decimal pl-6 space-y-1 font-mono text-xs sm:text-sm">
+                            <li><code class="text-indigo-950 font-bold">41</code> (<code class="text-slate-700">41 = 0100 0001</code>, MSB = 0) is a one-byte ASCII code, the group is <strong class="text-rose-700">41</strong></li>
+                            <li><code class="text-indigo-950 font-bold">E5 A4 A9</code> (<code class="text-slate-700">E5 = 1110 0101</code>, three leading 1-bits) is a three-byte code, the group is <strong class="text-rose-700">E5 A4 A9</strong></li>
+                            <li><code class="text-indigo-950 font-bold">31</code> (<code class="text-slate-700">31 = 0011 0001</code>, MSB = 0) is a one-byte ASCII code, the group is <strong class="text-rose-700">31</strong></li>
+                            <li><code class="text-indigo-950 font-bold">E5 B9 B3</code> (<code class="text-slate-700">E5 = 1110 0101</code>, three leading 1-bits) is a three-byte code, the group is <strong class="text-rose-700">E5 B9 B3</strong></li>
+                            <li><code class="text-indigo-950 font-bold">C2 A9</code> (<code class="text-slate-700">C2 = 1100 0010</code>, two leading 1-bits) is a two-byte code, the group is <strong class="text-rose-700">C2 A9</strong>（教材第 4 頁原文殘缺處已完整補全：C2 A9 對應 ©）</li>
+                            <li><code class="text-indigo-950 font-bold">F0 9F 98 81</code> (<code class="text-slate-700">F0 = 1111 0000</code>, four leading 1-bits) is a four-byte code, the group is <strong class="text-rose-700">F0 9F 98 81</strong></li>
+                            <li><code class="text-indigo-950 font-bold">42</code> (<code class="text-slate-700">42 = 0100 0010</code>, MSB = 0) is a one-byte code, the group is <strong class="text-rose-700">42</strong></li>
+                        </ol>
+                        <p>Thus, there are <strong class="text-rose-700 font-bold">7 UTF-8 codes</strong> representing <strong class="text-indigo-950 font-bold">7 Unicode characters</strong> in the above byte stream.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Text Files v.s. Binary Files -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-violet-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-violet-600 rounded-full shrink-0"></span>
+                <span>Text Files v.s. Binary Files (文字檔與二進位檔比較)</span>
+            </h4>
+    
+            <div class="bg-violet-50/55 border border-violet-200 rounded-xl p-5 space-y-2 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-indigo-950 font-semibold">All data/information stored in computers (both memory and files) is in binary numbers</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Text file（文字檔）</strong> refers to files in which the <strong class="text-indigo-950 font-semibold">binary data stored corresponds to pure text information represented in one of the standard encodings, such as ASCII or UTF-8</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">main advantages of a text file</strong> are:
+                        <br>— <strong class="text-indigo-950 font-semibold">It can be easily read by different computers/systems, thus compatible across all computer systems</strong>
+                        <br>— <strong class="text-violet-950 font-semibold">A text file can be edited with a text editor (or program editor)</strong>
+                    </li>
+                    <li><strong class="text-slate-900 font-bold">Examples of text files</strong> include <strong class="text-rose-700 font-semibold">HTML files (webpages), source code files of most of the programs</strong>, etc.</li>
+                    <li><strong class="text-rose-700 font-bold">Binary-file [Binary file]（二進位檔）</strong> refers to files in which the <strong class="text-indigo-950 font-semibold">binary data represents some non-text information</strong>. These files are <strong class="text-violet-950 font-semibold">expected to be processed by special/dedicated software</strong>.
+                        <br>— <strong class="text-rose-700 font-bold">Note:</strong> <strong class="text-indigo-950 font-semibold">MS Word files (<code class="font-mono">.doc</code> or <code class="font-mono">.docx</code>) are binary files</strong>.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
     <!-- ============================================================== -->
     <!-- SECTION #04 - RASTER GRAPHICS                                   -->
     <!-- ============================================================== -->
