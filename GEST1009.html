@@ -69,6 +69,370 @@
 
 <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
 
+
+    <!-- ============================================================== -->
+    <!-- SECTION #07 - LOSSY COMPRESSION AND OTHER SIZE REDUCTION METHODS -->
+    <!-- ============================================================== -->
+    <section id="sec07-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200 space-y-6">
+        <div class="border-b border-rose-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-compress text-lg"></i>
+                </span>
+                <span>#07 Lossy Compression and Other Size Reduction Methods — Complete Study Guide (有損壓縮與其他縮減檔案大小方法完整複習指南)</span>
+            </h2>
+            <span class="px-3 py-1 rounded-md bg-rose-100 text-rose-900 border border-rose-300 text-xs md:text-sm font-mono font-semibold">2026_1_GEST1009_001 • 4 Pages</span>
+        </div>
+    
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+            本課教材為 <strong>GEST1009 Multimedia Technology in Modern Society</strong> 第 7 課 <strong>Section: #07 Lossy Compression and Other Size Reduction Methods（Lossy Compression）</strong>，涵蓋 <strong>有損壓縮與色度取樣（Lossy Compression / irreversible compression、.jpg、Chroma Subsampling / chroma downsampling、RGB 轉 Y, Cb, Cr、2×4 像素區塊 4:2:2 壓縮比 $24/16 = 3/2 = 1.5$、一般形式 $J:a:b$ 於 $2\times J$ 區塊與壓縮比公式 $24 / (8 + 2(a+b))$、Chroma subsampling 為有損不可逆）</strong>、<strong>無損壓縮與有損壓縮比較（Lossless vs. Lossy：精確還原 vs. 近似重建、壓縮率、關鍵應用如軟體／文件 vs. 多媒體、圖表／線條圖／文字 vs. 照片）</strong>、<strong>降低色深與調色盤（Color Palette、$n$-bit 色盤索引範圍 $0$ 至 $2^n - 1$、$400\times 300$ 24-bit $360,000\text{ byte} + \text{header}$ vs. 8-bit palette $400\times 300\times 1 + 256\times 3 + \text{header} = 120,768\text{ byte} + \text{header}$、適用同色調／少色／卡通／Logo／實心區塊線條圖）</strong>，以及 <strong>抖色（Dithering：並列兩色像素產生第三色錯覺、報紙印刷灰階與彩色影像視覺色彩擴充）</strong>。本課主色採用 <strong>Rose（玫瑰紅）</strong>，搭配 <strong>Amber</strong> 與 <strong>Fuchsia</strong> 標示重點，與其他課程區隔。
+        </p>
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+            <a href="#part07-1" class="block p-4 bg-rose-50/70 rounded-xl border border-rose-200 hover:border-rose-500 hover:bg-rose-100/60 transition">
+                <span class="font-extrabold text-rose-800 text-base block mb-1">1. 有損壓縮與 Chroma Subsampling</span>
+                <p class="text-slate-700 text-sm leading-snug">YCbCr 轉換、4:2:2（1.5 倍）、$J:a:b$ 公式與不可逆有損特性。</p>
+            </a>
+            <a href="#part07-2" class="block p-4 bg-amber-50/70 rounded-xl border border-amber-200 hover:border-amber-500 hover:bg-amber-100/60 transition">
+                <span class="font-extrabold text-amber-800 text-base block mb-1">2. 無損 vs. 有損比較</span>
+                <p class="text-slate-700 text-sm leading-snug">精確還原 vs. 近似重建、壓縮比取捨與圖表文字／照片適用性。</p>
+            </a>
+            <a href="#part07-3" class="block p-4 bg-fuchsia-50/70 rounded-xl border border-fuchsia-200 hover:border-fuchsia-500 hover:bg-fuchsia-100/60 transition">
+                <span class="font-extrabold text-fuchsia-800 text-base block mb-1">3. 調色盤（Color Palette）</span>
+                <p class="text-slate-700 text-sm leading-snug">$0\sim 2^n-1$ 索引、$400\times 300$ 儲存空間計算（120,768 bytes）與適用情境。</p>
+            </a>
+            <a href="#part07-4" class="block p-4 bg-rose-50/70 rounded-xl border border-rose-200 hover:border-rose-500 hover:bg-rose-100/60 transition">
+                <span class="font-extrabold text-rose-900 text-base block mb-1">4. 抖色（Dithering）</span>
+                <p class="text-slate-700 text-sm leading-snug">兩色像素並列產生第三色錯覺、報紙灰階與彩色視覺擴充。</p>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 07-1 - LOSSY COMPRESSION & CHROMA SUBSAMPLING             -->
+    <!-- ============================================================== -->
+    <section id="part07-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200 space-y-8">
+        <div class="border-b border-rose-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-rose-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Lossy Compression &amp; Chroma Subsampling (有損壓縮與色度取樣)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-rose-50 text-rose-900 border border-rose-200 text-xs md:text-sm font-mono">Pages 1–2</span>
+        </div>
+    
+        <!-- Lossy Compression -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-rose-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-rose-600 rounded-full shrink-0"></span>
+                <span>Lossy Compression (有損壓縮／不可逆壓縮定義與應用)</span>
+            </h4>
+    
+            <div class="bg-rose-50/60 border-l-4 border-rose-600 border border-rose-200 rounded-r-xl p-5 space-y-2 text-base md:text-[17px] text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5 text-base text-slate-800">
+                    <li><strong class="text-rose-700 font-bold">Lossy compression (or irreversible compression 有損壓縮或不可逆壓縮)</strong> is the class of data encoding methods that use <strong class="text-rose-950 font-semibold">inexact approximations and partial data discarding to represent the content（使用不精確近似與部分資料捨棄來表示內容）</strong>.</li>
+                    <li>These techniques are used to <strong class="text-amber-900 font-semibold">reduce data size for storage, handling, and transmitting content</strong>.</li>
+                    <li>Lossy compression reduces file size by <strong class="text-rose-700 font-semibold">permanently discarding some data（永久捨棄部分資料）</strong>, which is often <strong class="text-fuchsia-950 font-semibold">imperceptible to the human eye or ear（人眼或人耳通常難以察覺）</strong>.</li>
+                    <li>Well-designed lossy compression technology often <strong class="text-rose-700 font-semibold">reduces file sizes significantly before degradation is noticed by the end user</strong>.</li>
+                    <li>Even when noticeable by the user, <strong class="text-amber-900 font-semibold">further data reduction may be desirable</strong> (e.g., for <strong class="text-rose-700 font-semibold">real-time communication, to reduce transmission times, or to reduce storage needs</strong>).</li>
+                    <li>Lossy compression is most commonly used to compress <strong class="text-rose-950 font-bold">multimedia data (audio, video, and images)</strong>, especially in applications such as <strong class="text-amber-900 font-semibold">streaming media and internet telephony</strong>. It is the compression method used by graphics file formats such as <strong class="text-rose-700 font-mono font-bold">.jpg</strong>.</li>
+                    <li>The computation behind lossy compression is much more complicated, it often involves <strong class="text-fuchsia-950 font-semibold">statistical coding and signal processing</strong>. The details of these computations are thus outside the scope of this course.</li>
+                </ul>
+    
+                <!-- Collapsible Figure: Lossy Compression -> Compression -> Decompression (Page 1) -->
+                <div class="border border-rose-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig07-1-1')" class="w-full px-4 py-3 bg-rose-100/70 hover:bg-rose-100 flex items-center justify-between text-left font-bold text-sm text-rose-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 1 頁插圖：Lossy Compression 壓縮與解壓縮位元流示意）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-rose-800"></i>
+                    </button>
+                    <div id="fig07-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p1_lossy_compression_diagram.png" alt="Diagram showing Lossy Compression reducing bit stream and Decompression producing altered bit stream" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Lossy compression and decompression bit-stream diagram.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- A Simple Example of Lossy Compression Step - Chroma Subsampling & Subsampling Choices -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+                <span>Chroma Subsampling, Subsampling Choices ($J:a:b$) &amp; Compression Ratio (色度取樣與壓縮比)</span>
+            </h4>
+    
+            <div class="bg-amber-50/55 border border-amber-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>It is known that the <strong class="text-rose-700 font-bold">human eye is more sensitive to changes in values (darkness) than in color (hue)（人眼對亮度／明度變化的敏感度高於對色彩／色調變化的敏感度）</strong>.</li>
+                    <li>Taking advantage of the above, a <strong class="text-rose-700 font-bold">chroma subsampling (or chroma downsampling 色度取樣或色度降取樣)</strong> operates with the following two steps:
+                        <br>1. <strong class="text-amber-950 font-semibold">RGB values are converted to Y, Cb, Cr where Y is luminance (similar to value)</strong>. For this step, the <strong class="text-rose-700 font-semibold">data size is not changed, and the process is reversible</strong>.
+                        <br>2. The image is divided into <strong class="text-rose-700 font-bold">blocks of $2\times 4$ pixels</strong>. For a $2\times 4$ pixel block (8 pixels), only some pairs of <strong class="text-amber-950 font-semibold">Cb and Cr values</strong> are sampled/recorded while the rest are ignored.
+                    </li>
+                    <li>Different subsampling methods result in different ratios. The <strong class="text-rose-700 font-bold">general form is $J:a:b$</strong> and this describes <strong class="text-amber-950 font-semibold">how many chroma samples are taken per block of $2\times J$ pixels</strong>.
+                        <br>— <strong class="text-rose-700 font-semibold">In the first row of that block, we sample $a$ pixels for color</strong>.
+                        <br>— <strong class="text-amber-950 font-semibold">In the next row of this block, we sample $b$ pixels for color</strong>.
+                        <br>— As a reminder, <strong class="text-rose-700 font-bold">luminance is always sampled at every pixel</strong>.
+                    </li>
+                    <li><strong class="text-slate-900 font-bold">Compression Ratio for $4:a:b$:</strong>
+                        <br>— The uncompressed image size: <strong class="text-amber-950 font-mono">$(2 \times 4) \times 3 = 24\text{ byte}$</strong>
+                        <br>— The downsampled image size: <strong class="text-amber-950 font-mono">$(2 \times 4) + 2(a + b)\text{ byte}$</strong>
+                        <br>— Its compression ratio is: <strong class="text-rose-700 font-mono font-bold">$24 / (8 + 2(a + b))$</strong>
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">Chroma subsampling is Lossy（色度取樣屬於有損壓縮）:</strong> Chroma subsampling is an <strong class="text-rose-700 font-semibold">irreversible process（不可逆過程）</strong> (e.g., it is impossible to get back the original 8 Cb's and 8 Cr's from just, said, 4 Cb's and 4 Cr's), thus it is a <strong class="text-rose-700 font-bold">lossy process</strong>.</li>
+                    <li>A lot of other lossy image compressions take advantage of that since <strong class="text-amber-950 font-semibold">many details are difficult to detect by human eyes, and those details can be ignored (removed or simplified) in order to reduce the amount of data needed</strong>. But once these details are removed, they cannot be recovered, thus, <strong class="text-rose-700 font-semibold">lossy compression cannot reconstruct the original image exactly</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Examples: 4:2:2 example & 4:2:2 compression ratio -->
+                <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex07-1-1')" class="w-full px-4 py-3 bg-amber-100/70 hover:bg-amber-100 flex items-center justify-between text-left font-bold text-sm text-amber-950 transition">
+                        <span>EXAMPLES（教材第 1–2 頁範例：4:2:2 色度取樣與壓縮比計算 $24/16 = 1.5$）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-amber-800"></i>
+                    </button>
+                    <div id="ex07-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <p>
+                            For example, let's assume that out of these 8 pixels, we select only <strong class="text-rose-700 font-bold">4 of them</strong> to sample/record their Cb and Cr values while keeping <strong class="text-amber-950 font-bold">all Y values (8 of them)</strong> of all the pixels (the <strong class="text-rose-700 font-bold">4:2:2</strong> scheme as described in the following section). Thus:
+                        </p>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>For each "compressed" $2\times 4$ pixel block, there are <strong class="text-amber-950 font-bold">4 Cb's, 4 Cr's, and 8 Y's</strong>, thus requiring <strong class="text-rose-700 font-mono font-bold">16 bytes</strong></li>
+                            <li>In the original $2\times 4$ pixels block, there are <strong class="text-amber-950 font-bold">8 R's, 8 G's, and 8 B's</strong>, thus requiring <strong class="text-rose-700 font-mono font-bold">24 bytes</strong></li>
+                            <li>The compression ratio for each block (and for the entire image as well) is <strong class="text-rose-700 font-mono font-bold">$24/16 = 3/2 = 1.5$</strong></li>
+                            <li>For example: the compression ratio for <strong class="text-amber-950 font-bold">4:2:2</strong> is <strong class="text-rose-700 font-mono font-bold">$24/(8+2(2+2)) = 24/16 = 1.5$</strong></li>
+                        </ul>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Figures: Chroma subsampling diagrams & image comparisons (Page 1-2) -->
+                <div class="border border-rose-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig07-1-2')" class="w-full px-4 py-3 bg-rose-100/70 hover:bg-rose-100 flex items-center justify-between text-left font-bold text-sm text-rose-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 1–2 頁插圖：RGB → YCbCr 4:2:2、Luma/Chroma 示意與 4:4:4/4:2:2/4:2:0/4:1:1/4:1:0 圖示）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-rose-800"></i>
+                    </button>
+                    <div id="fig07-1-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-4 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p1_rgb_to_ycbcr_422.png" alt="RGB pixel block converted to YCbCr and subsampled in 4:2:2 scheme" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 2 RGB to YCbCr conversion and 4:2:2 chroma subsampling block diagram.</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p1_luma_chroma_lily.png" alt="Lily image showing chroma, luma, and full luma plus chroma" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 3 Chroma, luma, and combined luma + chroma visual comparison.</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p2_subsampling_schemes.png" alt="Chroma subsampling schemes 4:4:4, 4:2:2, 4:2:0, 4:1:1 and dog comparison" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 4 Subsampling patterns (4:4:4, 4:2:2, 4:2:0, 4:1:1) and original vs. downsampled image comparison.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 07-2 - LOSSLESS VS LOSSY COMPARISON                       -->
+    <!-- ============================================================== -->
+    <section id="part07-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200 space-y-8">
+        <div class="border-b border-rose-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Lossless vs Lossy (無損壓縮與有損壓縮比較)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs md:text-sm font-mono">Pages 2–3</span>
+        </div>
+    
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+                <span>Lossless vs Lossy — Comparison (還原精確度、壓縮比與適用影像類型)</span>
+            </h4>
+    
+            <div class="bg-amber-50/55 border border-amber-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+                <!-- Collapsible Table: Lossless vs Lossy -->
+                <div class="border border-amber-300 rounded-xl overflow-hidden bg-white">
+                    <button type="button" onclick="toggleCard('tbl07-2-1')" class="w-full px-4 py-3 bg-amber-100/70 hover:bg-amber-100 flex items-center justify-between text-left font-bold text-sm text-amber-950 transition">
+                        <span>TABLE（教材第 2–3 頁表格：Lossless vs Lossy 比較）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-amber-800"></i>
+                    </button>
+                    <div id="tbl07-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left">
+                            <thead>
+                                <tr class="bg-amber-100 text-amber-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Lossless（無損壓縮）</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Lossy（有損壓縮）</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-rose-700">Can recover the exact origin when decompressed</strong>（解壓縮時可精確還原原始資料）</td>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-amber-950">Only able to reconstruct a close "approximation" of the origin</strong>（僅能重建原始資料的相近「近似值」）</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-amber-950">Lower compression ratio</strong>（壓縮比較低）</td>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-rose-700">Can be set to a very high compression, but trades off its image quality</strong>（可設定極高壓縮率，但會犧牲影像品質）</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-rose-700">Suitable for critical applications</strong> (e.g., distribution of software or documents)</td>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-amber-950">Ideal for multimedia content where minor loss is acceptable</strong></td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-rose-700">Suitable for images containing diagrams, line drawings, and text</strong>（適用於包含圖表、線條圖與文字的影像）</td>
+                                    <td class="border border-slate-300 px-3 py-2"><strong class="text-amber-950">Suitable for photographs</strong>（適用於照片）</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Figure: test.png vs test.jpg in IrfanView (Page 3) -->
+                <div class="border border-rose-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig07-2-1')" class="w-full px-4 py-3 bg-rose-100/70 hover:bg-rose-100 flex items-center justify-between text-left font-bold text-sm text-rose-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 3 頁插圖：test.png 與 test.jpg 放大檢視比較）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-rose-800"></i>
+                    </button>
+                    <div id="fig07-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p3_png_vs_jpg_irfanview.png" alt="test.png vs test.jpg zoomed comparison in IrfanView" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Zoomed comparison of test.png (lossless) vs. test.jpg (lossy) in IrfanView.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 07-3 - COLOR PALETTE                                      -->
+    <!-- ============================================================== -->
+    <section id="part07-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200 space-y-8">
+        <div class="border-b border-rose-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-fuchsia-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Other Methods to Reduce the File Size — Color Palette (降低色深與調色盤)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-fuchsia-50 text-fuchsia-900 border border-fuchsia-200 text-xs md:text-sm font-mono">Pages 3–4</span>
+        </div>
+    
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-fuchsia-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-fuchsia-600 rounded-full shrink-0"></span>
+                <span>Color Palette — How It Works &amp; Storage Requirement (調色盤原理、儲存計算與適用影像)</span>
+            </h4>
+    
+            <div class="bg-fuchsia-50/55 border border-fuchsia-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Another method to <strong class="text-rose-700 font-bold">reduce the image size without affecting the resolution is by reducing the color depth（在不影響解析度的情況下縮減影像檔案大小的方法之一是降低色深）</strong>, i.e., <strong class="text-fuchsia-950 font-semibold">reducing the number of bytes to store the color information of each pixel</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Color Palette - Why so many colors?</strong> For some images, the number of different colors actually appearing in the image is very small.
+                        <br>— <strong class="text-amber-950 font-semibold">The image on the left only consists of 17 different colors.</strong> For this kind of image, if we use <strong class="text-rose-700 font-semibold">24-bit depth for each pixel, it will be wasteful and unnecessary</strong>.
+                        <br>— Sometimes an image may only have a <strong class="text-fuchsia-950 font-semibold">particular color tone（特定色調）</strong> (i.e., a group of similar colors, such as a portrait may contain pixels of mainly skin tone). For this type of image, we may not need the full 24-bit depth color, as many of those colors may not appear in the image. In this case, we may use the <strong class="text-rose-700 font-bold">color palette approach（調色盤方法）</strong>.
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">Color Palette - How It Works:</strong> A <strong class="text-fuchsia-950 font-bold">color palette（調色盤）</strong> is a <strong class="text-rose-700 font-semibold">table of colors（色彩表）</strong>. This table has an <strong class="text-amber-950 font-bold">index in the range from $0$ to $2^n - 1$ for an $n$ bit color palette</strong>. Each table entry stored a <strong class="text-fuchsia-950 font-semibold">selected color, which may still have a 24-bit color depth</strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">color of each pixel is represented by an index to the color palette instead of the actual RGB value（每個像素的顏色以調色盤索引表示，而非實際 RGB 值）</strong>. In other words, each pixel is represented with an <strong class="text-amber-950 font-bold">$n$ bit index</strong> instead of the 24-bit RGB value. Using a color palette allows the graphics file to have <strong class="text-fuchsia-950 font-semibold">more details on a particular color tone range while keeping the color depth low</strong>.</li>
+                    <li>The idea of color-palette is <strong class="text-rose-700 font-semibold">similar to the game of paint by numbers（類似按數字填色遊戲）</strong> where you are given a sheet of line-drawing with areas marked with different numbers. If you use the paint with the corresponding number to paint the numbered area, then, you will be [have] a beautiful picture.</li>
+                    <li><strong class="text-rose-700 font-bold">Storage Requirement of Color-palette:</strong> One advantage of the color palette is the reduction of storage. The table below shows the difference between the storage requirements for a <strong class="text-amber-950 font-semibold">24-bit depth color image</strong> and an <strong class="text-rose-700 font-semibold">8-bit color palette image</strong>. The amount <strong class="text-fuchsia-950 font-mono font-bold">$256 \times 3$ byte</strong> shown in the second row of the table is <strong class="text-rose-700 font-semibold">used to store the color palette itself（用於儲存調色盤本身）</strong>.</li>
+                    <li><strong class="text-slate-900 font-bold">Images suitable for using a color palette include:</strong>
+                        <br>— <strong class="text-fuchsia-950 font-semibold">Image with similar color (in the same tone)</strong>, For example, in the image shown above, the color palette of a face has most of its color entries used for skin tone.
+                        <br>— <strong class="text-rose-700 font-semibold">Image with a small amount of color, such as cartoons and logo design</strong>.
+                        <br>— <strong class="text-amber-950 font-semibold">Diagrams with solid-colored blocks and lines</strong>.
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Table: Storage Requirement of Color-palette (Page 4) -->
+                <div class="border border-fuchsia-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl07-3-1')" class="w-full px-4 py-3 bg-fuchsia-100/70 hover:bg-fuchsia-100 flex items-center justify-between text-left font-bold text-sm text-fuchsia-950 transition">
+                        <span>TABLE（教材第 4 頁表格：24-bit depth 與 8-bit palette 在 $400\times 300$ 解析度之儲存空間比較）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-fuchsia-800"></i>
+                    </button>
+                    <div id="tbl07-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left">
+                            <thead>
+                                <tr class="bg-fuchsia-100 text-fuchsia-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Format（格式）</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Resolution（解析度）</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Storage Size（儲存大小）</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2 font-bold text-amber-950">24bit depth</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono">$400 \times 300$</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono text-rose-700 font-bold">$400 \times 300 \times 3 + \text{header} = 360,000\text{byte} + \text{header}$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2 font-bold text-fuchsia-950">8bit palette</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono">$400 \times 300$</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono text-rose-700 font-bold">$400 \times 300 \times 1 + 256 \times 3 + \text{header} = 120,768\text{byte} + \text{header}$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Figures: Portrait palette, 24bit vs 1-byte/256 palette diagram, paint-by-numbers (Page 3) -->
+                <div class="border border-fuchsia-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig07-3-1')" class="w-full px-4 py-3 bg-fuchsia-100/70 hover:bg-fuchsia-100 flex items-center justify-between text-left font-bold text-sm text-fuchsia-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 3 頁插圖：人像調色盤、24-bit 轉 1-byte 索引與按數字填色示意）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-fuchsia-800"></i>
+                    </button>
+                    <div id="fig07-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-4 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p3_portrait_color_palette.png" alt="Portrait image alongside 256-entry color palette grid" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 2 Portrait image with color palette entries.</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p3_palette_index_mapping.png" alt="24bit depth color (3 byte per pixel) mapped to 1 byte per pixel index in 256 color palette" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 3 Mapping 24-bit per-pixel colors to 1-byte palette indices.</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p3_paint_by_numbers.png" alt="Paint by numbers canvas with numbered areas and paint pots" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 4 Paint-by-numbers analogy for indexed color palettes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 07-4 - DITHERING                                          -->
+    <!-- ============================================================== -->
+    <section id="part07-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200 space-y-8">
+        <div class="border-b border-rose-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-rose-700 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Dithering (抖色原理、報紙灰階與彩色影像應用)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-rose-50 text-rose-900 border border-rose-200 text-xs md:text-sm font-mono">Page 4</span>
+        </div>
+    
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-rose-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-rose-600 rounded-full shrink-0"></span>
+                <span>Dithering (抖色定義與視覺效果)</span>
+            </h4>
+    
+            <div class="bg-rose-50/60 border-l-4 border-rose-600 border border-rose-200 rounded-r-xl p-5 space-y-2 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Dithering（抖色）</strong>, is often used to <strong class="text-amber-950 font-semibold">further reduce the number of colors required for an image with a small color palette</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Dithering is the process of juxtaposing pixels of two colors to create the illusion that a third color is present（抖色是將兩種顏色的像素並列，以產生存在第三種顏色的視覺錯覺）</strong>.</li>
+                    <li><strong class="text-fuchsia-950 font-bold">Two colors of dithering are widely used in newspaper printing to create a grayscale image</strong>. For the three images on the right: <strong class="text-rose-700 font-semibold">the one on the left is a 256-level greyscale image, on the middle is an image with only two colors and without dithering, and, on the right is an image with two colors but with dithering</strong>.</li>
+                    <li><strong class="text-rose-700 font-semibold">The technique can also apply to the color images to make an image appear to have a more different color than it actually has（此技術亦可應用於彩色影像，使影像看起來擁有比實際更多的不同顏色）</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Figure: Original 24-bit depth, 4-bit depth no dithering, 4-bit depth with dithering (Page 4) -->
+                <div class="border border-rose-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig07-4-1')" class="w-full px-4 py-3 bg-rose-100/70 hover:bg-rose-100 flex items-center justify-between text-left font-bold text-sm text-rose-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 4 頁插圖：Original 24-bit depth、4-bit depth no dithering 與 4-bit depth with dithering）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-rose-800"></i>
+                    </button>
+                    <div id="fig07-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p4_dithering_comparison.png" alt="Comparison of Original 24-bit depth, 4-bit depth no dithering, and 4-bit depth with dithering" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Original 24-bit depth vs. 4-bit depth without dithering vs. 4-bit depth with dithering.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
     <!-- ============================================================== -->
     <!-- SECTION #08 - VECTOR GRAPHICS AND APPLICATIONS                 -->
     <!-- ============================================================== -->
