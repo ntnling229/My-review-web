@@ -70,6 +70,534 @@
 <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
 
     <!-- ============================================================== -->
+    <!-- SECTION #04 - RASTER GRAPHICS                                   -->
+    <!-- ============================================================== -->
+    <section id="sec04-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-sky-200 space-y-6">
+        <div class="border-b border-sky-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-image text-lg"></i>
+                </span>
+                <span>#04 Raster Graphics — Complete Study Guide (點陣圖形完整複習指南)</span>
+            </h2>
+            <span class="px-3 py-1 rounded-md bg-sky-100 text-sky-900 border border-sky-300 text-xs md:text-sm font-mono font-semibold">2026_1_GEST1009_001 • 4 Pages</span>
+        </div>
+    
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+            本課教材為 <strong>GEST1009 Multimedia Technology in Modern Society</strong> 第 4 課 <strong>Section: #04 Raster Graphics（Raster Graphics）</strong>，涵蓋 <strong>點陣圖形、解析度與 DPI（Raster graphics / bitmap graphics / dot-matrix graphics、pixels、raster display devices、horizontal/vertical resolution、width × height、Total Resolution、DPI Dots Per Inch、27" 4K Display 約 174 DPI）</strong>、<strong>黑白與灰階影像（Monochrome displays、1-bit 0/1、400×300 黑白約 $400\times 300/8 = 15,000\text{ byte}$、Grayscale images 8-bit 256 shades 0–255、4-bit 16 shades、2-bit 4 shades、1-bit 2 shades、$400\times 300$ 256 級約 $120,000\text{ byte}$、16 級約 $60,000\text{ byte}$）</strong>、<strong>RGB、CMY／CMYK 色彩模型與轉換（Additive RGB vs. Subtractive CMY、CMYK 的 K 代表 key/black、$[0, 1]$ 與 $[0, 255]$ 轉換公式及互補混色關係）</strong>，以及 <strong>儲存圖形資料、網頁色彩表示與 Alpha 通道（Color depth、color channel、bits per channel bpc、8-bpc RGB $16,777,216$ 色、400×300 儲存大小比較、rgb()、24-bit hex #RRGGBB、12-bit hex #RGB、Alpha compositing 與 rgba(r,g,b,a)）</strong>。本課主色採用 <strong>Sky（天藍）</strong>，搭配 <strong>Cyan</strong> 與 <strong>Blue</strong> 標示重點，與其他課程區隔。
+        </p>
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+            <a href="#part04-1" class="block p-4 bg-sky-50/70 rounded-xl border border-sky-200 hover:border-sky-500 hover:bg-sky-100/60 transition">
+                <span class="font-extrabold text-sky-800 text-base block mb-1">1. 點陣圖、解析度與 DPI</span>
+                <p class="text-slate-700 text-sm leading-snug">Pixels、水平／垂直解析度、Megapixels、DPI 與實體尺寸換算。</p>
+            </a>
+            <a href="#part04-2" class="block p-4 bg-cyan-50/70 rounded-xl border border-cyan-200 hover:border-cyan-500 hover:bg-cyan-100/60 transition">
+                <span class="font-extrabold text-cyan-800 text-base block mb-1">2. 黑白與灰階影像</span>
+                <p class="text-slate-700 text-sm leading-snug">1-bit 黑白點陣圖與 8/4/2/1-bit 灰階影像容量計算。</p>
+            </a>
+            <a href="#part04-3" class="block p-4 bg-blue-50/70 rounded-xl border border-blue-200 hover:border-blue-500 hover:bg-blue-100/60 transition">
+                <span class="font-extrabold text-blue-800 text-base block mb-1">3. RGB、CMY／CMYK 與轉換</span>
+                <p class="text-slate-700 text-sm leading-snug">加色 RGB 與減色 CMY／CMYK、矩陣與 $[0, 255]$ 轉換計算。</p>
+            </a>
+            <a href="#part04-4" class="block p-4 bg-sky-50/70 rounded-xl border border-sky-200 hover:border-sky-500 hover:bg-sky-100/60 transition">
+                <span class="font-extrabold text-sky-900 text-base block mb-1">4. 色深、網頁格式與 Alpha</span>
+                <p class="text-slate-700 text-sm leading-snug">bpc 與 color depth、rgb()／Hex 碼與 Alpha 透明合成。</p>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 04-1 - RASTER GRAPHICS, RESOLUTION & DPI                  -->
+    <!-- ============================================================== -->
+    <section id="part04-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-sky-200 space-y-8">
+        <div class="border-b border-sky-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-sky-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Raster Graphics, Resolution &amp; DPI (點陣圖形、解析度與 DPI)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-sky-50 text-sky-900 border border-sky-200 text-xs md:text-sm font-mono">Pages 1–2</span>
+        </div>
+    
+        <!-- Objectives -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-sky-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-sky-600 rounded-full shrink-0"></span>
+                <span>Objectives (課程學習目標)</span>
+            </h4>
+    
+            <div class="bg-sky-50/60 border-l-4 border-sky-600 border border-sky-200 rounded-r-xl p-5 space-y-2 text-base md:text-[17px] text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5 text-base text-slate-800">
+                    <li><strong class="text-rose-700 font-semibold">Describe the properties of a raster image（描述點陣影像的屬性）</strong></li>
+                    <li><strong class="text-sky-950 font-semibold">Describe and identify the differences between black and white image, grayscale image, color image（描述並辨識黑白影像、灰階影像與彩色影像之間的差異）</strong></li>
+                    <li><strong class="text-cyan-900 font-semibold">Describe color in term [terms] of RGB and CMYK color system [systems]（以 RGB 與 CMYK 色彩系統描述顏色）</strong></li>
+                    <li><strong class="text-rose-700 font-semibold">Convert a color from RGB to CMY system and vice versa（將顏色從 RGB 系統轉換為 CMY 系統，反之亦然）</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- Raster Graphics and Color Models -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-cyan-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-cyan-600 rounded-full shrink-0"></span>
+                <span>Raster Graphics and Color Models (點陣圖形定義與點陣顯示裝置)</span>
+            </h4>
+    
+            <div class="bg-cyan-50/55 border border-cyan-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Raster graphics（點陣圖形）</strong> (also known as <strong class="text-cyan-950 font-bold">bitmap graphics 點陣圖</strong> or <strong class="text-blue-950 font-bold">dot-matrix graphics 點矩陣圖形</strong>) are <strong class="text-sky-950 font-semibold">digital images made from a rectangular grid of tiny picture elements (pixels 像素), where each pixel stores a specific color value, so that together the pixels form the complete image</strong>. (Wikipedia: Raster graphics)</li>
+                    <li>In other words, the image is <strong class="text-rose-700 font-semibold">made up of a matrix of rectangular "dots" (known as pixels), thus the name dot-matrix graphics</strong>.</li>
+                    <li>This type of graphics/images normally is the result of <strong class="text-cyan-950 font-semibold">camera photos, computer-generated images, printouts, images displayed on monitors or screens</strong>, etc. By the way, <strong class="text-rose-700 font-bold">computer monitors, TV, etc., are known as raster display devices（點陣顯示裝置）</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Figure: Dahlia flower & zoomed "A pixel" (Page 1) -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig04-1-1')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 1 頁插圖：點陣影像局部放大與 "A pixel" 示意）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="fig04-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/04_p1_raster_pixel_zoom.png" alt="Raster flower image with zoomed-in rectangular pixel grid labeled A pixel" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Raster image and zoomed pixel grid ("A pixel").</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Resolution, Total Resolution & DPI -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-blue-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-blue-600 rounded-full shrink-0"></span>
+                <span>Resolution, Total Resolution &amp; DPI (解析度、總像素數、每英寸點數與實體尺寸)</span>
+            </h4>
+    
+            <div class="bg-blue-50/55 border border-blue-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>The number of pixels in the <strong class="text-rose-700 font-semibold">horizontal direction</strong> is the <strong class="text-blue-950 font-bold">horizontal resolution（水平解析度）</strong></li>
+                    <li>The number of pixels in the <strong class="text-rose-700 font-semibold">vertical direction</strong> is the <strong class="text-blue-950 font-bold">vertical resolution（垂直解析度）</strong></li>
+                    <li><strong class="text-sky-950 font-bold">Resolution（解析度）</strong> is normally expressed as <strong class="text-rose-700 font-mono font-bold">horizontal-resolution x vertical-resolution</strong>.</li>
+                    <li>For <strong class="text-cyan-950 font-bold">image size（影像大小／尺寸）</strong>, it is normally expressed as <strong class="text-rose-700 font-mono font-bold">width x height</strong>, where <strong class="text-blue-950 font-semibold">width is the size for the base or horizontal side</strong>, and <strong class="text-blue-950 font-semibold">height is the size for the vertical side</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Total Resolution（總解析度）:</strong> Resolution can also be expressed in terms of the <strong class="text-sky-950 font-semibold">total number of pixels in an image (i.e., horizontal resolution x vertical resolution)</strong>. Commonly found for digital cameras specifications, e.g., <strong class="text-rose-700 font-bold">24 Megapixels</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">DPI（每英寸點數）</strong> means <strong class="text-blue-950 font-bold">Dots Per Inch</strong> can be treated [treaded] as the <strong class="text-rose-700 font-semibold">density (or display density) of the pixel（像素密度或顯示密度）</strong>. It can be used to measure the <strong class="text-cyan-950 font-semibold">sharpness or clarity of an image by indicating how many pixels are within one inch of the image</strong>. The <strong class="text-rose-700 font-semibold">higher the density, the finer the pixel, hence, the sharper/clearer the image</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Resolution does not actually correspond to the physical dimension of an image（解析度並不直接等同於影像的實體尺寸）</strong>. This is because a pixel may have a <strong class="text-blue-950 font-semibold">different size (physical dimension) in different display devices</strong>.</li>
+                    <li><strong class="text-sky-950 font-bold">DPI</strong> can be represented as a <strong class="text-rose-700 font-semibold">single number</strong>, such as <strong class="text-amber-800 font-mono font-bold">72 DPI</strong> (in which the horizontal and vertical DPI is the same), or as a <strong class="text-rose-700 font-semibold">pair of numbers</strong>, such as <strong class="text-amber-800 font-mono font-bold">$72 \times 72$</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Combining DPI and resolution, we can find out the physical size of an image</strong>. For a <strong class="text-blue-950 font-mono font-bold">27" 4K display</strong>, its display density is about <strong class="text-rose-700 font-mono font-bold">174dpi</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Table: Picture size vs Resolution (Page 1) -->
+                <div class="border border-blue-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl04-1-1')" class="w-full px-4 py-3 bg-blue-100/70 hover:bg-blue-100 flex items-center justify-between text-left font-bold text-sm text-blue-950 transition">
+                        <span>TABLE（教材第 1 頁表格：Picture size 與 Resolution 總像素換算）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-blue-800"></i>
+                    </button>
+                    <div id="tbl04-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left">
+                            <thead>
+                                <tr class="bg-blue-100 text-blue-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Picture size</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Resolution</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-mono">
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$3008 \times 2000 = 6,016,000$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">6.0 mega pixel</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$4512 \times 3000 = 13,536,000$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">13.5 mega pixel</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$6016 \times 4000 = 24,064,000$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">24.1 mega pixel</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Example & Table: Physical size of 2000x1000 image (Page 1-2) -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex04-1-1')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>EXAMPLE &amp; TABLE（教材第 1–2 頁範例：2000x1000 影像於 72 DPI、300 DPI 與 27" 4K 174 DPI 之實體尺寸）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="ex04-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white overflow-x-auto">
+                        <p>For example, for a <strong class="text-rose-700 font-mono font-bold">2000x1000</strong> image:</p>
+                        <table class="w-full border-collapse border border-slate-300 text-left">
+                            <thead>
+                                <tr class="bg-sky-100 text-sky-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Metric</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">72 DPI Printout</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">300 DPI Printout</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">27" 4K Display* (~174 DPI)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2 font-bold text-slate-900">Physical size</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono text-rose-700 font-bold">$\frac{2000}{72} \times \frac{1000}{72} \approx 27.8" \times 13.9"$</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono text-rose-700 font-bold">$\frac{2000}{300} \times \frac{1000}{300} \approx 6.67" \times 3.33"$</td>
+                                    <td class="border border-slate-300 px-3 py-2 font-mono text-rose-700 font-bold">$\frac{2000}{174} \times \frac{1000}{174} \approx 11.5" \times 5.7"$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 04-2 - BLACK AND WHITE IMAGES & GRAY SCALE IMAGE          -->
+    <!-- ============================================================== -->
+    <section id="part04-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-sky-200 space-y-8">
+        <div class="border-b border-sky-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-cyan-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Black and White Images &amp; Gray Scale Image (黑白與灰階影像)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-cyan-50 text-cyan-900 border border-cyan-200 text-xs md:text-sm font-mono">Page 2</span>
+        </div>
+    
+        <!-- Black and White Images -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-cyan-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-cyan-600 rounded-full shrink-0"></span>
+                <span>Black and White Images (單色顯示器、1-bit 點陣圖與儲存大小)</span>
+            </h4>
+    
+            <div class="bg-cyan-50/55 border border-cyan-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Old display devices can only display one color, known as <strong class="text-rose-700 font-bold">monochrome displays（單色顯示器）</strong>. <strong class="text-cyan-950 font-semibold">Monochrome displays may have white, amber, or green screens</strong>.</li>
+                    <li>Each pixel can be <strong class="text-rose-700 font-semibold">on or off</strong>. It was sufficient to represent each dot by <strong class="text-blue-950 font-bold">just a single bit (e.g., 0 for off and 1 for on.)</strong></li>
+                    <li><strong class="text-rose-700 font-bold">One byte can represent a row of 8 dots on the display</strong> (as shown on the right-hand-side image).</li>
+                    <li>This <strong class="text-cyan-950 font-semibold">maps a bit to dots on the display and thus was given the name <span class="text-rose-700 font-bold">bit-map graphic（位元映射圖形／點陣圖）</span></strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">storage size of a black and white image is approximately equal to the total resolution divided by 8</strong>. Here, we say it is <strong class="text-cyan-950 font-semibold">"approximately equal" because it is common to have some additional metadata stored together with the pixels in an image file</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Example: 400x300 black and white image size -->
+                <div class="border border-cyan-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex04-2-1')" class="w-full px-4 py-3 bg-cyan-100/70 hover:bg-cyan-100 flex items-center justify-between text-left font-bold text-sm text-cyan-950 transition">
+                        <span>EXAMPLE（教材第 2 頁範例：400x300 黑白影像大小 $400 \times 300 / 8 = 15,000\text{ byte}$）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-cyan-800"></i>
+                    </button>
+                    <div id="ex04-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1 bg-white">
+                        <p>For example, if the resolution of a black and white image is <strong class="text-rose-700 font-mono font-bold">$400 \times 300$</strong>, then the image size is approximately equal to <strong class="text-rose-700 font-mono font-bold">$400 \times 300 / 8 = 15,000\text{ byte}$</strong>.</p>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Figure: Monochrome screen & 8x8 binary bit-map grid (Page 2) -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig04-2-1')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 2 頁插圖：單色螢幕與 8-bit 一列點陣映射示意）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="fig04-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/04_p2_monochrome_bitmap_row.png" alt="Monochrome display output alongside binary bit pattern mapping one byte per row of 8 dots" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Monochrome display and binary bit-map row representation.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Gray Scale Image -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-sky-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-sky-600 rounded-full shrink-0"></span>
+                <span>Gray Scale Image (灰階影像位元數、階調數與檔案大小計算)</span>
+            </h4>
+    
+            <div class="bg-sky-50/55 border border-sky-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Using <strong class="text-rose-700 font-mono font-bold">1bit</strong> can only represent <strong class="text-sky-950 font-semibold">black (turn off) or white (turn on)</strong>.</li>
+                    <li>Using <strong class="text-rose-700 font-mono font-bold">8 bits</strong> for each pixel can represent <strong class="text-rose-700 font-bold">256 shades of gray</strong>. In this case, <strong class="text-slate-900 font-mono font-bold">0</strong> represents <strong class="text-slate-900 font-semibold">completely black</strong> and <strong class="text-rose-700 font-mono font-bold">255</strong> represents <strong class="text-rose-700 font-semibold">white [while]</strong>. Any value between <strong class="text-blue-950 font-mono font-bold">0 to 255</strong> represents a different level of gray.</li>
+                    <li>These kinds of black and white images are normally referred to as <strong class="text-rose-700 font-bold">grayscale images（灰階影像）</strong>.</li>
+                    <li><strong class="text-cyan-950 font-bold">Grayscale levels by bit depth:</strong>
+                        <br>— <strong class="text-rose-700 font-mono font-bold">8-bits:</strong> <strong class="text-sky-950 font-semibold">256 shades of grey</strong>
+                        <br>— <strong class="text-blue-950 font-mono font-bold">4-bits:</strong> <strong class="text-sky-950 font-semibold">16 shades of grey</strong>
+                        <br>— <strong class="text-cyan-950 font-mono font-bold">2-bits:</strong> <strong class="text-sky-950 font-semibold">4 shades of grey</strong>
+                        <br>— <strong class="text-slate-900 font-mono font-bold">1-bits:</strong> <strong class="text-sky-950 font-semibold">2 shades of grey (black and white [back and write])</strong>
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">Image Size of Greyscale Image:</strong> The image size of a grayscale image will <strong class="text-sky-950 font-semibold">depend on the number of gray levels used in the image</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Example: 400x300 grayscale image sizes (256 levels & 16 levels) -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex04-2-2')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>EXAMPLE（教材第 2 頁範例：400x300 灰階影像 256 級 120,000 byte 與 16 級 60,000 byte）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="ex04-2-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>If <strong class="text-rose-700 font-mono font-bold">8 bits</strong> are used to represent <strong class="text-sky-950 font-bold">256 levels of gray</strong>, the size of a <strong class="text-blue-950 font-mono font-bold">$400 \times 300$</strong> grayscale image with 256 levels of gray will be approximately equal to <strong class="text-rose-700 font-mono font-bold">$400 \times 300 = 120,000\text{ byte}$</strong>.</li>
+                            <li>On the other hand, if the <strong class="text-blue-950 font-mono font-bold">$400 \times 300$</strong> image has only <strong class="text-cyan-950 font-bold">16 levels of gray</strong> (4 bits), then its image size is approximately equal to <strong class="text-rose-700 font-mono font-bold">$400 \times 300 \times 4 / 8 = 60,000\text{ byte}$</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 04-3 - COLOR MODELS (RGB, CMY, CMYK & CONVERSION)          -->
+    <!-- ============================================================== -->
+    <section id="part04-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-sky-200 space-y-8">
+        <div class="border-b border-sky-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Color Models: RGB, CMY / CMYK &amp; Relation Between RGB and CMY</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-blue-50 text-blue-900 border border-blue-200 text-xs md:text-sm font-mono">Pages 2–3</span>
+        </div>
+    
+        <!-- Color Models and Color Descriptions + RGB -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-blue-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-blue-600 rounded-full shrink-0"></span>
+                <span>Color Models and Color Descriptions &amp; RGB (加色色彩模型與顯示裝置應用)</span>
+            </h4>
+    
+            <div class="bg-blue-50/55 border border-blue-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Colors can be modeled or described in multiple ways. The following are the most popular ones:
+                        <br>— <strong class="text-rose-700 font-bold">RGB color model</strong>
+                        <br>— <strong class="text-cyan-950 font-bold">CMY (or CMYK) color model</strong>
+                        <br>— <strong class="text-blue-950 font-bold">HSV (or HSL) color model</strong>
+                    </li>
+                    <li><strong class="text-rose-700 font-bold">RGB:</strong> This model consists of three basic color lights: <strong class="text-rose-700 font-semibold">Red, Green, and Blue</strong>.</li>
+                    <li>It is an <strong class="text-rose-700 font-bold">additive color model（加色色彩模型）</strong>. <strong class="text-blue-950 font-semibold">Additive means the more color light you add, the brighter the color becomes, and the brightest color is white</strong>.</li>
+                    <li>It is <strong class="text-cyan-950 font-semibold">commonly used to represent color in display devices that produce light, such as monitors, projectors, mobile screens, etc</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- CMY & CMYK -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-cyan-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-cyan-600 rounded-full shrink-0"></span>
+                <span>CMY &amp; CMYK (減色色彩模型、色料與印刷黑色 K 的由來)</span>
+            </h4>
+    
+            <div class="bg-cyan-50/55 border border-cyan-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">CMY:</strong> It is a <strong class="text-rose-700 font-bold">subtractive color model（減色色彩模型）</strong>. Three basic colors are: <strong class="text-cyan-700 font-semibold">Cyan（青色）, Magenta（洋紅／品紅）, and Yellow（黃色）</strong>.</li>
+                    <li><strong class="text-blue-950 font-semibold">Subtractive means the more color you add, the darker the color becomes</strong>. When light is reflected by a colored surface, the <strong class="text-rose-700 font-semibold">color-light that matches with the color of the surface will be reflected while other color-light is absorbed. Thus, more colors, less reflected light</strong>.</li>
+                    <li>This is a <strong class="text-cyan-950 font-semibold">color model for color pigments (such as color pencils or oil paint)</strong>. <strong class="text-rose-700 font-bold">Used in color printers</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">CMYK:</strong> For printers, it is common to have <strong class="text-blue-950 font-semibold">one more color component K and becomes CMYK color model</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">K (referred to as 'key') represents the color black</strong>.</li>
+                    <li><strong class="text-rose-700 font-semibold">Adding C, M, and Y together results in black, but this is a very wasteful way to paint (or print) the black color!</strong></li>
+                </ul>
+    
+                <!-- Collapsible Figures: Color Mixing by Subtraction & HP 903 XL K/C/M/Y ink cartridges (Page 3) -->
+                <div class="border border-cyan-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig04-3-1')" class="w-full px-4 py-3 bg-cyan-100/70 hover:bg-cyan-100 flex items-center justify-between text-left font-bold text-sm text-cyan-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 3 頁插圖：Color Mixing by Subtraction 減色混色與 K/C/M/Y 墨匣）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-cyan-800"></i>
+                    </button>
+                    <div id="fig04-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-4 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/04_p3_color_mixing_subtraction.png" alt="Color Mixing by Subtraction diagram showing blue and yellow pigments mixing to reflect green" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Color Mixing by Subtraction pigment reflection diagram.</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/04_p3_cmyk_ink_cartridges.png" alt="Black K and cyan C, magenta M, yellow Y ink cartridges" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 2 K, C, M, and Y printer ink cartridges.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Relation Between RGB and CMY Color Models -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-sky-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-sky-600 rounded-full shrink-0"></span>
+                <span>Relation Between RGB and CMY Color Models (RGB 與 CMY 轉換公式、混色對照與計算範例)</span>
+            </h4>
+    
+            <div class="bg-sky-50/55 border border-sky-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li>Between RGB and CMY, if we define the range of value for each color component (either <strong class="text-blue-950 font-mono">R, G, B</strong> or <strong class="text-cyan-950 font-mono">C, M, Y</strong>) to be <strong class="text-rose-700 font-mono font-bold">0 to 1 (i.e., 100%)</strong>, then the relation between CMY and RGB can be expressed as:
+                        $$\begin{bmatrix} C \\ M \\ Y \end{bmatrix} = \begin{bmatrix} 1 - R \\ 1 - G \\ 1 - B \end{bmatrix} \quad \text{or} \quad \begin{bmatrix} R \\ G \\ B \end{bmatrix} = \begin{bmatrix} 1 - C \\ 1 - M \\ 1 - Y \end{bmatrix}$$
+                    </li>
+                    <li>We may interpret the above as, for example, <strong class="text-rose-700 font-semibold">the lack of red light is cyan（缺少紅光即為青色）</strong>.</li>
+                    <li>If a color component is expressed as a number in the range <strong class="text-rose-700 font-mono font-bold">[0, 255]</strong>, where <strong class="text-blue-950 font-mono font-bold">255 is 100%</strong>, then the above expression may be written as:
+                        $$C = 255 - R,\; M = 255 - G,\; Y = 255 - B \quad \text{or} \quad R = 255 - C,\; G = 255 - M,\; B = 255 - Y$$
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Table: Mixing of colors in RGB and CMY -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl04-3-1')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>TABLE（教材第 3 頁表格：RGB 與 CMY 混色對照關係）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="tbl04-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left font-mono">
+                            <thead>
+                                <tr class="bg-sky-100 text-sky-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">RGB</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">CMY</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">CMY</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">RGB</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$G + B$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-cyan-700 font-bold">$C$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$M + Y$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">$R$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$R + B$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-fuchsia-700 font-bold">$M$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$C + Y$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-emerald-700 font-bold">$G$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2">$R + G$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-amber-700 font-bold">$Y$</td>
+                                    <td class="border border-slate-300 px-3 py-2">$C + M$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-blue-700 font-bold">$B$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Examples: RGB to CMY conversions -->
+                <div class="border border-blue-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex04-3-1')" class="w-full px-4 py-3 bg-blue-100/70 hover:bg-blue-100 flex items-center justify-between text-left font-bold text-sm text-blue-950 transition">
+                        <span>EXAMPLES（教材第 3 頁範例：RGB 轉 CMY 計算—黃色、深紫色與橙色）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-blue-800"></i>
+                    </button>
+                    <div id="ex04-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>The color <strong class="text-amber-700 font-semibold">yellow</strong> in RGB is <strong class="font-mono">$(1, 1, 0)$</strong> (mixing Red light and Green light to produce Yellow), in CMY will be <strong class="text-rose-700 font-mono font-bold">$(1-1, 1-1, 1-0) = (0, 0, 1)$</strong> which means only using the yellow pigment/color.</li>
+                            <li>The <strong class="text-purple-700 font-semibold">dark purple</strong> in RGB is <strong class="font-mono">$(0.5, 0, 0.5)$</strong>, converted into CMY will be <strong class="text-rose-700 font-mono font-bold">$(1-0.5, 1-0, 1-0.5) = (0.5, 1, 0.5)$</strong>.</li>
+                            <li>The color <strong class="text-orange-700 font-semibold">orange</strong> in RGB is <strong class="font-mono">$(255, 102, 0)$</strong>, converted into CMY [CYM] will be <strong class="text-rose-700 font-mono font-bold">$(255-255, 255-102, 255-0) = (0, 153, 255)$</strong>（教材原文印為 `(0, 135, 255) or (0.0, 0.53, 1.0)`；注意 $153/255 = 0.6$，而 $0.53 \times 255 \approx 135$，此處按教材原文完整保留 `(0, 135, 255) or (0.0, 0.53, 1.0)`）.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 04-4 - STORING GRAPHIC DATA, WEB COLORS & ALPHA CHANNEL   -->
+    <!-- ============================================================== -->
+    <section id="part04-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-sky-200 space-y-8">
+        <div class="border-b border-sky-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-sky-700 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Storing Graphic Data, Color Specification in Web &amp; Alpha Channel</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-sky-50 text-sky-900 border border-sky-200 text-xs md:text-sm font-mono">Pages 3–4</span>
+        </div>
+    
+        <!-- Storing Graphic Data & Comparison of Storage Size -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-sky-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-sky-600 rounded-full shrink-0"></span>
+                <span>Storing Graphic Data &amp; Comparison of Storage Size (色深、色道、bpc 與儲存空間比較)</span>
+            </h4>
+    
+            <div class="bg-sky-50/55 border border-sky-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Color depth（色深）</strong> is the <strong class="text-sky-950 font-semibold">number of bits used to represent the color of a pixel（用於表示單一像素顏色的位元數）</strong>.</li>
+                    <li>In RGB format, each of the three color components (i.e., red, green, blue) is known as a <strong class="text-rose-700 font-bold">color channel（色彩通道／色道）</strong>.</li>
+                    <li>The number of bits used to represent one color component (channel) is known as <strong class="text-rose-700 font-bold">bits per channel (bpc 每通道位元數)</strong>, we can also refer it as the <strong class="text-blue-950 font-bold">channel depth（通道深度）</strong>.</li>
+                    <li>For example, the most common way to represent each color component (color channel) is to <strong class="text-sky-950 font-semibold">store each component as one byte of data</strong>:
+                        <br>— <strong class="text-blue-950 font-semibold">Three bytes are required to represent one pixel</strong>
+                        <br>— in this case: the <strong class="text-rose-700 font-semibold">bpc is 8-bit</strong>, the <strong class="text-rose-700 font-semibold">color depth is 24-bit</strong>.
+                    </li>
+                    <li>The total number of colors that can be represented by <strong class="text-blue-950 font-semibold">8-bpc RGB image</strong> is <strong class="text-rose-700 font-mono font-bold">$256 \times 256 \times 256 = 16,777,216$</strong> (i.e., <strong class="text-sky-950 font-semibold">approximately 16 million colors</strong>).</li>
+                </ul>
+    
+                <!-- Collapsible Table: Comparison of Storage Size for a 400x300 image -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('tbl04-4-1')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>TABLE（教材第 4 頁表格：400x300 影像於 B&amp;W、Gray Scale 與 Full Color 之儲存大小比較）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="tbl04-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                        <table class="w-full border-collapse border border-slate-300 text-left">
+                            <thead>
+                                <tr class="bg-sky-100 text-sky-950">
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">B&amp;W Bit Map Image</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Gray Scale Image</th>
+                                    <th class="border border-slate-300 px-3 py-2 font-bold">Full Color Image</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-mono">
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">Size (byte): $400 \times 300 \div 8 = 1,500$（教材原文印為 `1,500`；按算式 $120,000/8 = 15,000$，此處依原文完整列出）</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-blue-950 font-bold">$400 \times 300 = 120,000$</td>
+                                    <td class="border border-slate-300 px-3 py-2 text-rose-700 font-bold">$400 \times 300 \times 3 = 360,000$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Color Specification in Web -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-cyan-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-cyan-600 rounded-full shrink-0"></span>
+                <span>Color Specification in Web (網頁 RGB 函數與十六進位色碼格式)</span>
+            </h4>
+    
+            <div class="bg-cyan-50/55 border border-cyan-200 rounded-xl p-5 space-y-2 text-sm md:text-base text-slate-800 leading-relaxed">
+                <p>In Web and related applications, RGB information is often specified in one of the following forms:</p>
+                <ol class="list-decimal pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-semibold">As a function:</strong> <code class="px-1.5 py-0.5 rounded bg-white border border-cyan-200 font-mono text-rose-700 font-bold">rgb(10,30,200)</code> (each color channel is in the range from <strong class="text-blue-950 font-mono">0 to 255</strong>)</li>
+                    <li><strong class="text-rose-700 font-semibold">As a 24-bit hex-code:</strong> <code class="px-1.5 py-0.5 rounded bg-white border border-cyan-200 font-mono text-rose-700 font-bold">#F08510</code> (each color channel is in the range from <strong class="text-blue-950 font-mono">00 to FF</strong>), in this form, <strong class="text-sky-950 font-semibold">each channel value is represented as a two-digit hexadecimal number in the order of red, green, and blue (from left to right: RRGGBB)</strong>.</li>
+                    <li><strong class="text-rose-700 font-semibold">As a 12-bit hex-code:</strong> <code class="px-1.5 py-0.5 rounded bg-white border border-cyan-200 font-mono text-rose-700 font-bold">#F5A</code> (each color channel is in the range from <strong class="text-blue-950 font-mono">0 to F</strong>), in this form, <strong class="text-sky-950 font-semibold">each channel value is represented as a one-digit hexadecimal number in the order of red, green, and blue (from left to right: RGB)</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    
+        <!-- Alpha Channel -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-blue-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-blue-600 rounded-full shrink-0"></span>
+                <span>Alpha Channel (Alpha 合成、透明度數值與 rgba 表示法)</span>
+            </h4>
+    
+            <div class="bg-blue-50/55 border border-blue-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Alpha compositing（Alpha 合成）</strong> is the <strong class="text-sky-950 font-semibold">process of combining an image with a background to create the appearance of partial or full transparency（將影像與背景結合以產生部分或完全透明效果的過程）</strong>.</li>
+                    <li>It is often useful to <strong class="text-cyan-950 font-semibold">render image elements in separate passes, and then combine the resulting multiple 2D images into a single, final image called the <span class="text-rose-700 font-bold">composite</span></strong>.</li>
+                    <li>The <strong class="text-rose-700 font-bold">alpha value（Alpha 值）</strong> is commonly represented as a <strong class="text-blue-950 font-semibold">fraction between 0 and 1</strong> with <strong class="text-rose-700 font-mono font-bold">0</strong> representing <strong class="text-sky-950 font-semibold">completely transparent（完全透明）</strong> and <strong class="text-rose-700 font-mono font-bold">1</strong> representing <strong class="text-sky-950 font-semibold">completely opaque（完全不透明）</strong>.</li>
+                    <li>Color with alpha channel component usually represents as <code class="px-1.5 py-0.5 rounded bg-white border border-blue-200 font-mono text-rose-700 font-bold">rgba(r,g,b,a)</code> (e.g., <code class="px-1.5 py-0.5 rounded bg-white border border-blue-200 font-mono text-blue-950 font-bold">rgba(255,0,0,0.5)</code> represents a <strong class="text-rose-700 font-semibold">semi-transparent red pixel 半透明紅色像素</strong>).</li>
+                </ul>
+    
+                <!-- Collapsible Figure: Red 255, Green 255, Blue 0, Alpha 0 (Page 4) -->
+                <div class="border border-sky-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig04-4-1')" class="w-full px-4 py-3 bg-sky-100/70 hover:bg-sky-100 flex items-center justify-between text-left font-bold text-sm text-sky-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 4 頁插圖：Red 255, Green 255, Blue 0, Alpha 0 通道示意）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-sky-800"></i>
+                    </button>
+                    <div id="fig04-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/04_p4_alpha_channel_example.png" alt="Color channel values showing Red 255, Green 255, Blue 0, and Alpha 0" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 RGBA channel values example (Red 255, Green 255, Blue 0, Alpha 0).</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================== -->
     <!-- SECTION #05 - COLOR PROPERTIES OF RASTER GRAPHICS              -->
     <!-- ============================================================== -->
     <section id="sec05-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-violet-200 space-y-6">
