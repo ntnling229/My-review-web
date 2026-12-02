@@ -69,6 +69,379 @@
 
 <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
 
+    <!-- ============================================================== -->
+    <!-- SECTION #06 - DATA COMPRESSION FOR RASTER IMAGES               -->
+    <!-- ============================================================== -->
+    <section id="sec06-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-6">
+        <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
+                    <i class="fa-solid fa-file-zipper text-lg"></i>
+                </span>
+                <span>#06 Data Compression for Raster Images — Complete Study Guide (點陣影像資料壓縮完整複習指南)</span>
+            </h2>
+            <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-xs md:text-sm font-mono font-semibold">2026_1_GEST1009_001 • 3 Pages</span>
+        </div>
+    
+        <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+            本課教材為 <strong>GEST1009 Multimedia Technology in Modern Society</strong> 第 6 課 <strong>Section: #06 Data Compression for Raster Images（Storing Raster Image Data）</strong>，涵蓋 <strong>影像儲存大小、BMP 與資料壓縮分類（$5742\times 3648$ 24-bit raw 大小 $5742\times 3648\times 3 = 62,840,448\text{ byte} \approx 61.37\text{ Mbyte}$、Bitmaps .bmp 16.7 百萬色與 8-bit color palettes、Lossless compression 無損壓縮與 Lossy compression 有損壓縮、PNG / GIF / TIFF / MNG）</strong>、<strong>遊程編碼與壓縮比（Run-length Encoding、3840×2160 蝙蝠俠標誌 24-bit 約 $23.7\text{ MiByte}$ 與 1-bit 約 $0.99\text{ MiByte} / 1,012.5\text{ KiByte}$ 及 RLE $\le 9\times 2160\times 2 \div 1024 \approx 38\text{ KiByte}$ 壓縮比 $\approx 26.6$、8×8 24-bit 彩色範例 $192\text{ Bytes}$ 降至 $38\times 4 = 152\text{ Byte}$ 壓縮比 $1.26$、Compression ratio = uncompressed image size / compressed data size）</strong>，以及 <strong>霍夫曼編碼與影像無損壓縮（Huffman Coding by David Huffman、可變長度編碼、統計編碼、無前綴碼特性、text.txt 1,680 bytes 降至 7,256 bits = 907 bytes 壓縮比 $1.85$、1280×783 灰階圖 $1,002,240\text{ bytes}$、zip 與 rar）</strong>。本課主色採用 <strong>Amber（琥珀色）</strong>，搭配 <strong>Orange</strong> 與 <strong>Yellow</strong> 標示重點，與其他課程區隔。
+        </p>
+    
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+            <a href="#part06-1" class="block p-4 bg-amber-50/70 rounded-xl border border-amber-200 hover:border-amber-500 hover:bg-amber-100/60 transition">
+                <span class="font-extrabold text-amber-800 text-base block mb-1">1. 影像儲存、BMP 與壓縮分類</span>
+                <p class="text-slate-700 text-sm leading-snug">原始 RGB 大小、.bmp 特性、Lossless 與 Lossy 壓縮。</p>
+            </a>
+            <a href="#part06-2" class="block p-4 bg-orange-50/70 rounded-xl border border-orange-200 hover:border-orange-500 hover:bg-orange-100/60 transition">
+                <span class="font-extrabold text-orange-800 text-base block mb-1">2. 遊程編碼（RLE）與壓縮比</span>
+                <p class="text-slate-700 text-sm leading-snug">黑白與彩色 RLE 範例、壓縮比公式與連續重複值優勢。</p>
+            </a>
+            <a href="#part06-3" class="block p-4 bg-yellow-50/70 rounded-xl border border-yellow-200 hover:border-yellow-500 hover:bg-yellow-100/60 transition">
+                <span class="font-extrabold text-yellow-800 text-base block mb-1">3. 霍夫曼編碼（Huffman Coding）</span>
+                <p class="text-slate-700 text-sm leading-snug">高頻短碼、無前綴特性、解碼流程與 1.85 壓縮比範例。</p>
+            </a>
+            <a href="#part06-4" class="block p-4 bg-amber-50/70 rounded-xl border border-amber-200 hover:border-amber-500 hover:bg-amber-100/60 transition">
+                <span class="font-extrabold text-amber-900 text-base block mb-1">4. 影像無損壓縮總結</span>
+                <p class="text-slate-700 text-sm leading-snug">灰階影像霍夫曼壓縮與 zip / rar 等無損壓縮方法。</p>
+            </a>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 06-1 - IMAGE STORAGE, BITMAPS (.BMP) & DATA COMPRESSION   -->
+    <!-- ============================================================== -->
+    <section id="part06-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+        <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Image Storage Size, Bitmaps (.bmp) &amp; Data Compression (影像儲存大小、BMP 與資料壓縮)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs md:text-sm font-mono">Page 1</span>
+        </div>
+    
+        <!-- Storing Raster Image Data & Image Storage Size and Data Compression -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+                <span>Storing Raster Image Data — Image Storage Size and Data Compression</span>
+            </h4>
+    
+            <div class="bg-amber-50/60 border-l-4 border-amber-600 border border-amber-200 rounded-r-xl p-5 space-y-2 text-base md:text-[17px] text-slate-800 leading-relaxed">
+                <p>
+                    It <strong class="text-rose-700 font-semibold">requires quite a lot of storage space to store a single image in raw RGB format, such as BMP</strong>（以未壓縮原始 RGB 格式如 BMP 儲存單張影像需占用相當大的儲存空間）.
+                </p>
+    
+                <!-- Collapsible Example: 5742x3648 24-bit color depth photo image -->
+                <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex06-1-1')" class="w-full px-4 py-3 bg-amber-100/70 hover:bg-amber-100 flex items-center justify-between text-left font-bold text-sm text-amber-950 transition">
+                        <span>EXAMPLE（教材第 1 頁範例：$5742\times 3648$ 24-bit 色深照片原始檔案大小計算）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-amber-800"></i>
+                    </button>
+                    <div id="ex06-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white">
+                        <p>
+                            The raw file size for a <strong class="text-amber-950 font-mono">$5742 \times 3648$</strong> <strong class="text-rose-700 font-bold">24-bit color depth</strong> photo image will be:
+                            $$5742 \times 3648 \times 3 = \mathbf{62,840,448\text{ byte}} \approx \mathbf{61.37\text{ Mbyte}}$$
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Bitmaps (.bmp) -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-orange-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-orange-600 rounded-full shrink-0"></span>
+                <span>Bitmaps (.bmp) (點陣圖格式特性)</span>
+            </h4>
+    
+            <div class="bg-orange-50/55 border border-orange-200 rounded-xl p-5 space-y-2 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Bitmaps (.bmp)</strong> format was created by <strong class="text-amber-950 font-bold">Microsoft Windows</strong>, popular on the web due to the dominance of <strong class="text-orange-950 font-semibold">Internet Explorer</strong> and its <strong class="text-rose-700 font-semibold">uncompressed nature（未壓縮特性）</strong>, which makes it <strong class="text-amber-950 font-semibold">easy to be processed and requires less computational power</strong>.</li>
+                    <li>Supports <strong class="text-rose-700 font-bold">16.7 million colors（1,670 萬色）</strong> and is mostly <strong class="text-amber-950 font-bold">uncompressed（未壓縮）</strong>, hence <strong class="text-rose-700 font-semibold">quite large in size</strong>. Due to its size problem, this format is not as popular as other graphics formats nowadays.</li>
+                    <li>It also supports <strong class="text-orange-950 font-bold">8-bit color palettes（8-bit 調色盤）</strong> (described later), which can <strong class="text-rose-700 font-semibold">reduce the file size by reducing its color depth</strong>.</li>
+                </ul>
+            </div>
+        </div>
+    
+        <!-- Data Compression & Lossless Compression -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+                <span>Data Compression &amp; Lossless Compression (資料壓縮兩大類別與無損壓縮)</span>
+            </h4>
+    
+            <div class="bg-amber-50/55 border border-amber-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <p>
+                    One way to reduce the storage size of images is to store images in <strong class="text-rose-700 font-semibold">compressed form</strong>.
+                </p>
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Compression (or data compression 資料壓縮)</strong> is the process of <strong class="text-amber-950 font-semibold">reducing the size of a data file by re-coding and recoding [recoding] the data using different procedures or calculations（透過不同程序或計算重新編碼資料以縮減資料檔案大小的過程）</strong>.</li>
+                    <li>There are <strong class="text-rose-700 font-bold">two general classes of data compression（資料壓縮兩大類別）</strong>, namely <strong class="text-amber-950 font-bold">lossless compression（無損壓縮）</strong> and <strong class="text-orange-950 font-bold">lossy compression（有損壓縮）</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Lossless compression（無損壓縮）</strong> is a class of data compression methods that <strong class="text-amber-950 font-bold">allows the original data to be perfectly reconstructed from the compressed data（允許從壓縮資料中完美重建原始資料）</strong>. It is used in cases where it is important/required that the <strong class="text-rose-700 font-semibold">original data and the data recovered from decompression are identical（原始資料與解壓縮還原之資料完全相同）</strong>, or where deviations from the original data would be unfavorable.</li>
+                    <li>Typical examples are <strong class="text-amber-950 font-semibold">executable programs, text documents, and source code</strong>. Some image file formats, like <strong class="text-rose-700 font-bold">PNG or GIF</strong>, use <strong class="text-amber-950 font-semibold">only lossless compression</strong>, while others like <strong class="text-orange-950 font-bold">TIFF and MNG</strong> may use <strong class="text-rose-700 font-semibold">either lossless or lossy methods</strong>.</li>
+                </ul>
+    
+                <!-- Collapsible Figure: Lossless Compression vs Lossy Compression diagrams (Page 1) -->
+                <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('fig06-1-1')" class="w-full px-4 py-3 bg-amber-100/70 hover:bg-amber-100 flex items-center justify-between text-left font-bold text-sm text-amber-950 transition">
+                        <span>FIGURE / ILLUSTRATION（教材第 1 頁插圖：Lossless Compression 與 Lossy Compression 壓縮／解壓縮示意）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-amber-800"></i>
+                    </button>
+                    <div id="fig06-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/06_p1_lossless_vs_lossy_compression.png" alt="Lossless Compression and Lossy Compression bit stream diagrams" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 Lossless compression and lossy compression bit-stream diagrams on page 1.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 06-2 - RUN-LENGTH ENCODING & COMPRESSION RATIO           -->
+    <!-- ============================================================== -->
+    <section id="part06-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+        <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-orange-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Run-length Encoding &amp; Compression Ratio (遊程編碼與壓縮比)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-orange-50 text-orange-900 border border-orange-200 text-xs md:text-sm font-mono">Pages 1–2</span>
+        </div>
+    
+        <!-- Lossless Compression Example: Run-length Encoding -->
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-orange-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-orange-600 rounded-full shrink-0"></span>
+                <span>Run-length Encoding &amp; Compression Ratio (遊程編碼原理、計算範例與壓縮比公式)</span>
+            </h4>
+    
+            <div class="bg-orange-50/55 border border-orange-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Compression ratio（壓縮比）</strong> is the <strong class="text-amber-950 font-semibold">ratio of the uncompressed image size to the compressed image size（未壓縮影像大小與壓縮影像大小之比）</strong>.
+                        $$\text{compression ratio} = \frac{\text{uncompressed image size}}{\text{compressed data size}}$$
+                    </li>
+                    <li>A <strong class="text-rose-700 font-semibold">larger value of compression ratio corresponds to a smaller size of the compressed image（壓縮比數值越大，代表壓縮後影像檔案越小）</strong>.</li>
+                    <li><strong class="text-rose-700 font-bold">Remark（備註）:</strong> <strong class="text-amber-950 font-semibold">Run-length encoding works the best when there are a lot of long blocks of consecutive identical values（當存在大量連續相同數值的長區塊時，遊程編碼效果最佳）</strong>, e.g., blocks of large consecutive pixels with identical color values.</li>
+                </ul>
+    
+                <!-- Collapsible Example 1: Black-and-white sequence RLE -->
+                <div class="border border-orange-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex06-2-1')" class="w-full px-4 py-3 bg-orange-100/70 hover:bg-orange-100 flex items-center justify-between text-left font-bold text-sm text-orange-950 transition">
+                        <span>EXAMPLE（教材第 1 頁範例：黑白序列 Run-length Encoding 編碼）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-orange-800"></i>
+                    </button>
+                    <div id="ex06-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <p>
+                            If we are going to record a list of black-and-white data with a lot of repetition such as the following:
+                            <br><code class="text-slate-900">Black, black, black, black, white, black, black, black, black, black, black, white, white, black, white, white, white, white, white, white, white, white, white, white, white, white, black.</code>
+                        </p>
+                        <p>It can be recoded as:</p>
+                        <p><strong class="text-rose-700 font-mono">0 white, 4 black, 1 white, 6 black, 2 white, 1 black, 12 white, 1 black</strong></p>
+                        <p>Or even as follows if we make our data always start with a white:</p>
+                        <p><strong class="text-amber-950 font-mono font-bold">0, 4, 1, 6, 2, 1, 12, 1</strong></p>
+                        <p>We are able to reconstruct the original data from the compressed data, thus, this is <strong class="text-rose-700 font-semibold">lossless compression</strong>.</p>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Example 2: Batman logo 3840x2160 RLE -->
+                <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex06-2-2')" class="w-full px-4 py-3 bg-amber-100/70 hover:bg-amber-100 flex items-center justify-between text-left font-bold text-sm text-amber-950 transition">
+                        <span>EXAMPLE（教材第 1–2 頁範例：Run-length Encoding for Simple Image — 3840×2160 蝙蝠俠標誌）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-amber-800"></i>
+                    </button>
+                    <div id="ex06-2-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                        <p>The batman logo shown on the right-hand-side has a resolution of <strong class="text-rose-700 font-mono font-bold">3840x2160</strong>:</p>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>1. If the image is stored as an RGB color (24-bit depth) image, the storage requirement will be:
+                                $$3840 \times 2160 \times 3 \div 1024^2 \approx \mathbf{23.7\text{ MiByte}}$$
+                            </li>
+                            <li>2. If the image is stored as a 1-bit-depth black-and-white bitmap image, the storage requirement will be:
+                                $$(3840 \times 2160 \div 8) \div 1024^2 \approx \mathbf{0.99\text{ MiByte}}\ (\text{or } \mathbf{1,012.5\text{ KiByte}})$$
+                                <span class="text-xs text-slate-600">（教材排印為 `(3840 x 21608)  10242 ≈ 0.99 MiByte (or 1,012.5KiByte)`，除以 8 位元為 $1,036,800\text{ bytes} = 1,012.5\text{ KiByte} \approx 0.9888\text{ MiByte}$）</span>
+                            </li>
+                            <li>With Run-length encoding (for the black and white bitmap): consider the row colored red, the color changed 9 times between white and black, which is the most frequently changed. Assuming we use 2 bytes for each number and each line starts with white color, the compressed size:
+                                $$\le 9 \times 2160 \times 2 \div 1024 \approx \mathbf{38\text{ KiByte}}$$
+                            </li>
+                            <li>Compression ratio for B&amp;W batman logo:
+                                $$\frac{1,012.5}{38} \approx \mathbf{26.6}$$
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+    
+                <!-- Collapsible Example 3: Example 2 (Color Image) 8x8 = 64 pixels 24-bit depth -->
+                <div class="border border-orange-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex06-2-3')" class="w-full px-4 py-3 bg-orange-100/70 hover:bg-orange-100 flex items-center justify-between text-left font-bold text-sm text-orange-950 transition">
+                        <span>EXAMPLE（教材第 2 頁範例：Example 2 (Color Image) — $8\times 8 = 64$ pixels 24-bit 彩色笑臉與壓縮比 1.26）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-orange-800"></i>
+                    </button>
+                    <div id="ex06-2-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Given an <strong class="text-rose-700 font-mono">$8\times 8 = 64$</strong> pixels 24-bit depth image, its storage requirement is <strong class="text-amber-950 font-mono font-bold">$8\times 8\times 3 = 192\text{ Bytes}$</strong>.</li>
+                            <li>Suppose that we encode each separately with run-length encoding (form: <code class="font-mono">len | #RRBBGG</code>, 4 bytes per entry):
+                                <br>— Row 1: <code class="font-mono">2 #0000FF, 4 #000000, 2 #0000FF</code>（3 entries）
+                                <br>— Row 2: <code class="font-mono">1 #0000FF, 1 #000000, 4 #FFFF00, 1 #000000, 1 #0000FF</code>（5 entries）
+                                <br>— Row 8: <code class="font-mono">2 #0000FF, 4 #000000, 2 #0000FF</code>（3 entries）
+                            </li>
+                            <li>Examine the image, we need <strong class="text-rose-700 font-mono">$3+5+7+3+7+5+5+3 = 38$</strong> such data, thus, the memory requirement is <strong class="text-rose-700 font-mono font-bold">$38 \times 4 = 152\text{ Byte}$</strong>.</li>
+                            <li>Compression ratio for Color smiley face: <strong class="text-rose-700 font-mono font-bold">$192 / 152 = 1.26$</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 06-3 - HUFFMAN CODING                                     -->
+    <!-- ============================================================== -->
+    <section id="part06-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+        <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-yellow-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Huffman Coding (霍夫曼編碼原理、無前綴特性與解碼)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-yellow-50 text-yellow-900 border border-yellow-200 text-xs md:text-sm font-mono">Pages 2–3</span>
+        </div>
+    
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-yellow-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-yellow-600 rounded-full shrink-0"></span>
+                <span>Huffman Coding (David Huffman 可變長度統計編碼與解碼步驟)</span>
+            </h4>
+    
+            <div class="bg-yellow-50/55 border border-yellow-200 rounded-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Huffman Coding（霍夫曼編碼）</strong> is a technique of compressing data to reduce its size without losing any of the details, i.e., a <strong class="text-amber-950 font-bold">lossless compression method（無損壓縮方法）</strong>. It was first developed by <strong class="text-rose-700 font-bold">David Huffman</strong>.</li>
+                    <li>Huffman Coding is generally useful for compressing data in which there are <strong class="text-orange-950 font-semibold">frequently occurring characters (or values)（頻繁出現的字元或數值）</strong>.</li>
+                    <li>Huffman Coding is a <strong class="text-rose-700 font-bold">variable length coding（可變長度編碼）</strong> with characters with <strong class="text-amber-950 font-semibold">higher frequency encoded with a shorter length（出現頻率較高的字元以較短長度編碼）</strong>. This makes the total number of bits required to encode the entire data smaller.</li>
+                    <li>Huffman Coding is a <strong class="text-rose-700 font-bold">statistical coding method（統計編碼方法）</strong>, thus both its encoding scheme and compression ratio will <strong class="text-orange-950 font-semibold">depend on the statistical characteristics of the input data</strong>.</li>
+                    <li>One important point about Huffman Coding is that <strong class="text-rose-700 font-bold">every code point in the system is not a prefix of any other code point in the system（系統中任一碼字皆不是其他碼字的前綴／前綴碼特性）</strong>.</li>
+                    <li><strong class="text-slate-900 font-bold">Huffman Coding is Lossless — Decompression steps（解壓縮步驟）:</strong>
+                        <br>1. <strong class="text-amber-950 font-semibold">Look for the shortest Huffman code that matches the current bit pattern at the beginning of the remaining bit [bit]</strong>
+                        <br>2. <strong class="text-orange-950 font-semibold">Replace that matching bit pattern with the corresponding character</strong>
+                        <br>3. <strong class="text-rose-700 font-semibold">Repeat the above steps until all bits in the stream are replaced by some characters</strong>.
+                    </li>
+                </ul>
+    
+                <!-- Collapsible Example: Huffman Coding Example (text.txt / text.xlsx) & decompression trace -->
+                <div class="border border-yellow-300 rounded-xl overflow-hidden bg-white mt-2 space-y-3 p-4">
+                    <button type="button" onclick="toggleCard('ex06-3-1')" class="w-full px-4 py-3 bg-yellow-100/80 hover:bg-yellow-100 rounded-lg flex items-center justify-between text-left font-bold text-sm text-yellow-950 transition">
+                        <span>EXAMPLE（教材第 2–3 頁範例：Huffman Coding 統計表、壓縮比 1.85 與位元流解碼推導）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-yellow-800"></i>
+                    </button>
+                    <div id="ex06-3-1" class="toggle-content hidden pt-1 text-xs sm:text-sm text-slate-800 space-y-3 overflow-x-auto">
+                        <p>Given the statistics and the corresponding Huffman Coding in the <code class="font-mono">text.xlsx</code> file for the text file <code class="font-mono">text.txt</code>:</p>
+                        <table class="w-full border-collapse border border-slate-300 text-left">
+                            <thead>
+                                <tr class="bg-yellow-100 text-yellow-950">
+                                    <th class="border border-slate-300 px-3 py-1.5 font-bold">character</th>
+                                    <th class="border border-slate-300 px-3 py-1.5 font-bold">frequency</th>
+                                    <th class="border border-slate-300 px-3 py-1.5 font-bold">code</th>
+                                    <th class="border border-slate-300 px-3 py-1.5 font-bold">code_length</th>
+                                    <th class="border border-slate-300 px-3 py-1.5 font-bold">Total Bits</th>
+                                </tr>
+                            </thead>
+                            <tbody class="font-mono">
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5">' ' (space)</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">278</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">111</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">3</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">$834 = 278 \times 3$</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5">'e'</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">179</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">001</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">3</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">537</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5">'s'</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">123</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">1100</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">4</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">492</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5">'r'</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">118</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">1011</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">4</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">472</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 px-3 py-1.5">'U'</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">1</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">10101110100</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">11</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">11</td>
+                                </tr>
+                                <tr class="bg-amber-50 font-bold">
+                                    <td class="border border-slate-300 px-3 py-1.5">Total</td>
+                                    <td class="border border-slate-300 px-3 py-1.5">1,680 bytes</td>
+                                    <td class="border border-slate-300 px-3 py-1.5"></td>
+                                    <td class="border border-slate-300 px-3 py-1.5"></td>
+                                    <td class="border border-slate-300 px-3 py-1.5">7,256 bits</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>Total characters in the file: <strong class="text-amber-950 font-mono font-bold">1,680 bytes</strong>; total bits encoded: <strong class="text-rose-700 font-mono font-bold">7,256 bits</strong> ($7,256 \div 8 = 907\text{ bytes}$).</li>
+                            <li>Compression ratio: <strong class="text-rose-700 font-mono font-bold">$1,680 / 907 = 1.85$</strong>.</li>
+                            <li>Decompression stream trace: <code class="font-mono">1010110110111110010000011011111...</code> → <code class="font-mono">'R'</code> → <code class="font-mono">'a'</code> (`Ra`) → <code class="font-mono">'s'</code> (`Ras`) → <code class="font-mono">'t'</code> (`Rast`) → <code class="font-mono">'e'</code> (`Raste`)...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ============================================================== -->
+    <!-- PART 06-4 - HUFFMAN CODING SUMMARY & LOSSLESS IMAGE COMPRESSION-->
+    <!-- ============================================================== -->
+    <section id="part06-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+        <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="px-4 py-1.5 rounded-xl bg-amber-700 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Huffman Coding Summary &amp; Lossless Compression for Image (影像無損壓縮總結)</h3>
+            </div>
+            <span class="px-3 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs md:text-sm font-mono">Page 3</span>
+        </div>
+    
+        <div class="space-y-4">
+            <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+                <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+                <span>Huffman Coding Summary &amp; Lossless Compression for Image (灰階影像霍夫曼壓縮與通用無損壓縮格式)</span>
+            </h4>
+    
+            <div class="bg-amber-50/60 border-l-4 border-amber-600 border border-amber-200 rounded-r-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+                <ul class="list-disc pl-6 space-y-1.5">
+                    <li><strong class="text-rose-700 font-bold">Huffman Coding works best where there is a relatively small set of data that has a much higher frequency than the rest of the data（當存在相對較小的資料集合，其出現頻率遠高於其餘資料時，霍夫曼編碼效果最佳）</strong>.</li>
+                    <li><strong class="text-amber-950 font-bold">Run-length encoding and Huffman Coding are both lossless compression methods（遊程編碼與霍夫曼編碼皆屬無損壓縮方法）</strong>.</li>
+                    <li>There are <strong class="text-orange-950 font-semibold">other lossless compression methods for images/graphics</strong>. <strong class="text-rose-700 font-bold">zip or rar formats</strong> are other common lossless compression formats.</li>
+                </ul>
+    
+                <!-- Collapsible Example: 1280x783 gray-scale image Huffman coding summary -->
+                <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex06-4-1')" class="w-full px-4 py-3 bg-amber-100/70 hover:bg-amber-100 flex items-center justify-between text-left font-bold text-sm text-amber-950 transition">
+                        <span>EXAMPLE（教材第 3 頁範例：1280×783 灰階影像 [0, 255] 儲存大小與霍夫曼壓縮說明）</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-amber-800"></i>
+                    </button>
+                    <div id="ex06-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white">
+                        <p>
+                            For example, a <strong class="text-rose-700 font-semibold">gray-scale image</strong>, such as the one shown on the right-hand side, each pixel can only have values in the range <strong class="text-amber-950 font-mono font-bold">[0, 255]</strong>, its resolution is <strong class="text-amber-950 font-mono font-bold">1280x783</strong>. If one byte is used for storing each pixel, then the image storage size is:
+                            $$1280 \times 783 = \mathbf{1,002,240\text{ bytes}}$$
+                            On the other hand, we can count the frequency of these 256 values and create a Huffman code for each gray value (see the <code class="font-mono">cat.csv</code> file). Then, use Huffman coding to compress the image.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ============================================================== -->
     <!-- SECTION #07 - LOSSY COMPRESSION AND OTHER SIZE REDUCTION METHODS -->
