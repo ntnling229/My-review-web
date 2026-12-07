@@ -2115,211 +2115,516 @@ public static int sumPositive(int n) {
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODULE 5: RECURSION                                                   -->
-    <!-- ===================================================================== -->
+               <!--5-->
+            <section id="lecture-5" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6 md:p-8 bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 text-white">
+                    <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-200 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-800/80 border border-indigo-700">Lecture 05</span>
+                        <span>CISC2003 · OOP &amp; Data Structures</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight">Recursion（遞迴）</h2>
+                    <p class="mt-2 text-indigo-100 text-sm md:text-base">
+                        涵蓋遞迴模式、基準情況與遞迴呼叫、遞迴視覺化、英尺刻度與二元搜尋、檔案系統磁碟用量、時間複雜度分析、線性遞迴／尾遞迴、二元遞迴（含費波那契數列）與多重遞迴（算術謎題）。
+                    </p>
+                </div>
 
-    <section id="sec-rec-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">5.1</span>
-                Recursion Pattern, English Ruler, Binary Search & File System Disk Usage (遞歸模式、英尺刻度、二分搜尋與磁碟空間)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Recursion_2.pdf (Slides 1 - 19)</span>
-        </div>
+                <div class="p-6 md:p-8 space-y-6">
+                    <!-- 1. The Recursion Pattern & Content of a Recursive Method (Slides 2 - 3) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">The Recursion Pattern（遞迴模式 — Slide 2）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Recursion（遞迴）</strong>: when a method calls itself（當方法呼叫其自身時 — Slide 2）。</p>
+                            <p class="text-slate-700">■ Classic example: the <strong class="text-slate-900">factorial function（階乘函式）</strong>（Slide 2）：</p>
+                            <div class="pl-4 space-y-1 text-slate-800">
+                                <p>$$n! = 1 \cdot 2 \cdot 3 \cdots\cdots (n - 1) \cdot n$$</p>
+                                <p>Recursive definition（遞迴定義）：</p>
+                                <p>$$f(n) = \begin{cases} 1 & \text{if } n = 0 \\ n \cdot f(n - 1) & \text{else} \end{cases}$$</p>
+                            </div>
+                        </div>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-repeat text-indigo-500 text-sm"></i> Factorial, Base Cases, Recursive Calls, English Ruler, Binary Search & DiskUsage (Slides 2 - 19)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Recursion:</strong> when a method calls itself. Classic example: the factorial function: $n! = 1 \cdot 2 \cdot 3 \cdot \dots \cdot (n-1) \cdot n$. Recursive definition: $f(n) = 1$ if $n = 0$, else $n \cdot f(n-1)$.</p>
-                <p class="text-slate-800">• <strong>Content of a Recursive Method:</strong> <strong>Base case(s):</strong> Values of the input variables for which we perform no recursive calls are called base cases (there should be at least one base case). Every possible chain of recursive calls must eventually reach a base case. <strong>Recursive calls:</strong> Calls to the current method. Each recursive call should be defined so that it makes progress towards a base case.</p>
-                <p class="text-slate-800">• <strong>English Ruler:</strong> An interval with a central tick length $L \ge 1$ consists of: An interval with a central tick length $L-1$; A single tick of length $L$; An interval with a central tick length $L-1$.</p>
-                <p class="text-slate-800">• <strong>Binary Search:</strong> When the sequence is unsorted, linear search (or sequential search) examines every element and runs in $O(n)$ time. On an ordered list, binary search considers three cases: If the target equals <code class="bg-white px-1 rounded">data[mid]</code>, found; If <code class="bg-white px-1 rounded">target &lt; data[mid]</code>, recur on the first half; If <code class="bg-white px-1 rounded">target &gt; data[mid]</code>, recur on the second half.</p>
-                <p class="text-slate-800">• <strong>File System & DiskUsage:</strong> Modern operating systems define file-system directories (also called "folders") in a recursive way. <code class="bg-white px-1 rounded">File</code> methods: <code class="bg-white px-1 rounded">file.length()</code>, <code class="bg-white px-1 rounded">file.isDirectory()</code>, <code class="bg-white px-1 rounded">file.list()</code>, <code class="bg-white px-1 rounded">new File(pathString)</code> or <code class="bg-white px-1 rounded">new File(parentFile, childString)</code>. Note on Slide 16: <code class="bg-white px-1 rounded">\t</code> = Used when you want to add a space of 6 characters = Similar to 'Tab Key'.</p>
-            </div>
+                        <!-- Code: Factorial Java Method (Slide 2) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-code-factorial')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Code（程式碼 — Factorial Java Method 階乘方法 — Slide 2）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-code-factorial" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public static int</span> <span class="text-amber-300">factorial</span>(<span class="text-sky-400">int</span> n) <span class="text-purple-400">throws</span> IllegalArgumentException {
+    <span class="text-purple-400">if</span> (n &lt; <span class="text-orange-300">0</span>)
+        <span class="text-purple-400">throw new</span> IllegalArgumentException(); <span class="text-emerald-400">// argument must be nonnegative</span>
+    <span class="text-purple-400">else if</span> (n == <span class="text-orange-300">0</span>)
+        <span class="text-purple-400">return</span> <span class="text-orange-300">1</span>;                       <span class="text-emerald-400">// base case</span>
+    <span class="text-purple-400">else</span>
+        <span class="text-purple-400">return</span> n * <span class="text-amber-300">factorial</span>(n - <span class="text-orange-300">1</span>);       <span class="text-emerald-400">// recursive case</span>
+}</code></pre>
+                            </div>
+                        </div>
 
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-rec-1')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code & Pseudocode: factorial, drawRuler, binarySearch & DiskUsage (Slides 2, 8, 11, 15 - 16 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
-                </button>
-                <div id="ex-rec-1" class="toggle-content p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public static int factorial(int n) throws IllegalArgumentException {
-  if (n &lt; 0)
-    throw new IllegalArgumentException();
-  else if (n == 0)
-    return 1;
-  else
-    return n * factorial(n - 1);
-}
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Content of a Recursive Method（遞迴方法的組成 — Slide 3）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Base case(s)（基準情況）</strong>（Slide 3）：</p>
+                            <p class="pl-4 text-slate-700">□ Values of the input variables for which we perform no recursive calls are called <strong class="text-slate-900">base cases</strong>（不進行遞迴呼叫的輸入變數值稱為基準情況）；<strong class="text-rose-700">there should be at least one base case（至少要有一個基準情況）</strong>。</p>
+                            <p class="pl-4 text-slate-700">□ Every possible chain of recursive calls must <strong class="text-slate-900">eventually reach a base case（最終必須到達基準情況）</strong>。</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Recursive calls（遞迴呼叫）</strong>（Slide 3）：</p>
+                            <p class="pl-4 text-slate-700">□ Calls to the <strong class="text-slate-900">current method（呼叫目前方法本身）</strong>。</p>
+                            <p class="pl-4 text-slate-700">□ Each recursive call should be defined so that it <strong class="text-indigo-700">makes progress towards a base case（朝向基準情況推進）</strong>。</p>
+                        </div>
+                    </div>
 
-public static boolean binarySearch(int[] data, int target, int low, int high) {
-  if (low &gt; high)
-    return false;
-  else {
-    int mid = (low + high) / 2;
-    if (target == data[mid])
-      return true;
-    else if (target &lt; data[mid])
-      return binarySearch(data, target, low, mid - 1);
-    else
-      return binarySearch(data, target, mid + 1, high);
-  }
-}
+                    <!-- 2. Visualizing Recursion (Slide 4) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Visualizing Recursion（遞迴視覺化 — Slide 4）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Recursion trace（遞迴追蹤圖）</strong>（Slide 4）：</p>
+                            <p class="pl-4 text-slate-700">□ A box for each recursive call（每個遞迴呼叫以一個方框表示）。</p>
+                            <p class="pl-4 text-slate-700">□ An arrow from each caller to callee（呼叫者指向被呼叫者的箭頭表示呼叫）。</p>
+                            <p class="pl-4 text-slate-700">□ An arrow from each callee to caller showing return value（被呼叫者指向呼叫者的箭頭表示回傳值）。</p>
+                        </div>
 
-public static long diskUsage(File root) {
-  long total = root.length();
-  if (root.isDirectory()) {
-    for (String childname : root.list()) {
-      File child = new File(root, childname);
-      total += diskUsage(child);
+                        <!-- Example: Recursion Trace of recursiveFactorial(4) (Slide 4) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-factorial-trace')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example（範例 — Recursion Trace of <code class="font-mono">recursiveFactorial(4)</code> — Slide 4）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-factorial-trace" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <p class="text-slate-700">從 <code class="font-mono text-indigo-700 font-semibold">recursiveFactorial(4)</code> 逐層呼叫至基準情況 <code class="font-mono text-indigo-700 font-semibold">recursiveFactorial(0)</code> 回傳 <code class="font-mono">1</code>，再逐層乘回：<code class="font-mono">1*1=1</code> → <code class="font-mono">2*1=2</code> → <code class="font-mono">3*2=6</code> → <code class="font-mono">4*6=24</code>（最終答案）。</p>
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/l5-slide4-trace.png" alt="Recursion trace of recursiveFactorial(4) down to base case recursiveFactorial(0) and returning 24" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">recursiveFactorial(4) 遞迴追蹤示意圖（Slide 4）</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Example: English Ruler & Binary Search (Slides 5 - 11) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Example: English Ruler（範例：英尺刻度 — Slides 5 - 8）</p>
+                            <p class="text-slate-700">■ Print the ticks and numbers like an English ruler（像英尺刻度一樣列印刻度線與數字 — Slide 5）。</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Using Recursion（使用遞迴 — Slide 6）</strong>：<code class="font-mono text-indigo-700 font-semibold">drawInterval(length)</code></p>
+                            <p class="pl-4 text-slate-700">□ Input: length of a 'tick'（輸入：刻度線長度）。</p>
+                            <p class="pl-4 text-slate-700">□ Output: ruler with tick of the given length in the middle and smaller rulers on either side（輸出：中間為指定長度刻度、兩側為較小刻度的區間）。</p>
+                            <p class="pl-4 font-mono text-slate-800">if (length &gt; 0) then: drawInterval(length - 1) → draw line of the given length → drawInterval(length - 1)</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Recursive Drawing Method（遞迴繪製定義 — Slide 7）</strong>：An interval with a central tick length $L \ge 1$ consists of（中央刻度長度 $L \ge 1$ 的區間由三部分組成）：</p>
+                            <p class="pl-4 text-slate-700">□ An interval with a central tick length $L - 1$（中央刻度長度為 $L - 1$ 的區間）</p>
+                            <p class="pl-4 text-slate-700">□ A single tick of length $L$（一條長度為 $L$ 的單一刻度線）</p>
+                            <p class="pl-4 text-slate-700">□ An interval with a central tick length $L - 1$（中央刻度長度為 $L - 1$ 的區間）</p>
+                        </div>
+
+                        <!-- Example: English Ruler Output & Recursive Drawing Trace (Slides 5, 7 - 8) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-ruler')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example &amp; Code（範例與程式碼 — English Ruler Output, Trace &amp; Java Method — Slides 5, 7 - 8）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-ruler" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="space-y-2">
+                                        <img src="png/CISC2003/l5-slide5-ruler-output.png" alt="English ruler tick outputs with major tick lengths 4, 5, and 3" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
+                                        <div class="text-sm text-slate-600 text-center">English Ruler 刻度輸出範例（Slide 5）</div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <img src="png/CISC2003/l5-slide7-drawinterval-trace.png" alt="Recursive drawing trace of drawInterval(3) and corresponding tick output" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
+                                        <div class="text-sm text-slate-600 text-center">drawInterval(3) 遞迴呼叫與輸出追蹤（Slide 7）</div>
+                                    </div>
+                                </div>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Draws an English ruler for the given number of inches and major tick length. */</span>
+<span class="text-sky-400">public static void</span> <span class="text-amber-300">drawRuler</span>(<span class="text-sky-400">int</span> ninches, <span class="text-sky-400">int</span> majorLength) {
+    <span class="text-amber-300">drawLine</span>(majorLength, <span class="text-orange-300">0</span>);                <span class="text-emerald-400">// draw inch 0 line and label</span>
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">1</span>; j &lt;= ninches; j++) {
+        <span class="text-amber-300">drawInterval</span>(majorLength - <span class="text-orange-300">1</span>);   <span class="text-emerald-400">// draw interior ticks for inch</span>
+        <span class="text-amber-300">drawLine</span>(majorLength, j);             <span class="text-emerald-400">// draw inch j line and label</span>
     }
-  }
-  System.out.println(total + "\t" + root);
-  return total;
-}</code></pre>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/RECURSION/Slide_04_Recursion_Trace_Factorial.png" alt="Recursion trace of recursiveFactorial(4)" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Slide 4: Recursion trace of recursiveFactorial(4) = 24</div>
-                    </div>
-                </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/RECURSION/Slide_07_Recursive_Drawing_Method.png" alt="Recursive drawing method drawInterval(3)" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 7: Recursive drawing method drawInterval(3)</div>
-                    </div>
-                </div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/RECURSION/Slide_10_Visualizing_Binary_Search.png" alt="Visualizing Binary Search low mid high" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 10: Visualizing Binary Search steps</div>
-                    </div>
-                </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/RECURSION/Slide_14_File_System_Sizes.png" alt="File system directory sizes cs016 cs252" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 14: File system sizes rooted at /user/rt/courses/ (5124K)</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="sec-rec-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">5.2</span>
-                Recursive Analysis, Recursion Types & Linear Recursion / Recursive Squaring (遞歸分析、遞歸分類、線性遞歸與平方遞歸)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Recursion_2.pdf (Slides 20 - 36)</span>
-        </div>
-
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-bolt text-indigo-500 text-sm"></i> Complexities, Linear / Binary / Multiple Recursion, linearSum, reverseArray & Power (Slides 20 - 36)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Recursive Analysis:</strong> 1. Computing Factorials: $n+1$ activations, $O(n)$; 2. Drawing an English Ruler: $O(2^n)$; 3. Binary Search: after $j$-th call at most $n/2^j$ candidates, stops when $n/2^j &lt; 1$, runs in $O(\log n)$ time; 4. Computing Disk Space Usage: $O(n)$ running time.</p>
-                <p class="text-slate-800">• <strong>Applications of Recursion:</strong> If a recursive call starts at most one other, we call this a <strong>linear recursion</strong>. If a recursive call may start two others, we call this a <strong>binary recursion</strong>. If a recursive call may start three or more others, this is <strong>multiple recursion</strong>.</p>
-                <p class="text-slate-800">• <strong>Linear Recursion:</strong> Reflects the structure of the recursion trace, not the asymptotic analysis of the running time (e.g., binary search is linear recursion yet runs in $O(\log n)$ time). Design linear recursion: Test for base cases; Recur once (single recursive call making progress towards a base case).</p>
-                <p class="text-slate-800">• <strong>Computing Powers & Recursive Squaring:</strong> Simple recursion $p(x,n) = 1$ if $n=0$, else $x \cdot p(x,n-1)$ runs in $O(n)$ time. Recursive squaring: when $n$ is even, $(x^k)^2 = (x^{n/2})^2 = x^n$; when $n$ is odd, $x^n = (x^k)^2 \cdot x$. Halving $n$ each call gives $O(\log n)$ time; important to use a variable twice rather than calling the method twice.</p>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-rec-linear')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Algorithms & Code: linearSum, reverseArray & Recursive Squaring Power (Slides 27 - 36 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
-                </button>
-                <div id="ex-rec-linear" class="toggle-content p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public static void reverseArray(int[] data, int low, int high) {
-  if (low &lt; high) {
-    int temp = data[low];
-    data[low] = data[high];
-    data[high] = temp;
-    reverseArray(data, low + 1, high - 1);
-  }
 }
 
-public static double power(double x, int n) {
-  if (n == 0)
-    return 1;
-  else {
-    double partial = power(x, n/2);
-    double result = partial * partial;
-    if (n % 2 == 1)
-      result *= x;
-    return result;
-  }
+<span class="text-purple-400">private static void</span> <span class="text-amber-300">drawInterval</span>(<span class="text-sky-400">int</span> centralLength) {
+    <span class="text-purple-400">if</span> (centralLength &gt;= <span class="text-orange-300">1</span>) {             <span class="text-emerald-400">// otherwise, do nothing</span>
+        <span class="text-amber-300">drawInterval</span>(centralLength - <span class="text-orange-300">1</span>);   <span class="text-emerald-400">// recursively draw top interval</span>
+        <span class="text-amber-300">drawLine</span>(centralLength);              <span class="text-emerald-400">// draw center tick line (without label)</span>
+        <span class="text-amber-300">drawInterval</span>(centralLength - <span class="text-orange-300">1</span>);   <span class="text-emerald-400">// recursively draw bottom interval</span>
+    }
+}
+
+<span class="text-purple-400">private static void</span> <span class="text-amber-300">drawLine</span>(<span class="text-sky-400">int</span> tickLength, <span class="text-sky-400">int</span> tickLabel) {
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; tickLength; j++)
+        System.out.print(<span class="text-rose-300">"-"</span>);
+    <span class="text-purple-400">if</span> (tickLabel &gt;= <span class="text-orange-300">0</span>)
+        System.out.print(<span class="text-rose-300">" "</span> + tickLabel);
+    System.out.print(<span class="text-rose-300">"\n"</span>);
+}
+
+<span class="text-emerald-400">/** Draws a line with the given tick length (but no label). */</span>
+<span class="text-purple-400">private static void</span> <span class="text-amber-300">drawLine</span>(<span class="text-sky-400">int</span> tickLength) {
+    <span class="text-amber-300">drawLine</span>(tickLength, -<span class="text-orange-300">1</span>);
 }</code></pre>
-                </div>
-            </div>
-        </div>
-    </section>
+                            </div>
+                        </div>
 
-    <section id="sec-rec-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">5.3</span>
-                Tail Recursion, Binary Recursion & Multiple Recursion (尾遞歸、二元遞歸與多元遞歸)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Recursion_2.pdf (Slides 37 - 50)</span>
-        </div>
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Binary Search（二元搜尋 — Slides 9 - 11）</p>
+                            <p class="text-slate-700">■ When the sequence is unsorted, the standard approach to search for a target value is to use a loop to examine every element, until either finding the target or exhausting the data set. This algorithm is known as <strong class="text-slate-900">linear search（線性搜尋）</strong>, or <strong class="text-slate-900">sequential search（循序搜尋）</strong>, and it runs in $O(n)$ time（Slide 9）。</p>
+                            <p class="text-slate-700">■ Search for an integer in an <strong class="text-indigo-700">ordered list（已排序串列中搜尋整數 — Slides 9, 11）</strong>。</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Visualizing Binary Search（二元搜尋視覺化 — Slide 10）</strong>：We consider three cases（考慮三種情況）：</p>
+                            <p class="pl-4 text-slate-700">□ If the target equals <code class="font-mono text-indigo-700 font-semibold">data[mid]</code>, then we have found the target（找到目標值）。</p>
+                            <p class="pl-4 text-slate-700">□ If <code class="font-mono">target &lt; data[mid]</code>, then we recur on the <strong class="text-slate-900">first half（前半段）</strong> of the sequence。</p>
+                            <p class="pl-4 text-slate-700">□ If <code class="font-mono">target &gt; data[mid]</code>, then we recur on the <strong class="text-slate-900">second half（後半段）</strong> of the sequence。</p>
+                        </div>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-diagram-project text-indigo-500 text-sm"></i> Tail Recursion, BinarySum, Fibonacci ($O(2^k)$ vs $O(n)$) & PuzzleSolve (Slides 37 - 50)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Tail Recursion:</strong> Tail recursion occurs when a linearly recursive method makes its recursive call as its last step. The array reversal method is an example. Such methods can be easily converted to non-recursive methods (which saves on some resources).</p>
-                <p class="text-slate-800">• <strong>Binary Recursion & BinarySum:</strong> Binary recursion occurs whenever there are two recursive calls for each non-base case. For <code class="bg-white px-1 rounded">BinarySum(A, low, high)</code>, depth of recursion is $1 + \log n$, additional space is $O(\log n)$, running time is $O(n)$.</p>
-                <p class="text-slate-800">• <strong>Computing Fibonacci Numbers:</strong> $F_0 = 0$, $F_1 = 1$, $F_i = F_{i-1} + F_{i-2}$ for $i &gt; 1$. <code class="bg-white px-1 rounded">BinaryFib(k)</code> call count $n_k$: $n_0=1, n_1=1, n_2=3, n_3=5, n_4=9, n_5=15, n_6=25, n_7=41, n_8=67$; $n_k &gt; 2^{k/2}$ (exponential!). <code class="bg-white px-1 rounded">fibonacciGood(n)</code> uses linear recursion and makes $k-1$ recursive calls, $O(n)$.</p>
-                <p class="text-slate-800">• <strong>Multiple Recursion & Summation Puzzles:</strong> Disk space usage is multiple recursion. Summation puzzles: $pot + pan = bib$, $dog + cat = pig$, $boy + girl = baby$. In <code class="bg-white px-1 rounded">PuzzleSolve(k, S, U)</code>: $k$ represents length of initial $U$; $S$ represents already tested sequence; $U$ tracks elements not contained in $S$. Example: $cbb + ba = abc$ ($799 + 98 = 897$).</p>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-rec-multi')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code & Pseudocode: IterativeReverseArray, BinarySum, BinaryFib, fibonacciGood & PuzzleSolve (Slides 37, 40, 42, 44, 47 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
-                </button>
-                <div id="ex-rec-multi" class="toggle-content p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public static long[] fibonacciGood(int n) {
-  if (n &lt;= 1) {
-    long[] answer = {n, 0};
-    return answer;
-  } else {
-    long[] temp = fibonacciGood(n - 1);
-    long[] answer = {temp[0] + temp[1], temp[0]};
-    return answer;
-  }
+                        <!-- Example & Code: Binary Search (Slides 10 - 11) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-binary-search')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example &amp; Code（範例與程式碼 — Visualizing Binary Search &amp; Java Implementation — Slides 10 - 11）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-binary-search" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/l5-slide10-binary-search.png" alt="Visualizing binary search steps with low, mid, and high pointers on sorted array indices 0 to 15" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">二元搜尋 <code class="font-mono">low</code>、<code class="font-mono">mid</code>、<code class="font-mono">high</code> 指標變化示意圖（Slide 10）</div>
+                                </div>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/**
+ * Returns true if the target value is found in the indicated portion of the data array.
+ * This search only considers the array portion from data[low] to data[high] inclusive.
+ */</span>
+<span class="text-sky-400">public static boolean</span> <span class="text-amber-300">binarySearch</span>(<span class="text-sky-400">int</span>[] data, <span class="text-sky-400">int</span> target, <span class="text-sky-400">int</span> low, <span class="text-sky-400">int</span> high) {
+    <span class="text-purple-400">if</span> (low &gt; high)
+        <span class="text-purple-400">return false</span>;                                   <span class="text-emerald-400">// interval empty; no match</span>
+    <span class="text-purple-400">else</span> {
+        <span class="text-sky-400">int</span> mid = (low + high) / <span class="text-orange-300">2</span>;
+        <span class="text-purple-400">if</span> (target == data[mid])
+            <span class="text-purple-400">return true</span>;                                <span class="text-emerald-400">// found a match</span>
+        <span class="text-purple-400">else if</span> (target &lt; data[mid])
+            <span class="text-purple-400">return</span> <span class="text-amber-300">binarySearch</span>(data, target, low, mid - <span class="text-orange-300">1</span>);     <span class="text-emerald-400">// recur left of the middle</span>
+        <span class="text-purple-400">else</span>
+            <span class="text-purple-400">return</span> <span class="text-amber-300">binarySearch</span>(data, target, mid + <span class="text-orange-300">1</span>, high);    <span class="text-emerald-400">// recur right of the middle</span>
+    }
 }</code></pre>
-                </div>
-            </div>
+                            </div>
+                        </div>
+                    </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/RECURSION/Slide_40_BinarySum_Trace.png" alt="BinarySum recursion tree from 0,7" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 40: BinarySum(A, low, high) example trace</div>
+                    <!-- 4. File System & DiskUsage (Slides 12 - 19) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">File System &amp; Disk Usage（檔案系統與磁碟用量 — Slides 12 - 19）</p>
+                            <p class="text-slate-700">■ Modern operating systems define <strong class="text-indigo-700">file-system directories（檔案系統目錄，亦稱 folders 資料夾）</strong> in a recursive way（Slide 12）。</p>
+                            <p class="text-slate-700">■ Many common behaviors of an operating system, such as <strong class="text-slate-900">copying a directory（複製目錄）</strong>, <strong class="text-slate-900">deleting a directory（刪除目錄）</strong>, and <strong class="text-slate-900">computing the total disk usage（計算總磁碟用量）</strong> for all files and directories nested within a particular directory, are implemented with recursive algorithms（Slide 12）。</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Algorithm <code class="font-mono">DiskUsage(path)</code>（磁碟用量演算法 — Slide 15）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Input: A string designating a path to a file-system entry（輸入：指向檔案系統項目的路徑字串）。</p>
+                            <p class="pl-4 text-slate-700">□ Output: The cumulative disk space used by that entry and any nested entries（輸出：該項目及所有巢狀子項目所佔用的累計磁碟空間）。</p>
+                            <p class="pl-4 font-mono text-slate-800">total = size(path) {immediate disk space used by the entry} → if path represents a directory then: for each child entry stored within directory path do: total = total + DiskUsage(child) {recursive call} → return total</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Java <code class="font-mono">File</code> Class Methods（Java <code class="font-mono">File</code> 類別常用方法 — Slides 17 - 18）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ <code class="font-mono text-indigo-700 font-semibold">file.length()</code>: Returns the immediate disk usage (measured in bytes) for the operating system entry represented by the <code class="font-mono">File</code> instance（回傳該項目直接佔用的位元組數，例如 <code class="font-mono">/user/rt/courses</code> — Slide 17）。</p>
+                            <p class="pl-4 text-slate-700">□ <code class="font-mono text-indigo-700 font-semibold">file.isDirectory()</code>: Returns <code class="font-mono">true</code> if the <code class="font-mono">File</code> instance represents a directory; <code class="font-mono">false</code> otherwise（判斷是否為目錄 — Slide 17）。</p>
+                            <p class="pl-4 text-slate-700">□ <code class="font-mono text-indigo-700 font-semibold">file.list()</code>: Returns an array of strings designating the names of all entries within the given directory（回傳目錄內所有項目名稱的字串陣列，例如 <code class="font-mono">/user/rt/courses/cs016</code> 回傳 <code class="font-mono">{"grades", "homeworks", "programs"}</code> — Slide 18）。</p>
+                            <p class="pl-4 text-slate-700">□ <code class="font-mono text-indigo-700 font-semibold">new File(pathString)</code> or <code class="font-mono text-indigo-700 font-semibold">new File(parentFile, childString)</code>: Constructs a new <code class="font-mono">File</code> instance from a full path string or from a parent directory <code class="font-mono">File</code> and child name string（建構 <code class="font-mono">File</code> 實例 — Slide 18）。</p>
+                        </div>
+
+                        <!-- Example & Code: File System Tree, Disk Usage, Java Code & Recursion Trace (Slides 13 - 14, 16, 19) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-disk-usage')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example &amp; Code（範例與程式碼 — File System Tree, Sizes, Java <code class="font-mono">diskUsage</code> &amp; Trace — Slides 13 - 14, 16, 19）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-disk-usage" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div class="space-y-2">
+                                        <img src="png/CISC2003/l5-slide13-fs-tree.png" alt="File system directory hierarchy rooted at /user/rt/courses/ with cs016 and cs252" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
+                                        <div class="text-sm text-slate-600 text-center">檔案系統目錄階層示意圖（Slide 13）</div>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <img src="png/CISC2003/l5-slide14-fs-sizes.png" alt="File system tree showing individual sizes and cumulative disk space totals up to 5124K" class="mx-auto h-auto block rounded-lg" style="width: 440px; max-width: 100%;" />
+                                        <div class="text-sm text-slate-600 text-center">各檔案／目錄大小與累計磁碟用量（總計 5124K — Slide 14）</div>
+                                    </div>
+                                </div>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/**
+ * Calculates the total disk usage (in bytes) of the portion of the file system rooted
+ * at the given path, while printing a summary akin to the standard 'du' Unix tool.
+ */</span>
+<span class="text-sky-400">public static long</span> <span class="text-amber-300">diskUsage</span>(File root) {
+    <span class="text-sky-400">long</span> total = root.<span class="text-amber-300">length</span>();                  <span class="text-emerald-400">// start with direct disk usage</span>
+    <span class="text-purple-400">if</span> (root.<span class="text-amber-300">isDirectory</span>()) {                  <span class="text-emerald-400">// and if this is a directory,</span>
+        <span class="text-purple-400">for</span> (String childname : root.<span class="text-amber-300">list</span>()) {   <span class="text-emerald-400">// then for each child</span>
+            File child = <span class="text-purple-400">new</span> File(root, childname); <span class="text-emerald-400">// compose full path to child</span>
+            total += <span class="text-amber-300">diskUsage</span>(child);            <span class="text-emerald-400">// add child's usage to total</span>
+        }
+    }
+    System.out.println(total + <span class="text-rose-300">"\t"</span> + root);    <span class="text-emerald-400">// descriptive output (\t = Tab Key / 6 spaces)</span>
+    <span class="text-purple-400">return</span> total;                                 <span class="text-emerald-400">// return the grand total</span>
+}</code></pre>
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/l5-slide19-diskusage-trace.png" alt="Recursion trace output of diskUsage showing sizes and paths ending at 5124 /user/rt/courses/" class="mx-auto h-auto block rounded-lg" style="width: 540px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">diskUsage 遞迴追蹤輸出結果（Slide 19）</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Recursive Analysis & Applications of Recursion (Slides 20 - 24) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Recursive Analysis（遞迴時間複雜度分析 — Slides 20 - 23）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">1. Computing Factorials（計算階乘 — Slide 20）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ There are a total of $n + 1$ activations, as the parameter decreases from $n$ in the first call, to $n - 1$ in the second call, and so on, until reaching the base case with parameter $0$。</p>
+                            <p class="pl-4 text-slate-700">□ Therefore, we conclude that the overall number of operations for computing <code class="font-mono">factorial(n)</code> is <strong class="text-indigo-700">$O(n)$</strong>。</p>
+
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">2. Drawing an English Ruler（繪製英尺刻度 — Slide 21）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ For each <code class="font-mono">drawInterval(n)</code>, there will be two <code class="font-mono">drawInterval(n - 1)</code>, then $4$ <code class="font-mono">drawInterval(n - 2)</code>, and so on; therefore, the overall number of operations is <strong class="text-rose-700">$O(2^n)$</strong>。</p>
+
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">3. Binary Search（二元搜尋 — Slide 22）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Initially, the number of candidates is $n$; after the first call in a binary search, it is at most $n / 2$; after the second call, it is at most $n / 4$; and so on。</p>
+                            <p class="pl-4 text-slate-700">□ In general, after the $j$-th call in a binary search, the number of candidate elements remaining is at most $n / 2^j$。</p>
+                            <p class="pl-4 text-slate-700">□ In the worst case, the recursive calls stop when there are no more candidate elements: $n / 2^j &lt; 1$。</p>
+                            <p class="pl-4 text-slate-700">□ Expressing $j$ in terms of $n$, binary search runs in <strong class="text-indigo-700">$O(\log n)$</strong> time。</p>
+
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">4. Computing Disk Space Usage（計算磁碟空間用量 — Slide 23）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Traversing the tree takes about <strong class="text-indigo-700">$O(n)$</strong> running time（走訪整棵目錄樹約需 $O(n)$ 執行時間）。</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Applications of Recursion（遞迴的分類 — Slide 24）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Linear recursion（線性遞迴）</strong>: If a recursive call starts <strong class="text-slate-900">at most one other（最多只引發一次後續遞迴呼叫）</strong>（Slide 24）。</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Binary recursion（二元遞迴）</strong>: If a recursive call may <strong class="text-slate-900">start two others（可能引發兩次後續遞迴呼叫）</strong>（Slide 24）。</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Multiple recursion（多重遞迴）</strong>: If a recursive call may <strong class="text-slate-900">start three or more others（可能引發三次或以上後續遞迴呼叫）</strong>（Slide 24）。</p>
+                        </div>
+                    </div>
+
+                    <!-- 6. Linear Recursion & Tail Recursion (Slides 25 - 37) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Linear Recursion &amp; Tail Recursion（線性遞迴與尾遞迴 — Slides 25 - 37）</p>
+                            <p class="text-slate-700">■ The <strong class="text-indigo-700">linear recursion（線性遞迴）</strong> terminology reflects the <strong class="text-slate-900">structure of the recursion trace（遞迴追蹤的結構）</strong>, not the asymptotic analysis of the running time; for example, we have seen that binary search runs in $O(\log n)$ time（Slide 25）。</p>
+
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Design Linear Recursion（設計線性遞迴 — Slide 26）</strong>：</p>
+                            <p class="pl-4 text-slate-700 font-semibold text-slate-900">□ Test for base cases（測試基準情況）：</p>
+                            <p class="pl-8 text-slate-700">– Begin by testing for a set of base cases (there should be at least one)（至少要有一個基準情況）。</p>
+                            <p class="pl-8 text-slate-700">– Every possible chain of recursive calls must eventually reach a base case, and the handling of each base case should not use recursion（基準情況處理不得使用遞迴）。</p>
+                            <p class="pl-4 text-slate-700 font-semibold text-slate-900">□ Recur once（單次遞迴）：</p>
+                            <p class="pl-8 text-slate-700">– Perform a single recursive call（只執行一次遞迴呼叫；條件判斷後最終只進行其中一個呼叫）。</p>
+                            <p class="pl-8 text-slate-700">– Define each possible recursive call so that it <strong class="text-indigo-700">makes progress towards a base case（朝向基準情況推進）</strong>。</p>
+
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Algorithm <code class="font-mono">linearSum(A, n)</code>（線性求和演算法 — Slide 27）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Input: Array <code class="font-mono">A</code> of integers; Integer <code class="font-mono">n</code> such that $0 \le n \le$ length of <code class="font-mono">A</code>。</p>
+                            <p class="pl-4 text-slate-700">□ Output: Sum of the first <code class="font-mono">n</code> integers in <code class="font-mono">A</code>。</p>
+                            <p class="pl-4 font-mono text-slate-800">if n = 0 then return 0 else return linearSum(A, n - 1) + A[n - 1]</p>
+                        </div>
+
+                        <!-- Example: linearSum Trace (Slide 27) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-linearsum')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example（範例 — Recursion Trace of <code class="font-mono">linearSum(data, 5)</code> on <code class="font-mono">[4, 3, 6, 2, 8]</code> — Slide 27）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-linearsum" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <p class="text-slate-700">遞迴向下至 <code class="font-mono">linearSum(data, 0)</code> 回傳 <code class="font-mono">0</code>，再逐層累加：<code class="font-mono">0 + data[0] = 4</code> → <code class="font-mono">4 + data[1] = 7</code> → <code class="font-mono">7 + data[2] = 13</code> → <code class="font-mono">13 + data[3] = 15</code> → <code class="font-mono">15 + data[4] = 23</code>。</p>
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/l5-slide27-linearsum-trace.png" alt="Recursion trace of linearSum(data, 5) returning 23" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">linearSum(data, 5) 遞迴追蹤示意圖（Slide 27）</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Reversing an Array &amp; Defining Arguments for Recursion（反轉陣列與設計遞迴參數 — Slides 28 - 29）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Algorithm <code class="font-mono">reverseArray(A, i, j)</code>（陣列反轉演算法 — Slide 28）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Input: An array <code class="font-mono">A</code> and nonnegative integer indices <code class="font-mono">i</code> and <code class="font-mono">j</code>。</p>
+                            <p class="pl-4 text-slate-700">□ Output: The reversal of the elements in <code class="font-mono">A</code>。</p>
+                            <p class="pl-4 font-mono text-slate-800">if i &lt; j then: Swap A[i] and A[j] → reverseArray(A, i + 1, j - 1)</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Defining Arguments for Recursion（定義遞迴參數 — Slide 29）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ In creating recursive methods, it is important to define the methods in ways that facilitate recursion（定義易於遞迴的方法介面）。</p>
+                            <p class="pl-4 text-slate-700">□ This sometimes requires we define <strong class="text-slate-900">additional parameters（額外參數，如子陣列邊界 <code class="font-mono">i, j</code> 或 <code class="font-mono">low, high</code>）</strong> passed to the method, e.g., <code class="font-mono">reverseArray(A, i, j)</code> rather than <code class="font-mono">reverseArray(A)</code>。</p>
+                        </div>
+
+                        <!-- Example & Code: Reversing an Array (Slides 28 - 29) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-reverse-array')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example &amp; Code（範例與程式碼 — Array Indices <code class="font-mono">i, j</code> &amp; Java <code class="font-mono">reverseArray</code> — Slides 28 - 29）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-reverse-array" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/l5-slide28-reverse-array.png" alt="Array diagram with indices i at left and j at right for reversing elements" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">陣列雙指標 <code class="font-mono">i</code> 與 <code class="font-mono">j</code> 交換反轉示意圖（Slide 28）</div>
+                                </div>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Reverses the contents of subarray data[low] through data[high] inclusive. */</span>
+<span class="text-sky-400">public static void</span> <span class="text-amber-300">reverseArray</span>(<span class="text-sky-400">int</span>[] data, <span class="text-sky-400">int</span> low, <span class="text-sky-400">int</span> high) {
+    <span class="text-purple-400">if</span> (low &lt; high) {                         <span class="text-emerald-400">// if at least two elements in subarray</span>
+        <span class="text-sky-400">int</span> temp = data[low];                 <span class="text-emerald-400">// swap data[low] and data[high]</span>
+        data[low] = data[high];
+        data[high] = temp;
+        <span class="text-amber-300">reverseArray</span>(data, low + <span class="text-orange-300">1</span>, high - <span class="text-orange-300">1</span>); <span class="text-emerald-400">// recur on the rest</span>
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Computing Powers &amp; Recursive Squaring（計算冪次與遞迴平方法 — Slides 30 - 36）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Basic Recursive Power（基本遞迴冪次 — Slides 30 - 31）</strong>：</p>
+                            <p class="pl-4 text-slate-700">$$p(x, n) = x^n = \begin{cases} 1 & \text{if } n = 0 \\ x \cdot p(x, n - 1) & \text{else} \end{cases}$$</p>
+                            <p class="pl-4 text-slate-700">□ This leads to a power function that runs in <strong class="text-rose-700">$O(n)$</strong> time (for we make $n$ recursive calls); we can do better than this, however（Slide 30）。</p>
+
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Recursive Squaring / Repeated Squaring（遞迴平方／重複平方 — Slides 32 - 35）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ When $n$ is even: $(x^k)^2 = (x^{n/2})^2 = x^n$（$n$ 為偶數時 — Slide 32）。</p>
+                            <p class="pl-4 text-slate-700">□ When $n$ is odd: $x^n = (x^k)^2 \cdot x$（$n$ 為奇數時 — Slide 32）。</p>
+                            <p class="pl-4 text-slate-700">$$\text{power}(x, n) = \begin{cases} 1 & \text{if } n = 0 \\ (\text{power}(x, \lfloor n/2 \rfloor))^2 \cdot x & \text{if } n &gt; 0 \text{ is odd} \\ (\text{power}(x, \lfloor n/2 \rfloor))^2 & \text{if } n &gt; 0 \text{ is even} \end{cases}$$</p>
+                            <p class="pl-4 text-slate-700">□ <strong class="text-indigo-700">Complexity Analysis（時間複雜度分析 — Slide 35）</strong>：Each time we make a recursive call we halve the value of $n$; hence, we make $\log n$ recursive calls. That is, this method runs in <strong class="text-indigo-700">$O(\log n)$</strong> time. It is important that we <strong class="text-rose-700">use a variable twice here rather than calling the method twice（將子呼叫結果存入變數重複使用，不可呼叫兩次）</strong>。</p>
+                        </div>
+
+                        <!-- Example & Code: Basic Power, Repeated Squaring Examples, Algorithm & Java Code (Slides 31, 33 - 34, 36) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-power')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example &amp; Code（範例與程式碼 — Squaring Examples, Pseudocode &amp; Java <code class="font-mono">power</code> — Slides 31, 33 - 34, 36）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-power" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <div class="pl-2 space-y-1 text-slate-800 font-mono text-sm">
+                                    <p>2^4 = (2^2)^2 = 4^2 = 16</p>
+                                    <p>2^5 = 2 * (2^2)^2 = 2 * 4^2 = 32</p>
+                                    <p>2^6 = (2^3)^2 = 8^2 = 64</p>
+                                    <p>2^7 = 2 * (2^3)^2 = 2 * 8^2 = 128</p>
+                                </div>
+                                <p class="font-semibold text-slate-900 pt-1">■ Basic <code class="font-mono">power(double x, int n)</code>（$O(n)$ — Slide 31）：</p>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Computes the value of x raised to the nth power, for nonnegative integer n. */</span>
+<span class="text-sky-400">public static double</span> <span class="text-amber-300">power</span>(<span class="text-sky-400">double</span> x, <span class="text-sky-400">int</span> n) {
+    <span class="text-purple-400">if</span> (n == <span class="text-orange-300">0</span>)
+        <span class="text-purple-400">return</span> <span class="text-orange-300">1</span>;
+    <span class="text-purple-400">else</span>
+        <span class="text-purple-400">return</span> x * <span class="text-amber-300">power</span>(x, n - <span class="text-orange-300">1</span>);
+}</code></pre>
+                                <p class="font-semibold text-slate-900 pt-1">■ Recursive Squaring <code class="font-mono">power(double x, int n)</code>（$O(\log n)$ — Slides 34, 36）：</p>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Computes the value of x raised to the nth power, for nonnegative integer n. */</span>
+<span class="text-sky-400">public static double</span> <span class="text-amber-300">power</span>(<span class="text-sky-400">double</span> x, <span class="text-sky-400">int</span> n) {
+    <span class="text-purple-400">if</span> (n == <span class="text-orange-300">0</span>)
+        <span class="text-purple-400">return</span> <span class="text-orange-300">1</span>;
+    <span class="text-purple-400">else</span> {
+        <span class="text-sky-400">double</span> partial = <span class="text-amber-300">power</span>(x, n / <span class="text-orange-300">2</span>); <span class="text-emerald-400">// rely on truncated division of n</span>
+        <span class="text-sky-400">double</span> result = partial * partial;
+        <span class="text-purple-400">if</span> (n % <span class="text-orange-300">2</span> == <span class="text-orange-300">1</span>)                      <span class="text-emerald-400">// if n odd, include extra factor of x</span>
+            result *= x;
+        <span class="text-purple-400">return</span> result;
+    }
+}</code></pre>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Tail Recursion（尾遞迴 — Slide 37）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Tail recursion（尾遞迴）</strong> occurs when a linearly recursive method makes its recursive call <strong class="text-slate-900">as its last step（將遞迴呼叫作為最後一步）</strong>（Slide 37）。</p>
+                            <p class="text-slate-700">■ The <strong class="text-slate-900">array reversal method（陣列反轉方法）</strong> is an example（Slide 37）。</p>
+                            <p class="text-slate-700">■ Such methods can be <strong class="text-indigo-700">easily converted to non-recursive methods（可輕鬆轉換為非遞迴迭代方法）</strong> (which saves on some resources 節省部分呼叫堆疊資源)（Slide 37）。</p>
+                        </div>
+
+                        <!-- Example: IterativeReverseArray (Slide 37) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-tail-recursion')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example（範例 — Algorithm <code class="font-mono">IterativeReverseArray(A, i, j)</code> — Slide 37）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-tail-recursion" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <p class="pl-4 text-slate-700">□ Input: An array <code class="font-mono">A</code> and nonnegative integer indices <code class="font-mono">i</code> and <code class="font-mono">j</code>。</p>
+                                <p class="pl-4 text-slate-700">□ Output: The reversal of the elements in <code class="font-mono">A</code> starting at index <code class="font-mono">i</code> and ending at <code class="font-mono">j</code>。</p>
+                                <p class="pl-4 font-mono text-slate-800">while i &lt; j do: Swap A[i] and A[j] → i = i + 1 → j = j - 1 → return</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. Binary Recursion & Fibonacci Numbers (Slides 38 - 44) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Binary Recursion（二元遞迴 — Slides 38 - 41）</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Binary recursion（二元遞迴）</strong> occurs whenever there are <strong class="text-slate-900">two recursive calls（每次非基準情況有兩個遞迴呼叫）</strong> for each non-base case（Slide 38）。</p>
+                            <p class="text-slate-700">■ Example from before: the <code class="font-mono text-indigo-700 font-semibold">drawInterval</code> method for drawing ticks on an English ruler（Slide 38）。</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Another Binary Recursive Method: <code class="font-mono">BinarySum(A, low, high)</code>（二元陣列求和 — Slides 39 - 41）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Problem: Add all the numbers in an integer array <code class="font-mono">A</code>（Slide 39）。</p>
+                            <p class="pl-4 text-slate-700">□ With two or more values, we can recursively compute the sum of the first half, and the sum of the second half, and add those sums together（遞迴計算前半段與後半段總和再相加 — Slide 39）。</p>
+                            <p class="pl-4 text-slate-700">□ <strong class="text-indigo-700">Complexity（時間與空間複雜度 — Slide 41）</strong>：The size of the range is divided in half at each recursive call, and so the <strong class="text-slate-900">depth of the recursion is $1 + \log n$</strong>; so <strong class="text-indigo-700">additional space is $O(\log n)$</strong>, and <strong class="text-indigo-700">running time is $O(n)$</strong>。</p>
+                        </div>
+
+                        <!-- Example: BinarySum Trace (Slide 40) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-binarysum')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example（範例 — Algorithm <code class="font-mono">BinarySum(A, low, high)</code> &amp; Trace Tree — Slide 40）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-binarysum" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <p class="pl-4 text-slate-700">□ Input: An array <code class="font-mono">A</code> and integers <code class="font-mono">low</code> and <code class="font-mono">high</code>。</p>
+                                <p class="pl-4 text-slate-700">□ Output: The sum of the <code class="font-mono">n</code> integers in <code class="font-mono">A</code> starting at index <code class="font-mono">low</code>。</p>
+                                <p class="pl-4 font-mono text-slate-800">if n = 1 then return A[low] else return BinarySum(A, low, (low + high) / 2) + BinarySum(A, (low + high) / 2, high)</p>
+                                <div class="space-y-2 pt-2">
+                                    <img src="png/CISC2003/l5-slide40-binarysum-tree.png" alt="Binary recursion tree trace for BinarySum starting at (0, 7) down to leaf intervals" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">BinarySum 遞迴呼叫樹追蹤示意圖（Slide 40）</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-200 space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Computing Fibonacci Numbers（計算費波那契數列 — Slides 42 - 44）</p>
+                            <p class="text-slate-700">■ Fibonacci numbers are defined recursively（費波那契數列遞迴定義 — Slide 42）：</p>
+                            <p class="pl-4 text-slate-700">$$F_0 = 0, \quad F_1 = 1, \quad F_i = F_{i-1} + F_{i-2} \text{ for } i &gt; 1$$</p>
+                            <p class="text-slate-700">■ <strong class="text-rose-700">Exponential Complexity of <code class="font-mono">BinaryFib(k)</code>（二元遞迴的指數級時間複雜度 — Slide 43）</strong>：Let $n_k$ be the number of recursive calls by <code class="font-mono">BinaryFib(k)</code>：$n_0 = 1, n_1 = 1, n_2 = 3, n_3 = 5, n_4 = 9, n_5 = 15, n_6 = 25, n_7 = 41, n_8 = 67$。Note that $n_k$ at least doubles every other time; that is, <strong class="text-rose-700">$n_k &gt; 2^{k/2}$ (It is exponential!)</strong>。</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">A Better Fibonacci Algorithm（改良演算法 — Slide 44）</strong>：Use <strong class="text-indigo-700">linear recursion（線性遞迴）</strong> instead；<code class="font-mono">LinearFibonacci</code> makes $k - 1$ recursive calls, running in <strong class="text-indigo-700">$O(n)$</strong> time。</p>
+                        </div>
+
+                        <!-- Example & Code: BinaryFib & fibonacciGood (Slides 42, 44) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-fibonacci')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example &amp; Code（範例與程式碼 — <code class="font-mono">BinaryFib(k)</code> &amp; Java <code class="font-mono">fibonacciGood(int n)</code> — Slides 42, 44）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-fibonacci" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <p class="font-semibold text-slate-900">■ <code class="font-mono">BinaryFib(k)</code>（Slide 42）：</p>
+                                <p class="pl-4 font-mono text-slate-800">if k &lt;= 1 then return k else return BinaryFib(k - 1) + BinaryFib(k - 2)</p>
+                                <p class="font-semibold text-slate-900 pt-1">■ <code class="font-mono">fibonacciGood(int n)</code>（Slide 44）：</p>
+                                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Returns array containing the pair of Fibonacci numbers, F(n) and F(n-1). */</span>
+<span class="text-sky-400">public static long</span>[] <span class="text-amber-300">fibonacciGood</span>(<span class="text-sky-400">int</span> n) {
+    <span class="text-purple-400">if</span> (n &lt;= <span class="text-orange-300">1</span>) {
+        <span class="text-sky-400">long</span>[] answer = {n, <span class="text-orange-300">0</span>};
+        <span class="text-purple-400">return</span> answer;
+    } <span class="text-purple-400">else</span> {
+        <span class="text-sky-400">long</span>[] temp = <span class="text-amber-300">fibonacciGood</span>(n - <span class="text-orange-300">1</span>); <span class="text-emerald-400">// returns {F_{n-1}, F_{n-2}}</span>
+        <span class="text-sky-400">long</span>[] answer = {temp[<span class="text-orange-300">0</span>] + temp[<span class="text-orange-300">1</span>], temp[<span class="text-orange-300">0</span>]}; <span class="text-emerald-400">// we want {Fn, Fn-1}</span>
+        <span class="text-purple-400">return</span> answer;
+    }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Multiple Recursion & Summation Puzzles (Slides 45 - 50) -->
+                    <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                        <div class="space-y-2">
+                            <p class="font-bold text-indigo-900 text-lg">Multiple Recursion &amp; Summation Puzzles（多重遞迴與算術謎題 — Slides 45 - 50）</p>
+                            <p class="text-slate-700">■ Recursion for analyzing the <strong class="text-indigo-700">disk space usage of a file system（檔案系統磁碟空間用量）</strong> is an example of <strong class="text-indigo-700">multiple recursion（多重遞迴）</strong>, because the number of recursive calls made during one invocation was equal to the number of entries within a given directory of the file system（Slide 45）。</p>
+                            <p class="text-slate-700">■ <strong class="text-indigo-700">Multiple recursion（多重遞迴）</strong>: makes potentially <strong class="text-slate-900">many recursive calls（可能引發多次遞迴呼叫）</strong>, not just one or two（Slide 46）。</p>
+                            <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Algorithm <code class="font-mono">PuzzleSolve(k, S, U)</code>（多重遞迴謎題枚舉演算法 — Slides 47 - 48）</strong>：</p>
+                            <p class="pl-4 text-slate-700">□ Input: Integer <code class="font-mono">k</code>, sequence <code class="font-mono">S</code>, and set <code class="font-mono">U</code> (universe of elements to test)（Slide 47）。</p>
+                            <p class="pl-4 text-slate-700">□ Output: Enumeration of all <code class="font-mono">k</code>-length extensions to <code class="font-mono">S</code> using elements in <code class="font-mono">U</code> without repetitions（枚舉所有不重複使用 <code class="font-mono">U</code> 中元素的 <code class="font-mono">k</code> 長度延伸序列 — Slide 47）。</p>
+                            <p class="pl-4 font-mono text-slate-800">for all e in U do: Remove e from U; Add e to the end of S {e is now being used} → if k = 1 then: Test whether S is a configuration that solves the puzzle; if S solves the puzzle then return "Solution found: " S → else: PuzzleSolve(k - 1, S, U) → Add e back to U; Remove e from the end of S {e is now unused}</p>
+                            <p class="pl-4 text-slate-700 pt-1">□ <strong class="text-indigo-700">Parameters &amp; Example Variables（參數說明 — Slide 48）</strong>：<code class="font-mono">k</code> represents the length of the initial <code class="font-mono">U</code>（例如 <code class="font-mono">k = 3</code>）；<code class="font-mono">S</code> represents the already tested sequence（例如 <code class="font-mono">{c = 7, a = 8, b = 9}</code>）；<code class="font-mono">U</code> tracks the elements not contained in the tested sequence（例如 <code class="font-mono">{a, b, c}</code>）。</p>
+                        </div>
+
+                        <!-- Example: Summation Puzzles, cbb + ba = abc & Visualizing PuzzleSolve (Slides 46, 49 - 50) -->
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l5-ex-puzzlesolve')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Example（範例 — Summation Puzzles, <code class="font-mono">cbb + ba = abc</code> &amp; Visualizing <code class="font-mono">PuzzleSolve</code> — Slides 46, 49 - 50）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l5-ex-puzzlesolve" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                                <p class="font-semibold text-slate-900">■ Summation Puzzles（算術謎題 — Slide 46）：</p>
+                                <p class="pl-4 font-mono text-slate-800">pot + pan = bib &nbsp;|&nbsp; dog + cat = pig &nbsp;|&nbsp; boy + girl = baby</p>
+                                <p class="font-semibold text-slate-900 pt-1">■ Example: <code class="font-mono">cbb + ba = abc</code>（Slide 49）：</p>
+                                <p class="pl-4 text-slate-700"><code class="font-mono">a, b, c</code> stand for <code class="font-mono">7, 8, 9</code>; not necessarily in that order。當 <code class="font-mono">c = 7, a = 8, b = 9</code>（即 <code class="font-mono">cba</code>）時，代入得 <code class="font-mono">799 + 98 = 897</code>，符合 <code class="font-mono">cbb + ba = abc</code>（<code class="font-mono">c=7, b=9, a=8</code> → 左式 <code class="font-mono">799 + 98 = 897</code>，右式 <code class="font-mono">897</code>）。</p>
+                                <div class="space-y-2 pt-2">
+                                    <img src="png/CISC2003/l5-slide50-puzzlesolve-tree.png" alt="Visualizing PuzzleSolve tree for k=3, S=empty, U={a,b,c} generating permutations abc, acb, bac, bca, cab, cba" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">PuzzleSolve(3, (), {a, b, c}) 遞迴枚舉樹示意圖（Slide 50）</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/RECURSION/Slide_50_Visualizing_PuzzleSolve.png" alt="Visualizing PuzzleSolve recursion tree for k=3" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 50: Visualizing PuzzleSolve(3, (), {a,b,c})</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+            </section>
+
 
     <!-- ===================================================================== -->
     <!-- MODULE 6: STACKS AND QUEUES                                           -->
