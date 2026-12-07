@@ -1606,7 +1606,46 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                 <!-- 1. Catching Exceptions (Slides 61 - 70) -->
                 <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-indigo-500 shadow-2xs space-y-2.5">
                     <p class="font-bold text-indigo-950 text-lg border-b border-slate-100 pb-2">1. Catching Exceptions（捕獲異常：try-catch-finally — Slides 61 - 70）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ The general methodology for handling exceptions is a <strong class="text-indigo-700">try-catch</strong> construct in which a guarded fragment of code that might throw an exception is executed.</p>
+                    
+                    <div class="space-y-2">
+                        <p class="text-sm md:text-base text-slate-800">■ The general methodology for handling exceptions is a <strong class="text-indigo-700 text-base md:text-lg">try-catch（嘗試－捕獲）</strong> construct in which a <strong class="text-slate-900">guarded fragment（受保護程式碼片段）</strong> of code that might throw an exception is executed（Slide 61）[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).</p>
+                        <div class="pl-5 pt-1">
+                            <p class="text-sm text-slate-700 mb-1.5">- Syntax structure（語法結構）：[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)</p>
+                            <div class="pl-5 font-mono text-xs md:text-sm text-slate-900 leading-relaxed bg-slate-50 p-3.5 rounded-lg border border-slate-200">
+                                <div><strong class="font-extrabold text-indigo-700">try</strong> {</div>
+                                <div class="pl-4 italic text-slate-700">guardedBody</div>
+                                <div>} <strong class="font-extrabold text-indigo-700">catch</strong> (<span class="italic text-sky-700">exceptionType<sub>1</sub></span> <span class="italic text-slate-800">variable<sub>1</sub></span>) {</div>
+                                <div class="pl-4 italic text-slate-700">remedyBody<sub>1</sub></div>
+                                <div>} <strong class="font-extrabold text-indigo-700">catch</strong> (<span class="italic text-sky-700">exceptionType<sub>2</sub></span> <span class="italic text-slate-800">variable<sub>2</sub></span>) {</div>
+                                <div class="pl-4 italic text-slate-700">remedyBody<sub>2</sub></div>
+                                <div>} ...</div>
+                                <div class="text-slate-500">...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleCard('oop-ex-processfile-trycatch')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: processFile try-catch-finally (Slide 62)
+                        </button>
+                        <div id="oop-ex-processfile-trycatch" class="toggle-content hidden mt-3">
+                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-purple-400">try</span> {
+                        String s = processFile(<span class="text-rose-300">"C:\\test.txt"</span>);
+                        <span class="text-emerald-400">// ok:</span>
+                    } <span class="text-purple-400">catch</span> (FileNotFoundException e) {
+                        <span class="text-emerald-400">// file not found:</span>
+                    } <span class="text-purple-400">catch</span> (SecurityException e) {
+                        <span class="text-emerald-400">// no read permission:</span>
+                    } <span class="text-purple-400">catch</span> (IOException e) {
+                        <span class="text-emerald-400">// io error:</span>
+                    } <span class="text-purple-400">catch</span> (Exception e) {
+                        <span class="text-emerald-400">// other errors:</span>
+                    } <span class="text-purple-400">finally</span> {                                    <span class="text-sky-400">//optional</span>
+                        <span class="text-emerald-400">//code</span>
+                    }</code></pre>
+                        </div>
+                    </div>
+
                     <p class="text-sm md:text-base text-slate-800">■ Execution flows（Slides 63 - 64 &amp; 68）：</p>
                     <p class="pl-5 text-sm md:text-base text-slate-700">- 1. <strong class="text-slate-900">try+catch</strong>：Run the try block; if an exception is thrown, go to the catch block to handle it. Then execute the statement after the try-catch block. If no exception occurs in the guarded code, all catch blocks are ignored.</p>
                     <p class="pl-5 text-sm md:text-base text-slate-700">- 2. <strong class="text-slate-900">try+catch+finally</strong>：Run the try block; if an exception is thrown, go to the catch block to handle it. After the catch block is executed, the code of the finally block is executed. Then execute the statement after the try-catch-finally block.</p>
@@ -1628,185 +1667,463 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                             <img src="png/CISC2003/oop_slide70.png" alt="Eclipse Run Configurations Program arguments" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Eclipse Run Configurations（Program arguments — Slide 70）</div>
                         </div>
-                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slides 56-57: ArithmeticException (/ by zero)</span>
-<span class="text-sky-400">class</span> <span class="text-amber-300">Exp1</span> {
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">f</span>(<span class="text-sky-400">int</span> a, <span class="text-sky-400">int</span> b) { <span class="text-purple-400">return</span> a / b; }
-}
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 65: Output is 1</span>
+                            <span class="text-sky-400">public class</span> <span class="text-amber-300">Test</span> {
+                                <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+                                    System.out.println(<span class="text-purple-400">new</span> Test().test());
+                                }
+                                <span class="text-sky-400">static int</span> <span class="text-amber-300">test</span>() {
+                                    <span class="text-sky-400">int</span> x = <span class="text-orange-300">1</span>;
+                                    <span class="text-purple-400">try</span> {
+                                        <span class="text-purple-400">return</span> x;
+                                    } <span class="text-purple-400">finally</span> {
+                                        ++x;
+                                    }
+                                }
+                            }
+                            
+                            <span class="text-emerald-400">// Slide 66: Output is 2</span>
+                            <span class="text-sky-400">public class</span> <span class="text-amber-300">smallT</span> {
+                                <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String args[]) {
+                                    smallT t = <span class="text-purple-400">new</span> smallT();
+                                    <span class="text-sky-400">int</span> b = t.get();
+                                    System.out.println(b);
+                                }
+                                <span class="text-sky-400">public int</span> <span class="text-amber-300">get</span>() {
+                                    <span class="text-purple-400">try</span> {
+                                        <span class="text-purple-400">return</span> <span class="text-orange-300">1</span>;
+                                    } <span class="text-purple-400">finally</span> {
+                                        <span class="text-purple-400">return</span> <span class="text-orange-300">2</span>;
+                                    }
+                                }
+                            }
+                            
+                            <span class="text-emerald-400">// Slide 67: Output is func1, func2, 2</span>
+                            <span class="text-sky-400">public class</span> <span class="text-amber-300">Test</span> {
+                                <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+                                    System.out.println(<span class="text-purple-400">new</span> Test().test());
+                                }
+                                <span class="text-sky-400">int</span> <span class="text-amber-300">test</span>() {
+                                    <span class="text-purple-400">try</span> {
+                                        <span class="text-purple-400">return</span> func1();
+                                    } <span class="text-purple-400">finally</span> {
+                                        <span class="text-purple-400">return</span> func2();
+                                    }
+                                }
+                                <span class="text-sky-400">int</span> <span class="text-amber-300">func1</span>() {
+                                    System.out.println(<span class="text-rose-300">"func1"</span>);
+                                    <span class="text-purple-400">return</span> <span class="text-orange-300">1</span>;
+                                }
+                                <span class="text-sky-400">int</span> <span class="text-amber-300">func2</span>() {
+                                    System.out.println(<span class="text-rose-300">"func2"</span>);
+                                    <span class="text-purple-400">return</span> <span class="text-orange-300">2</span>;
+                                }
+                            }</code></pre>
 
-<span class="text-emerald-400">// Slide 62: try-catch-finally template</span>
-<span class="text-purple-400">try</span> {
-    String s = processFile(<span class="text-rose-300">"C:\\test.txt"</span>);
-} <span class="text-purple-400">catch</span> (FileNotFoundException e) {
-} <span class="text-purple-400">catch</span> (SecurityException e) {
-} <span class="text-purple-400">catch</span> (IOException e) {
-} <span class="text-purple-400">catch</span> (Exception e) {
-} <span class="text-purple-400">finally</span> {
-    <span class="text-emerald-400">// code (optional)</span>
-}
+                        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                            <p class="text-sm md:text-base text-slate-800">■ If it <strong class="text-rose-600 text-base md:text-lg">throws（拋出）</strong> an exception, then that exception is caught by having the flow of control jump to a predefined <strong class="text-indigo-700">catch（捕獲區塊）</strong> block that contains the code to apply an appropriate resolution（Slide 68）[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span).</p>
+                            <p class="text-sm md:text-base text-slate-800">■ If no exception occurs in the guarded code, all <strong class="text-indigo-700">catch</strong> blocks are <strong class="text-emerald-700">ignored（略過／忽略）</strong>[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).</p>
+                        </div>
 
-<span class="text-emerald-400">// Slide 65: Output is 1</span>
-<span class="text-sky-400">static int</span> <span class="text-amber-300">test</span>() {
-    <span class="text-sky-400">int</span> x = <span class="text-orange-300">1</span>;
-    <span class="text-purple-400">try</span> { <span class="text-purple-400">return</span> x; } <span class="text-purple-400">finally</span> { ++x; }
-}
-
-<span class="text-emerald-400">// Slide 66: Output is 2</span>
-<span class="text-sky-400">public int</span> <span class="text-amber-300">get</span>() {
-    <span class="text-purple-400">try</span> { <span class="text-purple-400">return</span> <span class="text-orange-300">1</span>; } <span class="text-purple-400">finally</span> { <span class="text-purple-400">return</span> <span class="text-orange-300">2</span>; }
-}</code></pre>
                     </div>
                 </div>
 
-                <!-- 2. Throwing Exceptions & 3. The throws Clause (Slides 71 - 81) -->
-                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-amber-500 shadow-2xs space-y-2.5">
-                    <p class="font-bold text-amber-950 text-lg border-b border-slate-100 pb-2">2. Throwing Exceptions &amp; 3. The throws Clause（拋出與聲明異常 — Slides 71 - 81）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">2. Throwing Exceptions（Slides 71 - 75）</strong>：</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- This is done by using the <code class="text-indigo-700 font-semibold">throw</code> keyword followed by an instance of the exception type to be thrown（例如 <code class="text-slate-900 font-mono text-xs md:text-sm">throw new ExceptionType (parameters);</code>）.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- The execution of a throw statement <strong class="text-rose-700">immediately terminates</strong> the body of a method（Slide 73）.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Automatically thrown by the runtime system, don't need to use the throw statement（執行期系統自動拋出時無需手動寫 <code class="text-slate-900">throw</code> — Slide 75）.</p>
+                               <!-- 2. Throwing Exceptions & 3. The throws Clause (Slides 71 - 81) -->
+                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-amber-500 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+                            <i class="fa-solid fa-bolt text-amber-500 mr-2"></i>2. Throwing Exceptions &amp; 3. The <code class="text-indigo-700">throws</code> Clause
+                        </h3>
+                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">Slides 71 - 81</span>
+                    </div>
 
-                    <p class="text-sm md:text-base text-slate-800 pt-2 border-t border-slate-100">■ <strong class="text-indigo-700">3. The throws Clause（Slides 76 - 81）</strong>：</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- The syntax for declaring possible exceptions in a method signature relies on the keyword <code class="text-indigo-700 font-semibold">throws</code> (not to be confused with an actual throw statement)（例如 <code class="text-slate-900 font-mono text-xs md:text-sm">public static int parseInt(String s) throws NumberFormatException;</code>）.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- The throws warns users about the possibility of an exception case, so that they might be better prepared to handle an exception that may arise. It means the method could cause exception, but it will not process it. So it throws the exception to others who invokes it.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Difference between <code class="text-slate-900">throw</code> statement and <code class="text-slate-900">throws</code> clause（Slide 79）：<code class="text-slate-900">throw</code> is used in the body of the method to throw an exception instance; <code class="text-slate-900">throws</code> is used after the method declaration to declare that the method will throw this type of exception, handled by the caller.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Good programming habits（Slide 80）：When writing a program, try-catch is usually used to catch and process the part that may cause an exception; recommended to write a <code class="text-slate-900">throws</code> for the method so other programmers know what exception will occur.</p>
+                    <div class="space-y-1.5">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-amber-700 text-base md:text-lg">2. Throwing Exceptions（拋出例外）</strong>：Exceptions originate when a piece of Java code finds some sort of problem during execution and <strong class="text-rose-600">throws（拋出）</strong> an exception object（Slide 71）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- This is done by using the <strong class="text-indigo-700 font-mono">throw</strong> keyword followed by an instance of the exception type to be thrown（使用 <code class="text-indigo-700 font-bold">throw</code> 關鍵字後接要拋出的例外型別實例；Slide 71）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- It is often convenient to instantiate an exception object at the time the exception has to be thrown. Thus, a <strong class="text-slate-900">throw statement（拋出敘述）</strong> is typically written as follows（Slide 72）：</p>
+                        <p class="pl-10 text-xs md:text-sm font-mono text-indigo-800 bg-indigo-50/70 px-3 py-1.5 rounded-lg inline-block">• <strong class="font-bold">throw new</strong> <span class="italic text-sky-700">ExceptionType</span> (<span class="italic text-slate-700">parameters</span>); — where <span class="italic text-sky-700">ExceptionType</span> is the type of the exception and the <span class="italic text-slate-700">parameters</span> are sent to that type's constructor（<code class="text-sky-700">ExceptionType</code> 為例外型別，參數會傳入該型別的建構子；Slide 72）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The execution of a <strong class="text-rose-600">throw statement</strong> immediately terminates the body of a method（執行 <code class="text-rose-600 font-bold">throw</code> 敘述會立即終止目前方法的主體；Slide 73）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Automatically thrown by the runtime system, don't need to use the <strong class="text-indigo-700 font-mono">throw</strong> statement（某些例外由執行期系統自動拋出，無需手動撰寫 <code class="text-indigo-700">throw</code> 敘述；Slide 75）。</p>
+                    </div>
 
-                    <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-throw-throws')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand throw &amp; throws Examples (Slides 73 - 75, 78, 81)
+                    <div class="pt-1 flex flex-wrap gap-2.5">
+                        <button type="button" onclick="toggleCard('oop-ex-ensure-positive')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: ensurePositive &amp; IllegalArgumentException (Slide 73)
                         </button>
-                        <div id="oop-ex-throw-throws" class="toggle-content hidden mt-3">
-                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 73: ensurePositive</span>
+                        <button type="button" onclick="toggleCard('oop-ex-test-exception')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: TestException &amp; ArithmeticException (Slides 74 - 75)
+                        </button>
+                    </div>
+
+                    <div id="oop-ex-ensure-positive" class="toggle-content hidden mt-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 73: The following method takes an integer parameter, which it expects to be positive.</span>
+<span class="text-emerald-400">// If a negative integer is sent, an IllegalArgumentException is thrown.</span>
 <span class="text-sky-400">public void</span> <span class="text-amber-300">ensurePositive</span>(<span class="text-sky-400">int</span> n) {
     <span class="text-purple-400">if</span> (n &lt; <span class="text-orange-300">0</span>)
         <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"That's not positive!"</span>);
+}</code></pre>
+                    </div>
+
+                    <div id="oop-ex-test-exception" class="toggle-content hidden mt-2 space-y-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 74: TestException</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">TestException</span> {
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        <span class="text-sky-400">int</span> a = <span class="text-orange-300">6</span>;
+        <span class="text-sky-400">int</span> b = <span class="text-orange-300">0</span>;
+        <span class="text-purple-400">try</span> {
+            <span class="text-purple-400">if</span> (b == <span class="text-orange-300">0</span>) <span class="text-purple-400">throw new</span> ArithmeticException();
+            System.out.println(<span class="text-rose-300">"a/b is "</span> + a / b);
+        } <span class="text-purple-400">catch</span> (ArithmeticException e) {
+            System.out.println(<span class="text-rose-300">"b cannot be 0."</span>);
+        }
+        System.out.println(<span class="text-rose-300">"End"</span>);
+    }
 }
 
-<span class="text-emerald-400">// Slide 81: Test2</span>
+<span class="text-emerald-400">// Slide 75: Automatically thrown by the runtime system, don't need to use the throw statement</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">TestException</span> {
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        <span class="text-sky-400">int</span> a = <span class="text-orange-300">6</span>;
+        <span class="text-sky-400">int</span> b = <span class="text-orange-300">0</span>;
+        <span class="text-purple-400">try</span> {
+            <span class="text-purple-400">if</span> (b == <span class="text-orange-300">0</span>) <span class="text-purple-400">throw new</span> ArithmeticException();
+            System.out.println(<span class="text-rose-300">"a/b is "</span> + a / b);
+        } <span class="text-purple-400">catch</span> (ArithmeticException e) { <span class="text-emerald-400">// catch exception</span>
+            System.out.println(<span class="text-rose-300">"b cannot be 0."</span>);
+            System.out.println(<span class="text-rose-300">"End"</span>);
+        }
+    }
+}</code></pre>
+                        <div class="p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs md:text-sm text-amber-950">
+                            <strong class="font-bold">補充說明（講義排版注意）：</strong>Slide 74 中 <code class="font-mono">System.out.println("b cannot be 0.");</code> 位於 <code class="font-mono">catch</code> 區塊外，若 <code class="font-mono">b == 0</code> 拋出例外並被捕獲，會印出 <code class="font-mono">b cannot be 0.</code> 與 <code class="font-mono">End</code>；Slide 75 則將兩行印出皆置於 <code class="font-mono">catch</code> 區塊內。
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-800 text-base md:text-lg">3. The <code class="text-indigo-700">throws</code> Clause（<code class="text-indigo-700">throws</code> 宣告子句）</strong>：When a method is declared, it is possible to explicitly declare, as part of its signature, the possibility that a particular exception type may be thrown during a call to that method（在宣告方法時，可在方法簽章中明確宣告呼叫該方法時可能拋出的特定例外型別；Slide 76）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The syntax for declaring possible exceptions in a method signature relies on the keyword <strong class="text-indigo-700 font-mono">throws</strong> (not to be confused with an actual <strong class="text-rose-600 font-mono">throw</strong> statement)（方法簽章宣告可能例外使用 <code class="text-indigo-700 font-bold">throws</code> 關鍵字，勿與實際拋出例外的 <code class="text-rose-600 font-bold">throw</code> 敘述混淆；Slide 76）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Formal signature example（形式簽章範例；Slide 77）：</p>
+                        <p class="pl-10 text-xs md:text-sm font-mono text-slate-900 bg-slate-100 px-3 py-1.5 rounded-lg inline-block">• <span class="text-sky-700 font-bold">public static int</span> parseInt(String s) <strong class="text-indigo-700 font-bold">throws</strong> NumberFormatException;</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The <strong class="text-indigo-700 font-mono">throws</strong> warns users about the possibility of an exception case, so that they might be better prepared to handle an exception that may arise（提醒呼叫者可能發生例外，以便預作處理；Slide 77）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- It means the method could cause exception, but it will not process it. So it throws the exception to others who invokes it（代表方法可能引發例外但本身不處理，而是拋給呼叫者處理；Slide 77）。</p>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-sky-800">Difference between <code class="text-rose-600">throw</code> statement and <code class="text-indigo-700">throws</code> clause（<code class="text-rose-600">throw</code> 敘述與 <code class="text-indigo-700">throws</code> 子句的差異；Slide 79）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The <strong class="text-rose-600 font-mono">throw</strong> statement is used in the body of the method to indicate that an exception is thrown, which is handled by the statement in the body of the method（<code class="text-rose-600 font-mono">throw</code> 敘述用於方法主體內表示拋出例外，由方法內或外層捕獲處理）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The <strong class="text-indigo-700 font-mono">throws</strong> clause is used after the method declaration, indicating that the exception is thrown, which is handled by the caller of the method（<code class="text-indigo-700 font-mono">throws</code> 子句用於方法宣告後，表示可能拋出例外，交由方法呼叫者處理）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-rose-600">Throw</strong> is the action of throwing an exception out, so it throws an exception instance（<code class="text-rose-600">throw</code> 是實際拋出例外的動作，後接例外物件實例）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-indigo-700">Throws</strong> is mainly to declare that this method will throw this type of exception, so that the caller knows to catch this exception（<code class="text-indigo-700">throws</code> 主要是宣告此方法可能拋出某型別例外，讓呼叫者知道需捕獲該例外）。</p>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-emerald-700">Good programming habits（良好程式設計習慣；Slide 80）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- When writing a program, <strong class="text-indigo-700 font-mono">try-catch</strong> is usually used to catch and process the part that may cause an exception（撰寫程式時通常使用 <code class="text-indigo-700">try-catch</code> 捕獲並處理可能引發例外的程式碼）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- If it is a system exception, you can do nothing or throw an exception for the method, but it is still recommended to write a <strong class="text-indigo-700 font-mono">throws</strong> for the method, because this will let other programmers know what exception will occur when completing a large task（若是系統例外，可選擇不作額外處理或由方法拋出，但仍建議在方法上加上 <code class="text-indigo-700">throws</code>，讓其他開發者在協作大型任務時明確知道可能發生的例外）。</p>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap gap-2.5">
+                        <button type="button" onclick="toggleCard('oop-ex-parseint-args')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Integer.parseInt &amp; Array/Number Exceptions (Slide 78)
+                        </button>
+                        <button type="button" onclick="toggleCard('oop-ex-test2-throws')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Test2 with throws NumberFormatException (Slide 81)
+                        </button>
+                    </div>
+
+                    <div id="oop-ex-parseint-args" class="toggle-content hidden mt-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 78: Parsing command-line argument n with exception handling</span>
+<span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+    <span class="text-sky-400">int</span> n = DEFAULT;
+    <span class="text-purple-400">try</span> {
+        n = Integer.parseInt(args[<span class="text-orange-300">0</span>]);
+        <span class="text-purple-400">if</span> (n &lt;= <span class="text-orange-300">0</span>) {
+            System.out.print(<span class="text-rose-300">"n must be positive. Using default."</span>);
+            n = DEFAULT;
+        }
+    } <span class="text-purple-400">catch</span> (ArrayIndexOutOfBoundsException e) {
+        System.out.println(<span class="text-rose-300">"No argument specified for n. Using default."</span>);
+    } <span class="text-purple-400">catch</span> (NumberFormatException e) {
+        System.out.println(<span class="text-rose-300">"Invalid integer argument. Using default."</span>);
+    }
+}</code></pre>
+                    </div>
+
+                    <div id="oop-ex-test2-throws" class="toggle-content hidden mt-2 space-y-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 81: throws clause &amp; throw statement</span>
 <span class="text-sky-400">public class</span> <span class="text-amber-300">Test2</span> {
     <span class="text-sky-400">public static void</span> <span class="text-amber-300">function</span>() <span class="text-purple-400">throws</span> NumberFormatException {
         <span class="text-purple-400">if</span> (<span class="text-orange-300">true</span>) {
             <span class="text-purple-400">throw new</span> NumberFormatException();
         }
     }
+
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        <span class="text-purple-400">try</span> {
+            function();
+        } <span class="text-purple-400">catch</span> (Exception e) {
+            System.err.println(<span class="text-rose-300">"非数据类型不能转换"</span>);
+        }
+    }
 }</code></pre>
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-lg text-xs md:text-sm text-slate-700">
+                            <strong class="font-bold text-slate-900">執行結果：</strong>呼叫 <code class="font-mono">function()</code> 時會拋出 <code class="font-mono">NumberFormatException</code>，由 <code class="font-mono">main</code> 的 <code class="font-mono">catch (Exception e)</code> 捕獲（因為 <code class="font-mono">Exception</code> 是 <code class="font-mono">NumberFormatException</code> 的父類），並於標準錯誤輸出印出 <code class="font-mono">非数据类型不能转换</code>（註：講義截圖第 9 行 <code class="font-mono">String args</code> 缺少 <code class="font-mono">[]</code>，標準 Java 入口應為 <code class="font-mono">String[] args</code>）。
                         </div>
                     </div>
                 </div>
 
-                <!-- Throwable Hierarchy, Error & Exception, Custom Exception (Slides 82 - 92) -->
-                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-emerald-500 shadow-2xs space-y-2.5">
-                    <p class="font-bold text-emerald-950 text-lg border-b border-slate-100 pb-2">Throwable Hierarchy, Error vs. Exception &amp; Custom Exceptions（Slides 82 - 92）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-rose-700">Error（錯誤 — Slide 83）</strong>：Errors are typically thrown only by the Java Virtual Machine and designate the most serious situations that are unlikely to be recoverable, such as when the virtual machine is asked to execute a corrupt class file, or when the system runs out of memory.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-emerald-700">Exception（異常 — Slide 83）</strong>：Exceptions designate situations in which a running program might reasonably be able to recover, for example, when unable to open a data file.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ <code class="text-indigo-700 font-semibold font-mono">printStackTrace()</code>（Slide 91）：Method of <code class="text-slate-900 font-mono">Java.lang.Throwable</code> class used to print this Throwable along with other details like class name and line number where the exception occurred means its backtrace. This method prints a stack trace for this Throwable object on the <strong class="text-slate-900">standard error output stream</strong>. If an exception occurs and is not handled, then the Java runtime system will terminate the program after printing an appropriate message together with a trace of the runtime stack（Slide 92）.</p>
-
-                    <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-img-slide82')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand Figure 2.7 Throwable Hierarchy Diagram (Slide 82)
-                        </button>
-                        <button type="button" onclick="toggleCard('oop-ex-custom-exc')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand Self-Defined Exception Example: InsufficientFundsException (Slides 84 - 90)
-                        </button>
+                <!-- 4. Throwable Hierarchy, Error, Exception, Custom Exception & printStackTrace (Slides 82 - 92) -->
+                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-rose-500 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+                            <i class="fa-solid fa-sitemap text-rose-500 mr-2"></i><code class="text-rose-600">Throwable</code> Hierarchy, <code class="text-slate-800">Error</code> vs <code class="text-indigo-700">Exception</code> &amp; Custom Exceptions
+                        </h3>
+                        <span class="text-xs font-semibold bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full">Slides 82 - 92</span>
                     </div>
-                    <div id="oop-img-slide82" class="toggle-content hidden mt-3">
-                        <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide82.png" alt="Figure 2.7 A small portion of Java's hierarchy of Throwable types" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
-                            <div class="text-sm text-slate-600 text-center">Figure 2.7: A small portion of Java's hierarchy of Throwable types（Slide 82）</div>
+
+                    <div class="space-y-1.5">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-rose-700 text-base md:text-lg">Error and Exception（錯誤與例外；Slide 83）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-rose-600">Errors（錯誤）</strong> are typically thrown only by the Java Virtual Machine and designate the most serious situations that are unlikely to be recoverable, such as when the virtual machine is asked to execute a corrupt class file, or when the system runs out of memory（通常僅由 JVM 拋出，代表極嚴重且難以恢復的狀況，例如執行損毀的 class 檔案或記憶體耗盡 <code class="font-mono text-xs">OutOfMemoryError</code>；Slides 82 - 83）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-indigo-700">Exceptions（例外）</strong> designate situations in which a running program might reasonably be able to recover, for example, when unable to open a data file（代表執行中的程式合理情況下可能得以恢復的狀況，例如無法開啟資料檔案 <code class="font-mono text-xs">FileNotFoundException</code>；Slides 82 - 83）。</p>
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleCard('oop-fig-throwable-hierarchy')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Figure 2.7: Java's Hierarchy of Throwable Types (Slide 82)
+                        </button>
+                        <div id="oop-fig-throwable-hierarchy" class="toggle-content hidden mt-3">
+                            <div class="space-y-2">
+                                <img src="png/OOP/throwable_hierarchy_slide82.png" alt="Figure 2.7: A small portion of Java's hierarchy of Throwable types" class="mx-auto h-auto block rounded-lg border border-slate-200" style="width: 520px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Figure 2.7: A small portion of Java's hierarchy of Throwable types（<code class="font-mono">Throwable</code> 下分為 <code class="font-mono">Error</code> 與 <code class="font-mono">Exception</code>；<code class="font-mono">RuntimeException</code> 包含 <code class="font-mono">IndexOutOfBoundsException</code> &rarr; <code class="font-mono">ArrayIndexOutOfBoundsException</code>、<code class="font-mono">IllegalArgumentException</code> &rarr; <code class="font-mono">NumberFormatException</code>、<code class="font-mono">NoSuchElementException</code>、<code class="font-mono">NullPointerException</code>、<code class="font-mono">ClassCastException</code>；<code class="font-mono">IOException</code> 包含 <code class="font-mono">FileNotFoundException</code>、<code class="font-mono">EOFException</code>；Slide 82）。</div>
+                            </div>
                         </div>
                     </div>
-                    <div id="oop-ex-custom-exc" class="toggle-content hidden mt-3 space-y-3">
-                        <img src="png/CISC2003/oop_slide89.png" alt="catch block for InsufficientFundsException" class="mx-auto h-auto block rounded-lg" style="width: 520px; max-width: 100%;" />
-                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 84: InsufficientFundsException.java</span>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-800">Stack Trace &amp; Unhandled Exceptions（堆疊追蹤與未處理例外；Slides 91 - 92）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The <strong class="text-indigo-700 font-mono">printStackTrace()</strong> method of <code class="font-mono text-slate-900">java.lang.Throwable</code> class used to print this Throwable along with other details like class name and line number where the exception occurred means its backtrace（<code class="font-mono">java.lang.Throwable</code> 的 <code class="font-mono font-bold">printStackTrace()</code> 方法可印出該例外物件及其回溯資訊，包含例外發生處的類別名稱與行號；Slide 91）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• This method prints a stack trace for this Throwable object on the standard error output stream（會將堆疊追蹤輸出至標準錯誤輸出串流 <code class="font-mono">System.err</code>；Slide 91）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- If an exception occurs and is not handled, then the Java runtime system will terminate the program after printing an appropriate message together with a trace of the runtime stack（若發生例外且未被處理，Java 執行期系統會在印出適當訊息與執行期堆疊追蹤後終止程式；Slide 92）。</p>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap gap-2.5">
+                        <button type="button" onclick="toggleCard('oop-ex-custom-exception')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Self-defined Exception (InsufficientFundsException &amp; BankDemo — Slides 84 - 90)
+                        </button>
+                    </div>
+
+                    <div id="oop-ex-custom-exception" class="toggle-content hidden mt-2 space-y-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// InsufficientFundsException.java (Slide 84)</span>
+<span class="text-purple-400">import</span> java.io.*;
+
+<span class="text-emerald-400">// Custom exception class, inherit Exception class</span>
 <span class="text-sky-400">public class</span> <span class="text-amber-300">InsufficientFundsException</span> <span class="text-sky-400">extends</span> Exception {
     <span class="text-sky-400">private double</span> amount;
+
     <span class="text-sky-400">public</span> <span class="text-amber-300">InsufficientFundsException</span>(<span class="text-sky-400">double</span> amount) {
         <span class="text-purple-400">this</span>.amount = amount;
     }
-    <span class="text-sky-400">public double</span> <span class="text-amber-300">getAmount</span>() { <span class="text-purple-400">return</span> amount; }
+
+    <span class="text-sky-400">public double</span> <span class="text-amber-300">getAmount</span>() {
+        <span class="text-purple-400">return</span> amount;
+    }
 }
 
-<span class="text-emerald-400">// Slides 85-87: CheckingAccount.java</span>
+<span class="text-emerald-400">// CheckingAccount.java (Slides 85 - 87)</span>
+<span class="text-purple-400">import</span> java.io.*;
+
 <span class="text-sky-400">public class</span> <span class="text-amber-300">CheckingAccount</span> {
     <span class="text-sky-400">private double</span> balance;
-    <span class="text-sky-400">private int</span> number;
-    <span class="text-sky-400">public</span> <span class="text-amber-300">CheckingAccount</span>(<span class="text-sky-400">int</span> number) { <span class="text-purple-400">this</span>.number = number; }
-    <span class="text-sky-400">public void</span> <span class="text-amber-300">deposit</span>(<span class="text-sky-400">double</span> amount) { balance += amount; }
+    <span class="text-sky-400">private int</span> number; <span class="text-emerald-400">// account number</span>
+
+    <span class="text-sky-400">public</span> <span class="text-amber-300">CheckingAccount</span>(<span class="text-sky-400">int</span> number) {
+        <span class="text-purple-400">this</span>.number = number;
+    }
+
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">deposit</span>(<span class="text-sky-400">double</span> amount) {
+        balance += amount;
+    }
+
     <span class="text-sky-400">public void</span> <span class="text-amber-300">withdraw</span>(<span class="text-sky-400">double</span> amount) <span class="text-purple-400">throws</span> InsufficientFundsException {
-        <span class="text-purple-400">if</span> (amount &lt;= balance) balance -= amount;
-        <span class="text-purple-400">else</span> {
+        <span class="text-purple-400">if</span> (amount &lt;= balance) {
+            balance -= amount;
+        } <span class="text-purple-400">else</span> {
             <span class="text-sky-400">double</span> needs = amount - balance;
             <span class="text-purple-400">throw new</span> InsufficientFundsException(needs);
         }
     }
-    <span class="text-sky-400">public double</span> <span class="text-amber-300">getBalance</span>() { <span class="text-purple-400">return</span> balance; }
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">getNumber</span>() { <span class="text-purple-400">return</span> number; }
+
+    <span class="text-sky-400">public double</span> <span class="text-amber-300">getBalance</span>() {
+        <span class="text-purple-400">return</span> balance;
+    }
+
+    <span class="text-sky-400">public int</span> <span class="text-amber-300">getNumber</span>() {
+        <span class="text-purple-400">return</span> number;
+    }
 }
 
-<span class="text-emerald-400">// Slides 88-90: BankDemo.java &amp; Output</span>
-<span class="text-emerald-400">// Output:</span>
-<span class="text-emerald-400">// Depositing $500...</span>
-<span class="text-emerald-400">// Withdrawing $100...</span>
-<span class="text-emerald-400">// Withdrawing $600...</span>
-<span class="text-emerald-400">// Sorry, but you are short $200.0</span>
-<span class="text-emerald-400">// InsufficientFundsException at CheckingAccount.withdraw(...)</span></code></pre>
+<span class="text-emerald-400">// BankDemo.java (Slides 88 - 89)</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">BankDemo</span> {
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        CheckingAccount c = <span class="text-purple-400">new</span> CheckingAccount(<span class="text-orange-300">99999</span>); <span class="text-emerald-400">// 99999 is account number</span>
+        System.out.println(<span class="text-rose-300">"Depositing $500..."</span>);
+        c.deposit(<span class="text-orange-300">500.00</span>);
+        <span class="text-purple-400">try</span> {
+            System.out.println(<span class="text-rose-300">"\nWithdrawing $100..."</span>);
+            c.withdraw(<span class="text-orange-300">100.00</span>);
+            System.out.println(<span class="text-rose-300">"\nWithdrawing $600..."</span>);
+            c.withdraw(<span class="text-orange-300">600.00</span>);
+        } <span class="text-purple-400">catch</span> (InsufficientFundsException e) {
+            System.out.println(<span class="text-rose-300">"Sorry, but you are short $"</span> + e.getAmount());
+            e.printStackTrace();
+        }
+    }
+}
+
+<span class="text-emerald-400">// Output (Slide 90)</span>
+Depositing $500...
+
+Withdrawing $100...
+
+Withdrawing $600...
+Sorry, but you are short $200.0
+InsufficientFundsException
+    at CheckingAccount.withdraw(CheckingAccount.java:25)
+    at BankDemo.main(BankDemo.java:13)</code></pre>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Part 5: Casting, Generics, Nested Classes & Exercises (Slides 93 - 109) -->
-        <div id="sec-oop-generics-nested" class="space-y-5 pt-4 border-t border-slate-200">
-            <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3 flex items-center gap-2">
-                <i class="fa-solid fa-code text-indigo-600 text-lg"></i>
-                <span>Casting, Generics, Nested Classes &amp; Exercises（轉型、泛型、巢狀類別與習題）</span>
-            </h3>
+                <!-- Casting: Widening & Narrowing Conversions (Slides 93 - 94) -->
+                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-sky-500 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+                            <i class="fa-solid fa-arrows-left-right text-sky-500 mr-2"></i>Casting（型別轉換：Widening 與 Narrowing Conversions）
+                        </h3>
+                        <span class="text-xs font-semibold bg-sky-100 text-sky-800 px-2.5 py-1 rounded-full">Slides 93 - 94</span>
+                    </div>
 
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
-                <!-- Casting -->
-                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-indigo-500 shadow-2xs space-y-2.5">
-                    <p class="font-bold text-indigo-950 text-lg border-b border-slate-100 pb-2">Casting &amp; Narrowing Conversions（物件轉型與縮窄轉換 — Slides 93 - 94）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ Casting with Objects allows for conversion between classes and subclasses.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Widening conversion（向上轉型／拓寬轉換 — Slide 93）</strong> occurs when a type T is converted into a “wider type U:</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- T and U are class types and U is a superclass of T.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- T and U are interface types and U is a superinterface of T.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- T is a class that implements interface U.</p>
-                    <p class="pl-10 text-sm md:text-base text-slate-700">• Example: <code class="text-slate-900 font-mono text-xs md:text-sm">CreditCard card = new PredatoryCreditCard(...);</code></p>
+                    <div class="space-y-1.5">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-sky-800 text-base md:text-lg">Casting（轉型；Slide 93）</strong>：Casting with Objects allows for conversion between classes and subclasses（物件轉型允許在類別與子類別之間進行轉換）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-emerald-700">Widening conversion（寬化轉換／向上轉型）</strong>：A widening conversion occurs when a type <code class="font-mono text-slate-900">T</code> is converted into a “wider type <code class="font-mono text-slate-900">U</code>（將型別 <code class="font-mono">T</code> 轉為較寬型別 <code class="font-mono">U</code>；Slide 93）：</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <code class="font-mono">T</code> and <code class="font-mono">U</code> are class types and <code class="font-mono">U</code> is a superclass of <code class="font-mono">T</code>（<code class="font-mono">T</code> 與 <code class="font-mono">U</code> 皆為類別型別，且 <code class="font-mono">U</code> 是 <code class="font-mono">T</code> 的父類）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <code class="font-mono">T</code> and <code class="font-mono">U</code> are interface types and <code class="font-mono">U</code> is a superinterface of <code class="font-mono">T</code>（<code class="font-mono">T</code> 與 <code class="font-mono">U</code> 皆為介面型別，且 <code class="font-mono">U</code> 是 <code class="font-mono">T</code> 的父介面）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <code class="font-mono">T</code> is a class that implements interface <code class="font-mono">U</code>（<code class="font-mono">T</code> 是實作介面 <code class="font-mono">U</code> 的類別）。</p>
+                    </div>
 
-                    <p class="text-sm md:text-base text-slate-800 pt-2 border-t border-slate-100">■ <strong class="text-rose-700">Narrowing Conversions（向下轉型／縮窄轉換 — Slide 94）</strong> occurs when a type T is converted into a “narrower type S:</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- T and S are class types and S is a subclass of T.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- T and S are interface types and S is a subinterface of T.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- T is an interface implemented by class S.</p>
-                    <p class="pl-10 text-sm md:text-base text-slate-700">• In general, a narrowing conversion of reference types <strong class="text-rose-700">requires an explicit cast（需顯式強制轉型）</strong>.</p>
-                    <p class="pl-10 text-sm md:text-base text-slate-700">• Example: <code class="text-slate-900 font-mono text-xs md:text-sm">PredatoryCreditCard pc = (PredatoryCreditCard) card;</code></p>
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-rose-700 text-base md:text-lg">Narrowing Conversions（窄化轉換／向下轉型；Slide 94）</strong>：A narrowing conversion occurs when a type <code class="font-mono text-slate-900">T</code> is converted into a “narrower type <code class="font-mono text-slate-900">S</code>（將型別 <code class="font-mono">T</code> 轉為較窄型別 <code class="font-mono">S</code>）：</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <code class="font-mono">T</code> and <code class="font-mono">S</code> are class types and <code class="font-mono">S</code> is a subclass of <code class="font-mono">T</code>（<code class="font-mono">T</code> 與 <code class="font-mono">S</code> 皆為類別型別，且 <code class="font-mono">S</code> 是 <code class="font-mono">T</code> 的子類別）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <code class="font-mono">T</code> and <code class="font-mono">S</code> are interface types and <code class="font-mono">S</code> is a subinterface of <code class="font-mono">T</code>（<code class="font-mono">T</code> 與 <code class="font-mono">S</code> 皆為介面型別，且 <code class="font-mono">S</code> 是 <code class="font-mono">T</code> 的子介面）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <code class="font-mono">T</code> is an interface implemented by class <code class="font-mono">S</code>（<code class="font-mono">T</code> 是由類別 <code class="font-mono">S</code> 實作的介面）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- In general, a narrowing conversion of reference types requires an <strong class="text-rose-600">explicit cast（明確轉型）</strong>（參考型別的窄化轉換通常需要明確寫出轉型運算子；Slide 94）。</p>
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleCard('oop-ex-casting')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Widening &amp; Narrowing Conversion (Slides 93 - 94)
+                        </button>
+                        <div id="oop-ex-casting" class="toggle-content hidden mt-2">
+                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 93: Widening conversion (implicit)</span>
+CreditCard card = <span class="text-purple-400">new</span> PredatoryCreditCard(...);
+
+<span class="text-emerald-400">// Slide 94: Narrowing conversion (explicit cast required)</span>
+PredatoryCreditCard pc = (PredatoryCreditCard) card;</code></pre>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Generics -->
-                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-violet-500 shadow-2xs space-y-2.5">
-                    <p class="font-bold text-violet-950 text-lg border-b border-slate-100 pb-2">Generics(泛型)（Generic Classes &amp; Generic Methods — Slides 95 - 104）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ Java includes support for writing <strong class="text-violet-700">generic classes（泛型類別）</strong> and <strong class="text-violet-700">generic methods（泛型方法）</strong> that can operate on a variety of data types while often avoiding the need for explicit casts.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ The generics framework allows us to define a class in terms of a set of <strong class="text-slate-900">formal type parameters（形式類型參數）</strong>, which can then be used as the declared type for variables, parameters, and return values within the class definition. Those formal type parameters are later specified when using the generic class as a type elsewhere in a program.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ Single letter uppercase names are conventionally used（Slide 100）. Multi-generic types use multiple parameters such as <code class="text-slate-900 font-mono text-xs md:text-sm">Pair&lt;T, K&gt;</code> and <code class="text-slate-900 font-mono text-xs md:text-sm">Pair&lt;String,Double&gt; bid;</code>（Slides 101 - 102）.</p>
+                <!-- Generics: Generic Classes & Generic Methods (Slides 95 - 104) -->
+                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-indigo-600 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+                            <i class="fa-solid fa-code text-indigo-600 mr-2"></i>Generics（泛型：Generic Classes &amp; Generic Methods）
+                        </h3>
+                        <span class="text-xs font-semibold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">Slides 95 - 104</span>
+                    </div>
 
-                    <div class="pt-2">
-                        <button type="button" onclick="toggleCard('oop-ex-generics')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand Generics Examples: Pair&lt;T&gt;, Pair&lt;T,K&gt; &amp; GenericMethodTest (Slides 97 - 104)
+                    <div class="space-y-1.5">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-800 text-base md:text-lg">Generics（泛型；Slide 95）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Java includes support for writing generic classes and methods that can operate on a variety of data types while often avoiding the need for explicit casts（Java 支援撰寫泛型類別與泛型方法，可作用於多種資料型別，且通常無需明確轉型）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The generics framework allows us to define a class in terms of a set of <strong class="text-indigo-700">formal type parameters（形式型別參數）</strong>, which can then be used as the declared type for variables, parameters, and return values within the class definition（允許以一組形式型別參數定義類別，並在類別中作為變數、參數與回傳值的宣告型別）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Those formal type parameters are later specified when using the generic class as a type elsewhere in a program（在程式其他處將泛型類別作為型別使用時，再指定實際型別）。</p>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-purple-800">Syntax for Generics Class &amp; Multi-generic types（泛型類別語法與多泛型型別；Slides 100 - 102）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Types can be declared using generic names（可使用泛型名稱宣告型別；Slide 100）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Single letter uppercase names are conventionally used（慣例上使用單一大寫英文字母命名，如 <code class="font-mono text-indigo-700">T</code>、<code class="font-mono text-indigo-700">K</code>、<code class="font-mono text-indigo-700">A</code>、<code class="font-mono text-indigo-700">B</code>、<code class="font-mono text-indigo-700">E</code>；Slide 100）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- When subsequently declaring a variable with such a parameterize type, we must explicitly specify actual type parameters that will take the place of the generic formal type parameters（後續以參數化型別宣告變數時，必須明確指定實際型別參數以取代泛型形式型別參數；Slide 102）。</p>
+                        <p class="pl-10 text-xs md:text-sm font-mono text-indigo-900 bg-indigo-50 px-3 py-1.5 rounded-lg inline-block">• Alternative way（多泛型型別範例；Slide 102）：<strong>Pair&lt;String,Double&gt; bid;</strong></p>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap gap-2.5">
+                        <button type="button" onclick="toggleCard('oop-ex-point-pair')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: IntegerPoint / FloatPoint &amp; Pair Generic Class (Slides 96 - 101)
                         </button>
-                        <div id="oop-ex-generics" class="toggle-content hidden mt-3 space-y-3">
-                            <div class="space-y-2">
-                                <img src="png/CISC2003/oop_slide102.png" alt="Pair String Double bid declaration" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
-                                <div class="text-sm text-slate-600 text-center">Pair&lt;String,Double&gt; bid（Slide 102）</div>
-                            </div>
-                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 99: Generic class Pair&lt;T&gt;</span>
+                        <button type="button" onclick="toggleCard('oop-ex-generic-method')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: GenericMethodTest &amp; Reverse Array (Slides 103 - 104)
+                        </button>
+                    </div>
+
+                    <div id="oop-ex-point-pair" class="toggle-content hidden mt-2 space-y-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 96: Non-generic duplicate point classes (IntegerPoint &amp; FloatPoint)</span>
+<span class="text-sky-400">class</span> <span class="text-amber-300">IntegerPoint</span> {
+    <span class="text-sky-400">private</span> Integer x; <span class="text-emerald-400">// 表示 x 座標</span>
+    <span class="text-sky-400">private</span> Integer y; <span class="text-emerald-400">// 表示 y 座標</span>
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">setX</span>(Integer x) { <span class="text-purple-400">this</span>.x = x; }
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">setY</span>(Integer y) { <span class="text-purple-400">this</span>.y = y; }
+    <span class="text-sky-400">public</span> Integer <span class="text-amber-300">getX</span>() { <span class="text-purple-400">return this</span>.x; }
+    <span class="text-sky-400">public</span> Integer <span class="text-amber-300">getY</span>() { <span class="text-purple-400">return this</span>.y; }
+}
+
+<span class="text-sky-400">class</span> <span class="text-amber-300">FloatPoint</span> {
+    <span class="text-sky-400">private</span> Float x; <span class="text-emerald-400">// 表示 x 座標</span>
+    <span class="text-sky-400">private</span> Float y; <span class="text-emerald-400">// 表示 y 座標</span>
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">setX</span>(Float x) { <span class="text-purple-400">this</span>.x = x; }
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">setY</span>(Float y) { <span class="text-purple-400">this</span>.y = y; }
+    <span class="text-sky-400">public</span> Float <span class="text-amber-300">getX</span>() { <span class="text-purple-400">return this</span>.x; }
+    <span class="text-sky-400">public</span> Float <span class="text-amber-300">getY</span>() { <span class="text-purple-400">return this</span>.y; }
+}
+
+<span class="text-emerald-400">// Slides 97 - 98: Normal class Pair (String)</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">Pair</span> {
+    <span class="text-sky-400">private</span> String first;
+    <span class="text-sky-400">private</span> String last;
+    <span class="text-sky-400">public</span> <span class="text-amber-300">Pair</span>(String first, String last) {
+        <span class="text-purple-400">this</span>.first = first;
+        <span class="text-purple-400">this</span>.last = last;
+    }
+    <span class="text-sky-400">public</span> String <span class="text-amber-300">getFirst</span>() { <span class="text-purple-400">return</span> first; }
+    <span class="text-sky-400">public</span> String <span class="text-amber-300">getLast</span>() { <span class="text-purple-400">return</span> last; }
+}
+
+<span class="text-emerald-400">// Slide 99: Generic class Pair&lt;T&gt;</span>
 <span class="text-sky-400">public class</span> <span class="text-amber-300">Pair</span>&lt;T&gt; {
     <span class="text-sky-400">private</span> T first;
     <span class="text-sky-400">private</span> T last;
-    <span class="text-sky-400">public</span> <span class="text-amber-300">Pair</span>(T first, T last) { <span class="text-purple-400">this</span>.first = first; <span class="text-purple-400">this</span>.last = last; }
+    <span class="text-sky-400">public</span> <span class="text-amber-300">Pair</span>(T first, T last) {
+        <span class="text-purple-400">this</span>.first = first;
+        <span class="text-purple-400">this</span>.last = last;
+    }
     <span class="text-sky-400">public</span> T <span class="text-amber-300">getFirst</span>() { <span class="text-purple-400">return</span> first; }
     <span class="text-sky-400">public</span> T <span class="text-amber-300">getLast</span>() { <span class="text-purple-400">return</span> last; }
 }
 
-<span class="text-emerald-400">// Slide 104: GenericMethodTest</span>
+<span class="text-emerald-400">// Slides 100 - 101: Multi-generic types Pair&lt;A, B&gt; &amp; Pair&lt;T, K&gt;</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">Pair</span>&lt;T, K&gt; {
+    <span class="text-sky-400">private</span> T first;
+    <span class="text-sky-400">private</span> K last;
+    <span class="text-sky-400">public</span> <span class="text-amber-300">Pair</span>(T first, K last) {
+        <span class="text-purple-400">this</span>.first = first;
+        <span class="text-purple-400">this</span>.last = last;
+    }
+    <span class="text-sky-400">public</span> T <span class="text-amber-300">getFirst</span>() { <span class="text-purple-400">return</span> first; }
+    <span class="text-sky-400">public</span> K <span class="text-amber-300">getLast</span>() { <span class="text-purple-400">return</span> last; }
+}</code></pre>
+                    </div>
+
+                    <div id="oop-ex-generic-method" class="toggle-content hidden mt-2 space-y-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 104: GenericMethodTest</span>
 <span class="text-sky-400">public class</span> <span class="text-amber-300">GenericMethodTest</span> {
     <span class="text-sky-400">public static</span> &lt;E&gt; <span class="text-sky-400">void</span> <span class="text-amber-300">printArray</span>(E[] inputArray) {
         <span class="text-purple-400">for</span> (E element : inputArray) {
@@ -1814,132 +2131,300 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
         }
         System.out.println();
     }
+
+    <span class="text-emerald-400">// Slide 103 topic: Reverse an array (generic method example)</span>
+    <span class="text-sky-400">public static</span> &lt;E&gt; <span class="text-sky-400">void</span> <span class="text-amber-300">reverseArray</span>(E[] array) {
+        <span class="text-sky-400">int</span> left = <span class="text-orange-300">0</span>, right = array.length - <span class="text-orange-300">1</span>;
+        <span class="text-purple-400">while</span> (left &lt; right) {
+            E temp = array[left];
+            array[left] = array[right];
+            array[right] = temp;
+            left++;
+            right--;
+        }
+    }
+
     <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String args[]) {
-        Integer[] intArray = {<span class="text-orange-300">1</span>, <span class="text-orange-300">2</span>, <span class="text-orange-300">3</span>, <span class="text-orange-300">4</span>, <span class="text-orange-300">5</span>};
-        Double[] doubleArray = {<span class="text-orange-300">1.1</span>, <span class="text-orange-300">2.2</span>, <span class="text-orange-300">3.3</span>, <span class="text-orange-300">4.4</span>};
-        Character[] charArray = {<span class="text-rose-300">'H'</span>, <span class="text-rose-300">'E'</span>, <span class="text-rose-300">'L'</span>, <span class="text-rose-300">'L'</span>, <span class="text-rose-300">'O'</span>};
-        System.out.println(<span class="text-rose-300">"I"</span>); printArray(intArray);
-        System.out.println(<span class="text-rose-300">"D"</span>); printArray(doubleArray);
-        System.out.println(<span class="text-rose-300">"C"</span>); printArray(charArray);
+        Integer[] intArray = { <span class="text-orange-300">1</span>, <span class="text-orange-300">2</span>, <span class="text-orange-300">3</span>, <span class="text-orange-300">4</span>, <span class="text-orange-300">5</span> };
+        Double[] doubleArray = { <span class="text-orange-300">1.1</span>, <span class="text-orange-300">2.2</span>, <span class="text-orange-300">3.3</span>, <span class="text-orange-300">4.4</span> };
+        Character[] charArray = { <span class="text-rose-300">'H'</span>, <span class="text-rose-300">'E'</span>, <span class="text-rose-300">'L'</span>, <span class="text-rose-300">'L'</span>, <span class="text-rose-300">'O'</span> };
+
+        System.out.println(<span class="text-rose-300">"I"</span>);
+        printArray(intArray);
+        System.out.println(<span class="text-rose-300">"D"</span>);
+        printArray(doubleArray);
+        System.out.println(<span class="text-rose-300">"C"</span>);
+        printArray(charArray);
     }
 }</code></pre>
-                        </div>
                     </div>
                 </div>
 
-                <!-- Nested Classes -->
-                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-sky-500 shadow-2xs space-y-2">
-                    <p class="font-bold text-sky-950 text-lg border-b border-slate-100 pb-2">Nested Classes（巢狀類別 — Slides 105 - 106）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ Java allows a class definition to be nested inside the definition of another class.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ The main use for nesting classes is when defining a class that is strongly affiliated with another class.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- This can help increase encapsulation and reduce undesired name conflicts.</p>
-                    <p class="text-sm md:text-base text-slate-800">■ Nested classes are a valuable technique when implementing data structures, as an instance of a nested use can be used to represent a small portion of a larger data structure, or an auxiliary class that helps navigate a primary data structure.</p>
+                <!-- Nested Classes, Summary & Exercises (Slides 105 - 109) -->
+                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-teal-600 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+                            <i class="fa-solid fa-layer-group text-teal-600 mr-2"></i>Nested Classes（巢狀類別）、Summary 與 Exercises
+                        </h3>
+                        <span class="text-xs font-semibold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full">Slides 105 - 109</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-teal-800 text-base md:text-lg">Nested Classes（巢狀類別；Slide 105）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Java allows a class definition to be nested inside the definition of another class（Java 允許在另一個類別的定義內部巢狀定義類別）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- The main use for nesting classes is when defining a class that is strongly affiliated with another class（主要用途是定義與另一個類別高度相關的類別；Slide 105）：</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• This can help increase encapsulation and reduce undesired name conflicts（有助於提升封裝性並減少非預期的命名衝突；Slide 105）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- Nested classes are a valuable technique when implementing data structures, as an instance of a nested use can be used to represent a small portion of a larger data structure, or an auxiliary class that helps navigate a primary data structure（在實作資料結構時相當實用，巢狀類別實例可用於表示較大資料結構的一部分，或作為協助走訪主要資料結構的輔助類別；Slide 105）。</p>
+                    </div>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-nested')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand Nested Class Example (Slide 106)
+                        <button type="button" onclick="toggleCard('oop-ex-nested-creditcard')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Nested Transaction Class inside CreditCard (Slide 106)
                         </button>
-                        <div id="oop-ex-nested" class="toggle-content hidden mt-3">
-                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">CreditCard</span> {
+                        <div id="oop-ex-nested-creditcard" class="toggle-content hidden mt-2">
+                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 106: Example of nested class</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">CreditCard</span> {
     <span class="text-sky-400">private static class</span> <span class="text-amber-300">Transaction</span> { <span class="text-emerald-400">/* details omitted */</span> }
     <span class="text-emerald-400">// instance variable for a CreditCard</span>
-    Transaction[ ] history; <span class="text-emerald-400">// keep log of all transactions for this card</span>
+    Transaction[] history; <span class="text-emerald-400">// keep log of all transactions for this card</span>
 }</code></pre>
                         </div>
                     </div>
-                </div>
 
-                <!-- Exercises (Slide 109) -->
-                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                    <button type="button" onclick="toggleCard('oop-ex-slide109')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-indigo-50/60 hover:bg-indigo-100/70 transition text-sm md:text-base">
-                        <span>Exercises &amp; Solutions (Slide 109 — isMultiple &amp; Sum of Positive Integers)</span>
-                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
-                    </button>
-                    <div id="oop-ex-slide109" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                        <p class="text-slate-800">■ 1. Write a short Java method, isMultiple, that takes two long values, n and m, and returns true if and only if n is a multiple of m, that is, $n = m \cdot i$ for some integer $i$.</p>
-                        <p class="text-slate-800">■ 2. Write a short Java method that takes an integer n and returns the sum of all positive integers less than or equal to n.</p>
-                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Answer 1: isMultiple(long n, long m)</span>
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-slate-900 text-base md:text-lg">Summary（重點回顧；Slides 107 - 108）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-indigo-700">Inheritance（繼承）</strong>：subclass extends superclass（Slide 107）：</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• A class can only extend one other class（類別僅能繼承一個其他類別；Slide 107）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• An interface can extend multiple interfaces（介面可繼承多個介面；Slide 107）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-emerald-700">Interface（介面）</strong>：a class implements an interface（類別實作介面；Slide 107）：</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• A class can implement multiple interfaces（類別可實作多個介面；Slide 107）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-purple-700">Abstract class（抽象類別）</strong>：A subclass of an abstract class must provide an implementation for the abstract methods of its superclass, or else remain abstract（抽象類別的子類別必須實作父類別的抽象方法，否則自身也必須宣告為抽象類別；Slide 107）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-rose-600">Exceptions（例外處理）</strong>：try-catch construct、throw statement、The throws clause（Slide 108）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-sky-700">Generics（泛型）</strong>：generic classes、generic methods（Slide 108）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-teal-700">Nested classes（巢狀類別）</strong>（Slide 108）。</p>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-amber-700">Exercises（練習題；Slide 109）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- 1. Write a short Java method, <code class="font-mono text-indigo-700 font-bold">isMultiple</code>, that takes two <code class="font-mono">long</code> values, <code class="font-mono">n</code> and <code class="font-mono">m</code>, and returns <code class="font-mono">true</code> if and only if <code class="font-mono">n</code> is a multiple of <code class="font-mono">m</code>, that is, $n = m \cdot i$ for some integer $i$（Slide 109）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- 2. Write a short Java method that takes an integer <code class="font-mono">n</code> and returns the sum of all positive integers less than or equal to <code class="font-mono">n</code>（回傳所有小於或等於 $n$ 的正整數之和，即 $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$；Slide 109）。</p>
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleCard('oop-ex-exercises-solution')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Solutions: Exercises 1 &amp; 2 Java Methods (Slide 109)
+                        </button>
+                        <div id="oop-ex-exercises-solution" class="toggle-content hidden mt-2">
+                            <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Exercise 1: returns true iff n is a multiple of m (n = m * i for some integer i)</span>
 <span class="text-sky-400">public static boolean</span> <span class="text-amber-300">isMultiple</span>(<span class="text-sky-400">long</span> n, <span class="text-sky-400">long</span> m) {
-    <span class="text-purple-400">return</span> (m != <span class="text-orange-300">0</span> &amp;&amp; n % m == <span class="text-orange-300">0</span>);
+    <span class="text-purple-400">if</span> (m == <span class="text-orange-300">0</span>) {
+        <span class="text-purple-400">return</span> n == <span class="text-orange-300">0</span>; <span class="text-emerald-400">// 0 = 0 * i holds for any integer i</span>
+    }
+    <span class="text-purple-400">return</span> (n % m) == <span class="text-orange-300">0</span>;
 }
 
-<span class="text-emerald-400">// Answer 2: sum of all positive integers &lt;= n</span>
-<span class="text-sky-400">public static long</span> <span class="text-amber-300">sumPositive</span>(<span class="text-sky-400">int</span> n) {
-    <span class="text-purple-400">if</span> (n &lt;= <span class="text-orange-300">0</span>) <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>;
-    <span class="text-purple-400">return</span> (<span class="text-sky-400">long</span>) n * (n + <span class="text-orange-300">1</span>) / <span class="text-orange-300">2</span>;
+<span class="text-emerald-400">// Exercise 2: returns the sum of all positive integers less than or equal to n</span>
+<span class="text-sky-400">public static int</span> <span class="text-amber-300">sumToN</span>(<span class="text-sky-400">int</span> n) {
+    <span class="text-purple-400">if</span> (n &lt;= <span class="text-orange-300">0</span>) {
+        <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>;
+    }
+    <span class="text-purple-400">return</span> n * (n + <span class="text-orange-300">1</span>) / <span class="text-orange-300">2</span>;
 }</code></pre>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- Part 6: Polymorphism (Slides 110 - 124) -->
-        <div id="sec-oop-polymorphism" class="space-y-5 pt-4 border-t border-slate-200">
-            <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3 flex items-center gap-2">
-                <i class="fa-solid fa-shapes text-indigo-600 text-lg"></i>
-                <span>Polymorphism（多型）</span>
-            </h3>
-
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-5">
-                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-purple-500 shadow-2xs space-y-2.5">
-                    <p class="font-bold text-purple-950 text-lg border-b border-slate-100 pb-2">Polymorphism Overview &amp; Two Types（多型概述與兩種類型 — Slides 110 - 120）</p>
-                    <p class="text-sm md:text-base text-slate-800">■ Polymorphism in Java, meaning <strong class="text-purple-700">"many forms,"</strong> is a core concept of Object-Oriented Programming (OOP) that allows a single action to be performed in different ways.</p>
-
-                    <p class="text-sm md:text-base text-slate-800 pt-1">■ <strong class="text-indigo-700">1. Compile-time Polymorphism (Method Overloading)（編譯時期多型／方法多載 — Slide 112）</strong>：</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Multiple methods within the same class share the same name but have different parameter lists (different number of arguments, different data types of arguments, or different order of arguments).</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- The compiler determines which method to call based on the arguments passed during the method invocation.</p>
-
-                    <p class="text-sm md:text-base text-slate-800 pt-2 border-t border-slate-100">■ <strong class="text-indigo-700">2. Runtime Polymorphism (Method Overriding)（執行時期多型／方法覆寫 — Slides 114 &amp; 117）</strong>：</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- A subclass provides a specific implementation for a method that is already defined in its superclass.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- The method to be executed is determined at runtime based on the actual type of the object, not the type of the reference variable. This is achieved through inheritance and the extends keyword.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- In this runtime example, even though myDog and myCat are declared as Animal type references, the specific makeSound() implementation of Dog and Cat is invoked at runtime because the actual objects they refer to are Dog and Cat instances, respectively.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- This demonstrates how a single method call (makeSound()) can lead to different behaviors depending on the object's actual type.</p>
-
-                    <p class="text-sm md:text-base text-slate-800 pt-2 border-t border-slate-100">■ <strong class="text-indigo-700">Key features of polymorphism（多型關鍵特性 — Slide 120）</strong>：</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Multiple Behaviors: The same method can behave differently depending on the object that calls this method.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Method Overriding: A child class can redefine a method of its parent class.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Method Overloading: We can define multiple methods with the same name but different parameters.</p>
-                    <p class="pl-5 text-sm md:text-base text-slate-700">- Runtime Decision: At runtime, Java determines which method to call depending on the object's actual class.</p>
-
-                    <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-img-slide111')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand Polymorphism in Java Hierarchy Diagram (Slide 111)
-                        </button>
-                        <button type="button" onclick="toggleCard('oop-ex-polymorphism')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
-                            Expand Overloading, Overriding &amp; Parent/Subclass Examples (Slides 113, 115 - 116, 118 - 119)
-                        </button>
+                <!-- Polymorphism: Overloading, Overriding, Pros & Cons (Slides 110 - 124) -->
+                <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-purple-600 shadow-2xs space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-lg md:text-xl font-bold text-slate-900">
+                            <i class="fa-solid fa-shapes text-purple-600 mr-2"></i>Polymorphism（多型：Compile-time vs Runtime、優缺點）
+                        </h3>
+                        <span class="text-xs font-semibold bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full">Slides 110 - 124</span>
                     </div>
 
-                    <div id="oop-img-slide111" class="toggle-content hidden mt-3">
-                        <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide111.png" alt="Polymorphism in Java compile-time and runtime diagram" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
-                            <div class="text-sm text-slate-600 text-center">Polymorphism in Java（Compile-time vs. Runtime Polymorphism — Slide 111）</div>
+                    <div class="space-y-1.5">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-purple-800 text-base md:text-lg">Polymorphism（多型；Slide 110）</strong>：Polymorphism in Java, meaning "many forms," is a core concept of Object-Oriented Programming (OOP) that allows a single action to be performed in different ways（意為「多種型態」，是 OOP 核心概念，讓單一動作能以不同方式執行）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-indigo-700">Two types（兩種類型；Slides 111 - 112）</strong>：</p>
+                        <p class="pl-10 text-sm md:text-base text-slate-700">• <strong class="text-sky-700">1. Compile-time Polymorphism (Method Overloading — 編譯期多型／方法多載；Slide 112)</strong>：</p>
+                        <p class="pl-14 text-xs md:text-sm text-slate-700">▸ Multiple methods within the same class share the same name but have different parameter lists (different number of arguments, different data types of arguments, or different order of arguments)（同一類別中多個方法同名但參數列不同：參數數量、參數型別或參數順序不同）。</p>
+                        <p class="pl-14 text-xs md:text-sm text-slate-700">▸ The compiler determines which method to call based on the arguments passed during the method invocation（編譯器依據呼叫時傳入的引數決定呼叫哪個方法）。</p>
+                        <p class="pl-10 text-sm md:text-base text-slate-700">• <strong class="text-purple-700">2. Runtime Polymorphism (Method Overriding — 執行期多型／方法覆寫；Slide 114)</strong>：</p>
+                        <p class="pl-14 text-xs md:text-sm text-slate-700">▸ A subclass provides a specific implementation for a method that is already defined in its superclass（子類別為父類別中已定義的方法提供特定實作）。</p>
+                        <p class="pl-14 text-xs md:text-sm text-slate-700">▸ The method to be executed is determined at runtime based on the actual type of the object, not the type of the reference variable. This is achieved through inheritance and the <code class="font-mono text-indigo-700 font-bold">extends</code> keyword（執行哪個方法在執行期依物件的「實際型別」決定，而非參考變數型別；透過繼承與 <code class="font-mono">extends</code> 關鍵字達成）。</p>
+                    </div>
+
+                    <div class="pt-1">
+                        <button type="button" onclick="toggleCard('oop-fig-polymorphism-types')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Diagram: Polymorphism in Java Classification (Slide 111)
+                        </button>
+                        <div id="oop-fig-polymorphism-types" class="toggle-content hidden mt-3">
+                            <div class="space-y-2">
+                                <img src="png/OOP/polymorphism_types_slide111.png" alt="Polymorphism in Java classification diagram" class="mx-auto h-auto block rounded-lg border border-slate-200" style="width: 560px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Polymorphism in Java（分為 Compile-time Polymorphism &rarr; Method Overloading，與 Runtime Polymorphism &rarr; Method Overriding 及 Virtual Functions；Slide 111）。</div>
+                            </div>
                         </div>
                     </div>
 
-                    <div id="oop-ex-polymorphism" class="toggle-content hidden mt-3 space-y-3">
-                        <img src="png/CISC2003/oop_slide119.png" alt="Geeks main output subclass1 and subclass2" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-800">Runtime Polymorphism Notes &amp; Key Features（執行期多型重點與特性；Slides 117, 120）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- In this runtime example, even though <code class="font-mono text-slate-900">myDog</code> and <code class="font-mono text-slate-900">myCat</code> are declared as <code class="font-mono text-slate-900">Animal</code> type references, the specific <code class="font-mono text-slate-900">makeSound()</code> implementation of <code class="font-mono text-slate-900">Dog</code> and <code class="font-mono text-slate-900">Cat</code> is invoked at runtime because the actual objects they refer to are <code class="font-mono text-slate-900">Dog</code> and <code class="font-mono text-slate-900">Cat</code> instances, respectively（即使宣告為 <code class="font-mono">Animal</code> 參考型別，執行期仍會呼叫實際物件所屬類別的 <code class="font-mono">makeSound()</code>；Slide 117）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- This demonstrates how a single method call (<code class="font-mono text-slate-900">makeSound()</code>) can lead to different behaviors depending on the object's actual type（展現單一方法呼叫依物件實際型別產生不同行為；Slide 117）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-purple-700">Key features of polymorphism（多型關鍵特性；Slide 120）</strong>：</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <strong class="text-slate-900">Multiple Behaviors</strong>：The same method can behave differently depending on the object that calls this method（同一方法依呼叫物件不同而有不同行為）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <strong class="text-slate-900">Method Overriding</strong>：A child class can redefine a method of its parent class（子類別可重新定義父類別方法）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <strong class="text-slate-900">Method Overloading</strong>：We can define multiple methods with the same name but different parameters（可定義同名但不同參數的多個方法）。</p>
+                        <p class="pl-10 text-xs md:text-sm text-slate-700">• <strong class="text-slate-900">Runtime Decision</strong>：At runtime, Java determines which method to call depending on the object's actual class（執行期依物件實際所屬類別決定呼叫哪個方法）。</p>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-sm md:text-base text-slate-800">■ <strong class="text-emerald-700">Why Use Polymorphism（為何使用多型；Slides 121 - 122）</strong>：</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-emerald-700">Code Reusability（程式碼重用性）</strong>：Polymorphism allows the same method or class to be used with different types of objects, which makes the code more useable（Slide 121）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-indigo-700">Flexibility（彈性）</strong>：Polymorphism enables object of different classes to be treated as objects of a common superclass, which provides flexibility in method execution and object interaction（讓不同類別的物件可作為共同父類別的物件處理，提升方法執行與物件互動的彈性；Slide 121）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-sky-700">Abstraction（抽象化）</strong>：It allows the use of abstract classes or interfaces, enabling you to work with general types (like a superclass or interface) instead of concrete types (like specific subclasses), thus simplifying the interaction with objects（允許使用抽象類別或介面，以一般型別取代具體型別操作，簡化物件互動；Slide 122）。</p>
+                        <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-purple-700">Dynamic Behavior（動態行為）</strong>：With polymorphism, Java can select the appropriate method to call at runtime, giving the program dynamic behavior based on the actual object type rather than the reference type, which enhances flexibility（執行期依實際物件型別而非參考型別選擇適當方法，賦予程式動態行為與更高彈性；Slide 122）。</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+                        <div class="space-y-1">
+                            <p class="text-sm md:text-base text-slate-800">■ <strong class="text-emerald-700">Advantages of Polymorphism（多型優點；Slide 123）</strong>：</p>
+                            <p class="pl-5 text-xs md:text-sm text-slate-700">- Encourages code reuse（促進程式碼重用）。</p>
+                            <p class="pl-5 text-xs md:text-sm text-slate-700">- Simplifies maintenance（簡化維護）。</p>
+                            <p class="pl-5 text-xs md:text-sm text-slate-700">- Enables dynamic method dispatch（啟用動態方法分派）。</p>
+                            <p class="pl-5 text-xs md:text-sm text-slate-700">- Helps in writing generic code that works with many types（有助撰寫適用於多種型別的通用程式碼）。</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-sm md:text-base text-slate-800">■ <strong class="text-rose-600">Disadvantages of Polymorphism（多型缺點；Slide 124）</strong>：</p>
+                            <p class="pl-5 text-xs md:text-sm text-slate-700">- It can make more difficult to understand the behavior of an object（可能使理解物件實際行為變得較困難）。</p>
+                            <p class="pl-5 text-xs md:text-sm text-slate-700">- This may cause performance issues, as polymorphic behavior may require additional computations at runtime（可能造成效能問題，因多型行為在執行期可能需要額外運算）。</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 flex flex-wrap gap-2.5">
+                        <button type="button" onclick="toggleCard('oop-ex-poly-overloading')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Compile-time Polymorphism — Calculator &amp; PolymorphismExample (Slide 113)
+                        </button>
+                        <button type="button" onclick="toggleCard('oop-ex-poly-animal')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Runtime Polymorphism — Animal, Dog, Cat &amp; RuntimePolymorphismExample (Slides 115 - 116)
+                        </button>
+                        <button type="button" onclick="toggleCard('oop-ex-poly-parent')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
+                            Expand Example: Runtime Polymorphism — Parent, subclass1, subclass2 &amp; Geeks (Slides 118 - 119)
+                        </button>
+                    </div>
+
+                    <div id="oop-ex-poly-overloading" class="toggle-content hidden mt-2">
                         <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 113: Compile-time Polymorphism (Method Overloading)</span>
 <span class="text-sky-400">class</span> <span class="text-amber-300">Calculator</span> {
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">add</span>(<span class="text-sky-400">int</span> a, <span class="text-sky-400">int</span> b) { <span class="text-purple-400">return</span> a + b; }
-    <span class="text-sky-400">public int</span> <span class="text-amber-300">add</span>(<span class="text-sky-400">int</span> a, <span class="text-sky-400">int</span> b, <span class="text-sky-400">int</span> c) { <span class="text-purple-400">return</span> a + b + c; }
-    <span class="text-sky-400">public double</span> <span class="text-amber-300">add</span>(<span class="text-sky-400">double</span> a, <span class="text-sky-400">double</span> b) { <span class="text-purple-400">return</span> a + b; }
+    <span class="text-emerald-400">// Method to add two integers</span>
+    <span class="text-sky-400">public int</span> <span class="text-amber-300">add</span>(<span class="text-sky-400">int</span> a, <span class="text-sky-400">int</span> b) {
+        <span class="text-purple-400">return</span> a + b;
+    }
+
+    <span class="text-emerald-400">// Method to add three integers (overloaded method)</span>
+    <span class="text-sky-400">public int</span> <span class="text-amber-300">add</span>(<span class="text-sky-400">int</span> a, <span class="text-sky-400">int</span> b, <span class="text-sky-400">int</span> c) {
+        <span class="text-purple-400">return</span> a + b + c;
+    }
+
+    <span class="text-emerald-400">// Method to add two doubles (overloaded method)</span>
+    <span class="text-sky-400">public double</span> <span class="text-amber-300">add</span>(<span class="text-sky-400">double</span> a, <span class="text-sky-400">double</span> b) {
+        <span class="text-purple-400">return</span> a + b;
+    }
 }
 
-<span class="text-emerald-400">// Slides 115-116: Runtime Polymorphism (Method Overriding)</span>
-<span class="text-sky-400">class</span> <span class="text-amber-300">Animal</span> {
-    <span class="text-sky-400">public void</span> <span class="text-amber-300">makeSound</span>() { System.out.println(<span class="text-rose-300">"The animal makes a sound."</span>); }
-}
-<span class="text-sky-400">class</span> <span class="text-amber-300">Dog</span> <span class="text-sky-400">extends</span> Animal {
-    <span class="text-purple-400">@Override</span>
-    <span class="text-sky-400">public void</span> <span class="text-amber-300">makeSound</span>() { System.out.println(<span class="text-rose-300">"The dog barks: Woof Woof!"</span>); }
-}
-<span class="text-sky-400">class</span> <span class="text-amber-300">Cat</span> <span class="text-sky-400">extends</span> Animal {
-    <span class="text-purple-400">@Override</span>
-    <span class="text-sky-400">public void</span> <span class="text-amber-300">makeSound</span>() { System.out.println(<span class="text-rose-300">"The cat meows: Meow Meow!"</span>); }
+<span class="text-sky-400">public class</span> <span class="text-amber-300">PolymorphismExample</span> {
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        Calculator calc = <span class="text-purple-400">new</span> Calculator();
+        System.out.println(<span class="text-rose-300">"Sum of two integers: "</span> + calc.add(<span class="text-orange-300">5</span>, <span class="text-orange-300">10</span>));
+        System.out.println(<span class="text-rose-300">"Sum of three integers: "</span> + calc.add(<span class="text-orange-300">5</span>, <span class="text-orange-300">10</span>, <span class="text-orange-300">15</span>));
+        System.out.println(<span class="text-rose-300">"Sum of two doubles: "</span> + calc.add(<span class="text-orange-300">3.5</span>, <span class="text-orange-300">2.7</span>));
+    }
 }</code></pre>
                     </div>
+
+                    <div id="oop-ex-poly-animal" class="toggle-content hidden mt-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 115: Superclass Animal and subclasses Dog, Cat</span>
+<span class="text-sky-400">class</span> <span class="text-amber-300">Animal</span> {
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">makeSound</span>() {
+        System.out.println(<span class="text-rose-300">"The animal makes a sound."</span>);
+    }
+}
+
+<span class="text-sky-400">class</span> <span class="text-amber-300">Dog</span> <span class="text-sky-400">extends</span> Animal {
+    @Override <span class="text-emerald-400">// Annotation indicating method override</span>
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">makeSound</span>() {
+        System.out.println(<span class="text-rose-300">"The dog barks: Woof Woof!"</span>);
+    }
+}
+
+<span class="text-sky-400">class</span> <span class="text-amber-300">Cat</span> <span class="text-sky-400">extends</span> Animal {
+    @Override
+    <span class="text-sky-400">public void</span> <span class="text-amber-300">makeSound</span>() {
+        System.out.println(<span class="text-rose-300">"The cat meows: Meow Meow!"</span>);
+    }
+}
+
+<span class="text-emerald-400">// Slide 116: RuntimePolymorphismExample</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">RuntimePolymorphismExample</span> {
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        Animal myAnimal = <span class="text-purple-400">new</span> Animal();
+        Animal myDog = <span class="text-purple-400">new</span> Dog(); <span class="text-emerald-400">// Upcasting: Animal reference to Dog object</span>
+        Animal myCat = <span class="text-purple-400">new</span> Cat(); <span class="text-emerald-400">// Upcasting: Animal reference to Cat object</span>
+
+        myAnimal.makeSound(); <span class="text-emerald-400">// Calls Animal's makeSound</span>
+        myDog.makeSound();    <span class="text-emerald-400">// Calls Dog's makeSound</span>
+        myCat.makeSound();    <span class="text-emerald-400">// Calls Cat's makeSound</span>
+    }
+}</code></pre>
+                    </div>
+
+                    <div id="oop-ex-poly-parent" class="toggle-content hidden mt-2 space-y-2">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 118: Parent, subclass1, subclass2</span>
+<span class="text-emerald-400">// Class 1 - Helper class</span>
+<span class="text-sky-400">class</span> <span class="text-amber-300">Parent</span> {
+    <span class="text-emerald-400">// Method of parent class</span>
+    <span class="text-sky-400">void</span> <span class="text-amber-300">Print</span>() {
+        System.out.println(<span class="text-rose-300">"parent class"</span>);
+    }
+}
+
+<span class="text-emerald-400">// Class 2 - Helper class</span>
+<span class="text-sky-400">class</span> <span class="text-amber-300">subclass1</span> <span class="text-sky-400">extends</span> Parent {
+    <span class="text-emerald-400">// Method</span>
+    <span class="text-sky-400">void</span> <span class="text-amber-300">Print</span>() {
+        System.out.println(<span class="text-rose-300">"subclass1"</span>);
+    }
+}
+
+<span class="text-emerald-400">// Class 3 - Helper class</span>
+<span class="text-sky-400">class</span> <span class="text-amber-300">subclass2</span> <span class="text-sky-400">extends</span> Parent {
+    <span class="text-emerald-400">// Method</span>
+    <span class="text-sky-400">void</span> <span class="text-amber-300">Print</span>() {
+        System.out.println(<span class="text-rose-300">"subclass2"</span>);
+    }
+}
+
+<span class="text-emerald-400">// Slide 119: Class 4 - Main class Geeks</span>
+<span class="text-sky-400">class</span> <span class="text-amber-300">Geeks</span> {
+    <span class="text-emerald-400">// Main driver method</span>
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        <span class="text-emerald-400">// Creating object of class 1</span>
+        Parent a;
+
+        <span class="text-emerald-400">// Now we will be calling print methods inside main() method</span>
+        a = <span class="text-purple-400">new</span> subclass1();
+        a.Print();
+
+        a = <span class="text-purple-400">new</span> subclass2();
+        a.Print();
+    }
+}
+
+<span class="text-emerald-400">// Output (Slide 119)</span>
+subclass1
+subclass2</code></pre>
+                    </div>
                 </div>
+
 
                 <!-- Why Use Polymorphism, Advantages & Disadvantages -->
                 <div class="p-4 md:p-5 bg-white rounded-xl border-l-4 border-teal-500 shadow-2xs space-y-2.5">
