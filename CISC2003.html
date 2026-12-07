@@ -136,10 +136,9 @@
                     <span>6. Stacks & Queues</span>
                     <i class="fa-solid fa-chevron-down text-[10px]"></i>
                 </button>
-                <div class="absolute left-0 mt-0 w-60 bg-slate-800 border border-slate-700 rounded-lg shadow-lg hidden group-hover:block z-50 py-1">
-                    <a href="#sec-sq-1" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">6.1 Stack ADT, ArrayStack, LinkedStack & Applications</a>
-                    <a href="#sec-sq-2" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">6.2 Queue ADT, Circular Array, LinkedQueue & Josephus</a>
-                    <a href="#sec-sq-3" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">6.3 Double-Ended Queues (Deque)</a>
+                <div class="absolute left-0 mt-0 w-64 bg-slate-800 border border-slate-700 rounded-lg shadow-lg hidden group-hover:block z-50 py-1">
+                    <a href="#sec-stacks-and-queues" class="block px-4 py-2 hover:bg-slate-700 text-slate-200 font-semibold border-b border-slate-700/70">6. Stacks & Queues</a>
+    
                 </div>
             </div>
 
@@ -2519,29 +2518,30 @@ public static int sumPositive(int n) {
                 <p class="pl-8 text-slate-700">- <strong class="text-slate-900">Define each possible recursive call so that it makes progress towards a base case（確保每次遞歸呼叫都朝 base case 前進）</strong>。</p>
             </div>
 
-           <!-- Linear Recursion Example: linearSum -->
+            <!-- Linear Recursion Example: linearSum -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('rec-ex-linearsum')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
                     <span>Example of Linear Recursion: linearSum（線性遞歸範例：陣列前 n 項總和 — Slide 27）</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
                 <div id="rec-ex-linearsum" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <p class="text-slate-800">- <strong class="text-slate-900">Input（輸入）</strong>: Array, <code class="font-mono">A</code>, of integers; Integer <code class="font-mono">n</code> such that $0 \le n \le \text{length of } A$[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)。</p>
-                    <p class="text-slate-800">- <strong class="text-slate-900">Output（輸出）</strong>: <strong class="text-indigo-700">Sum of the first n integers in A（陣列 A 前 n 個整數的總和）</strong>[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)。</p>
+                    <p class="text-slate-800">- <strong class="text-slate-900">Input（輸入）</strong>: Array, <code class="font-mono">A</code>, of integers; Integer <code class="font-mono">n</code> such that $0 \le n \le \text{length of } A$。</p>
+                    <p class="text-slate-800">- <strong class="text-slate-900">Output（輸出）</strong>: <strong class="text-indigo-700">Sum of the first n integers in A（陣列 A 前 n 個整數的總和）</strong>。</p>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-amber-300">Algorithm linearSum</span>(A, n):
-                <span class="text-purple-400">if</span> n = <span class="text-orange-300">0</span> <span class="text-purple-400">then</span>
-                    <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>
-                <span class="text-purple-400">else</span>
-                    <span class="text-purple-400">return</span> linearSum(A, n - <span class="text-orange-300">1</span>) + A[n - <span class="text-orange-300">1</span>]</code></pre>
-                    <p class="text-slate-800">- <strong class="text-indigo-700">Recursion trace of linearSum(data, 5) called on array data = [4, 3, 6, 2, 8]</strong>[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span):</p>
-                    <p class="pl-6 text-slate-700">- 呼叫鏈：<code class="font-mono">linearSum(data, 5)</code> → <code class="font-mono">linearSum(data, 4)</code> → <code class="font-mono">linearSum(data, 3)</code> → <code class="font-mono">linearSum(data, 2)</code> → <code class="font-mono">linearSum(data, 1)</code> → <code class="font-mono">linearSum(data, 0)</code>[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)。</p>
-                    <p class="pl-6 text-slate-700">- 回傳鏈：<code class="font-mono">return 0</code> → <code class="font-mono">return 0 + data[0] = 0 + 4 = 4</code> → <code class="font-mono">return 4 + data[1] = 4 + 3 = 7</code> → <code class="font-mono">return 7 + data[2] = 7 + 6 = 13</code> → <code class="font-mono">return 13 + data[3] = 13 + 2 = 15</code> → <code class="font-mono">return 15 + data[4] = 15 + 8 = 23</code>[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)。</p>
+    <span class="text-purple-400">if</span> n = <span class="text-orange-300">0</span> <span class="text-purple-400">then</span>
+        <span class="text-purple-400">return</span> <span class="text-orange-300">0</span>
+    <span class="text-purple-400">else</span>
+        <span class="text-purple-400">return</span> linearSum(A, n - <span class="text-orange-300">1</span>) + A[n - <span class="text-orange-300">1</span>]</code></pre>
+                    <p class="text-slate-800">- <strong class="text-indigo-700">Recursion trace of linearSum(data, 5) called on array data = [4, 3, 6, 2, 8]</strong>:</p>
+                    <p class="pl-6 text-slate-700">- 呼叫鏈：<code class="font-mono">linearSum(data, 5)</code> → <code class="font-mono">linearSum(data, 4)</code> → <code class="font-mono">linearSum(data, 3)</code> → <code class="font-mono">linearSum(data, 2)</code> → <code class="font-mono">linearSum(data, 1)</code> → <code class="font-mono">linearSum(data, 0)</code>。</p>
+                    <p class="pl-6 text-slate-700">- 回傳鏈：<code class="font-mono">return 0</code> → <code class="font-mono">return 0 + data[0] = 0 + 4 = 4</code> → <code class="font-mono">return 4 + data[1] = 4 + 3 = 7</code> → <code class="font-mono">return 7 + data[2] = 7 + 6 = 13</code> → <code class="font-mono">return 13 + data[3] = 13 + 2 = 15</code> → <code class="font-mono">return 15 + data[4] = 15 + 8 = 23</code>。</p>
                     <div class="space-y-2 pt-2">
                         <img src="png/CISC2003/螢幕截圖 2026-12-07 下午6.43.46.png" alt="Example of Linear Recursion linearSum trace" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
                         <div class="text-sm text-slate-600 text-center">Example of Linear Recursion: <code class="font-mono">linearSum(data, 5)</code>（線性遞歸演算法與追蹤圖 — Slide 27）[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)</div>
                     </div>
                 </div>
             </div>
+
 
             <!-- Linear Recursion Example: Reversing an Array & Defining Arguments -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
