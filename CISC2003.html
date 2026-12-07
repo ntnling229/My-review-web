@@ -824,14 +824,14 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
     <!-- MODULE 2: OBJECT-ORIENTED PROGRAMMING                                 -->
     <!-- ===================================================================== -->
     <section id="sec-oop" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8 text-base text-slate-800 leading-relaxed">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5">
                 <span class="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-lg text-2xl md:text-3xl font-bold leading-none">§2</span>
                 Object-Oriented Programming（物件導向程式設計）
             </h2>
         </div>
 
-        <!-- Part 1: Terminology, General Structure & Design Goals (Slides 1 - 13) -->
+        <!-- Part 1: Terminology, General Structure, Goals & Design Principles (Slides 1 - 14) -->
         <div id="sec-oop-basics" class="space-y-5">
             <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
                 Terminology, Goals &amp; Design Principles（術語、目標與設計原則）
@@ -839,13 +839,13 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Terminology &amp; Class Structure（術語與類別結構 — Slides 2 - 4）</p>
-                    <p class="text-slate-800">■ Each <strong class="text-indigo-700">object（物件）</strong> created in a program is an <strong class="text-indigo-700">instance（實例）</strong> of a <strong class="text-indigo-700">class（類別）</strong>.</p>
-                    <p class="text-slate-800">■ Each class presents to the outside world a concise and consistent view of the objects, without going into too much unnecessary detail or giving others access to the inner workings of the objects（向外界呈現簡潔一致的視圖，隱藏不必要的細節與內部運作）.</p>
-                    <p class="text-slate-800">■ The class definition typically specifies <strong class="text-indigo-700">instance variables（實例變數）</strong>, also known as <strong class="text-slate-900">data fields（數據欄位）</strong>, that the object contains, as well as the <strong class="text-indigo-700">methods（方法）</strong>, also known as <strong class="text-slate-900">member functions（成員函式）</strong>, that the object can execute.</p>
-                    <div class="pl-4 pt-1 space-y-1 text-slate-700">
-                        <p class="font-semibold text-slate-900">- General structure of a class（類別的一般結構 — Slide 4）：</p>
-                        <div class="pl-4 font-mono text-xs md:text-sm text-slate-900 leading-relaxed">
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Terminology &amp; Class Structure（術語與類別結構 — Slides 2 - 4）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Each <strong class="text-indigo-700">object（物件）</strong> created in a program is an <strong class="text-indigo-700">instance（實例）</strong> of a <strong class="text-indigo-700">class（類別）</strong>.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Each class presents to the outside world a concise and consistent view of the objects, without going into too much unnecessary detail or giving others access to the inner workings of the objects（向外界呈現簡潔一致的視圖，不透露過多不必要的細節，也不讓外部直接存取物件內部運作）.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ The class definition typically specifies <strong class="text-indigo-700">instance variables（實例變數）</strong>, also known as <strong class="text-slate-900">data fields（數據欄位）</strong>, that the object contains, as well as the <strong class="text-indigo-700">methods（方法）</strong>, also known as <strong class="text-slate-900">member functions（成員函式）</strong>, that the object can execute.</p>
+                    <div class="pl-5 pt-1 space-y-1.5">
+                        <p class="text-sm md:text-base font-semibold text-indigo-800">- General structure of a class（類別的一般結構 — Slide 4）：</p>
+                        <div class="pl-5 font-mono text-xs md:text-sm text-slate-900 leading-relaxed">
                             <div>Modifier class Example {</div>
                             <div class="pl-4">field<span class="text-rose-600 font-bold">s</span>;</div>
                             <div class="pl-4">constructor<span class="text-rose-600 font-bold">s</span>;</div>
@@ -857,26 +857,26 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                 </div>
 
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Goals of Object-Oriented Software（物件導向軟體目標 — Slide 5）</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Robustness（穩健性、魯棒性）</strong>：We want software to be capable of handling <strong class="text-slate-900">unexpected inputs（非預期輸入）</strong> that are not explicitly defined for its application.</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Adaptability（適應性）</strong>：Software needs to be able to evolve over time in response to changing conditions in its environment—minimal change on different <strong class="text-slate-900">hardware（硬體）</strong> and <strong class="text-slate-900">operating system（作業系統）</strong> platform.</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Reusability（可重用性）</strong>：The same code should be usable as a component of different systems in various applications.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Goals of Object-Oriented Software（物件導向軟體目標 — Slide 5）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Robustness（穩健性、魯棒性）</strong>：We want software to be capable of handling <strong class="text-rose-700">unexpected inputs（非預期輸入）</strong> that are not explicitly defined for its application.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Adaptability（適應性）</strong>：Software needs to be able to evolve over time in response to changing conditions in its environment—minimal change on different <strong class="text-slate-900">hardware（硬體）</strong> and <strong class="text-slate-900">operating system（作業系統）</strong> platform.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Reusability（可重用性）</strong>：The same code should be usable as a component of different systems in various applications.</p>
                 </div>
 
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-4">
                     <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Object-Oriented Design Principles（物件導向設計原則 — Slides 6 - 11）</p>
-                
+
                     <div class="space-y-1.5">
                         <p class="text-base font-bold text-indigo-800">■ Modularity（模塊化 — Slides 6 - 7）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- Modularity refers to an organizing principle in which different components of a software system are divided into <strong class="text-slate-900">separate functional units（獨立功能單元）</strong>.</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-emerald-700">Robustness（穩健性）</strong> is greatly increased because it is easier to test and debug separate components before they are integrated into a larger software system.</p>
                     </div>
-                
+
                     <div class="space-y-1.5 pt-2 border-t border-slate-100">
                         <p class="text-base font-bold text-indigo-800">■ Encapsulation（封裝 — Slides 6 &amp; 8）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- One of the main advantages of encapsulation is that it gives one programmer freedom to implement the details of a component, without concern that other programmers will be writing code that intricately depends on those internal decisions.</p>
                     </div>
-                
+
                     <div class="space-y-1.5 pt-2 border-t border-slate-100">
                         <p class="text-base font-bold text-indigo-800">■ Abstraction（抽象化）&amp; Abstract Data Types (ADTs)（抽象數據類型 — Slides 6 &amp; 9 - 11）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- Abstraction in Java is a process of <strong class="text-slate-900">hiding the implementation details（隱藏實作細節）</strong> from the user and showing only the <strong class="text-slate-900">functionality（功能介面）</strong> to the user.</p>
@@ -886,7 +886,7 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                         <p class="pl-5 text-sm md:text-base text-slate-700">• An ADT specifies <strong class="text-indigo-700">what</strong> each operation does, but <strong class="text-rose-700">not how</strong> it does.</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">• The collective set of behaviors supported by an ADT is its <strong class="text-slate-900">public interface（公開介面）</strong>.</p>
                         <div class="pl-5 pt-1 space-y-1">
-                            <p class="text-sm md:text-base text-slate-800">◦ <strong class="text-indigo-700">Abstract modifier（抽象修飾詞）：</strong></p>
+                            <p class="text-sm md:text-base text-slate-800">◦ <strong class="text-indigo-700">Abstract modifier（抽象修飾詞 — Slide 10）：</strong></p>
                             <div class="pl-5 font-mono text-xs md:text-sm text-slate-900 leading-relaxed">
                                 <div><strong class="font-extrabold text-indigo-700">abstract</strong> class Person {</div>
                                 <div class="pl-4">public <strong class="font-extrabold text-indigo-700">abstract</strong> void run();</div>
@@ -894,46 +894,45 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                             </div>
                         </div>
                     </div>
-                
+
                     <div class="pt-3 border-t border-slate-100">
                         <button type="button" onclick="toggleCard('oop-img-slide6')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Design Principles Diagram (Slide 6)
                         </button>
                         <div id="oop-img-slide6" class="toggle-content hidden mt-3">
                             <div class="space-y-2">
-                                <img src="png/CISC2003/oop_slide6.png" alt="Modularity, Abstraction, and Encapsulation illustrations" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                                <img src="png/CISC2003/oop_slide6.png" alt="Modularity, Abstraction, and Encapsulation illustrations" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
                                 <div class="text-sm text-slate-600 text-center">Object-Oriented Design Principles（Modularity, Abstraction, Encapsulation — Slide 6）</div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-4">
                     <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Object-Oriented Software Design &amp; UML（物件導向軟體設計與 UML — Slides 12 - 14）</p>
-                
+
                     <div class="space-y-1.5">
                         <p class="text-base font-bold text-indigo-800">■ Responsibilities（職責 — Slide 12）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- Divide the work into different actors, each with a different responsibility（將工作分配給不同角色，各自承擔不同職責）.</p>
                     </div>
-                
+
                     <div class="space-y-1.5 pt-2 border-t border-slate-100">
                         <p class="text-base font-bold text-indigo-800">■ Independence（獨立性 — Slide 12）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- Define the work for each class to be as independent from other classes as possible（讓各類別盡量獨立，降低耦合）.</p>
                     </div>
-                
+
                     <div class="space-y-1.5 pt-2 border-t border-slate-100">
                         <p class="text-base font-bold text-indigo-800">■ Behaviors（行為 — Slide 13）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- Define the behaviors for each class carefully and precisely, so that the consequences of each action performed by a class will be well understood by other classes that interact with it.</p>
                     </div>
-                
+
                     <div class="space-y-2 pt-2 border-t border-slate-100">
                         <p class="text-base font-bold text-indigo-800">■ Unified Modeling Language (UML)（統一塑模語言 — Slide 14）</p>
                         <p class="pl-5 text-sm md:text-base text-slate-700">- A class diagram has three portions（類別圖包含三個部分）：</p>
                         <p class="pl-10 text-sm text-slate-700">• 1. The name of the class（類別名稱）</p>
                         <p class="pl-10 text-sm text-slate-700">• 2. The recommended instance variables（建議的實例變數；<code class="text-indigo-700 font-bold">#</code> 代表 <code class="text-slate-900">protected</code>）</p>
                         <p class="pl-10 text-sm text-slate-700">• 3. The recommended methods of the class（建議的方法；<code class="text-emerald-700 font-bold">+</code> 代表 <code class="text-slate-900">public</code>）</p>
-                
+
                         <div class="pl-5 pt-2">
                             <button type="button" onclick="toggleCard('oop-uml-creditcard-table')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                                 Expand UML Class Diagram Table: CreditCard (Slide 14)
@@ -974,7 +973,6 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
 
@@ -986,36 +984,36 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Inheritance（繼承 — Slides 15 - 23）</p>
-                    <p class="text-slate-800">■ A mechanism for a modular and hierarchical organization is <strong class="text-indigo-700">inheritance（繼承）</strong>.</p>
-                    <p class="pl-4 text-slate-700">- This allows a new class to be defined based upon an existing class as the starting point.</p>
-                    <p class="pl-4 text-slate-700">- The existing class is typically described as the <strong class="text-slate-900">base class（基類）</strong>, <strong class="text-slate-900">parent class（父類）</strong>, or <strong class="text-indigo-700">superclass（超類）</strong>, while the newly defined class is known as the <strong class="text-slate-900">subclass（子類）</strong> or <strong class="text-slate-900">child class</strong>.</p>
-                    <p class="text-slate-800 pt-1">■ Two ways a subclass differentiates itself from its superclass（Slide 18）：</p>
-                    <p class="pl-4 text-slate-700">- A subclass may specialize an existing behavior by providing a new implementation that <strong class="text-indigo-700">overrides（覆寫／覆蓋）</strong> an existing method.</p>
-                    <p class="pl-4 text-slate-700">- A subclass may also extend its superclass by providing brand new methods.</p>
-                    <p class="text-slate-800 pt-1">■ Subclass &amp; Universal Superclass（Slide 20）：</p>
-                    <p class="pl-4 text-slate-700">- Subclass: using <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">extends</code> keyword followed by the name of its superclass. In Java, each class can extend <strong class="text-rose-700">exactly one</strong> other class（單一繼承）. A superclass may have many subclasses.</p>
-                    <p class="pl-4 text-slate-700">- By default, a class automatically inherits from a class <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-semibold">java.lang.Object</code>, which serves as the <strong class="text-indigo-700">universal superclass（通用超類）</strong> in Java.</p>
-                    <p class="text-slate-800 pt-1">■ Subclass Reference Assignment（Slide 23）：</p>
-                    <p class="pl-4 text-slate-700">- A variable with a declared type can be assigned an instance from the subclass of that type（例如 <code class="text-slate-900">CreditCard card2 = new PredatoryCreditCard(...);</code>）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Inheritance（繼承 — Slides 15 - 23）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ A mechanism for a modular and hierarchical organization is <strong class="text-indigo-700">inheritance（繼承）</strong>.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- This allows a new class to be defined based upon an existing class as the starting point.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- The existing class is typically described as the <strong class="text-slate-900">base class（基類）</strong>, <strong class="text-slate-900">parent class（父類）</strong>, or <strong class="text-indigo-700">superclass（超類）</strong>, while the newly defined class is known as the <strong class="text-slate-900">subclass（子類）</strong> or <strong class="text-slate-900">child class</strong>.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ Two ways a subclass differentiates itself from its superclass（Slide 18）：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- A subclass may specialize an existing behavior by providing a new implementation that <strong class="text-indigo-700">overrides（覆寫／覆蓋）</strong> an existing method.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- A subclass may also extend its superclass by providing brand new methods.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ Subclass &amp; Universal Superclass（Slide 20）：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- Subclass: using <code class="px-1.5 py-0.5 bg-slate-100 rounded text-indigo-700 font-semibold">extends</code> keyword followed by the name of its superclass. In Java, each class can extend <strong class="text-rose-700">exactly one</strong> other class（單一繼承）. A superclass may have many subclasses.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- By default, a class automatically inherits from a class <code class="px-1.5 py-0.5 bg-slate-100 rounded text-slate-900 font-semibold">java.lang.Object</code>, which serves as the <strong class="text-indigo-700">universal superclass（通用超類）</strong> in Java.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ Subclass Reference Assignment（Slide 23）：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- A variable with a declared type can be assigned an instance from the subclass of that type（例如 <code class="text-slate-900">CreditCard card2 = new PredatoryCreditCard(...);</code>）.</p>
 
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-img-slide16')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-img-slide16')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Building Inheritance Hierarchy (Slide 16)
                         </button>
-                        <button type="button" onclick="toggleCard('oop-img-slide17')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-img-slide17')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand CreditCard &amp; PredatoryCreditCard UML (Slide 17)
                         </button>
                     </div>
                     <div id="oop-img-slide16" class="toggle-content hidden mt-3">
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide16.png" alt="Building inheritance hierarchy diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide16.png" alt="Building inheritance hierarchy diagram" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Inheritance Hierarchy（Building 繼承階層圖 — Slide 16）</div>
                         </div>
                     </div>
                     <div id="oop-img-slide17" class="toggle-content hidden mt-3">
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide17.png" alt="CreditCard and PredatoryCreditCard UML diagrams" class="mx-auto h-auto block rounded-lg" style="width: 540px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide17.png" alt="CreditCard and PredatoryCreditCard UML diagrams" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">UML Class Diagrams（CreditCard 與 PredatoryCreditCard — Slide 17）</div>
                         </div>
                     </div>
@@ -1060,15 +1058,15 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                 <!-- Constructors & Access Modifiers (Slides 21 - 24) -->
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Constructors &amp; Access Modifiers（建構子與存取修飾詞 — Slides 21 - 24）</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Constructors（建構子 — Slides 21 - 22）</strong>：</p>
-                    <p class="pl-4 text-slate-700">- Constructors are <strong class="text-rose-700">never inherited</strong> in Java; hence, every class must define a constructor for itself. All of its fields must be properly initialized, including any inherited fields.</p>
-                    <p class="pl-4 text-slate-700">- The first operation within the body of a constructor must be to invoke a constructor of the superclass, which initializes the fields defined in the superclass.</p>
-                    <p class="pl-4 text-slate-700">- A constructor of the superclass is invoked explicitly by using the keyword <code class="text-indigo-700 font-semibold">super</code> with appropriate parameters. If a constructor for a subclass does not make an explicit call to <code class="text-slate-900">super</code> or <code class="text-slate-900">this</code> as its first command, then an implicit call to <code class="text-slate-900">super()</code>, the zero-parameter version of the superclass constructor, will be made.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Constructors &amp; Access Modifiers（建構子與存取修飾詞 — Slides 21 - 24）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Constructors（建構子 — Slides 21 - 22）</strong>：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- Constructors are <strong class="text-rose-700">never inherited</strong> in Java; hence, every class must define a constructor for itself. All of its fields must be properly initialized, including any inherited fields.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- The first operation within the body of a constructor must be to invoke a constructor of the superclass, which initializes the fields defined in the superclass.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- A constructor of the superclass is invoked explicitly by using the keyword <code class="text-indigo-700 font-semibold">super</code> with appropriate parameters. If a constructor for a subclass does not make an explicit call to <code class="text-slate-900">super</code> or <code class="text-slate-900">this</code> as its first command, then an implicit call to <code class="text-slate-900">super()</code>, the zero-parameter version of the superclass constructor, will be made.</p>
 
-                    <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Access Modifiers（存取修飾詞 — Slide 24）</strong>：</p>
-                    <div class="pl-4 pt-1">
-                        <button type="button" onclick="toggleCard('oop-modifiers-table')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                    <p class="text-sm md:text-base text-slate-800 pt-2">■ <strong class="text-indigo-700">Access Modifiers（存取修飾詞 — Slide 24）</strong>：</p>
+                    <div class="pl-5 pt-1">
+                        <button type="button" onclick="toggleCard('oop-modifiers-table')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Access Modifiers Table (Slide 24)
                         </button>
                         <div id="oop-modifiers-table" class="toggle-content hidden mt-3">
@@ -1103,11 +1101,11 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                     </button>
                     <div id="oop-ex-progressions" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
                         <p class="text-slate-800">■ A <strong class="text-indigo-700">numeric progression（級數／數列）</strong> is a sequence of numbers, where each number depends on one or more of the previous numbers.</p>
-                        <p class="pl-4">- <strong class="text-slate-900">An arithmetic progression（等差級數）</strong> determines the next number by adding a fixed constant to the previous value.</p>
-                        <p class="pl-4">- <strong class="text-slate-900">A geometric progression（等比級數）</strong> determines the next number by multiplying the previous value by a fixed constant.</p>
-                        <p class="pl-4">- <strong class="text-slate-900">A Fibonacci progression（費波那契級數）</strong> uses the formula $N_{i+1} = N_i + N_{i-1}$.</p>
+                        <p class="pl-5">- <strong class="text-slate-900">An arithmetic progression（等差級數）</strong> determines the next number by adding a fixed constant to the previous value.</p>
+                        <p class="pl-5">- <strong class="text-slate-900">A geometric progression（等比級數）</strong> determines the next number by multiplying the previous value by a fixed constant.</p>
+                        <p class="pl-5">- <strong class="text-slate-900">A Fibonacci progression（費波那契級數）</strong> uses the formula $N_{i+1} = N_i + N_{i-1}$.</p>
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide26.png" alt="Progression inheritance hierarchy diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide26.png" alt="Progression inheritance hierarchy diagram" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Inheritance Hierarchies（Progression 繼承階層圖 — Slide 26）</div>
                         </div>
                         <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 27-28: Progression Base Class</span>
@@ -1205,14 +1203,14 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                 <!-- Keyword: super (Slides 37 - 38) -->
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Keyword: <code class="text-indigo-700">super</code>（super 關鍵字用法 — Slides 37 - 38）</p>
-                    <p class="pl-4 text-slate-700">- 1. Explicitly call the constructors of the parent class（顯式呼叫父類建構子）</p>
-                    <p class="pl-4 text-slate-700">- 2. When a subclass overrides the parent class method, access the parent class method（當子類覆寫父類方法時，存取父類方法）</p>
-                    <p class="pl-4 text-slate-700">- 3. Access variables of the parent class（存取父類變數）</p>
-                    <p class="text-slate-800 pt-1">■ When the subclass does not override the superclass method, you can directly call the superclass method without using <code class="text-slate-900">super</code>（若子類未覆寫同名方法，可直接呼叫超類方法而無需使用 <code class="text-slate-900">super</code>）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Keyword: <code class="text-indigo-700">super</code>（super 關鍵字用法 — Slides 37 - 38）</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- 1. Explicitly call the constructors of the parent class（顯式呼叫父類建構子）</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- 2. When a subclass overrides the parent class method, access the parent class method（當子類覆寫父類方法時，存取父類方法）</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- 3. Access variables of the parent class（存取父類變數）</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ When the subclass does not override the superclass method, you can directly call the superclass method without using <code class="text-slate-900">super</code>（若子類未覆寫同名方法，可直接呼叫超類方法而無需使用 <code class="text-slate-900">super</code>）.</p>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-super')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-super')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Direct Superclass Method Call Example (Slide 38)
                         </button>
                         <div id="oop-ex-super" class="toggle-content hidden mt-3">
@@ -1248,17 +1246,17 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Interfaces（介面 — Slides 39 - 51）</p>
-                    <p class="text-slate-800">■ The main structural element in Java that enforces an <strong class="text-indigo-700">application programming interface (API)</strong> is an <strong class="text-indigo-700">interface（接口／介面）</strong>. An interface is a collection of method declarations with <strong class="text-slate-900">no data（無數據欄位）</strong> and <strong class="text-slate-900">no bodies（無方法主體）</strong>.</p>
-                    <p class="text-slate-800">■ Interfaces do not have constructors and they cannot be directly instantiated（介面沒有建構子，無法直接實例化）. When a class <strong class="text-indigo-700">implements（實作）</strong> an interface, it must implement all of the methods declared in the interface.</p>
-                    <p class="text-slate-800">■ A class can implement <strong class="text-indigo-700">multiple interfaces（多個介面）</strong> even though it may only extend <strong class="text-rose-700">one</strong> other class（Slide 43）.</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Multiple inheritance for interfaces（介面的多重繼承 — Slide 47）</strong>：Multiple inheritance is <strong class="text-rose-700">not allowed</strong> for class, but it <strong class="text-emerald-700">is allowed</strong> for interface（例如 <code class="text-slate-900">public interface Insurable extends Sellable, Transportable</code>）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Interfaces（介面 — Slides 39 - 51）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ The main structural element in Java that enforces an <strong class="text-indigo-700">application programming interface (API)</strong> is an <strong class="text-indigo-700">interface（接口／介面）</strong>. An interface is a collection of method declarations with <strong class="text-slate-900">no data（無數據欄位）</strong> and <strong class="text-slate-900">no bodies（無方法主體）</strong>.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Interfaces do not have constructors and they cannot be directly instantiated（介面沒有建構子，無法直接實例化）. When a class <strong class="text-indigo-700">implements（實作）</strong> an interface, it must implement all of the methods declared in the interface.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ A class can implement <strong class="text-indigo-700">multiple interfaces（多個介面）</strong> even though it may only extend <strong class="text-rose-700">one</strong> other class（Slide 43）.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Multiple inheritance for interfaces（介面的多重繼承 — Slide 47）</strong>：Multiple inheritance is <strong class="text-rose-700">not allowed</strong> for class, but it <strong class="text-emerald-700">is allowed</strong> for interface（例如 <code class="text-slate-900">public interface Insurable extends Sellable, Transportable</code>）.</p>
 
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-ex-interfaces')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-interfaces')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Sellable, Transportable, BoxedItem &amp; Insurable Code (Slides 41 - 47)
                         </button>
-                        <button type="button" onclick="toggleCard('oop-ex-flyanimal')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-flyanimal')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand FlyAnimal Interface &amp; Bird/Insect Diagrams/Code (Slides 48 - 51)
                         </button>
                     </div>
@@ -1324,11 +1322,11 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                     <div id="oop-ex-flyanimal" class="toggle-content hidden mt-3 space-y-4">
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide48.png" alt="Bird and Insect classes diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide48.png" alt="Bird and Insect classes diagram" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Class Bird &amp; Class Insect（Slide 48）</div>
                         </div>
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide49.png" alt="Interface FlyAnimal with Bird and Insect diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide49.png" alt="Interface FlyAnimal with Bird and Insect diagram" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Interface FlyAnimal（以介面抽離跨類別共同行為 fly() — Slide 49）</div>
                         </div>
                         <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slides 50-51: InterfaceDemo</span>
@@ -1370,14 +1368,14 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                 <!-- Abstract Classes (Slides 52 - 54) -->
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2 pt-3 border-t border-slate-200">
-                    <p class="font-bold text-indigo-900 text-lg">Abstract Classes（抽象類別 — Slides 52 - 54）</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Abstract class（抽像類）</strong> serves a role somewhat between that of a traditional class and that of an interface.</p>
-                    <p class="text-slate-800">■ An abstract class may define signatures with empty body, and may define one or more fields and some methods with implementation. Abstract classes is limited to <strong class="text-rose-700">single inheritance（單一繼承）</strong>.</p>
-                    <p class="text-slate-800">■ As is the case with interfaces, an abstract class <strong class="text-rose-700">may not be instantiated（不可直接實例化）</strong>, that is, no object can be created directly from an abstract class. In a sense, it remains an incomplete class.</p>
-                    <p class="text-slate-800">■ A subclass of an abstract class <strong class="text-indigo-700">must provide an implementation（必須實作）</strong> for the abstract methods of its superclass, or else remain abstract. Abstract classes support greater <strong class="text-slate-900">reusability of code（程式碼重用性）</strong>.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Abstract Classes（抽象類別 — Slides 52 - 54）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Abstract class（抽像類）</strong> serves a role somewhat between that of a traditional class and that of an interface.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ An abstract class may define signatures with empty body, and may define one or more fields and some methods with implementation. Abstract classes is limited to <strong class="text-rose-700">single inheritance（單一繼承）</strong>.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ As is the case with interfaces, an abstract class <strong class="text-rose-700">may not be instantiated（不可直接實例化）</strong>, that is, no object can be created directly from an abstract class. In a sense, it remains an incomplete class.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ A subclass of an abstract class <strong class="text-indigo-700">must provide an implementation（必須實作）</strong> for the abstract methods of its superclass, or else remain abstract. Abstract classes support greater <strong class="text-slate-900">reusability of code（程式碼重用性）</strong>.</p>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-abstract-prog')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-abstract-prog')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand AbstractProgression Code (Slide 54)
                         </button>
                         <div id="oop-ex-abstract-prog" class="toggle-content hidden mt-3">
@@ -1412,14 +1410,14 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Exception Classification &amp; Program Problems（異常分類與程式問題 — Slides 55 &amp; 59）</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Exceptions（異常）</strong> are unexpected events that occur during the execution of a program（程式執行期間發生的非預期事件）.</p>
-                    <p class="pl-4 text-slate-700">- 1. Caused by user (can recover)（使用者／可恢復因素）：File cannot be found; Unexpected input; Simply a logical error of programmer.</p>
-                    <p class="pl-4 text-slate-700">- 2. Caused randomly (stop execution)（隨機／系統中斷因素）：The network suddenly broke; Out of memory; No printer connected.</p>
-                    <p class="text-slate-800 pt-1">■ In Java, exceptions are <strong class="text-indigo-700">objects（物件）</strong> that can be <strong class="text-indigo-700">thrown（拋出）</strong> by code that encounters an unexpected situation, and <strong class="text-indigo-700">caught（捕獲）</strong> by a surrounding block of code that handles the problem. If uncaught, an exception causes the virtual machine to stop executing the program and report an appropriate message to the console（Slide 60）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Exception Classification &amp; Program Problems（異常分類與程式問題 — Slides 55 &amp; 59）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Exceptions（異常）</strong> are unexpected events that occur during the execution of a program（程式執行期間發生的非預期事件）.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- 1. Caused by user (can recover)（使用者／可恢復因素）：File cannot be found; Unexpected input; Simply a logical error of programmer.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- 2. Caused randomly (stop execution)（隨機／系統中斷因素）：The network suddenly broke; Out of memory; No printer connected.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ In Java, exceptions are <strong class="text-indigo-700">objects（物件）</strong> that can be <strong class="text-indigo-700">thrown（拋出）</strong> by code that encounters an unexpected situation, and <strong class="text-indigo-700">caught（捕獲）</strong> by a surrounding block of code that handles the problem. If uncaught, an exception causes the virtual machine to stop executing the program and report an appropriate message to the console（Slide 60）.</p>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-problems-table')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-problems-table')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Program Problems Table (Compiler vs Execution — Slide 59)
                         </button>
                         <div id="oop-problems-table" class="toggle-content hidden mt-3">
@@ -1445,26 +1443,26 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                 <!-- 1. Catching Exceptions (Slides 61 - 70) -->
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">1. Catching Exceptions（捕獲異常：try-catch-finally — Slides 61 - 70）</p>
-                    <p class="text-slate-800">■ The general methodology for handling exceptions is a <strong class="text-indigo-700">try-catch</strong> construct in which a guarded fragment of code that might throw an exception is executed.</p>
-                    <p class="text-slate-800">■ Execution flows（Slides 63 - 64 &amp; 68）：</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">1. try+catch</strong>：Run the <code class="text-slate-900">try</code> block; if an exception is thrown, go to the <code class="text-slate-900">catch</code> block to handle it, then execute the statement after the <code class="text-slate-900">try-catch</code> block. If no exception occurs, all <code class="text-slate-900">catch</code> blocks are ignored.</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">2. try+catch+finally</strong>：Run the <code class="text-slate-900">try</code> block; if an exception is thrown, go to <code class="text-slate-900">catch</code>; after <code class="text-slate-900">catch</code> is executed, <code class="text-slate-900">finally</code> is executed, then statements after the construct.</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">3. try+finally</strong>：Run <code class="text-slate-900">try</code>; if an exception is thrown, move to <code class="text-slate-900">finally</code>, then the method exits because the exception was not handled.</p>
-                    <p class="pl-4 text-slate-700">- New exceptions can still be thrown in <code class="text-slate-900">catch</code> and <code class="text-slate-900">finally</code> blocks（考點：若 <code class="text-slate-900">finally</code> 有 <code class="text-slate-900">return</code>，會覆蓋 <code class="text-slate-900">try</code> 的回傳值；若 <code class="text-slate-900">try</code> 回傳基本型別或物件引用而 <code class="text-slate-900">finally</code> 僅修改局部變數 <code class="text-slate-900">x</code>，回傳值仍為 <code class="text-slate-900">try</code> 決定的值）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">1. Catching Exceptions（捕獲異常：try-catch-finally — Slides 61 - 70）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ The general methodology for handling exceptions is a <strong class="text-indigo-700">try-catch</strong> construct in which a guarded fragment of code that might throw an exception is executed.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Execution flows（Slides 63 - 64 &amp; 68）：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">1. try+catch</strong>：Run the <code class="text-slate-900">try</code> block; if an exception is thrown, go to the <code class="text-slate-900">catch</code> block to handle it, then execute the statement after the <code class="text-slate-900">try-catch</code> block. If no exception occurs, all <code class="text-slate-900">catch</code> blocks are ignored.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">2. try+catch+finally</strong>：Run the <code class="text-slate-900">try</code> block; if an exception is thrown, go to <code class="text-slate-900">catch</code>; after <code class="text-slate-900">catch</code> is executed, <code class="text-slate-900">finally</code> is executed, then statements after the construct.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">3. try+finally</strong>：Run <code class="text-slate-900">try</code>; if an exception is thrown, move to <code class="text-slate-900">finally</code>, then the method exits because the exception was not handled.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- New exceptions can still be thrown in <code class="text-slate-900">catch</code> and <code class="text-slate-900">finally</code> blocks（考點：若 <code class="text-slate-900">finally</code> 有 <code class="text-slate-900">return</code>，會覆蓋 <code class="text-slate-900">try</code> 的回傳值；若 <code class="text-slate-900">try</code> 回傳基本型別或物件引用而 <code class="text-slate-900">finally</code> 僅修改局部變數 <code class="text-slate-900">x</code>，回傳值仍為 <code class="text-slate-900">try</code> 決定的值）.</p>
 
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-ex-try-catch')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-try-catch')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Try-Catch, Finally &amp; Command-Line Args Examples (Slides 56 - 58, 62, 65 - 70)
                         </button>
                     </div>
                     <div id="oop-ex-try-catch" class="toggle-content hidden mt-3 space-y-4">
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide69.png" alt="Command line execution of HelloJava and argument parsing" class="mx-auto h-auto block rounded-lg" style="width: 520px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide69.png" alt="Command line execution of HelloJava and argument parsing" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Command-Line Arguments &amp; Integer.parseInt（Slide 69）</div>
                         </div>
                         <div class="space-y-2">
-                            <img src="png/CISC2003/oop_slide70.png" alt="Eclipse Run Configurations Program arguments" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                            <img src="png/CISC2003/oop_slide70.png" alt="Eclipse Run Configurations Program arguments" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
                             <div class="text-sm text-slate-600 text-center">Eclipse Run Configurations（設定 Program arguments — Slide 70）</div>
                         </div>
                         <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Slide 56-57: ArithmeticException (/ by zero)</span>
@@ -1498,13 +1496,13 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                 <!-- 2. Throwing Exceptions & 3. The throws Clause (Slides 71 - 81) -->
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">2. Throwing Exceptions（拋出異常：<code class="text-indigo-700">throw</code>）&amp; 3. The <code class="text-indigo-700">throws</code> Clause（聲明異常 — Slides 71 - 81）</p>
-                    <p class="text-slate-800">■ <code class="text-indigo-700 font-semibold">throw</code> statement：Used in the body of the method to throw an exception instance（例如 <code class="text-slate-900">throw new ExceptionType(parameters);</code>）. The execution of a <code class="text-slate-900">throw</code> statement <strong class="text-rose-700">immediately terminates</strong> the body of a method（Slide 73）.</p>
-                    <p class="text-slate-800">■ <code class="text-indigo-700 font-semibold">throws</code> clause：Used after the method declaration/signature to declare that this method may throw this type of exception, handled by the <strong class="text-slate-900">caller（呼叫端）</strong> of the method（例如 <code class="text-slate-900">public static int parseInt(String s) throws NumberFormatException;</code> — Slides 76 - 77）.</p>
-                    <p class="text-slate-800">■ Good programming habits（Slide 80）：Use <code class="text-slate-900">try-catch</code> to catch and process parts that may cause an exception; recommended to write <code class="text-slate-900">throws</code> so other programmers know what exception may occur.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">2. Throwing Exceptions（拋出異常：<code class="text-indigo-700">throw</code>）&amp; 3. The <code class="text-indigo-700">throws</code> Clause（聲明異常 — Slides 71 - 81）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <code class="text-indigo-700 font-semibold">throw</code> statement：Used in the body of the method to throw an exception instance（例如 <code class="text-slate-900">throw new ExceptionType(parameters);</code>）. The execution of a <code class="text-slate-900">throw</code> statement <strong class="text-rose-700">immediately terminates</strong> the body of a method（Slide 73）.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <code class="text-indigo-700 font-semibold">throws</code> clause：Used after the method declaration/signature to declare that this method may throw this type of exception, handled by the <strong class="text-slate-900">caller（呼叫端）</strong> of the method（例如 <code class="text-slate-900">public static int parseInt(String s) throws NumberFormatException;</code> — Slides 76 - 77）.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Good programming habits（Slide 80）：Use <code class="text-slate-900">try-catch</code> to catch and process parts that may cause an exception; recommended to write <code class="text-slate-900">throws</code> so other programmers know what exception may occur.</p>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-throw-throws')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-throw-throws')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand throw &amp; throws Examples (Slides 73 - 75, 78, 81)
                         </button>
                         <div id="oop-ex-throw-throws" class="toggle-content hidden mt-3">
@@ -1526,16 +1524,16 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
                 <!-- Throwable Hierarchy, Error vs Exception, Custom Exception & printStackTrace (Slides 82 - 92) -->
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Throwable Hierarchy, Error vs. Exception &amp; Custom Exceptions（Slides 82 - 92）</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Error（錯誤 — Slide 83）</strong>：Typically thrown only by the Java Virtual Machine and designate the most serious situations that are <strong class="text-rose-700">unlikely to be recoverable（通常無法恢復）</strong>, such as corrupt class file or out of memory (<code class="text-slate-900">VirtualMachineError</code> / <code class="text-slate-900">OutOfMemoryError</code>, <code class="text-slate-900">IOError</code>).</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Exception（異常 — Slide 83）</strong>：Designate situations in which a running program might reasonably be able to <strong class="text-emerald-700">recover（合理恢復）</strong>, such as <code class="text-slate-900">RuntimeException</code> (<code class="text-slate-900">IllegalArgumentException</code>, <code class="text-slate-900">IndexOutOfBoundsException</code> / <code class="text-slate-900">ArrayIndexOutOfBoundsException</code>, <code class="text-slate-900">NumberFormatException</code>, <code class="text-slate-900">NoSuchElementException</code>, <code class="text-slate-900">NullPointerException</code>, <code class="text-slate-900">ClassCastException</code>) and <code class="text-slate-900">IOException</code> (<code class="text-slate-900">FileNotFoundException</code>, <code class="text-slate-900">EOFException</code>).</p>
-                    <p class="text-slate-800">■ <code class="text-indigo-700 font-semibold">printStackTrace()</code>（Slide 91）：Method of <code class="text-slate-900">java.lang.Throwable</code> class used to print this <code class="text-slate-900">Throwable</code> along with details like class name and line number (backtrace) on the <strong class="text-slate-900">standard error output stream（標準錯誤輸出串流）</strong>. If uncaught, JVM terminates after printing message and runtime stack trace（Slide 92）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Throwable Hierarchy, Error vs. Exception &amp; Custom Exceptions（Slides 82 - 92）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Error（錯誤 — Slide 83）</strong>：Typically thrown only by the Java Virtual Machine and designate the most serious situations that are <strong class="text-rose-700">unlikely to be recoverable（通常無法恢復）</strong>, such as corrupt class file or out of memory (<code class="text-slate-900">VirtualMachineError</code> / <code class="text-slate-900">OutOfMemoryError</code>, <code class="text-slate-900">IOError</code>).</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Exception（異常 — Slide 83）</strong>：Designate situations in which a running program might reasonably be able to <strong class="text-emerald-700">recover（合理恢復）</strong>, such as <code class="text-slate-900">RuntimeException</code> (<code class="text-slate-900">IllegalArgumentException</code>, <code class="text-slate-900">IndexOutOfBoundsException</code> / <code class="text-slate-900">ArrayIndexOutOfBoundsException</code>, <code class="text-slate-900">NumberFormatException</code>, <code class="text-slate-900">NoSuchElementException</code>, <code class="text-slate-900">NullPointerException</code>, <code class="text-slate-900">ClassCastException</code>) and <code class="text-slate-900">IOException</code> (<code class="text-slate-900">FileNotFoundException</code>, <code class="text-slate-900">EOFException</code>).</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <code class="text-indigo-700 font-semibold">printStackTrace()</code>（Slide 91）：Method of <code class="text-slate-900">java.lang.Throwable</code> class used to print this <code class="text-slate-900">Throwable</code> along with details like class name and line number (backtrace) on the <strong class="text-slate-900">standard error output stream（標準錯誤輸出串流）</strong>. If uncaught, JVM terminates after printing message and runtime stack trace（Slide 92）.</p>
 
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-img-slide82')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-img-slide82')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Figure 2.7 Throwable Hierarchy Diagram (Slide 82)
                         </button>
-                        <button type="button" onclick="toggleCard('oop-ex-custom-exc')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-custom-exc')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Self-Defined Exception Example: InsufficientFundsException (Slides 84 - 90)
                         </button>
                     </div>
@@ -1593,23 +1591,23 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Casting（物件轉型：Widening vs. Narrowing — Slides 93 - 94）</p>
-                    <p class="text-slate-800">■ Casting with Objects allows for conversion between classes and subclasses.</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Widening conversion（向上轉型／拓寬轉換）</strong> occurs when a type <code class="text-slate-900">T</code> is converted into a "wider" type <code class="text-slate-900">U</code>（隱式自動轉換）：</p>
-                    <p class="pl-4 text-slate-700">- <code class="text-slate-900">T</code> and <code class="text-slate-900">U</code> are class types and <code class="text-slate-900">U</code> is a superclass of <code class="text-slate-900">T</code>; or interface types and <code class="text-slate-900">U</code> is a superinterface of <code class="text-slate-900">T</code>; or <code class="text-slate-900">T</code> is a class that implements interface <code class="text-slate-900">U</code>（例如 <code class="text-slate-900">CreditCard card = new PredatoryCreditCard(...);</code>）.</p>
-                    <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Narrowing Conversions（向下轉型／縮窄轉換 — Slide 94）</strong> occurs when a type <code class="text-slate-900">T</code> is converted into a "narrower" type <code class="text-slate-900">S</code>：</p>
-                    <p class="pl-4 text-slate-700">- <code class="text-slate-900">T</code> and <code class="text-slate-900">S</code> are class types and <code class="text-slate-900">S</code> is a subclass of <code class="text-slate-900">T</code>; or interface types and <code class="text-slate-900">S</code> is a subinterface of <code class="text-slate-900">T</code>; or <code class="text-slate-900">T</code> is an interface implemented by class <code class="text-slate-900">S</code>.</p>
-                    <p class="pl-4 text-slate-700">- In general, a narrowing conversion of reference types <strong class="text-rose-700">requires an explicit cast（需顯式強制轉型）</strong>（例如 <code class="text-slate-900">PredatoryCreditCard pc = (PredatoryCreditCard) card;</code>；若實際型別不符，執行期會拋出 <code class="text-slate-900">ClassCastException</code>）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Casting（物件轉型：Widening vs. Narrowing — Slides 93 - 94）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Casting with Objects allows for conversion between classes and subclasses.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Widening conversion（向上轉型／拓寬轉換）</strong> occurs when a type <code class="text-slate-900">T</code> is converted into a "wider" type <code class="text-slate-900">U</code>（隱式自動轉換）：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <code class="text-slate-900">T</code> and <code class="text-slate-900">U</code> are class types and <code class="text-slate-900">U</code> is a superclass of <code class="text-slate-900">T</code>; or interface types and <code class="text-slate-900">U</code> is a superinterface of <code class="text-slate-900">T</code>; or <code class="text-slate-900">T</code> is a class that implements interface <code class="text-slate-900">U</code>（例如 <code class="text-slate-900">CreditCard card = new PredatoryCreditCard(...);</code>）.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ <strong class="text-indigo-700">Narrowing Conversions（向下轉型／縮窄轉換 — Slide 94）</strong> occurs when a type <code class="text-slate-900">T</code> is converted into a "narrower" type <code class="text-slate-900">S</code>：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <code class="text-slate-900">T</code> and <code class="text-slate-900">S</code> are class types and <code class="text-slate-900">S</code> is a subclass of <code class="text-slate-900">T</code>; or interface types and <code class="text-slate-900">S</code> is a subinterface of <code class="text-slate-900">T</code>; or <code class="text-slate-900">T</code> is an interface implemented by class <code class="text-slate-900">S</code>.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- In general, a narrowing conversion of reference types <strong class="text-rose-700">requires an explicit cast（需顯式強制轉型）</strong>（例如 <code class="text-slate-900">PredatoryCreditCard pc = (PredatoryCreditCard) card;</code>；若實際型別不符，執行期會拋出 <code class="text-slate-900">ClassCastException</code>）.</p>
                 </div>
 
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Generics（泛型：Generic Classes &amp; Generic Methods — Slides 95 - 104）</p>
-                    <p class="text-slate-800">■ Java includes support for writing <strong class="text-indigo-700">generic classes（泛型類別）</strong> and <strong class="text-indigo-700">generic methods（泛型方法）</strong> that can operate on a variety of data types while often avoiding the need for explicit casts.</p>
-                    <p class="text-slate-800">■ The generics framework allows us to define a class in terms of a set of <strong class="text-indigo-700">formal type parameters（形式類型參數）</strong>, which can then be used as the declared type for variables, parameters, and return values within the class definition. Those formal type parameters are later specified when using the generic class as a type elsewhere in a program.</p>
-                    <p class="text-slate-800">■ Single letter uppercase names are conventionally used（單一大寫字母為慣例，如 <code class="text-slate-900">T</code>, <code class="text-slate-900">E</code>, <code class="text-slate-900">K</code>, <code class="text-slate-900">A</code>, <code class="text-slate-900">B</code> — Slide 100）. Multi-generic types use multiple parameters such as <code class="text-slate-900">Pair&lt;T, K&gt;</code> and <code class="text-slate-900">Pair&lt;String, Double&gt; bid;</code>（Slides 101 - 102）.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Generics（泛型：Generic Classes &amp; Generic Methods — Slides 95 - 104）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Java includes support for writing <strong class="text-indigo-700">generic classes（泛型類別）</strong> and <strong class="text-indigo-700">generic methods（泛型方法）</strong> that can operate on a variety of data types while often avoiding the need for explicit casts.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ The generics framework allows us to define a class in terms of a set of <strong class="text-indigo-700">formal type parameters（形式類型參數）</strong>, which can then be used as the declared type for variables, parameters, and return values within the class definition. Those formal type parameters are later specified when using the generic class as a type elsewhere in a program.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Single letter uppercase names are conventionally used（單一大寫字母為慣例，如 <code class="text-slate-900">T</code>, <code class="text-slate-900">E</code>, <code class="text-slate-900">K</code>, <code class="text-slate-900">A</code>, <code class="text-slate-900">B</code> — Slide 100）. Multi-generic types use multiple parameters such as <code class="text-slate-900">Pair&lt;T, K&gt;</code> and <code class="text-slate-900">Pair&lt;String, Double&gt; bid;</code>（Slides 101 - 102）.</p>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-generics')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-generics')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Generics Examples: Pair&lt;T&gt;, Pair&lt;T,K&gt; &amp; GenericMethodTest (Slides 97 - 104)
                         </button>
                         <div id="oop-ex-generics" class="toggle-content hidden mt-3 space-y-3">
@@ -1645,13 +1643,13 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                 </div>
 
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Nested Classes（巢狀類別 — Slides 105 - 106）</p>
-                    <p class="text-slate-800">■ Java allows a class definition to be <strong class="text-indigo-700">nested（巢狀）</strong> inside the definition of another class.</p>
-                    <p class="text-slate-800">■ The main use for nesting classes is when defining a class that is <strong class="text-slate-900">strongly affiliated（緊密關聯）</strong> with another class. This can help increase <strong class="text-indigo-700">encapsulation（封裝性）</strong> and reduce undesired <strong class="text-slate-900">name conflicts（命名衝突）</strong>.</p>
-                    <p class="text-slate-800">■ Nested classes are a valuable technique when implementing data structures, as an instance of a nested use can be used to represent a small portion of a larger data structure, or an auxiliary class that helps navigate a primary data structure.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Nested Classes（巢狀類別 — Slides 105 - 106）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Java allows a class definition to be <strong class="text-indigo-700">nested（巢狀）</strong> inside the definition of another class.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ The main use for nesting classes is when defining a class that is <strong class="text-slate-900">strongly affiliated（緊密關聯）</strong> with another class. This can help increase <strong class="text-indigo-700">encapsulation（封裝性）</strong> and reduce undesired <strong class="text-slate-900">name conflicts（命名衝突）</strong>.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Nested classes are a valuable technique when implementing data structures, as an instance of a nested use can be used to represent a small portion of a larger data structure, or an auxiliary class that helps navigate a primary data structure.</p>
 
                     <div class="pt-1">
-                        <button type="button" onclick="toggleCard('oop-ex-nested')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-nested')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Nested Class Example (Slide 106)
                         </button>
                         <div id="oop-ex-nested" class="toggle-content hidden mt-3">
@@ -1696,23 +1694,23 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Polymorphism Overview &amp; Two Types（多型概述與兩種類型 — Slides 110 - 117 &amp; 120）</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">Polymorphism（多型）</strong> in Java, meaning "many forms," is a core concept of Object-Oriented Programming (OOP) that allows a single action to be performed in different ways.</p>
-                    <p class="text-slate-800">■ <strong class="text-indigo-700">1. Compile-time Polymorphism (Method Overloading)（編譯時期多型／方法多載 — Slide 112）</strong>：</p>
-                    <p class="pl-4 text-slate-700">- Multiple methods within the same class share the same name but have different parameter lists (different number of arguments, different data types of arguments, or different order of arguments).</p>
-                    <p class="pl-4 text-slate-700">- The compiler determines which method to call based on the arguments passed during the method invocation.</p>
-                    <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">2. Runtime Polymorphism (Method Overriding)（執行時期多型／方法覆寫 — Slides 114 &amp; 117）</strong>：</p>
-                    <p class="pl-4 text-slate-700">- A subclass provides a specific implementation for a method that is already defined in its superclass.</p>
-                    <p class="pl-4 text-slate-700">- The method to be executed is determined at <strong class="text-indigo-700">runtime（執行期）</strong> based on the <strong class="text-slate-900">actual type of the object（物件實際型別）</strong>, not the type of the reference variable. This is achieved through inheritance and the <code class="text-slate-900 font-semibold">extends</code> keyword.</p>
-                    <p class="pl-4 text-slate-700">- In this runtime example, even though <code class="text-slate-900">myDog</code> and <code class="text-slate-900">myCat</code> are declared as <code class="text-slate-900">Animal</code> type references, the specific <code class="text-slate-900">makeSound()</code> implementation of <code class="text-slate-900">Dog</code> and <code class="text-slate-900">Cat</code> is invoked at runtime because the actual objects they refer to are <code class="text-slate-900">Dog</code> and <code class="text-slate-900">Cat</code> instances, respectively. This demonstrates how a single method call (<code class="text-slate-900">makeSound()</code>) can lead to different behaviors depending on the object's actual type.</p>
-                    <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Key features of polymorphism（多型關鍵特性 — Slide 120）</strong>：</p>
-                    <p class="pl-4 text-slate-700">- Multiple Behaviors; Method Overriding; Method Overloading; Runtime Decision.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Polymorphism Overview &amp; Two Types（多型概述與兩種類型 — Slides 110 - 117 &amp; 120）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">Polymorphism（多型）</strong> in Java, meaning "many forms," is a core concept of Object-Oriented Programming (OOP) that allows a single action to be performed in different ways.</p>
+                    <p class="text-sm md:text-base text-slate-800">■ <strong class="text-indigo-700">1. Compile-time Polymorphism (Method Overloading)（編譯時期多型／方法多載 — Slide 112）</strong>：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- Multiple methods within the same class share the same name but have different parameter lists (different number of arguments, different data types of arguments, or different order of arguments).</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- The compiler determines which method to call based on the arguments passed during the method invocation.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ <strong class="text-indigo-700">2. Runtime Polymorphism (Method Overriding)（執行時期多型／方法覆寫 — Slides 114 &amp; 117）</strong>：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- A subclass provides a specific implementation for a method that is already defined in its superclass.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- The method to be executed is determined at <strong class="text-indigo-700">runtime（執行期）</strong> based on the <strong class="text-slate-900">actual type of the object（物件實際型別）</strong>, not the type of the reference variable. This is achieved through inheritance and the <code class="text-slate-900 font-semibold">extends</code> keyword.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- In this runtime example, even though <code class="text-slate-900">myDog</code> and <code class="text-slate-900">myCat</code> are declared as <code class="text-slate-900">Animal</code> type references, the specific <code class="text-slate-900">makeSound()</code> implementation of <code class="text-slate-900">Dog</code> and <code class="text-slate-900">Cat</code> is invoked at runtime because the actual objects they refer to are <code class="text-slate-900">Dog</code> and <code class="text-slate-900">Cat</code> instances, respectively. This demonstrates how a single method call (<code class="text-slate-900">makeSound()</code>) can lead to different behaviors depending on the object's actual type.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-1">■ <strong class="text-indigo-700">Key features of polymorphism（多型關鍵特性 — Slide 120）</strong>：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- Multiple Behaviors; Method Overriding; Method Overloading; Runtime Decision.</p>
 
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button type="button" onclick="toggleCard('oop-img-slide111')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-img-slide111')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Polymorphism in Java Hierarchy Diagram (Slide 111)
                         </button>
-                        <button type="button" onclick="toggleCard('oop-ex-polymorphism')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200 transition">
+                        <button type="button" onclick="toggleCard('oop-ex-polymorphism')" class="text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3.5 py-2 rounded-lg border border-indigo-200 transition">
                             Expand Overloading, Overriding &amp; Parent/Subclass Examples (Slides 113, 115 - 116, 118 - 119)
                         </button>
                     </div>
@@ -1749,23 +1747,24 @@ public static boolean disjoint2(int[] groupA, int[] groupB, int[] groupC) {
                 </div>
 
                 <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
-                    <p class="font-bold text-indigo-900 text-lg">Why Use Polymorphism, Advantages &amp; Disadvantages（多型用途、優缺點 — Slides 121 - 124）</p>
-                    <p class="text-slate-800">■ Why Use Polymorphism（Slides 121 - 122）：</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">Code Reusability</strong>：Polymorphism allows the same method or class to be used with different types of objects, which makes the code more useable.</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">Flexibility</strong>：Polymorphism enables object of different classes to be treated as objects of a common superclass, which provides flexibility in method execution and object interaction.</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">Abstraction</strong>：It allows the use of abstract classes or interfaces, enabling you to work with general types (like a superclass or interface) instead of concrete types (like specific subclasses), thus simplifying the interaction with objects.</p>
-                    <p class="pl-4 text-slate-700">- <strong class="text-slate-900">Dynamic Behavior</strong>：With polymorphism, Java can select the appropriate method to call at runtime, giving the program dynamic behavior based on the actual object type rather than the reference type, which enhances flexibility.</p>
+                    <p class="font-bold text-indigo-900 text-lg border-b border-slate-100 pb-2">Why Use Polymorphism, Advantages &amp; Disadvantages（多型用途、優缺點 — Slides 121 - 124）</p>
+                    <p class="text-sm md:text-base text-slate-800">■ Why Use Polymorphism（Slides 121 - 122）：</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">Code Reusability</strong>：Polymorphism allows the same method or class to be used with different types of objects, which makes the code more useable.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">Flexibility</strong>：Polymorphism enables object of different classes to be treated as objects of a common superclass, which provides flexibility in method execution and object interaction.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">Abstraction</strong>：It allows the use of abstract classes or interfaces, enabling you to work with general types (like a superclass or interface) instead of concrete types (like specific subclasses), thus simplifying the interaction with objects.</p>
+                    <p class="pl-5 text-sm md:text-base text-slate-700">- <strong class="text-slate-900">Dynamic Behavior</strong>：With polymorphism, Java can select the appropriate method to call at runtime, giving the program dynamic behavior based on the actual object type rather than the reference type, which enhances flexibility.</p>
 
-                    <p class="text-slate-800 pt-1">■ Advantages of Polymorphism（優點 — Slide 123）：</p>
-                    <p class="pl-4 text-emerald-800">- Encourages code reuse; Simplifies maintenance; Enables dynamic method dispatch; Helps in writing generic code that works with many types.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-2">■ Advantages of Polymorphism（優點 — Slide 123）：</p>
+                    <p class="pl-5 text-sm md:text-base text-emerald-800">- Encourages code reuse; Simplifies maintenance; Enables dynamic method dispatch; Helps in writing generic code that works with many types.</p>
 
-                    <p class="text-slate-800 pt-1">■ Disadvantages of Polymorphism（缺點 — Slide 124）：</p>
-                    <p class="pl-4 text-rose-800">- It can make more difficult to understand the behavior of an object.</p>
-                    <p class="pl-4 text-rose-800">- This may cause performance issues, as polymorphic behavior may require additional computations at runtime.</p>
+                    <p class="text-sm md:text-base text-slate-800 pt-2">■ Disadvantages of Polymorphism（缺點 — Slide 124）：</p>
+                    <p class="pl-5 text-sm md:text-base text-rose-800">- It can make more difficult to understand the behavior of an object.</p>
+                    <p class="pl-5 text-sm md:text-base text-rose-800">- This may cause performance issues, as polymorphic behavior may require additional computations at runtime.</p>
                 </div>
             </div>
         </div>
     </section>
+
 
     <!-- ===================================================================== -->
     <!-- MODULE 3: ARRAYS AND LINKED LISTS                                     -->
