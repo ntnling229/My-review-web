@@ -1822,7 +1822,7 @@ class Flower {
                     <p class="text-slate-800">■ <strong class="text-indigo-700">Algorithm（演算法）</strong>: <strong class="text-slate-900">is a step-by-step procedure for performing some tasks in a finite amount of time（是在有限時間內執行某些任務的逐步程序）</strong></p>
                     <p class="text-slate-800">■ <strong class="text-indigo-700">Analysis Tool（分析工具）</strong>:</p>
                     <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Characterizing the running times of algorithms and data structure operations（刻畫演算法與資料結構運算的執行時間）</strong></p>
-                    <p class="pl-10 text-slate-600 text-sm">• <strong class="text-indigo-700">Space usage also being of interest（空間用量亦為關注重點）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Space usage also being of interest（空間用量亦為關注重點）</strong></p>
                     <p class="text-slate-800">■ <strong class="text-indigo-700">Characterizing an algorithm's running time as a function of the input size（將演算法的執行時間刻畫為輸入規模的函數）</strong></p>
                 </div>
                 <div class="lg:col-span-5">
@@ -2128,7 +2128,7 @@ class NumberExample
                     <p class="pl-5 text-slate-700">- <strong class="text-slate-900">A RAM consists of</strong>:</p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">A CPU</strong></p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">A potentially unbounded bank of memory cells, each of which can hold an arbitrary number or character（潛在無界的記憶體儲存格陣列，每個儲存格可存放任意數字或字元）</strong></p>
-                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Memory cells are numbered and accessing any cell in memory takes unit time（記憶體儲存格有編號，存取任何一個儲存格皆需單位時間）</strong></p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Memory cells are numbered and accessing any cell in memory takes unit time（記憶體儲存格有編號，存取任何一個儲存格皆需單位時間）</strong></p>
                 </div>
                 <div class="lg:col-span-4">
                     <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
@@ -2156,10 +2156,12 @@ class NumberExample
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Accessing a single element of an array by index（以索引存取陣列單一元素）</strong></p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Calling a method（呼叫方法）</strong></p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Returning from a method（從方法回傳）</strong></p>
-                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">A primitive operation corresponds to a low-level instruction with an execution time that is constant（基本運算對應執行時間為常數的低階指令）</strong>；直接統計執行次數 <code class="font-mono text-indigo-700 font-semibold">t</code> 作為演算法執行時間的度量（Slide 18）</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">A primitive operation corresponds to a low-level instruction with an execution time that is constant（基本運算對應執行時間為常數的低階指令）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Instead of trying to determine the specific execution time of each primitive operation, we will simply <span class="text-indigo-700">count how many primitive operations are executed</span>, and use <span class="text-rose-700 font-semibold">this number $t$</span> as a measure of the running time of the algorithm（與其嘗試確定每個基本運算的具體執行時間，我們只需統計執行了多少個基本運算，並將此數量 $t$ 作為演算法執行時間的度量 — Slide 18）</strong></p>
                     <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Characteristics（特性 — Slide 19）</strong>:</p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Identifiable in pseudocode（可在偽代碼中辨識）</strong></p>
-                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Largely independent from the programming language（大致與程式語言無關）</strong>；Exact definition not important (we will see why later)</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Largely independent from the programming language（大致與程式語言無關）</strong></p>
+                    <p class="pl-10 text-slate-700">• Exact definition not important (we will see why later)</p>
                     <p class="pl-10 text-slate-700">• <strong class="text-slate-900">Assumed to take a constant amount of time in the RAM model（在 RAM 模型中假設耗費常數時間）</strong></p>
                 </div>
                 <div class="lg:col-span-4">
@@ -2225,7 +2227,15 @@ class NumberExample
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 <div class="lg:col-span-7 space-y-2">
                     <p class="text-slate-800">■ <strong class="text-indigo-700">Seven functions that often appear in algorithm analysis（演算法分析中常見的七個函數）</strong>:</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- Constant $\approx 1$ | Logarithmic $\approx \log n$ | Linear $\approx n$ | N-Log-N $\approx n \log n$ | Quadratic $\approx n^2$ | Cubic $\approx n^3$ | Exponential $\approx 2^n$</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Seven functions that often appear in algorithm analysis（演算法分析中常見的七個函數）</strong>:</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Constant</strong> $\approx 1$</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Logarithmic</strong> $\approx \log n$</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Linear</strong> $\approx n$</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">N-Log-N</strong> $\approx n \log n$</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Quadratic</strong> $\approx n^2$</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">Cubic</strong> $\approx n^3$</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-rose-700">Exponential</strong> $\approx 2^n$</p>
+                    
                     <p class="text-slate-800">■ <strong class="text-indigo-700">In a log-log chart, the slope of the line corresponds to the growth rate（在雙對數圖 log-log chart 中，直線的斜率對應成長率）</strong></p>
                 </div>
                 <div class="lg:col-span-5">
@@ -2273,27 +2283,34 @@ class NumberExample
 
             <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
                 <p class="font-bold text-indigo-900 text-lg">3. The Linear Function（線性函數 — Slide 28）</p>
-                <p class="text-slate-800">■ $f(n) = n$</p>
-                <p class="text-slate-700">■ <strong class="text-indigo-700">Any time we have to do a single basic operation for each of n elements（當我們必須對 $n$ 個元素各自執行單一基本運算時）</strong>；例如將數字 $x$ 與大小為 $n$ 的陣列中每個元素比較，需 $n$ 次比較</p>
+                <p class="text-slate-800"> $f(n) = n$</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Any time we have to do a single basic operation for each of n elements（當我們必須對 $n$ 個元素各自執行單一基本運算時）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Comparing a number x to each element of an array of size n will require n comparisons（將數字 $x$ 與大小為 $n$ 的陣列中每個元素比較，需 $n$ 次比較）</strong></p>
             </div>
 
             <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
                 <p class="font-bold text-indigo-900 text-lg">4. The N-Log-N Function（N-Log-N 函數 — Slide 29）</p>
-                <p class="text-slate-800">■ $f(n) = n \log n$</p>
-                <p class="text-slate-700">■ <strong class="text-indigo-700">This function grows a little more rapidly than the linear function and a lot less rapidly than the quadratic function（此函數成長比線性函數稍快，但比二次函數慢得多）</strong>；因此通常遠偏好 $O(n \log n)$ 執行時間而非二次時間</p>
+                <p class="text-slate-800"> $f(n) = n \log n$</p>
+                <p class="text-slate-800">■ <strong class="text-slate-900">This function grows <span class="text-indigo-700">a little more rapidly than the linear function</span> and <span class="text-indigo-700">a lot less rapidly than the quadratic function</span>（此函數成長比線性函數稍快，但比二次函數慢得多）</strong></p>
+                <p class="text-slate-800">■ <strong class="text-slate-900">Therefore, we would greatly <span class="text-rose-700">prefer an algorithm with a running time that is proportional to $n\log n$</span>, than one with quadratic running time（因此，我們會非常偏好執行時間正比於 $n\log n$ 的演算法，而非二次執行時間的演算法）</strong></p>
             </div>
 
             <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
                 <p class="font-bold text-indigo-900 text-lg">5. The Quadratic Function（二次函數 — Slide 30）</p>
-                <p class="text-slate-800">■ $f(n) = n^2$</p>
+                <p class="text-slate-800"> $f(n) = n^2$</p>
                 <p class="text-slate-700">■ <strong class="text-indigo-700">The main reason why the quadratic function appears in the analysis of algorithms is that there are many algorithms that have nested loops, where the inner loop performs a linear number of operations and the outer loop is performed a linear number of times（常見於巢狀迴圈，內層執行線性次數運算、外層執行線性次數）</strong></p>
                 <p class="text-slate-700">■ <strong class="text-slate-900">Thus, in such cases, the algorithm performs $n \cdot n = n^2$ operations（共執行 $n \cdot n = n^2$ 次運算）</strong></p>
             </div>
 
             <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
                 <p class="font-bold text-indigo-900 text-lg">6. The Cubic Function, Polynomials (多項式) &amp; Summations（三次函數、多項式與求和 — Slides 31 - 33）</p>
-                <p class="text-slate-800">■ $f(n) = n^3$（Slide 31）: <strong class="text-slate-900">The cubic function appears less frequently in the context of algorithm analysis than the constant, linear, and quadratic functions previously mentioned, but it does appear from time to time</strong></p>
-                <p class="text-slate-800">■ <strong class="text-indigo-700">Polynomials (多項式)</strong>（Slide 32）: $f(n) = a_0 + a_1 n + a_2 n^2 + \cdots + a_d n^d$，where $a_d \ne 0$，$d$ indicates the highest power in the polynomial, is called the <strong class="text-indigo-700">degree of the polynomial（多項式的次數）</strong>；次數較小的多項式執行時間通常優於次數較大者</p>
+                <p class="text-slate-800"> $f(n) = n^3$（Slide 31）: </p>
+                <p class="text-slate-800">■ <strong class="text-slate-900">The cubic function appears less frequently in the context of algorithm analysis than the constant, linear, and quadratic functions previously mentioned, but it does appear from time to time</strong></p>
+                
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Polynomials (多項式)</strong>（Slide 32）: $f(n) = a_0 + a_1 n + a_2 n^2 + \cdots + a_d n^d$</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">where $a_d \ne 0$. $d$ indicates the highest power in the polynomial, is called the <span class="text-indigo-700">degree</span> of the polynomial（其中 $a_d \ne 0$，$d$ 表示多項式中的最高次方，稱為多項式的次數）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Running times that are polynomials with small degree are generally better than polynomial running times with larger degree（次數較小的多項式執行時間通常優於次數較大的多項式執行時間）</strong></p>
+                
                 <p class="text-slate-800">■ <strong class="text-indigo-700">Summations（求和公式 — Slide 33）</strong>:</p>
                 <p class="pl-5 text-slate-800">$$\sum_{i=a}^{b} f(i) = f(a) + f(a+1) + \cdots + f(b) \quad \text{where } a, b \text{ are integers and } a \le b$$</p>
                 <p class="pl-5 text-slate-800">$$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$（講義 Slide 33 亦顯示 $\Sigma_{i=a}^{b} f(i)$）</p>
@@ -2401,9 +2418,22 @@ class NumberExample
                         </table>
                     </div>
 
-                    <p class="text-slate-800">- <strong class="text-indigo-700">效率偏好（Slide 40）</strong>: 理想上希望資料結構運算為 Constant / Logarithm；演算法為 Linear / n-log-n；二次或三次較不實際；指數時間僅對極小輸入可行</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Ideally, we would like data structure operations to run in times proportional to（理想情況下，我們希望資料結構運算的執行時間正比於 — Slide 40）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Constant</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Logarithm function</strong></p>
+                    <p class="text-slate-800">■ <strong class="text-slate-900">We would like our algorithms to run in（我們希望演算法能以以下時間執行）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Linear time</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">$n$-log-$n$ time</strong></p>
+                    <p class="text-slate-800">■ <strong class="text-slate-900">Algorithms with quadratic or cubic running times are less practical（具有二次或三次執行時間的演算法較不切實際）</strong></p>
+                    <p class="text-slate-800">■ <strong class="text-rose-700">Algorithms with exponential running times are infeasible for all but the smallest sized inputs（具有指數執行時間的演算法，除了極小規模的輸入外皆不可行）</strong></p>
 
-                    <p class="font-semibold text-slate-900">- Comparison of Two Algorithms: insertion sort vs merge sort（Slide 41）: insertion sort 約 $n^2/4$，merge sort 約 $2n \lg n$。排序一百萬筆資料：insertion sort 約 70 小時，merge sort 約 40 秒；若機器快 100 倍，則為 40 分鐘 vs. 不到 0.5 秒</p>
+                    <p class="font-semibold text-slate-900">- <strong class="text-indigo-700">Comparison of Two Algorithms: insertion sort vs merge sort（Slide 41）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">insertion sort is: $n^2 / 4$（插入排序約為 $n^2 / 4$）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">merge sort is: $2n \lg n$（合併排序約為 $2n \lg n$）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">sort a million items?（排序一百萬筆資料？）</strong></p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-slate-900">insertion sort takes roughly <span class="text-rose-700">70 hours</span>（插入排序約需 70 小時）</strong></p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-slate-900">while merge sort takes roughly <span class="text-rose-700">40 seconds</span>（而合併排序約需 40 秒）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">This is a slow machine, but if 100 x as fast then it's <span class="text-rose-700">40 minutes</span> versus less than <span class="text-rose-700">0.5 seconds</span>（這是在較慢機器上的表現；若機器快 100 倍，則為 40 分鐘對不到 0.5 秒）</strong></p>
                     <div class="space-y-2">
                         <img src="png/CISC2003/algo_slide41_sort_comp.png" alt="Runtime in microseconds comparing insertion sort and merge sort" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
                         <div class="text-sm text-slate-600 text-center">insertion sort vs merge sort（Slide 41）</div>
@@ -2471,7 +2501,8 @@ class NumberExample
                             </tbody>
                         </table>
                     </div>
-                    <p class="text-slate-700">- <strong class="text-rose-700">Even if we achieve a dramatic speedup in hardware, we still cannot overcome the handicap of an asymptotically slow algorithm（即使硬體獲得大幅加速，仍無法克服漸近較慢演算法的劣勢）</strong></p>
+                    <p class="text-slate-800">■ <strong class="text-slate-900">Increase in the maximum size of a problem that can be solved in a fixed amount of time, by using a computer that is <span class="text-indigo-700">256 times faster</span> than the previous one. Each entry is a function of $m$, the previous maximum problem size（使用比先前快 <span class="text-indigo-700">256 倍</span> 的電腦，在固定時間內可求解之最大問題規模的增幅；每一欄皆為先前最大問題規模 $m$ 的函數 — Slide 44）</strong></p>
+                    <p class="text-slate-800">■ <strong class="text-rose-700">Even if we achieve a dramatic speedup in hardware, we still cannot overcome the handicap of an asymptotically slow algorithm（即使硬體獲得大幅加速，仍無法克服漸近較慢演算法的劣勢）</strong></p>
                 </div>
             </div>
         </div>
@@ -2491,7 +2522,9 @@ class NumberExample
                     <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The growth rate is not affected by</strong>:</p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">constant factors（常數因子）</strong></p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">lower-order terms（低階項）</strong></p>
-                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Examples</strong>: $10^2 n + 10^5$ is a linear function；$10^5 n^2 + 10^8 n$ is a quadratic function</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Examples（範例）</strong>:</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-slate-900">$10^2 n + 10^5$ is a linear function（$10^2 n + 10^5$ 是線性函數）</strong></p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-slate-900">$10^5 n^2 + 10^8 n$ is a quadratic function（$10^5 n^2 + 10^8 n$ 是二次函數）</strong></p>
 
                     <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Big-Oh Notation（大 O 符號定義 — Slide 46）</strong>:</p>
                     <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Given functions $f(n)$ and $g(n)$, we say that $f(n)$ is $O(g(n))$ if there are positive constants $c$ and $n_0$ such that $f(n) \le cg(n)$ for $n \ge n_0$</strong>（<strong class="text-indigo-700">Upper bound 上界</strong>）</p>
@@ -2526,37 +2559,75 @@ class NumberExample
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
                 <div id="algo-ex-bigoh-s47-52" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <p class="font-semibold text-slate-900">- Slide 47: $2n + 10$ is $O(n)$ — $2n + 10 \le cn \implies (c-2)n \ge 10 \implies n \ge 10/(c-2)$，Pick <strong class="text-indigo-700">$c = 3$ and $n_0 = 10$</strong></p>
+                    <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Example: $2n + 10$ is $O(n)$（範例：$2n + 10$ 為 $O(n)$ — Slide 47）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">$2n + 10 \le cn$</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">$(c - 2)n \ge 10$</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">$n \ge 10 / (c - 2)$</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Pick $c = 3$ and $n_0 = 10$（取 $c = 3$ 且 $n_0 = 10$）</strong></p>
                     <div class="space-y-1.5">
                         <img src="png/CISC2003/algo_slide47_2n10.png" alt="Log-log graph for 3n, 2n+10, and n" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
                         <div class="text-xs text-slate-600 text-center">Example: $2n + 10$ is $O(n)$（Slide 47）</div>
                     </div>
 
-                    <p class="font-semibold text-slate-900">- Slide 48: $n^2$ is <strong class="text-rose-700">not</strong> $O(n)$ — $n^2 \le cn \implies n \le c$，無法對所有 $n \ge n_0$ 成立，因為 $c$ 必須為常數</p>
+                    <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Example: the function $n^2$ is <span class="text-rose-700">not</span> $O(n)$（範例：函數 $n^2$ 不是 $O(n)$ — Slide 48）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">$n^2 \le cn$</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">$n \le c$</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-rose-700">The above inequality cannot be satisfied since $c$ must be a constant（上述不等式無法成立，因為 $c$ 必須為常數）</strong></p>
                     <div class="space-y-1.5">
                         <img src="png/CISC2003/algo_slide48_n2_not_on.png" alt="Log-log graph showing n^2 crossing 10n and 100n" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
                         <div class="text-xs text-slate-600 text-center">Example: $n^2$ is not $O(n)$（Slide 48）</div>
                     </div>
 
-                    <p class="font-semibold text-slate-900">- Slide 49（More Big-Oh Examples）:</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- $7n - 2$ is $O(n)$: need $c &gt; 0$ and $n_0 \ge 1$ such that $7n - 2 \le cn$ for $n \ge n_0$；true for $c = 7$ and $n_0 = 1$（講義圖示顯示 $7n-2 \le c n$）</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- $3n^3 + 20n^2 + 5$ is $O(n^3)$: true for $c = 4$ and $n_0 = 21$</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- $3 \log n + 5$ is $O(\log n)$: true for $c = 8$ and $n_0 = 2$</p>
+                    <p class="font-semibold text-slate-900">- <strong class="text-indigo-700">More Big-Oh Examples（更多大 O 符號範例 — Slide 49）</strong>:</p>
 
-                    <p class="font-semibold text-slate-900">- Slide 50（Proposition 4.8）: If $f(n)$ is a polynomial of degree $d$, that is, $f(n) = a_0 + a_1 n + \cdots + a_d n^d$, and $a_d &gt; 0$, then $f(n)$ is $O(n^d)$。Justification: For $n \ge 1$, we have $1 \le n \le n^2 \le \cdots \le n^d$；hence, $a_0 + a_1 n + a_2 n^2 + \cdots + a_d n^d \le (|a_0| + |a_1| + |a_2| + \cdots + |a_d|)n^d$，取 $c = |a_0| + |a_1| + \cdots + |a_d|$ 且 $n_0 = 1$</p>
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">$7n - 2$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">$7n - 2$ is $O(n)$</strong></p>
+                    <p class="pl-10 text-slate-700">need $c &gt; 0$ and $n_0 \ge 1$ such that $7n - 2 \le cn$ for $n \ge n_0$（需存在常數 $c &gt; 0$ 與 $n_0 \ge 1$，使當 $n \ge n_0$ 時 $7n - 2 \le cn$ 成立）</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">this is true for $c = 7$ and $n_0 = 1$（當 $c = 7$ 且 $n_0 = 1$ 時成立）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">$3n^3 + 20n^2 + 5$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">$3n^3 + 20n^2 + 5$ is $O(n^3)$</strong></p>
+                    <p class="pl-10 text-slate-700">need $c &gt; 0$ and $n_0 \ge 1$ such that $3n^3 + 20n^2 + 5 \le cn^3$ for $n \ge n_0$（需存在常數 $c &gt; 0$ 與 $n_0 \ge 1$，使當 $n \ge n_0$ 時 $3n^3 + 20n^2 + 5 \le cn^3$ 成立）</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">this is true for $c = 4$ and $n_0 = 21$（當 $c = 4$ 且 $n_0 = 21$ 時成立）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">$3 \log n + 5$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">$3 \log n + 5$ is $O(\log n)$</strong></p>
+                    <p class="pl-10 text-slate-700">need $c &gt; 0$ and $n_0 \ge 1$ such that $3 \log n + 5 \le c \log n$ for $n \ge n_0$（需存在常數 $c &gt; 0$ 與 $n_0 \ge 1$，使當 $n \ge n_0$ 時 $3 \log n + 5 \le c \log n$ 成立）</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">this is true for $c = 8$ and $n_0 = 2$（當 $c = 8$ 且 $n_0 = 2$ 時成立）</strong></p>
 
-                    <p class="font-semibold text-slate-900">- Slides 51 - 52（Examples 1 - 5）:</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 1: $5n^2 + 3n \log n + 2n + 5$ is $O(n^2)$（$\le (5+3+2+5)n^2 = 15n^2$ for $n \ge n_0 = 1$）</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 2: $20n^3 + 10n \log n + 5$ is $O(n^3)$（$\le 35n^3$ for $n \ge 1$）</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 3: $3\log n + 2$ is $O(\log n)$（$\le 5\log n$ for $n \ge 2$，因 $n=1$ 時 $\log n = 0$，故取 $n \ge n_0 = 2$）</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 4: $2^{n+2}$ is $O(2^n)$（$2^{n+2} = 4 \cdot 2^n$，取 $c = 4$ 且 $n_0 = 1$）</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 5: $2n + 100 \log n$ is $O(n)$（$\le 102n$ for $n \ge n_0 = 1$，取 $c = 102$）</p>
+                    <p class="font-semibold text-slate-900">- <strong class="text-indigo-700">Proposition 4.8</strong>: <strong class="text-slate-900">If $f(n)$ is a polynomial of degree $d$, that is,</strong></p>
+                    <p class="pl-5 text-slate-800">$$f(n) = a_0 + a_1 n + \cdots + a_d n^d$$</p>
+                    <p class="pl-5 text-slate-800"><strong class="text-slate-900">and $a_d &gt; 0$, then <span class="text-indigo-700">$f(n)$ is $O(n^d)$</span>（若 $f(n)$ 是次數為 $d$ 的多項式，即 $f(n) = a_0 + a_1 n + \cdots + a_d n^d$，且 $a_d &gt; 0$，則 $f(n)$ 為 $O(n^d)$）</strong></p>
+                    <p class="font-semibold text-slate-900">- <strong class="text-indigo-700">Justification（證明／說明）</strong>: <strong class="text-slate-900">Note that, for $n \ge 1$, we have $1 \le n \le n^2 \le \cdots \le n^d$; hence,</strong></p>
+                    <p class="pl-10 text-slate-800">$$a_0 + a_1 n + a_2 n^2 + \cdots + a_d n^d \le (|a_0| + |a_1| + |a_2| + \cdots + |a_d|)n^d$$</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">We show that $f(n)$ is $O(n^d)$ by defining $c = |a_0| + |a_1| + \cdots + |a_d|$ and $n_0 = 1$（透過定義 $c = |a_0| + |a_1| + \cdots + |a_d|$ 與 $n_0 = 1$，即可證明 $f(n)$ 為 $O(n^d)$）</strong></p>
+
+                    <p class="font-semibold text-slate-900">- <strong class="text-indigo-700">Examples 1 - 5（大 O 範例一至五 — Slides 51 - 52）</strong>:</p>
+
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">Example 1: $5n^2 + 3n \log n + 2n + 5$ is $O(n^2)$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">Justification（證明／說明）</strong>: $5n^2 + 3n \log n + 2n + 5 \le (5 + 3 + 2 + 5)n^2 = cn^2$，for $c = 15$，when $n \ge n_0 = 1$（當 $c = 15$ 且 $n \ge n_0 = 1$ 時成立）</p>
+                    
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">Example 2: $20n^3 + 10n \log n + 5$ is $O(n^3)$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">Justification（證明／說明）</strong>: $20n^3 + 10n \log n + 5 \le 35n^3$，for $n \ge 1$（當 $n \ge 1$ 時成立，取 $c = 35, n_0 = 1$）</p>
+                    
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">Example 3: $3\log n + 2$ is $O(\log n)$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">Justification（證明／說明）</strong>: $3\log n + 2 \le 5\log n$，for $n \ge 2$（取 $c = 5$）</p>
+                    <p class="pl-14 text-slate-700"><strong class="text-rose-700">Note that $\log n$ is zero for $n = 1$. That is why we use $n \ge n_0 = 2$ in this case（注意當 $n = 1$ 時 $\log n$ 為 0，這正是本例取 $n \ge n_0 = 2$ 的原因）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">Example 4: $2^{n+2}$ is $O(2^n)$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">Justification（證明／說明）</strong>: $2^{n+2} = 2^n \cdot 2^2 = 4 \cdot 2^n$; hence, <strong class="text-indigo-700">we can take $c = 4$ and $n_0 = 1$ in this case（因此本例可取 $c = 4$ 且 $n_0 = 1$）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">• <strong class="text-slate-900">Example 5: $2n + 100\log n$ is $O(n)$</strong></p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">Justification（證明／說明）</strong>: $2n + 100\log n \le 102n$，for $n \ge n_0 = 1$; hence, <strong class="text-indigo-700">we can take $c = 102$ in this case（因此本例可取 $c = 102$）</strong></p>
+
                 </div>
             </div>
 
             <div class="space-y-2.5 pt-1">
                 <p class="text-slate-800">■ <strong class="text-indigo-700">Big-Oh and Growth Rate（大 O 與成長率比較 — Slide 53）</strong>:</p>
-                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The big-Oh notation gives an upper bound on the growth rate of a function</strong>；<strong class="text-indigo-700">"$f(n)$ is $O(g(n))$" means that the growth rate of $f(n)$ is no more than the growth rate of $g(n)$</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The big-Oh notation gives an <span class="text-rose-700">upper bound</span> on the growth rate of a function（大 O 符號給出函數成長率的上限）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The statement “<span class="text-rose-700">$f(n)$ is $O(g(n))$</span>” means that the growth rate of $f(n)$ is no more than the growth rate of $g(n)$（敘述「$f(n)$ 為 $O(g(n))$」表示 $f(n)$ 的成長率不超過 $g(n)$ 的成長率）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">We can use the big-Oh notation to rank functions according to their growth rate（我們可利用大 O 符號依成長率為函數排序）</strong></p>
                 <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
                     <table class="w-full text-left border-collapse text-sm">
                         <thead>
@@ -2581,8 +2652,11 @@ class NumberExample
                     <p class="pl-5 text-slate-700">- If $f(n)$ is a polynomial of degree $d$, then $f(n)$ is $O(n^d)$, i.e.:</p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">1. Drop lower-order terms（捨棄低階項）</strong></p>
                     <p class="pl-10 text-slate-700">• <strong class="text-indigo-700">2. Drop constant factors（捨棄常數因子）</strong></p>
-                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Use the smallest possible class of functions（使用最小可能函數類別）</strong>: Say "<code class="font-mono">$2n$ is $O(n)$</code>" instead of "<code class="font-mono">$2n$ is $O(n^2)$</code>"</p>
-                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Use the simplest expression of the class（使用該類別最簡潔表示）</strong>: Say "<code class="font-mono">$3n+5$ is $O(n)$</code>" instead of "<code class="font-mono">$3n+5$ is $O(3n)$</code>"</p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-rose-700">Use the smallest possible class of functions（使用最小可能函數類別）</strong>:</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-slate-900">Say “<span class="text-indigo-700">$2n$ is $O(n)$</span>” instead of “$2n$ is $O(n^2)$”（應說「$2n$ 為 $O(n)$」，而非「$2n$ 為 $O(n^2)$」）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">- <strong class="text-rose-700">Use the simplest expression of the class（使用該類別最簡潔表示）</strong>:</p>
+                    <p class="pl-10 text-slate-700">• <strong class="text-slate-900">Say “<span class="text-indigo-700">$3n + 5$ is $O(n)$</span>” instead of “$3n + 5$ is $O(3n)$”（應說「$3n + 5$ 為 $O(n)$」，而非「$3n + 5$ 為 $O(3n)$」）</strong></p>
                 </div>
                 <div class="lg:col-span-4">
                     <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
@@ -2608,8 +2682,9 @@ class NumberExample
             <p class="pl-5 text-slate-700">- <strong class="text-slate-900">To perform the asymptotic analysis</strong>:</p>
             <p class="pl-10 text-slate-700">• We find the worst-case number of primitive operations executed as a function of the input size</p>
             <p class="pl-10 text-slate-700">• We express this function with big-Oh notation</p>
-            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Example</strong>: We say that algorithm <code class="font-mono">arrayMax</code> "<strong class="text-indigo-700">runs in $O(n)$ time</strong>"；Since constant factors and lower-order terms are eventually dropped anyhow, we can disregard them when counting primitive operations</p>
-            <p class="text-slate-800">■ <strong class="text-rose-700">Same task but different algorithms may result in different running time（相同任務採用不同演算法可能導致不同執行時間 — Slide 56）</strong></p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Example</strong>: We say that algorithm <code class="font-mono">arrayMax</code> "<strong class="text-indigo-700">runs in $O(n)$ time</strong>"
+            <p class="pl-5 text-slate-700">- Since constant factors and lower-order terms are eventually dropped anyhow, we can disregard them when counting primitive operations</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-rose-700">Same task but different algorithms may result in different running time（相同任務採用不同演算法可能導致不同執行時間 — Slide 56）</strong></p>
 
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('algo-ex-prefix-disjoint-s57-63')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
@@ -2617,7 +2692,14 @@ class NumberExample
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
                 <div id="algo-ex-prefix-disjoint-s57-63" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <p class="font-semibold text-slate-900">- Example 1: Computing Prefix Averages（Slides 57 - 60）— 第 $i$ 個前綴平均定義為 $A[i] = (X[0] + X[1] + \cdots + X[i]) / (i+1)$，應用於金融分析</p>
+                    
+                    <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Example 1: Computing Prefix Averages（計算前綴平均 — Slide 57）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">We further illustrate asymptotic analysis with two algorithms for prefix averages（我們透過兩個計算前綴平均的演算法進一步說明漸近分析）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The $i$-th prefix average of an array $X$ is average of the first $(i+1)$ elements of $X$（陣列 $X$ 的第 $i$ 個前綴平均，是 $X$ 中前 $(i+1)$ 個元素的平均值）</strong>:</p>
+                    <p class="pl-10 text-slate-800">$$A[i] = (X[0] + X[1] + \cdots + X[i]) / (i + 1)$$</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Computing the array $A$ of prefix averages of another array $X$ has applications to <span class="text-indigo-700">financial analysis</span>（計算另一陣列 $X$ 的前綴平均陣列 $A$，可應用於金融分析）</strong></p>
+
+                    <p class="pl-5 text-slate-800">• <strong class="text-indigo-700">Prefix Averages (Quadratic)（平方時間前綴平均 — Slide 58）</strong>: <strong class="text-slate-900">The following algorithm computes prefix averages in quadratic time by applying the definition（以下演算法直接套用定義，以平方時間計算前綴平均）</strong></p>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Prefix Averages 1 (Quadratic, O(n^2)) - Slide 58</span>
 <span class="text-sky-400">public static double</span>[] <span class="text-amber-300">prefixAverage1</span>(<span class="text-sky-400">double</span>[] x) {
     <span class="text-sky-400">int</span> n = x.length;
@@ -2629,9 +2711,16 @@ class NumberExample
         a[j] = total / (j + <span class="text-orange-300">1</span>);      <span class="text-emerald-400">// record the average</span>
     }
     <span class="text-purple-400">return</span> a;
-}
+}</code></pre>
 
-<span class="text-emerald-400">// Prefix Averages 2 (Linear, O(n)) - Slide 60</span>
+                    <p class="pl-5 text-slate-800">• <strong class="text-indigo-700">Arithmetic Progression（等差數列 — Slide 59）</strong>:</p>
+                    <p class="pl-10 text-slate-700">- <strong class="text-slate-900">The running time of <span class="text-indigo-700">prefixAverage1</span> is $O(1 + 2 + \ldots + n)$（<span class="font-mono">prefixAverage1</span> 的執行時間為 $O(1 + 2 + \ldots + n)$）</strong></p>
+                    <p class="pl-10 text-slate-700">- <strong class="text-slate-900">The sum of the first $n$ integers is $n(n + 1) / 2$（前 $n$ 個正整數的和為 $n(n + 1) / 2$）</strong>:</p>
+                    <p class="pl-14 text-slate-700">• <strong class="text-slate-900">There is a simple visual proof of this fact（此事實有一個簡單的幾何／視覺化證明）</strong></p>
+                    <p class="pl-10 text-slate-700">- <strong class="text-indigo-700">Thus, algorithm prefixAverage1 runs in $O(n^2)$ time（因此，演算法 <span class="font-mono">prefixAverage1</span> 的執行時間為 $O(n^2)$）</strong></p>
+
+                    <p class="pl-5 text-slate-800">• <strong class="text-indigo-700">Prefix Averages 2 (Linear)（線性時間前綴平均 — Slide 60）</strong>: <strong class="text-slate-900">The following algorithm uses a running summation to improve the efficiency（以下演算法使用累積求和以提升效率）</strong></p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Prefix Averages 2 (Linear, O(n)) - Slide 60</span>
 <span class="text-sky-400">public static double</span>[] <span class="text-amber-300">prefixAverage2</span>(<span class="text-sky-400">double</span>[] x) {
     <span class="text-sky-400">int</span> n = x.length;
     <span class="text-sky-400">double</span>[] a = <span class="text-purple-400">new</span> <span class="text-sky-400">double</span>[n];       <span class="text-emerald-400">// filled with zeros by default</span>
@@ -2642,9 +2731,14 @@ class NumberExample
     }
     <span class="text-purple-400">return</span> a;
 }</code></pre>
-                    <p class="pl-5 text-slate-700">- Arithmetic Progression（Slide 59）: <code class="font-mono">prefixAverage1</code> 執行時間為 $O(1 + 2 + \cdots + n)$，前 $n$ 個正整數和為 $n(n+1)/2$，故為 <strong class="text-indigo-700">$O(n^2)$ time</strong>；<code class="font-mono">prefixAverage2</code> 為 <strong class="text-indigo-700">$O(n)$ time</strong>（Slide 60）</p>
+                    <p class="pl-10 text-slate-700">- <strong class="text-indigo-700">Algorithm prefixAverage2 runs in $O(n)$ time!（演算法 <span class="font-mono">prefixAverage2</span> 的執行時間為 $O(n)$！）</strong></p>
 
-                    <p class="font-semibold text-slate-900 pt-1">- Example 2: Three-Way Set Disjointness（Slides 61 - 63）— 判斷三個集合 $A, B, C$ 交集是否為空（即不存在 $x \in A, x \in B, x \in C$）</p>
+                    <p class="font-semibold text-slate-900 pt-1">■ <strong class="text-indigo-700">Example 2: Three-Way Set Disjointness（三集合互斥 — Slide 61）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Suppose we are given three sets, $A$, $B$, and $C$, stored in three different integer arrays（假設給定三個集合 $A$、$B$ 與 $C$，分別儲存在三個不同的整數陣列中）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">We will assume that no individual set contains duplicate values, but that there may be some numbers that are in two or three of the sets（假設單一集合內不含重複元素，但可能有些數字同時存在於其中兩個或三個集合中）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The <span class="text-indigo-700">three-way set disjointness</span> problem is to determine if the intersection of the three sets is empty, namely, that there is no element $x$ such that $x \in A$, $x \in B$, and $x \in C$（<span class="text-indigo-700">三集合互斥</span>問題是要判斷此三集合的交集是否為空，也就是不存在元素 $x$ 使得 $x \in A$、$x \in B$ 且 $x \in C$）</strong></p>
+
+                    <p class="pl-5 text-slate-800">• <strong class="text-indigo-700">disjoint1（三集合互斥演算法一 — Slide 62）</strong>:</p>
                     <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// disjoint1 - O(n^3) worst-case running time - Slide 62</span>
 <span class="text-sky-400">public static boolean</span> <span class="text-amber-300">disjoint1</span>(<span class="text-sky-400">int</span>[] groupA, <span class="text-sky-400">int</span>[] groupB, <span class="text-sky-400">int</span>[] groupC) {
     <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> a : groupA)
@@ -2653,9 +2747,11 @@ class NumberExample
                 <span class="text-purple-400">if</span> ((a == b) &amp;&amp; (b == c))
                     <span class="text-purple-400">return false</span>;       <span class="text-emerald-400">// we found a common value</span>
     <span class="text-purple-400">return true</span>;                    <span class="text-emerald-400">// if we reach this, sets are disjoint</span>
-}
+}</code></pre>
+                    <p class="pl-10 text-slate-700">- <strong class="text-slate-900">This simple algorithm loops through each possible triple of values from the three sets to see if those values are equivalent. If each of the original sets has size $n$, then the worst-case running time of this method is <span class="text-indigo-700">$O(n^3)$</span>（此簡易演算法會走訪三集合中所有可能的三元組以檢查數值是否相等；若各原始集合大小皆為 $n$，則此方法的最壞情況執行時間為 <span class="text-indigo-700">$O(n^3)$</span>）</strong></p>
 
-<span class="text-emerald-400">// disjoint2 - O(n^2) total time - Slide 63</span>
+                    <p class="pl-5 text-slate-800">• <strong class="text-indigo-700">disjoint2（三集合互斥演算法二 — Slide 63）</strong>:</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// disjoint2 - O(n^2) total time - Slide 63</span>
 <span class="text-sky-400">public static boolean</span> <span class="text-amber-300">disjoint2</span>(<span class="text-sky-400">int</span>[] groupA, <span class="text-sky-400">int</span>[] groupB, <span class="text-sky-400">int</span>[] groupC) {
     <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> a : groupA)
         <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> b : groupB)
@@ -2665,10 +2761,11 @@ class NumberExample
                         <span class="text-purple-400">return false</span>;   <span class="text-emerald-400">// we found a common value</span>
     <span class="text-purple-400">return true</span>;                        <span class="text-emerald-400">// if we reach this, sets are disjoint</span>
 }</code></pre>
-                    <p class="pl-5 text-slate-700">- <code class="font-mono">disjoint1</code> 最壞情況為 <strong class="text-indigo-700">$O(n^3)$</strong>；<code class="font-mono">disjoint2</code> 中 <code class="font-mono">a == b</code> 評估 $O(n^2)$ 次，符合的 $(a,b)$ 配對至多 $n$ 個，總時間約 $cn^2 + dn$，為 <strong class="text-indigo-700">$O(n^2)$</strong></p>
+                    <p class="pl-10 text-slate-700">- <strong class="text-slate-900">The test <span class="font-mono">a == b</span> is evaluated $O(n^2)$ times. The rest of the time spent depends upon how many matching $(a,b)$ pairs exist. As we have noted, there are at most $n$ such pairs. So it should be $cn^2 + dn$. The total time spent is <span class="text-indigo-700">$O(n^2)$</span>（條件 <span class="font-mono">a == b</span> 會被評估 $O(n^2)$ 次；其餘花費時間取決於存在多少組相符的 $(a,b)$ 配對。如前所述，這類配對至多有 $n$ 組，因此時間約為 $cn^2 + dn$，總花費時間為 <span class="text-indigo-700">$O(n^2)$</span>）</strong></p>
+
                 </div>
             </div>
-        </div>
+
 
         <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
             <p class="font-bold text-indigo-900 text-lg">Math Review, Relatives of Big-Oh (Big-Omega, Big-Theta) &amp; Summary（數學複習、Big-Omega / Big-Theta 與總結 — Slides 64 - 70）</p>
@@ -2679,11 +2776,25 @@ class NumberExample
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
                 <div id="algo-ex-math-review-s64" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <p class="text-slate-800 font-semibold">主題：Summations、Powers、Logarithms、Proof techniques、Basic probability</p>
-                    <p class="text-slate-800 font-semibold">Properties of powers:</p>
-                    <p class="pl-5 font-mono text-sm">$a^{(b+c)} = a^b a^c$ | $(a^b)^c = a^{bc}$ | $a^b/a^c = a^{(b-c)}$ | $b = a^{\log_a b}$ | $b^c = a^{c \cdot \log_a b}$</p>
-                    <p class="text-slate-800 font-semibold">Properties of logarithms:</p>
-                    <p class="pl-5 font-mono text-sm">$\log_b(xy) = \log_b x + \log_b y$ | $\log_b(x/y) = \log_b x - \log_b y$ | $\log_b x^a = a \log_b x$ | $\log_b a = \log_x a / \log_x b$</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Math Review Topics（數學複習主題 — Slide 64）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Summations（求和）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Powers（冪次）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Logarithms（對數）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Proof techniques（證明技巧）</strong></p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Basic probability（基礎機率）</strong></p>
+                
+                    <p class="text-slate-800">■ <strong class="text-rose-700">Properties of powers（冪次性質）</strong>:</p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$a^{(b+c)} = a^b a^c$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$a^{bc} = (a^b)^c$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$a^b / a^c = a^{(b-c)}$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$b = a^{\log_a b}$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$b^c = a^{c \cdot \log_a b}$</strong></p>
+                
+                    <p class="text-slate-800">■ <strong class="text-rose-700">Properties of logarithms（對數性質）</strong>:</p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$\log_b(xy) = \log_b x + \log_b y$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$\log_b(x/y) = \log_b x - \log_b y$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$\log_b x^a = a \log_b x$</strong></p>
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$\log_b a = \log_x a / \log_x b$</strong></p>
                 </div>
             </div>
 
@@ -2739,9 +2850,18 @@ class NumberExample
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
                 <div class="lg:col-span-8 space-y-2">
                     <p class="text-slate-800">■ <strong class="text-indigo-700">Example Uses of the Relatives of Big-Oh（大 O 相關符號使用範例 — Slide 68）</strong>:</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- $5n^2$ is $\Omega(n^2)$: $f(n) \ge cg(n)$ for $n \ge n_0$，let $c = 5$ and $n_0 = 1$</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- $5n^2$ is $\Omega(n)$: $f(n) \ge cg(n)$ for $n \ge n_0$，let $c = 1$ and $n_0 = 1$</p>
-                    <p class="pl-5 text-slate-700 font-mono text-sm">- $5n^2$ is $\Theta(n^2)$: both $\Omega(n^2)$ and $O(n^2)$，let $c = 5$ and $n_0 = 1$（講義另有 $f(n) \le c g(n)$ 字樣）</p>
+
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$5n^2$ is $\Omega(n^2)$</strong></p>
+                    <p class="pl-10 text-slate-700">$f(n)$ is $\Omega(g(n))$ if there is a constant $c &gt; 0$ and an integer constant $n_0 \ge 1$ such that $f(n) \ge c g(n)$ for $n \ge n_0$（若存在常數 $c &gt; 0$ 與整數常數 $n_0 \ge 1$，使得當 $n \ge n_0$ 時 $f(n) \ge c g(n)$ 成立，則 $f(n)$ 為 $\Omega(g(n))$）</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">let $c = 5$ and $n_0 = 1$（取 $c = 5$ 且 $n_0 = 1$）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$5n^2$ is $\Omega(n)$</strong></p>
+                    <p class="pl-10 text-slate-700">$f(n)$ is $\Omega(g(n))$ if there is a constant $c &gt; 0$ and an integer constant $n_0 \ge 1$ such that $f(n) \ge c g(n)$ for $n \ge n_0$（若存在常數 $c &gt; 0$ 與整數常數 $n_0 \ge 1$，使得當 $n \ge n_0$ 時 $f(n) \ge c g(n)$ 成立，則 $f(n)$ 為 $\Omega(g(n))$）</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">let $c = 1$ and $n_0 = 1$（取 $c = 1$ 且 $n_0 = 1$）</strong></p>
+                    
+                    <p class="pl-5 text-slate-800">- <strong class="text-slate-900">$5n^2$ is $\Theta(n^2)$</strong></p>
+                    <p class="pl-10 text-slate-700">$f(n)$ is $\Theta(g(n))$ if it is $\Omega(n^2)$ and $O(n^2)$. We have already seen the former, for the latter recall that $f(n)$ is $O(g(n))$ if there is a constant $c &gt; 0$ and an integer constant $n_0 \ge 1$ such that $f(n) \le c g(n)$ for $n \ge n_0$（若 $f(n)$ 同時為 $\Omega(n^2)$ 與 $O(n^2)$，則為 $\Theta(g(n))$；前者已見，後者依定義需存在常數 $c &gt; 0$ 與整數常數 $n_0 \ge 1$，使當 $n \ge n_0$ 時 $f(n) \le c g(n)$）</p>
+                    <p class="pl-10 text-slate-700"><strong class="text-indigo-700">Let $c = 5$ and $n_0 = 1$（取 $c = 5$ 且 $n_0 = 1$）</strong></p>
                 </div>
                 <div class="lg:col-span-4">
                     <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
@@ -2761,11 +2881,13 @@ class NumberExample
 
             <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
                 <p class="font-bold text-indigo-900 text-lg">Summary（總結 — Slides 69 - 70）</p>
-                <p class="text-slate-800">■ <strong class="text-indigo-700">Generally speaking（一般而言 — Slide 69）</strong>:</p>
-                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Any algorithm running in or below $O(n \log n)$ time (with a reasonable constant factor) should be considered efficient（具合理常數因子且執行時間在 $O(n \log n)$ 或以下者視為高效）</strong></p>
-                <p class="pl-5 text-slate-700">- <strong class="text-rose-700">An algorithm whose running time is an exponential function, e.g., $O(2^n)$, should almost never be considered efficient（指數時間如 $O(2^n)$ 幾乎不應視為高效）</strong></p>
-                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Avoid very large constant factors（避免極大常數因子）</strong>: 若 $10^{100}n$（$O(n)$）與 $10n \log n$（$O(n \log n)$）相比，即使線性演算法漸近更快，仍應偏好 $O(n \log n)$ 演算法</p>
-                <p class="text-slate-800">■ <strong class="text-indigo-700">Polynomial vs. Exponential &amp; Equivalent Terms（多項式與指數分界及同義術語 — Slide 70）</strong>:</p>
+                <p class="text-slate-800">■ <strong class="text-slate-900">Generally speaking,（一般而言，）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-rose-700">Any algorithm running in or below $O(n\log n)$ time (with a reasonable constant factor) should be considered efficient（凡執行時間在 $O(n\log n)$ 或以下，且常數因子合理的演算法，皆應視為有效率）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-rose-700">An algorithm whose running time is an exponential function, e.g., $O(2^n)$, should almost never be considered efficient（執行時間為指數函數的演算法，例如 $O(2^n)$，幾乎不應視為有效率）</strong></p>
+                <p class="pl-5 text-slate-700">- <strong class="text-rose-700">Avoid very large constant factors,（避免極大常數因子，）</strong></p>
+                <p class="pl-10 text-slate-700">• <strong class="text-slate-900">$10^{100}n$ is $O(n)$, if this is the running time of an algorithm being compared to one whose running time is $10n\log n$, we should prefer the $O(n\log n)$-time algorithm, even though the linear-time algorithm is asymptotically faster（若某演算法執行時間為 $10^{100}n$，即 $O(n)$，與執行時間為 $10n\log n$ 的演算法相比，即使線性時間演算法漸近更快，我們仍應偏好 $O(n\log n)$ 時間的演算法）</strong></p>
+                
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Polynomial vs. Exponential &amp; Equivalent Terms（多項式與指數分界及同義術語 — Slide 70）</strong>:</p> 
                 <p class="pl-5 text-slate-700">- <strong class="text-slate-900">If we must draw a line between efficient and inefficient algorithms, therefore, it is natural to make this distinction be that between those algorithms running in polynomial time and those running in exponential time（高效與低效演算法的分界自然落在多項式時間與指數時間之間）</strong></p>
                 <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">The following terms have the same meaning（以下術語具相同涵義）</strong>:</p>
                 <p class="pl-10 text-slate-700">• Time complexity</p>
