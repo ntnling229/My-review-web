@@ -104,14 +104,15 @@
             <!-- Unit 4 Dropdown -->
             <div class="relative group py-1">
                 <button class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition flex items-center gap-1.5">
-                    <span>4. OOP Design</span>
+                    <span>4. Analysis tools</span>
                     <i class="fa-solid fa-chevron-down text-[10px]"></i>
                 </button>
                 <div class="absolute left-0 mt-0 w-60 bg-slate-800 border border-slate-700 rounded-lg shadow-lg hidden group-hover:block z-50 py-1">
-                    <a href="#sec-oop-1" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.1 Goals, Design Principles, ADTs & UML</a>
-                    <a href="#sec-oop-2" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.2 Inheritance, super & Progressions</a>
-                    <a href="#sec-oop-3" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.3 Interfaces & Abstract Classes</a>
-                    <a href="#sec-oop-4" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.4 Exceptions, Casting, Generics, Nested & Polymorphism</a>
+                    <a href="#sec-algo-analysis" class="block px-4 py-2 hover:bg-slate-700 text-slate-200 font-semibold border-b border-slate-700/70">4. Analysis tools</a>
+                    <a href="#sec-algo-1" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.1 Experimental Studies & TimingL</a>
+                    <a href="#sec-algo-2" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.2 Theoretical Analysis</a>
+                    <a href="#sec-algo-3" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.3 Seven Important Functions & Growth Rates</a>
+                    <a href="#sec-algo-4" class="block px-4 py-2 hover:bg-slate-700 text-slate-200">4.4 Big-Oh Notation, Asymptotic Analysis & Relatives of Big-Oh</a>
                 </div>
             </div>
 
@@ -1795,326 +1796,931 @@ class Flower {
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODULE 4: OBJECT ORIENTED DESIGN                                      -->
-    <!-- ===================================================================== -->
+<!-- ===================================================================== -->
+<!-- 4. ANALYSIS OF ALGORITHMS（演算法分析）                              -->
+<!-- ===================================================================== -->
+<section id="sec-algo-analysis" class="bg-white rounded-2xl p-6 md:p-8 mt-8 md:mt-10 mb-8 md:mb-10 shadow-sm border border-slate-200 space-y-8 text-base text-slate-800 leading-relaxed">
+    <div class="border-b border-slate-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5">
+            <span class="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-lg text-2xl md:text-3xl font-bold leading-none">§4</span>
+            Analysis of Algorithms（演算法分析）
+        </h2>
+        <span class="text-sm font-semibold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full">Slides 1 - 70</span>
+    </div>
 
-    <section id="sec-oop-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">4.1</span>
-                OOP Goals, Design Principles, Abstract Data Types (ADTs) & UML (物件導向目標、設計原則、抽象數據類型與 UML)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Object Oriented Design_2.pdf (Slides 1 - 14)</span>
-        </div>
+    <!-- 4.1 Experimental Studies & Timing -->
+    <div id="sec-algo-1" class="space-y-5">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            4.1 Experimental Studies &amp; Timing（實驗研究與計時 — Slides 1 - 10）
+        </h3>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-compass-drafting text-indigo-500 text-sm"></i> Goals, Modularity（模塊化）, Abstraction（抽象化）, Encapsulation（封裝）, ADTs & UML (Slides 2 - 14)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Goals:</strong></p>
-                <p class="pl-4 text-slate-700">– <strong>Robustness（穩健性、魯棒性）:</strong> We want software to be capable of handling unexpected inputs that are not explicitly defined for its application.</p>
-                <p class="pl-4 text-slate-700">– <strong>Adaptability:</strong> Software needs to be able to evolve over time in response to changing conditions in its environment—minimal change on different hardware and operating system platform.</p>
-                <p class="pl-4 text-slate-700">– <strong>Reusability:</strong> The same code should be usable as a component of different systems in various applications.</p>
-                <p class="text-slate-800">• <strong>Object-Oriented Design Principles:</strong></p>
-                <p class="pl-4 text-slate-700">– <strong>Modularity（模塊化）:</strong> refers to an organizing principle in which different components of a software system are divided into separate functional units. Robustness is greatly increased because it is easier to test and debug separate components before they are integrated into a larger software system.</p>
-                <p class="pl-4 text-slate-700">– <strong>Abstraction（抽象化）:</strong> Abstraction in Java is a process of hiding the implementation details from the user and showing only the functionality to the user. Abstraction is to distill a system to its most fundamental parts. Applying the abstraction paradigm to the design of data structures gives rise to abstract data types (ADTs).</p>
-                <p class="pl-4 text-slate-700">– <strong>Encapsulation（封裝）:</strong> One of the main advantages of encapsulation is that it gives one programmer freedom to implement the details of a component, without concern that other programmers will be writing code that intricately depends on those internal decisions.</p>
-                <p class="text-slate-800">• <strong>Abstract Data Types (ADTs):</strong> An ADT is a model of a data structure that specifies the type of data stored, the operations supported on them, and the types of parameters of the operations. An ADT specifies what each operation does, but not how it does. The collective set of behaviors supported by an ADT is its public interface.</p>
-                <p class="text-slate-800">• <strong>Object-Oriented Software Design:</strong> Responsibilities: Divide the work into different actors, each with a different responsibility. Independence: Define the work for each class to be as independent from other classes as possible. Behaviors: Define the behaviors for each class carefully and precisely, so that the consequences of each action performed by a class will be well understood by other classes that interact with it.</p>
-                <p class="text-slate-800">• <strong>Unified Modeling Language (UML):</strong> A class diagram has three portions: 1. The name of the class; 2. The recommended instance variables; 3. The recommended methods of the class.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/OBJECT_ORIENTED_DESIGN/Slide_06_OOP_Design_Principles.png" alt="Modularity Abstraction Encapsulation" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 6: Modularity, Abstraction, Encapsulation</div>
-                    </div>
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Important Concepts &amp; What is a Good Data Structure?（重要概念與何謂優良資料結構 — Slides 1 - 3）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-2.5">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Data structure（資料結構）</strong>: <strong class="text-slate-900">is a systematic way of organizing and accessing data（是一種有系統地組織與存取資料的方法）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Algorithm（演算法）</strong>: <strong class="text-slate-900">is a step-by-step procedure for performing some tasks in a finite amount of time（是在有限時間內執行某些任務的逐步程序）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Analysis Tool（分析工具）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Characterizing the running times of algorithms and data structure operations（刻畫演算法與資料結構運算的執行時間）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Space usage also being of interest（空間用量／記憶體使用量亦為關注重點）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Characterizing an algorithm's running time as a function of the input size（將演算法的執行時間刻畫為輸入規模的函數）</strong>。</p>
                 </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
+                <div class="lg:col-span-5">
                     <div class="space-y-2">
-                        <img src="png/OBJECT_ORIENTED_DESIGN/Slide_14_UML_CreditCard.png" alt="UML Class Diagram for CreditCard" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 14: UML class diagram for CreditCard</div>
+                        <img src="png/CISC2003/algo_input_process_output.png" alt="Input, Algorithm gears, Output flow" class="mx-auto h-auto block rounded-lg" style="width: 380px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Input → Algorithm → Output（演算法處理流程示意圖 — Slide 1）</div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="sec-oop-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">4.2</span>
-                Inheritance（繼承）, PredatoryCreditCard, super & Numeric Progressions（級數） (Slides 15 - 38)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Object Oriented Design_2.pdf (Slides 15 - 38)</span>
-        </div>
-
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-sitemap text-indigo-500 text-sm"></i> Inheritance（繼承）, Constructors, super, Visibility Table & Progressions（級數） (Slides 15 - 38)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Inheritance（繼承）:</strong> A mechanism for a modular and hierarchical organization is inheritance. The existing class is typically described as the base class, parent class, or superclass, while the newly defined class is known as the subclass or child class. Subclass uses <code class="bg-white px-1 rounded">extends</code> keyword followed by the name of its superclass. In Java, each class can extend exactly one other class. A superclass may have many subclasses. By default, a class automatically inherits from <code class="bg-white px-1 rounded">java.lang.Object</code>, which serves as the universal superclass in Java.</p>
-                <p class="text-slate-800">• <strong>Differentiating a Subclass:</strong> 1. A subclass may specialize an existing behavior by providing a new implementation that overrides（覆盖） an existing method. 2. A subclass may also extend its superclass by providing brand new methods.</p>
-                <p class="text-slate-800">• <strong>Constructors & Keyword super:</strong> Constructors are never inherited in Java; hence, every class must define a constructor for itself. The first operation within the body of a constructor must be to invoke a constructor of the superclass via <code class="bg-white px-1 rounded">super</code> (or <code class="bg-white px-1 rounded">this</code>), else an implicit call to <code class="bg-white px-1 rounded">super()</code> is made. <code class="bg-white px-1 rounded">super</code> is used to: 1. Explicitly call the constructors of the parent class; 2. When a subclass overrides the parent class method, access the parent class method; 3. Access variables of the parent class. When the subclass does not override the superclass method, you can directly call the superclass method without using <code class="bg-white px-1 rounded">super</code>.</p>
-                <p class="text-slate-800">• <strong>Numeric Progression（級數）:</strong> A numeric progression（級數） is a sequence of numbers, where each number depends on one or more of the previous numbers. An arithmetic progression（等差級數） determines the next number by adding a fixed constant to the previous value. A geometric progression（等比級數） determines the next number by multiplying the previous value by a fixed constant. A Fibonacci progression uses the formula $N_{i+1} = N_i + N_{i-1}$.</p>
-            </div>
-
-            <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-                <table class="w-full text-center border-collapse text-xs md:text-sm">
-                    <thead>
-                        <tr class="bg-indigo-50 text-indigo-950 border-b border-slate-200">
-                            <th class="py-2.5 px-3 font-bold">modifiers (Slide 24)</th>
-                            <th class="py-2.5 px-3 font-bold">same class</th>
-                            <th class="py-2.5 px-3 font-bold">same package</th>
-                            <th class="py-2.5 px-3 font-bold">subclass</th>
-                            <th class="py-2.5 px-3 font-bold">Others</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700 font-mono">
-                        <tr><td class="py-2 px-3">public</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">yes</td></tr>
-                        <tr><td class="py-2 px-3">protected</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">no</td></tr>
-                        <tr><td class="py-2 px-3">default</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">no (different package)</td><td class="py-2 px-3">no</td></tr>
-                        <tr><td class="py-2 px-3">private</td><td class="py-2 px-3">yes</td><td class="py-2 px-3">no</td><td class="py-2 px-3">no</td><td class="py-2 px-3">no</td></tr>
-                    </tbody>
-                </table>
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Running Time, Best / Average / Worst Case &amp; arrayMax（執行時間、最佳／平均／最壞情況與陣列最大值 — Slides 4 - 5）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-2.5">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Most algorithms transform input objects into output objects（大多數演算法將輸入物件轉換為輸出物件）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">The running time of an algorithm typically grows with the input size（演算法的執行時間通常隨輸入規模增加而成長）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-rose-700">Average case time is often difficult to determine（平均情況時間往往難以確定）</strong>。</p>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide4')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Running Time Chart: best / average / worst case（Slide 4）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide4" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide4_cases.png" alt="Running time bar chart for best case, average case, worst case" class="mx-auto h-auto block rounded-lg" style="width: 320px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Running Time vs. Input Size（1000～4000 最佳／平均／最壞情況 — Slide 4）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-oop-prog')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code: PredatoryCreditCard, Progression, ArithmeticProgression, GeometricProgression, FibonacciProgression & Slide 32 Exercise (Slides 19, 27 - 36 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
+                <button type="button" onclick="toggleCard('algo-code-arraymax-s5')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Example: arrayMax Java Implementation（尋找非空陣列最大值 Java 程式碼 — Slide 5）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
-                <div id="ex-oop-prog" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public class PredatoryCreditCard extends CreditCard {
-  private double apr; // annual percentage rate
-  public PredatoryCreditCard(String cust, String bk, String acnt, int lim, double initialBal, double rate) {
-    super(cust, bk, acnt, lim, initialBal);
-    apr = rate;
-  }
-  public void processMonth() {
-    if (balance &gt; 0) {
-      double monthlyFactor = Math.pow(1 + apr, 1.0/12);
-      balance *= monthlyFactor;
+                <div id="algo-code-arraymax-s5" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Returns the maximum value of a nonempty array of numbers. */</span>
+<span class="text-sky-400">public static double</span> <span class="text-amber-300">arrayMax</span>(<span class="text-sky-400">double</span>[] data) {
+    <span class="text-sky-400">int</span> n = data.length;
+    <span class="text-sky-400">double</span> currentMax = data[<span class="text-orange-300">0</span>];   <span class="text-emerald-400">// assume first entry is biggest (for now)</span>
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">1</span>; j &lt; n; j++)      <span class="text-emerald-400">// consider all other entries</span>
+        <span class="text-purple-400">if</span> (data[j] &gt; currentMax)     <span class="text-emerald-400">// if data[j] is biggest thus far...</span>
+            currentMax = data[j];     <span class="text-emerald-400">// record it as the current max</span>
+    <span class="text-purple-400">return</span> currentMax;
+}</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Experimental Studies, Java Timing &amp; String Concatenation vs. StringBuilder（實驗研究、Java 計時與字串串接比較 — Slides 6 - 10）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-2.5">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Experimental Studies（實驗研究步驟 — Slide 6）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Write a program implementing the algorithm（撰寫實作該演算法的程式）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Run the program with inputs of varying size and composition, noting the time needed（以不同規模與組成的輸入執行程式，記錄所需時間）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Plot the results（將實驗結果繪製成圖）</strong>。</p>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide6')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Experimental Studies Plot: Time (ms) vs. Input Size（Slide 6）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide6" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide6_exp_plot.png" alt="Experimental studies scatter plot of Time (ms) vs Input Size 0 to 100" class="mx-auto h-auto block rounded-lg" style="width: 310px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Experimental Studies（Input Size 0～100 與 Time (ms) 散點圖 — Slide 6）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('algo-ex-timing-repeat')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Java Timing Snippet, repeat1 vs. repeat2 Code &amp; Benchmark Table（Java 計時、字串重複方法與實驗數據 — Slides 7 - 9）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                </button>
+                <div id="algo-ex-timing-repeat" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="font-semibold text-slate-900">- Typical approach for timing an algorithm in Java（Slide 7）:</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">long</span> startTime = System.currentTimeMillis(); <span class="text-emerald-400">// record the starting time</span>
+<span class="text-emerald-400">/* (run the algorithm) */</span>
+<span class="text-sky-400">long</span> endTime = System.currentTimeMillis();   <span class="text-emerald-400">// record the ending time</span>
+<span class="text-sky-400">long</span> elapsed = endTime - startTime;        <span class="text-emerald-400">// compute the elapsed time</span></code></pre>
+
+                    <p class="font-semibold text-slate-900">- <code class="font-mono text-indigo-700 font-semibold">repeat1</code> vs. <code class="font-mono text-indigo-700 font-semibold">repeat2</code>（Slide 8 — 例如 <code class="font-mono">repeat('*', 40)</code> 產生 40 個星號字串 <code class="font-mono">"****************************************"</code>）:</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Uses repeated concatenation to compose a String with n copies of character c. */</span>
+<span class="text-sky-400">public static</span> String <span class="text-amber-300">repeat1</span>(<span class="text-sky-400">char</span> c, <span class="text-sky-400">int</span> n) {
+    String answer = <span class="text-rose-300">""</span>;
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; n; j++)
+        answer += c;
+    <span class="text-purple-400">return</span> answer;
+}
+
+<span class="text-emerald-400">/** Uses StringBuilder to compose a String with n copies of character c. */</span>
+<span class="text-sky-400">public static</span> String <span class="text-amber-300">repeat2</span>(<span class="text-sky-400">char</span> c, <span class="text-sky-400">int</span> n) {
+    StringBuilder sb = <span class="text-purple-400">new</span> StringBuilder();
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; n; j++)
+        sb.append(c);
+    <span class="text-purple-400">return</span> sb.toString();
+}</code></pre>
+
+                    <p class="font-semibold text-slate-900">- Running Time Comparison Data（Slide 9，單位：ms）:</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-left border-collapse font-mono text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                                    <th class="py-2 px-3">n</th>
+                                    <th class="py-2 px-3">repeat1 (in ms)</th>
+                                    <th class="py-2 px-3">repeat2 (in ms)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-1.5 px-3">50,000</td><td class="py-1.5 px-3">2,884</td><td class="py-1.5 px-3">1</td></tr>
+                                <tr><td class="py-1.5 px-3">100,000</td><td class="py-1.5 px-3">7,437</td><td class="py-1.5 px-3">1</td></tr>
+                                <tr><td class="py-1.5 px-3">200,000</td><td class="py-1.5 px-3">39,158</td><td class="py-1.5 px-3">2</td></tr>
+                                <tr><td class="py-1.5 px-3">400,000</td><td class="py-1.5 px-3">170,173</td><td class="py-1.5 px-3">3</td></tr>
+                                <tr><td class="py-1.5 px-3">800,000</td><td class="py-1.5 px-3">690,836</td><td class="py-1.5 px-3">7</td></tr>
+                                <tr><td class="py-1.5 px-3">1,600,000</td><td class="py-1.5 px-3">2,874,968</td><td class="py-1.5 px-3">13</td></tr>
+                                <tr><td class="py-1.5 px-3">3,200,000</td><td class="py-1.5 px-3">12,809,631</td><td class="py-1.5 px-3">28</td></tr>
+                                <tr><td class="py-1.5 px-3">6,400,000</td><td class="py-1.5 px-3">59,594,275</td><td class="py-1.5 px-3">58</td></tr>
+                                <tr><td class="py-1.5 px-3">12,800,000</td><td class="py-1.5 px-3">265,696,421</td><td class="py-1.5 px-3">135</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <img src="png/CISC2003/algo_slide9_repeat_loglog.png" alt="Log-log chart comparing repeat1 and repeat2 running times" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Running Time (ms) vs. $n$（<code class="font-mono">repeat1</code> 與 <code class="font-mono">repeat2</code> 雙對數圖 — Slide 9）</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-2">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-rose-700">Limitations of Experiments（實驗研究的限制 — Slide 10）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">It is necessary to implement the algorithm, which may be difficult（必須先實作演算法，而實作本身可能相當困難）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Results may not be indicative of the running time on other inputs not included in the experiment（實驗結果未必能反映實驗未涵蓋的其他輸入之執行時間）</strong>。</p>
+                    <p class="pl-5 text-slate-800 font-semibold">- <strong class="text-indigo-700">In order to compare two algorithms, the same hardware and software environments must be used（若要比較兩個演算法，必須使用相同的硬體與軟體環境）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide10')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Limitations Illustration（Slide 10）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide10" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide10_laptop.png" alt="Silver laptop illustration for experimental limitations" class="mx-auto h-auto block rounded-lg" style="width: 220px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Hardware/Software Environment Dependency（Slide 10）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4.2 Theoretical Analysis, Pseudocode, RAM Model & Primitive Operations -->
+    <div id="sec-algo-2" class="space-y-5 pt-4 border-t border-slate-200">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            4.2 Theoretical Analysis, Pseudocode, RAM Model &amp; Primitive Operations（理論分析、偽代碼、RAM 模型與基本運算 — Slides 11 - 22）
+        </h3>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Theoretical Analysis（理論分析 — Slide 11）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Uses a high-level description of the algorithm instead of an implementation（使用高階演算法描述而非具體程式實作）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Characterizes running time as a function of the input size, n（將執行時間刻畫為輸入規模 $n$ 的函數）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Takes into account all possible inputs（考量所有可能的輸入情況）</strong>。</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Allows us to evaluate the speed of an algorithm independent of the hardware/software environment（使我們能獨立於硬體／軟體環境評估演算法速度）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide11')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Theoretical Analysis Magnifier（Slide 11）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide11" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide11_magnifier.png" alt="Magnifying glass for theoretical analysis" class="mx-auto h-auto block rounded-lg" style="width: 200px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Theoretical Analysis（Slide 11）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Pseudocode (偽代碼) &amp; Details（偽代碼規範與範例 — Slides 12 - 15）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                <div class="lg:col-span-8 space-y-2.5">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Pseudocode (偽代碼)</strong>（Slide 12）:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">High-level description of an algorithm</strong>: <strong class="text-indigo-700">More structured than English prose（比英文散文更具結構）</strong>、<strong class="text-indigo-700">Less detailed than a program（比實際程式碼更精簡高階）</strong>、<strong class="text-slate-900">Preferred notation for describing algorithms（描述演算法的首選表示法）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Hides program design issues (independent from any programming language)（隱藏程式設計細節，與特定程式語言無關）</strong>。</p>
+
+                    <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Pseudocode Details（偽代碼細節 — Slides 13 - 14）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Control flow（控制流程）</strong>: <code class="font-mono">if ... then [else...]</code>、<code class="font-mono">while... do...</code>、<code class="font-mono">repeat... until ...</code>、<code class="font-mono">for ... do</code>；<strong class="text-indigo-700">Indentation replaces braces（以縮排取代大括號）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Method declaration（方法宣告）</strong>: <code class="font-mono">Algorithm method (arg [, arg...])</code>、<code class="font-mono">Input</code>、<code class="font-mono">Output ...</code>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Method call &amp; Return value（方法呼叫與回傳值）</strong>: <code class="font-mono">method (arg [, arg...])</code>、<code class="font-mono">return expression</code>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Expressions（運算式符號）</strong>: <code class="font-mono">←</code> <strong class="text-indigo-700">Assignment（賦值）</strong>；<code class="font-mono">=</code> <strong class="text-indigo-700">Equality testing（相等性測試）</strong>；<code class="font-mono">$n^{2}$</code> <strong class="text-indigo-700">Superscripts and other mathematical formatting allowed（允許上標等數學格式）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide13')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Pseudocode Inspector Illustration（Slide 13）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide13" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide13_inspector.png" alt="Figure holding magnifying glass inspecting pseudocode" class="mx-auto h-auto block rounded-lg" style="width: 220px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Pseudocode Details（Slide 13）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('algo-ex-numberexample-s15')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Example: NumberExample Java vs. Pseudocode（Java 程式碼與偽代碼對照範例 — Slide 15）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                </button>
+                <div id="algo-ex-numberexample-s15" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="text-slate-800">- Java 實作與偽代碼對照（以 $n = 153$ 為例，計算各位數字立方和 $1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153$，即水仙花數／Armstrong number）：</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Java</span>
+<span class="text-purple-400">class</span> <span class="text-amber-300">NumberExample</span> {
+    <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        <span class="text-sky-400">int</span> c = <span class="text-orange-300">0</span>, a, temp;
+        <span class="text-sky-400">int</span> n = <span class="text-orange-300">153</span>;
+        temp = n;
+        <span class="text-purple-400">while</span> (n &gt; <span class="text-orange-300">0</span>) {
+            a = n % <span class="text-orange-300">10</span>;
+            n = n / <span class="text-orange-300">10</span>;
+            c = c + (a * a * a);
+        }
+        <span class="text-purple-400">if</span> (temp == c)
+            System.out.println(<span class="text-rose-300">"correct number"</span>);
+        <span class="text-purple-400">else</span>
+            System.out.println(<span class="text-rose-300">"incorrect number"</span>);
     }
-  }
-  @Override
-  public boolean charge(double price) {
-    boolean isSuccess = super.charge(price);
-    if (!isSuccess)
-      balance += 5; // assess a $5 penalty
-    return isSuccess;
-  }
 }
 
-public class Progression {
-  protected long current;
-  public Progression() { this(0); }
-  public Progression(long start) { current = start; }
-  public long nextValue() {
-    long answer = current;
-    advance();
-    return answer;
-  }
-  protected void advance() { current++; }
-  public void printProgression(int n) {
-    System.out.print(nextValue());
-    for (int j = 1; j &lt; n; j++)
-      System.out.print(" " + nextValue());
-    System.out.println();
-  }
-}
-
-public class ArithmeticProgression extends Progression {
-  protected long increment;
-  public ArithmeticProgression() { this(1, 0); }
-  public ArithmeticProgression(long stepsize) { this(stepsize, 0); }
-  public ArithmeticProgression(long stepsize, long start) { super(start); increment = stepsize; }
-  protected void advance() { current += increment; }
-}
-
-public class GeometricProgression extends Progression {
-  protected long base;
-  public GeometricProgression() { this(2, 1); }
-  public GeometricProgression(long b) { this(b, 1); }
-  public GeometricProgression(long b, long start) { super(start); base = b; }
-  protected void advance() { current *= base; }
-}
-
-public class FibonacciProgression extends Progression {
-  protected long prev;
-  public FibonacciProgression() { this(0, 1); }
-  public FibonacciProgression(long first, long second) { super(first); prev = second - first; }
-  protected void advance() {
-    long temp = prev;
-    prev = current;
-    current += temp;
-  }
-}</code></pre>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/OBJECT_ORIENTED_DESIGN/Slide_16_Building_Hierarchy.png" alt="Building inheritance hierarchy" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 16: Building inheritance hierarchy</div>
-                    </div>
-                </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/OBJECT_ORIENTED_DESIGN/Slide_26_Progression_Hierarchy.png" alt="Progression inheritance hierarchy" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 26: Progression inheritance hierarchy</div>
-                    </div>
+<span class="text-emerald-400">// Pseudocode</span>
+class NumberExample
+    method main
+        int c = 0, a, temp = n = 153;
+        while (n &gt; 0) do
+            a = n % 10;
+            n = n / 10
+            c = c + (a * a * a);
+        end while
+        if (temp = c) <span class="text-emerald-400">// (temp == c)</span>
+            Display <span class="text-rose-300">"correct number"</span>
+        else
+            Display <span class="text-rose-300">"incorrect number"</span>
+        end if</code></pre>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="sec-oop-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">4.3</span>
-                Interfaces（接口） & Abstract Classes（抽像類） (Slides 39 - 54)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Object Oriented Design_2.pdf (Slides 39 - 54)</span>
-        </div>
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">The Random Access Machine (RAM) Model &amp; Primitive Operations（RAM 模型與基本運算 — Slides 16 - 20）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">The Random Access Machine (RAM) Model（隨機存取機器模型 — Slide 16）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">A RAM consists of</strong>: <strong class="text-indigo-700">A CPU</strong>、<strong class="text-indigo-700">A potentially unbounded bank of memory cells, each of which can hold an arbitrary number or character（潛在無界的記憶體儲存格陣列，每個儲存格可存放任意數字或字元）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Memory cells are numbered and accessing any cell in memory takes unit time（記憶體儲存格有編號，存取任何一個儲存格皆需單位時間）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide16')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>RAM Model Diagram（Slide 16）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide16" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide16_ram.png" alt="Random Access Machine CPU and numbered memory cells diagram" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Random Access Machine (RAM) Model（Slide 16）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-plug text-indigo-500 text-sm"></i> Interfaces（接口）, Multiple Interface Inheritance & Abstract Classes（抽像類） (Slides 39 - 54)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Interfaces（接口）:</strong> The main structural element in Java that enforces an application programming interface (API) is an interface（接口）. An interface is a collection of method declarations with no data and no bodies. Interfaces do not have constructors and they cannot be directly instantiated. When a class implements an interface, it must implement all of the methods declared in the interface. A class can implement multiple interfaces even though it may only extend one other class. Multiple inheritance is not allowed for class, but it is allowed for interface.</p>
-                <p class="text-slate-800">• <strong>Abstract classes（抽像類）:</strong> Abstract class serves a role somewhat between that of a traditional class and that of an interface. An abstract class may define signatures with empty body, and may define one or more fields and some methods with implementation. Abstract classes is limited to single inheritance. As is the case with interfaces, an abstract class may not be instantiated, that is, no object can be created directly from an abstract class. A subclass of an abstract class must provide an implementation for the abstract methods of its superclass, or else remain abstract. Abstract classes support greater reusability of code.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Primitive Operations（基本運算 — Slides 17 - 19）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Examples（範例 — Slide 17）</strong>: <strong class="text-indigo-700">Assigning a value to a variable（賦值）</strong>、<strong class="text-indigo-700">Performing an arithmetic operation（算術運算）</strong>、<strong class="text-indigo-700">Comparing two numbers（比較兩數）</strong>、<strong class="text-indigo-700">Accessing a single element of an array by index（以索引存取陣列單一元素）</strong>、<strong class="text-indigo-700">Calling a method（呼叫方法）</strong>、<strong class="text-indigo-700">Returning from a method（從方法回傳）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">A primitive operation corresponds to a low-level instruction with an execution time that is constant（基本運算對應執行時間為常數的低階指令）</strong>；我們直接統計執行次數 <code class="font-mono text-indigo-700 font-semibold">t</code> 作為演算法執行時間的度量（Slide 18）。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Characteristics（特性 — Slide 19）</strong>: <strong class="text-indigo-700">Identifiable in pseudocode（可在偽代碼中辨識）</strong>、<strong class="text-indigo-700">Largely independent from the programming language（大致與程式語言無關）</strong>、<strong class="text-indigo-700">Assumed to take a constant amount of time in the RAM model（在 RAM 模型中假設耗費常數時間）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide17')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Primitive Operations Illustration（Slide 17）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide17" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide17_pc.png" alt="Desktop computer illustration for primitive operations" class="mx-auto h-auto block rounded-lg" style="width: 230px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Primitive Operations（Slide 17）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-oop-iface')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code: Sellable, Photograph, Transportable, BoxedItem, Insurable, FlyAnimal & AbstractProgression (Slides 41 - 54 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
+                <button type="button" onclick="toggleCard('algo-ex-counting-ops-s20')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Example: Counting Primitive Operations on arrayMax（統計 arrayMax 基本運算次數 — Slide 20）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
-                <div id="ex-oop-iface" class="toggle-content p-4 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public interface Sellable {
-  public String description();
-  public int listPrice();
-  public int lowerPrice();
-}
-
-public interface Transportable {
-  public int weight();
-  public Boolean isHazardous();
-}
-
-public interface Insurable extends Sellable, Transportable {
-  /** Returns insured value in cents */
-  public int insuredValue();
-}
-
-public abstract class AbstractProgression {
-  protected long current;
-  public AbstractProgression() { this(0); }
-  public AbstractProgression(long start) { current = start; }
-  public long nextValue() {
-    long answer = current;
-    advance();
-    return answer;
-  }
-  public void printProgression(int n) {
-    System.out.print(nextValue());
-    for (int j = 1; j &lt; n; j++)
-      System.out.print(" " + nextValue());
-    System.out.println();
-  }
-  protected abstract void advance();
-}</code></pre>
+                <div id="algo-ex-counting-ops-s20" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="text-slate-800">- <strong class="text-indigo-700">By inspecting the pseudocode, we can determine the maximum number of primitive operations executed by an algorithm, as a function of the input size</strong>:</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-orange-300">1</span>  <span class="text-emerald-400">/** Returns the maximum value of a nonempty array of numbers. */</span>
+<span class="text-orange-300">2</span>  <span class="text-sky-400">public static double</span> <span class="text-amber-300">arrayMax</span>(<span class="text-sky-400">double</span>[] data) {
+<span class="text-orange-300">3</span>      <span class="text-sky-400">int</span> n = data.length;
+<span class="text-orange-300">4</span>      <span class="text-sky-400">double</span> currentMax = data[<span class="text-orange-300">0</span>];   <span class="text-emerald-400">// assume first entry is biggest (for now)</span>
+<span class="text-orange-300">5</span>      <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">1</span>; j &lt; n; j++)      <span class="text-emerald-400">// consider all other entries</span>
+<span class="text-orange-300">6</span>          <span class="text-purple-400">if</span> (data[j] &gt; currentMax)     <span class="text-emerald-400">// if data[j] is biggest thus far...</span>
+<span class="text-orange-300">7</span>              currentMax = data[j];     <span class="text-emerald-400">// record it as the current max</span>
+<span class="text-orange-300">8</span>      <span class="text-purple-400">return</span> currentMax;
+<span class="text-orange-300">9</span>  }</code></pre>
+                    <p class="text-slate-800 font-semibold">- 各行基本運算次數（講義 Slide 20 原文）:</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">Step 3: 2 ops; 4: 2 ops; 5: 2n ops; 6: $2(n-1)$ ops; 7: 0 to $2(n-1)$ ops; 8: 1 op</p>
+                    <p class="pl-5 text-slate-700">- 總計：最佳情況（第 7 行執行 0 次）為 $2 + 2 + 2n + 2(n-1) + 0 + 1 = 4n + 3$ ops；最壞情況（第 7 行每次皆執行，共 $2(n-1)$ 次）為 $2 + 2 + 2n + 2(n-1) + 2(n-1) + 1 = 6n + 1$ ops（與 Slide 37 一致）。</p>
                 </div>
             </div>
+        </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/OBJECT_ORIENTED_DESIGN/Slide_48_Bird_Insect_Classes.png" alt="Bird and Insect classes hierarchy" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 48: Class Bird & Class Insect hierarchy</div>
-                    </div>
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-2.5">
+            <p class="font-bold text-indigo-900 text-lg">Focusing on the Worst-Case Input（聚焦於最壞情況輸入 — Slides 21 - 22）</p>
+            <p class="text-slate-800">■ <strong class="text-slate-900">An algorithm may run faster on some inputs than it does on others of the same size（同一輸入規模下，演算法對某些輸入可能跑得比其他輸入快）</strong>。</p>
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Theoretically, we should measure the average running time（理論上應衡量平均執行時間）</strong>，但 <strong class="text-rose-700">Unfortunately, it requires us to define a probability distribution on the set of inputs, which is often a difficult task（需為輸入集合定義機率分佈，往往相當困難）</strong>（Slide 21）。</p>
+            <p class="text-slate-800">■ <strong class="text-indigo-700">We will characterize running times in terms of the worst case, as a function of the input size, n, of the algorithm（以輸入規模 $n$ 的函數刻畫最壞情況執行時間）</strong>。</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Making the standard of success for an algorithm to perform well in the worst case necessarily requires that it will do well on every input（以最壞情況表現良好作為成功標準，必然要求其在每個輸入上都表現良好）</strong>。</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">We focus on the worst case running time</strong>: <strong class="text-slate-900">Easier to analyze（較易分析）</strong>、<strong class="text-indigo-700">Crucial to applications such as games, finance and robotics（對遊戲、金融與機器人等應用至關重要）</strong>（Slide 22）。</p>
+        </div>
+    </div>
+
+    <!-- 4.3 Seven Important Functions & Growth Rates -->
+    <div id="sec-algo-3" class="space-y-5 pt-4 border-t border-slate-200">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            4.3 Seven Important Functions &amp; Growth Rates（七個重要函數與成長率 — Slides 23 - 44）
+        </h3>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Seven Important Functions Overview（七個常見函數總覽 — Slide 23）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Seven functions that often appear in algorithm analysis（演算法分析中常見的七個函數）</strong>:</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- Constant $\approx 1$ | Logarithmic $\approx \log n$ | Linear $\approx n$ | N-Log-N $\approx n \log n$ | Quadratic $\approx n^{2}$ | Cubic $\approx n^{3}$ | Exponential $\approx 2^{n}$</p>
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">In a log-log chart, the slope of the line corresponds to the growth rate（在雙對數圖 log-log chart 中，直線的斜率對應成長率）</strong>。</p>
                 </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/OBJECT_ORIENTED_DESIGN/Slide_49_FlyAnimal_Interface.png" alt="Interface FlyAnimal with Bird and Insect" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 49: Interface FlyAnimal with Bird and Insect</div>
+                <div class="lg:col-span-5">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide23')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Log-Log Chart: Cubic, Quadratic, Linear（Slide 23）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide23" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide23_loglog.png" alt="Log-log chart showing Cubic, Quadratic, and Linear lines" class="mx-auto h-auto block rounded-lg" style="width: 320px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Seven Important Functions Log-Log Plot（Slide 23）</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="sec-oop-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">4.4</span>
-                Exceptions（異常處理）, Reference Casting, Generics（泛型）, Nested Classes & Polymorphism (Slides 55 - 124)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Object Oriented Design_2.pdf (Slides 55 - 124)</span>
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-900 text-lg">1. The Constant Function（常數函數 — Slide 24）</p>
+                <p class="text-slate-800">■ To any function: $f(n) = c$, ($c = 5$, or $c = 2^{10}$)。</p>
+                <p class="text-slate-700">■ <strong class="text-indigo-700">Consider that the most fundamental constant function is $g(n) = 1$</strong>，So $f(n) = c g(n)$。</p>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900 text-lg">2. The Logarithm Function &amp; Logarithm Rules（對數函數與對數律 — Slides 25 - 27）</p>
+                <p class="text-slate-800">■ $f(n) = \log_{b} n$，for some constant $b > 1$（Slide 25）。</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">$\log n = \log_{2} n$</strong>。</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">The ceiling of a real number, x, is the smallest integer greater than or equal to x, denoted with $\lceil x \rceil$（實數 $x$ 的天花板函數／無條件進位整數，記作 $\lceil x \rceil$，講義 Slide 25 另顯示 [x]）</strong>: $x \le \lceil x \rceil &lt; x + 1$。</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">$\lceil \log_{b} n \rceil$: repeatedly divide n by b and stop when we get a number less than or equal to 1（將 $n$ 不斷除以 $b$，直到得到小於或等於 1 的數為止的次數）</strong>（Slide 26）:</p>
+                <p class="pl-5 text-slate-700 font-mono text-sm">- $\lceil \log_{3} 27 \rceil = 3$ because $((27/3)/3)/3 = 1$;</p>
+                <p class="pl-5 text-slate-700 font-mono text-sm">- $\lceil \log_{4} 64 \rceil = 3$ because $((64/4)/4)/4 = 1$;</p>
+                <p class="pl-5 text-slate-700 font-mono text-sm">- $\lceil \log_{2} 12 \rceil = 4$, because $(((12/2)/2)/2)/2 = 0.75 \le 1$。</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Proposition (命題) (Logarithm Rules)（對數規則 — Slide 27）</strong>: Given real numbers $a > 0$, $b > 1$, $c > 0$, and $d > 1$, we have:</p>
+                <div class="pl-5 space-y-1 text-slate-800 font-mono text-sm">
+                    <p>1. $\log_{b}(ac) = \log_{b} a + \log_{b} c$</p>
+                    <p>2. $\log_{b}(a/c) = \log_{b} a - \log_{b} c$</p>
+                    <p>3. $\log_{b}(a^{c}) = c \log_{b} a$</p>
+                    <p>4. $\log_{b} a = \log_{d} a / \log_{d} b$</p>
+                    <p>5. $b^{\log_{d} a} = a^{\log_{d} b}$</p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-900 text-lg">3. The Linear Function（線性函數 — Slide 28）</p>
+                <p class="text-slate-800">■ $f(n) = n$。</p>
+                <p class="text-slate-700">■ <strong class="text-indigo-700">Any time we have to do a single basic operation for each of n elements（當我們必須對 $n$ 個元素各自執行單一基本運算時）</strong>；例如將數字 $x$ 與大小為 $n$ 的陣列中每個元素比較，需 $n$ 次比較。</p>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-900 text-lg">4. The N-Log-N Function（N-Log-N 函數 — Slide 29）</p>
+                <p class="text-slate-800">■ $f(n) = n \log n$。</p>
+                <p class="text-slate-700">■ <strong class="text-indigo-700">This function grows a little more rapidly than the linear function and a lot less rapidly than the quadratic function（此函數成長比線性函數稍快，但比二次函數慢得多）</strong>；因此通常遠偏好 $O(n \log n)$ 執行時間而非二次時間。</p>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-1.5">
+                <p class="font-bold text-indigo-900 text-lg">5. The Quadratic Function（二次函數 — Slide 30）</p>
+                <p class="text-slate-800">■ $f(n) = n^{2}$。</p>
+                <p class="text-slate-700">■ <strong class="text-indigo-700">The main reason why the quadratic function appears in the analysis of algorithms is that there are many algorithms that have nested loops, where the inner loop performs a linear number of operations and the outer loop is performed a linear number of times（常見於巢狀迴圈，內層執行線性次數運算、外層執行線性次數）</strong>。</p>
+                <p class="text-slate-700">■ <strong class="text-slate-900">Thus, in such cases, the algorithm performs $n \cdot n = n^{2}$ operations（共執行 $n \cdot n = n^{2}$ 次運算）</strong>。</p>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900 text-lg">6. The Cubic Function, Polynomials (多項式) &amp; Summations（三次函數、多項式與求和 — Slides 31 - 33）</p>
+                <p class="text-slate-800">■ $f(n) = n^{3}$（Slide 31）: <strong class="text-slate-900">The cubic function appears less frequently in the context of algorithm analysis than the constant, linear, and quadratic functions previously mentioned, but it does appear from time to time</strong>。</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Polynomials (多項式)</strong>（Slide 32）: $f(n) = a_{0} + a_{1}n + a_{2}n^{2} + \cdots + a_{d}n^{d}$，where $a_{d} \ne 0$，$d$ indicates the highest power in the polynomial, is called the <strong class="text-indigo-700">degree of the polynomial（多項式的次數）</strong>；次數較小的多項式執行時間通常優於次數較大者。</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Summations（求和公式 — Slide 33）</strong>:</p>
+                <p class="pl-5 text-slate-800">$$\sum_{i=a}^{b} f(i) = f(a) + f(a+1) + \cdots + f(b) \quad \text{where } a, b \text{ are integers and } a \le b$$</p>
+                <p class="pl-5 text-slate-800">$$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$（講義 Slide 33 亦顯示 $\Sigma_{i=a}^{b} f(i)$）</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Summations arise in data structure and algorithm analysis because the running times of loops naturally give rise to summations（迴圈的執行時間自然會產生求和式）</strong>。</p>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900 text-lg">7. The Exponential Function &amp; Scale Charts（指數函數與尺度圖表 — Slides 34 - 36）</p>
+                <p class="text-slate-800">■ $f(n) = b^{n}$，where $b$ is a positive constant, called the <strong class="text-indigo-700">base（底數）</strong>, and the argument $n$ is the <strong class="text-indigo-700">exponent（指數）</strong>（Slide 34）。</p>
+                <div class="border border-slate-200 rounded-xl bg-slate-50 overflow-hidden">
+                    <button type="button" onclick="toggleCard('algo-imgs-slides35-36')" class="w-full p-3.5 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Normal Scale ($g(n)=2^n$) &amp; Log-Log Growth Chart（一般尺度圖與雙對數成長率圖 — Slides 35 - 36）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                    </button>
+                    <div id="algo-imgs-slides35-36" class="toggle-content hidden p-4 space-y-4 bg-white border-t border-slate-200">
+                        <div class="space-y-2">
+                            <img src="png/CISC2003/algo_slide35_exp_normal.png" alt="Normal scale plot of g(n) = 2^n" class="mx-auto h-auto block rounded-lg" style="width: 520px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">Functions Graphed Using Normal Scale: $g(n) = 2^{n}$（Slide 35）</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/CISC2003/algo_slide36_loglog_all.png" alt="Log-log chart comparing Exponential, Cubic, Quadratic, N-Log-N, Linear, Logarithmic, Constant" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">Log-Log Chart Comparing Growth Rates as Slopes（constant: 1, logarithm: log n, linear: n, n-log-n: nlogn, quadratic: $n^2$, cubic: $n^3$, exponential: $a^n$ — Slide 36）</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-triangle-exclamation text-indigo-500 text-sm"></i> Exceptions（異常處理）, Casting, Generics（泛型）, Nested Classes & Polymorphism (Slides 55 - 124)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Exceptions（異常處理）:</strong> Exceptions are unexpected events that occur during the execution of a program: 1. Caused by user (can recover: File cannot be found, Unexpected input, Simply a logical error of programmer); 2. Caused randomly (stop execution: The network suddenly broke, Out of memory, No printer connected). In Java, exceptions are objects that can be thrown（拋出） and caught（捕獲）. If uncaught, the virtual machine stops executing and prints a stack trace (<code class="bg-white px-1 rounded">printStackTrace()</code>).</p>
-                <p class="text-slate-800">• <strong>try-catch-finally, throw & throws:</strong> <code class="bg-white px-1 rounded">try-catch</code> guards code; <code class="bg-white px-1 rounded">finally</code> runs after try/catch even if an uncaught exception exits the method (a <code class="bg-white px-1 rounded">return</code> in <code class="bg-white px-1 rounded">finally</code> overrides try return values, as seen on Slides 65–67). <code class="bg-white px-1 rounded">throw new ExceptionType(parameters);</code> throws an exception instance inside a method body; <code class="bg-white px-1 rounded">throws</code> in a method signature declares possible exceptions to the caller. Errors vs Exceptions: Errors are typically thrown only by the JVM and designate serious situations unlikely to be recoverable; Exceptions designate situations where a running program might reasonably be able to recover.</p>
-                <p class="text-slate-800">• <strong>Casting with Objects:</strong> Widening conversion (type <code class="bg-white px-1 rounded">T</code> to wider type <code class="bg-white px-1 rounded">U</code>: superclass, superinterface, or implemented interface); Narrowing conversion (type <code class="bg-white px-1 rounded">T</code> to narrower type <code class="bg-white px-1 rounded">S</code>: subclass, subinterface, or class implementing interface, generally requiring an explicit cast).</p>
-                <p class="text-slate-800">• <strong>Generics（泛型） & Nested Classes:</strong> Generics allow generic classes (<code class="bg-white px-1 rounded">Pair&lt;T&gt;</code>, <code class="bg-white px-1 rounded">Pair&lt;A,B&gt;</code>, <code class="bg-white px-1 rounded">Pair&lt;T,K&gt;</code>) and generic methods (<code class="bg-white px-1 rounded">public static &lt;E&gt; void printArray(E[] inputArray)</code>). Nested classes increase encapsulation, reduce undesired name conflicts, and help implement data structures (e.g., <code class="bg-white px-1 rounded">Transaction</code> inside <code class="bg-white px-1 rounded">CreditCard</code>).</p>
-                <p class="text-slate-800">• <strong>Polymorphism:</strong> Meaning "many forms", allows a single action to be performed in different ways. Two types: 1. Compile-time Polymorphism (Method Overloading); 2. Runtime Polymorphism (Method Overriding). Key features: Multiple Behaviors, Method Overriding, Method Overloading, Runtime Decision. Why Use: Code Reusability, Flexibility, Abstraction, Dynamic Behavior. Advantages: Encourages code reuse, Simplifies maintenance, Enables dynamic method dispatch, Helps in writing generic code that works with many types. Disadvantages: It can make more difficult to understand the behavior of an object; This may cause performance issues, as polymorphic behavior may require additional computations at runtime.</p>
-                <p class="text-slate-800">• <strong>Exercises (Slide 109):</strong> 1. Write a short Java method, <code class="bg-white px-1 rounded">isMultiple</code>, that takes two long values, <code class="bg-white px-1 rounded">n</code> and <code class="bg-white px-1 rounded">m</code>, and returns true if and only if $n$ is a multiple of $m$, that is, $n = m \cdot i$ for some integer $i$. 2. Write a short Java method that takes an integer <code class="bg-white px-1 rounded">n</code> and returns the sum of all positive integers less than or equal to <code class="bg-white px-1 rounded">n</code>.</p>
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+            <p class="font-bold text-indigo-900 text-lg">Estimating Running Time, Growth Rate &amp; Why Growth Rate Matters（估算執行時間、成長率與其重要性 — Slides 37 - 44）</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Estimating Running Time（估算執行時間 — Slide 37）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Algorithm arrayMax executes $6n + 1$ primitive operations in the worst case, $4n + 3$ in the best case</strong>。</p>
+                    <p class="pl-5 text-slate-700">- Define: $a = \text{Time taken by the fastest primitive operation}$，$b = \text{Time taken by the slowest primitive operation}$。</p>
+                    <p class="pl-5 text-slate-700">- Let $T(n)$ be worst-case time of <code class="font-mono">arrayMax</code>. Then: $$a(4n + 3) \le T(n) \le b(6n + 1)$$ <strong class="text-indigo-700">Hence, the running time $T(n)$ is bounded by two linear functions（因此執行時間 $T(n)$ 介於兩個線性函數之間）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide37')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Estimating Running Time Illustration（Slide 37）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide37" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide37_estimate.png" alt="Figure measuring with ruler and bars for estimating running time" class="mx-auto h-auto block rounded-lg" style="width: 220px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Estimating Running Time（Slide 37）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Growth Rate of Running Time（執行時間成長率 — Slide 38）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Changing the hardware/software environment（變更硬體／軟體環境）</strong>: <strong class="text-indigo-700">Affects $T(n)$ by a constant factor（會以常數因子影響 $T(n)$）</strong>，but <strong class="text-rose-700">Does not alter the growth rate of $T(n)$（不會改變 $T(n)$ 的成長率）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">The linear growth rate of the running time $T(n)$ is an intrinsic property of algorithm（執行時間 $T(n)$ 的線性成長率是演算法的內在屬性）</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide38')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Growth Rate Illustration（Slide 38）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide38" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide38_growth.png" alt="Figure pushing block up stepped structure for growth rate" class="mx-auto h-auto block rounded-lg" style="width: 220px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Growth Rate of Running Time（Slide 38）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-oop-exc-gen')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code & Exercise Solutions: InsufficientFundsException, GenericMethodTest & Slide 109 Exercises (Slides 84 - 90, 104, 109 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code & Solutions</span>
+                <button type="button" onclick="toggleCard('algo-ex-growth-tables-s39-44')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Why Growth Rate Matters: Scaling Tables, Insertion vs. Merge Sort &amp; 256x Speedup（成長率重要性、排序比較與 256 倍加速表 — Slides 39 - 44）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
                 </button>
-                <div id="ex-oop-exc-gen" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public class InsufficientFundsException extends Exception {
-  private double amount;
-  public InsufficientFundsException(double amount) { this.amount = amount; }
-  public double getAmount() { return amount; }
-}
+                <div id="algo-ex-growth-tables-s39-44" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="font-semibold text-slate-900">- Why Growth Rate Matters（Slide 39 — runtime quadruples when problem size doubles）:</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-left border-collapse font-mono text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                                    <th class="py-2 px-3">if runtime is...</th>
+                                    <th class="py-2 px-3">time for n+1</th>
+                                    <th class="py-2 px-3">time for 2n</th>
+                                    <th class="py-2 px-3">time for 4n</th>
+                                    <th class="py-2 px-3">runtime Quadruples when...</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-1.5 px-3">$c \lg n$</td><td class="py-1.5 px-3">$c \lg(n+1)$</td><td class="py-1.5 px-3">$c(\lg n + 1)$</td><td class="py-1.5 px-3">$c(\lg n + 2)$</td><td class="py-1.5 px-3">problem size doubles</td></tr>
+                                <tr><td class="py-1.5 px-3">$cn$</td><td class="py-1.5 px-3">$c(n+1)$</td><td class="py-1.5 px-3">$2cn$</td><td class="py-1.5 px-3">$4cn$</td><td class="py-1.5 px-3">problem size doubles</td></tr>
+                                <tr><td class="py-1.5 px-3">$cn \lg n$</td><td class="py-1.5 px-3">$\sim cn \lg n + cn$</td><td class="py-1.5 px-3">$2cn \lg n + 2cn$</td><td class="py-1.5 px-3">$4cn \lg n + 4cn$</td><td class="py-1.5 px-3">problem size doubles</td></tr>
+                                <tr><td class="py-1.5 px-3">$cn^{2}$</td><td class="py-1.5 px-3">$\sim cn^{2} + 2cn$</td><td class="py-1.5 px-3">$4cn^{2}$</td><td class="py-1.5 px-3">$16cn^{2}$</td><td class="py-1.5 px-3">problem size doubles</td></tr>
+                                <tr><td class="py-1.5 px-3">$cn^{3}$</td><td class="py-1.5 px-3">$\sim cn^{3} + 3cn^{2}$</td><td class="py-1.5 px-3">$8cn^{3}$</td><td class="py-1.5 px-3">$64cn^{3}$</td><td class="py-1.5 px-3">problem size doubles</td></tr>
+                                <tr><td class="py-1.5 px-3">$c2^{n}$</td><td class="py-1.5 px-3">$c2^{n+1}$</td><td class="py-1.5 px-3">$c2^{2n}$</td><td class="py-1.5 px-3">$c2^{4n}$</td><td class="py-1.5 px-3">problem size doubles</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
 
-public class GenericMethodTest {
-  public static &lt;E&gt; void printArray(E[] inputArray) {
-    for (E element : inputArray) {
-      System.out.printf("%s ", element);
+                    <p class="text-slate-800">- <strong class="text-indigo-700">效率偏好（Slide 40）</strong>: 理想上希望資料結構運算為 Constant / Logarithm；演算法為 Linear / n-log-n；二次或三次較不實際；指數時間僅對極小輸入可行。</p>
+
+                    <p class="font-semibold text-slate-900">- Comparison of Two Algorithms: insertion sort vs merge sort（Slide 41）: insertion sort 約 $n^{2}/4$，merge sort 約 $2n \lg n$。排序一百萬筆資料：insertion sort 約 70 小時，merge sort 約 40 秒；若機器快 100 倍，則為 40 分鐘 vs. 不到 0.5 秒。</p>
+                    <div class="space-y-2">
+                        <img src="png/CISC2003/algo_slide41_sort_comp.png" alt="Runtime in microseconds comparing insertion sort and merge sort" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">insertion sort vs merge sort（Slide 41）</div>
+                    </div>
+
+                    <p class="font-semibold text-slate-900">- Growth Rates Table for $n = 8 \dots 512$（Slide 42）:</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-left border-collapse font-mono text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                                    <th class="py-2 px-3">n</th>
+                                    <th class="py-2 px-3">logn</th>
+                                    <th class="py-2 px-3">n</th>
+                                    <th class="py-2 px-3">nlogn</th>
+                                    <th class="py-2 px-3">$n^{2}$</th>
+                                    <th class="py-2 px-3">$n^{3}$</th>
+                                    <th class="py-2 px-3">$2^{n}$</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-1.5 px-3">8</td><td class="py-1.5 px-3">3</td><td class="py-1.5 px-3">8</td><td class="py-1.5 px-3">24</td><td class="py-1.5 px-3">64</td><td class="py-1.5 px-3">512</td><td class="py-1.5 px-3">256</td></tr>
+                                <tr><td class="py-1.5 px-3">16</td><td class="py-1.5 px-3">4</td><td class="py-1.5 px-3">16</td><td class="py-1.5 px-3">64</td><td class="py-1.5 px-3">256</td><td class="py-1.5 px-3">4,096</td><td class="py-1.5 px-3">65,536</td></tr>
+                                <tr><td class="py-1.5 px-3">32</td><td class="py-1.5 px-3">5</td><td class="py-1.5 px-3">32</td><td class="py-1.5 px-3">160</td><td class="py-1.5 px-3">1,024</td><td class="py-1.5 px-3">32,768</td><td class="py-1.5 px-3">4,294,967,296</td></tr>
+                                <tr><td class="py-1.5 px-3">64</td><td class="py-1.5 px-3">6</td><td class="py-1.5 px-3">64</td><td class="py-1.5 px-3">384</td><td class="py-1.5 px-3">4,096</td><td class="py-1.5 px-3">262,144</td><td class="py-1.5 px-3">$1.84 \times 10^{19}$</td></tr>
+                                <tr><td class="py-1.5 px-3">128</td><td class="py-1.5 px-3">7</td><td class="py-1.5 px-3">128</td><td class="py-1.5 px-3">896</td><td class="py-1.5 px-3">16,384</td><td class="py-1.5 px-3">2,097,152</td><td class="py-1.5 px-3">$3.40 \times 10^{38}$</td></tr>
+                                <tr><td class="py-1.5 px-3">256</td><td class="py-1.5 px-3">8</td><td class="py-1.5 px-3">256</td><td class="py-1.5 px-3">2,048</td><td class="py-1.5 px-3">65,536</td><td class="py-1.5 px-3">16,777,216</td><td class="py-1.5 px-3">$1.15 \times 10^{77}$</td></tr>
+                                <tr><td class="py-1.5 px-3">512</td><td class="py-1.5 px-3">9</td><td class="py-1.5 px-3">512</td><td class="py-1.5 px-3">4,608</td><td class="py-1.5 px-3">262,144</td><td class="py-1.5 px-3">134,217,728</td><td class="py-1.5 px-3">$1.34 \times 10^{154}$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="font-semibold text-slate-900">- Maximum Problem Size in Fixed Time（Slide 43 — Running Time us vs. 1 second / 1 minute / 1 hour）:</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-left border-collapse font-mono text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                                    <th class="py-2 px-3">Running Time (us)</th>
+                                    <th class="py-2 px-3">1 second</th>
+                                    <th class="py-2 px-3">1 minute</th>
+                                    <th class="py-2 px-3">1 hour</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-1.5 px-3">$400n$</td><td class="py-1.5 px-3">2,500</td><td class="py-1.5 px-3">150,000</td><td class="py-1.5 px-3">9,000,000</td></tr>
+                                <tr><td class="py-1.5 px-3">$2n^{2}$</td><td class="py-1.5 px-3">707</td><td class="py-1.5 px-3">5,477</td><td class="py-1.5 px-3">42,426</td></tr>
+                                <tr><td class="py-1.5 px-3">$2^{n}$</td><td class="py-1.5 px-3">19</td><td class="py-1.5 px-3">25</td><td class="py-1.5 px-3">31</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-slate-700">- <strong class="text-indigo-700">An asymptotically (漸近地) slow algorithm is beaten in the long run by an asymptotically faster algorithm, even if the constant factor for the asymptotically faster algorithm is worse（即使漸近較快演算法的常數因子較差，長期而言仍會勝過漸近較慢的演算法）</strong>。</p>
+
+                    <p class="font-semibold text-slate-900">- 256 倍速電腦下的新最大問題規模（Slide 44，設原最大規模為 $m$）:</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200">
+                        <table class="w-full text-left border-collapse font-mono text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                                    <th class="py-2 px-3">Running Time</th>
+                                    <th class="py-2 px-3">New Maximum Problem Size</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-1.5 px-3">$400n$</td><td class="py-1.5 px-3">$256m$</td></tr>
+                                <tr><td class="py-1.5 px-3">$2n^{2}$</td><td class="py-1.5 px-3">$16m$</td></tr>
+                                <tr><td class="py-1.5 px-3">$2^{n}$</td><td class="py-1.5 px-3">$m + 8$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-slate-700">- <strong class="text-rose-700">Even if we achieve a dramatic speedup in hardware, we still cannot overcome the handicap of an asymptotically slow algorithm（即使硬體獲得大幅加速，仍無法克服漸近較慢演算法的劣勢）</strong>。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4.4 Big-Oh Notation, Asymptotic Analysis & Relatives of Big-Oh -->
+    <div id="sec-algo-4" class="space-y-5 pt-4 border-t border-slate-200">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            4.4 Big-Oh Notation, Asymptotic Analysis &amp; Relatives of Big-Oh（大 O 符號、漸近分析與相關符號 — Slides 45 - 70）
+        </h3>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Constant Factors &amp; Big-Oh Definition（常數因子與大 O 定義 — Slides 45 - 46）</p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Constant Factors（常數因子 — Slide 45）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The growth rate is not affected by</strong>: <strong class="text-indigo-700">constant factors（常數因子）</strong> or <strong class="text-indigo-700">lower-order terms（低階項）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Examples</strong>: $10^{2}n + 10^{5}$ is a linear function；$10^{5}n^{2} + 10^{8}n$ is a quadratic function。</p>
+
+                    <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Big-Oh Notation（大 O 符號定義 — Slide 46）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Given functions $f(n)$ and $g(n)$, we say that $f(n)$ is $O(g(n))$ if there are positive constants $c$ and $n_{0}$ such that $f(n) \le cg(n)$ for $n \ge n_{0}$</strong>（<strong class="text-indigo-700">Upper bound 上界</strong>）。</p>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-imgs-slides45-46')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Constant Factors &amp; Big-Oh Plots（Slides 45 - 46）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-imgs-slides45-46" class="toggle-content hidden p-3 space-y-3 bg-white border-t border-slate-200">
+                            <div class="space-y-1.5">
+                                <img src="png/CISC2003/algo_slide45_const_factors.png" alt="Log-log chart showing constant factors for Quadratic and Linear" class="mx-auto h-auto block rounded-lg" style="width: 320px; max-width: 100%;" />
+                                <div class="text-xs text-slate-600 text-center">Constant Factors（Slide 45）</div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <img src="png/CISC2003/algo_slide46_bigoh_def.png" alt="Big-Oh upper bound graph f(n) <= cg(n) for n >= n0" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                                <div class="text-xs text-slate-600 text-center">Big-Oh Upper Bound: $f(n) = \mathcal{O}(g(n))$（Slide 46）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
+            <p class="font-bold text-indigo-900 text-lg">Big-Oh Examples, Proposition 4.8 &amp; Big-Oh Rules（大 O 範例、命題 4.8 與大 O 規則 — Slides 47 - 54）</p>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('algo-ex-bigoh-s47-52')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Big-Oh Examples, Proposition 4.8 &amp; Examples 1 - 5（大 O 證明範例、多項式命題與圖表 — Slides 47 - 52）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                </button>
+                <div id="algo-ex-bigoh-s47-52" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="font-semibold text-slate-900">- Slide 47: $2n + 10$ is $O(n)$ — $2n + 10 \le cn \implies (c-2)n \ge 10 \implies n \ge 10/(c-2)$，Pick <strong class="text-indigo-700">$c = 3$ and $n_{0} = 10$</strong>。</p>
+                    <div class="space-y-1.5">
+                        <img src="png/CISC2003/algo_slide47_2n10.png" alt="Log-log graph for 3n, 2n+10, and n" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
+                        <div class="text-xs text-slate-600 text-center">Example: $2n + 10$ is $O(n)$（Slide 47）</div>
+                    </div>
+
+                    <p class="font-semibold text-slate-900">- Slide 48: $n^{2}$ is <strong class="text-rose-700">not</strong> $O(n)$ — $n^{2} \le cn \implies n \le c$，無法對所有 $n \ge n_{0}$ 成立，因為 $c$ 必須為常數。</p>
+                    <div class="space-y-1.5">
+                        <img src="png/CISC2003/algo_slide48_n2_not_on.png" alt="Log-log graph showing n^2 crossing 10n and 100n" class="mx-auto h-auto block rounded-lg" style="width: 360px; max-width: 100%;" />
+                        <div class="text-xs text-slate-600 text-center">Example: $n^{2}$ is not $O(n)$（Slide 48）</div>
+                    </div>
+
+                    <p class="font-semibold text-slate-900">- Slide 49（More Big-Oh Examples）:</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- $7n - 2$ is $O(n)$: need $c > 0$ and $n_{0} \ge 1$ such that $7n - 2 \le cn$ for $n \ge n_{0}$；true for $c = 7$ and $n_{0} = 1$（講義圖示顯示 $7n-2 \le c n$）。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- $3n^{3} + 20n^{2} + 5$ is $O(n^{3})$: true for $c = 4$ and $n_{0} = 21$。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- $3 \log n + 5$ is $O(\log n)$: true for $c = 8$ and $n_{0} = 2$。</p>
+
+                    <p class="font-semibold text-slate-900">- Slide 50（Proposition 4.8）: If $f(n)$ is a polynomial of degree $d$, that is, $f(n) = a_{0} + a_{1}n + \cdots + a_{d}n^{d}$, and $a_{d} > 0$, then $f(n)$ is $O(n^{d})$。Justification: For $n \ge 1$, $1 \le n \le n^{2} \le \cdots \le n^{d}$，hence $a_{0} + a_{1}n + a_{2}n^{2} + \cdots + a_{d}n^{d} \le (|a_{0}| + |a_{1}| + |a_{2}| + \cdots + |a_{d}|)n^{d}$，取 $c = |a_{0}| + |a_{1}| + \cdots + |a_{d}|$ 且 $n_{0} = 1$。</p>
+
+                    <p class="font-semibold text-slate-900">- Slides 51 - 52（Examples 1 - 5）:</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 1: $5n^{2} + 3n \log n + 2n + 5$ is $O(n^{2})$（$\le (5+3+2+5)n^{2} = 15n^{2}$ for $n \ge n_{0} = 1$）。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 2: $20n^{3} + 10n \log n + 5$ is $O(n^{3})$（$\le 35n^{3}$ for $n \ge 1$）。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 3: $3\log n + 2$ is $O(\log n)$（$\le 5\log n$ for $n \ge 2$，因 $n=1$ 時 $\log n = 0$，故取 $n \ge n_{0} = 2$）。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 4: $2^{n+2}$ is $O(2^{n})$（$2^{n+2} = 4 \cdot 2^{n}$，取 $c = 4$ 且 $n_{0} = 1$）。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- Example 5: $2n + 100 \log n$ is $O(n)$（$\le 102n$ for $n \ge n_{0} = 1$，取 $c = 102$）。</p>
+                </div>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Big-Oh and Growth Rate（大 O 與成長率比較 — Slide 53）</strong>:</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The big-Oh notation gives an upper bound on the growth rate of a function</strong>；<strong class="text-indigo-700">"$f(n)$ is $O(g(n))$" means that the growth rate of $f(n)$ is no more than the growth rate of $g(n)$</strong>。</p>
+                <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-800">
+                                <th class="py-2 px-3">Growth Comparison</th>
+                                <th class="py-2 px-3 font-mono">$f(n)$ is $O(g(n))$</th>
+                                <th class="py-2 px-3 font-mono">$g(n)$ is $O(f(n))$</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr><td class="py-1.5 px-3">$g(n)$ grows more</td><td class="py-1.5 px-3 font-mono">Yes</td><td class="py-1.5 px-3 font-mono">No</td></tr>
+                            <tr><td class="py-1.5 px-3">$f(n)$ grows more</td><td class="py-1.5 px-3 font-mono">No</td><td class="py-1.5 px-3 font-mono">Yes</td></tr>
+                            <tr><td class="py-1.5 px-3">Same growth</td><td class="py-1.5 px-3 font-mono">Yes</td><td class="py-1.5 px-3 font-mono">Yes</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Big-Oh Rules（大 O 規則 — Slide 54）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- If $f(n)$ is a polynomial of degree $d$, then $f(n)$ is $O(n^{d})$, i.e.: <strong class="text-indigo-700">1. Drop lower-order terms（捨棄低階項）</strong>；<strong class="text-indigo-700">2. Drop constant factors（捨棄常數因子）</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Use the smallest possible class of functions（使用最小可能函數類別）</strong>: Say "<code class="font-mono">$2n$ is $O(n)$</code>" instead of "<code class="font-mono">$2n$ is $O(n^{2})$</code>"。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Use the simplest expression of the class（使用該類別最簡潔表示）</strong>: Say "<code class="font-mono">$3n+5$ is $O(n)$</code>" instead of "<code class="font-mono">$3n+5$ is $O(3n)$</code>"。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide54')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Big-Oh Rules Illustration（Slide 54）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide54" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide54_dog.png" alt="Person grooming dog illustration for Big-Oh rules" class="mx-auto h-auto block rounded-lg" style="width: 210px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Big-Oh Rules（Slide 54）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+            <p class="font-bold text-indigo-900 text-lg">Asymptotic Algorithm Analysis &amp; Examples（漸進演算法分析與實例 — Slides 55 - 63）</p>
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Asymptotic Algorithm Analysis (漸進算法分析)（Slide 55）</strong>:</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">The asymptotic analysis of an algorithm determines the running time in big-Oh notation</strong>: 找出隨輸入規模變化的最壞情況基本運算次數，並以大 O 符號表示。</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Example</strong>: <code class="font-mono">arrayMax</code> "<strong class="text-indigo-700">runs in $O(n)$ time</strong>"；常數因子與低階項最終會被捨棄，計數時可忽略。</p>
+            <p class="text-slate-800">■ <strong class="text-rose-700">Same task but different algorithms may result in different running time（相同任務採用不同演算法可能導致不同執行時間 — Slide 56）</strong>。</p>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('algo-ex-prefix-disjoint-s57-63')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Example 1: Prefix Averages &amp; Example 2: Three-Way Set Disjointness（前綴平均與三集合互斥實作與分析 — Slides 57 - 63）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                </button>
+                <div id="algo-ex-prefix-disjoint-s57-63" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="font-semibold text-slate-900">- Example 1: Computing Prefix Averages（Slides 57 - 60）— 第 $i$ 個前綴平均定義為 $A[i] = (X[0] + X[1] + \cdots + X[i]) / (i+1)$，應用於金融分析。</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Prefix Averages 1 (Quadratic, O(n^2)) - Slide 58</span>
+<span class="text-sky-400">public static double</span>[] <span class="text-amber-300">prefixAverage1</span>(<span class="text-sky-400">double</span>[] x) {
+    <span class="text-sky-400">int</span> n = x.length;
+    <span class="text-sky-400">double</span>[] a = <span class="text-purple-400">new</span> <span class="text-sky-400">double</span>[n];       <span class="text-emerald-400">// filled with zeros by default</span>
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; n; j++) {
+        <span class="text-sky-400">double</span> total = <span class="text-orange-300">0</span>;            <span class="text-emerald-400">// begin computing x[0] + ... + x[j]</span>
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> i = <span class="text-orange-300">0</span>; i &lt;= j; i++)
+            total += x[i];
+        a[j] = total / (j + <span class="text-orange-300">1</span>);      <span class="text-emerald-400">// record the average</span>
     }
-    System.out.println();
-  }
+    <span class="text-purple-400">return</span> a;
 }
 
-// Slide 109 Exercise solutions:
-public static boolean isMultiple(long n, long m) {
-  if (m == 0) return n == 0;
-  return (n % m == 0);
-}
-
-public static int sumPositive(int n) {
-  if (n &lt;= 0) return 0;
-  return n * (n + 1) / 2;
+<span class="text-emerald-400">// Prefix Averages 2 (Linear, O(n)) - Slide 60</span>
+<span class="text-sky-400">public static double</span>[] <span class="text-amber-300">prefixAverage2</span>(<span class="text-sky-400">double</span>[] x) {
+    <span class="text-sky-400">int</span> n = x.length;
+    <span class="text-sky-400">double</span>[] a = <span class="text-purple-400">new</span> <span class="text-sky-400">double</span>[n];       <span class="text-emerald-400">// filled with zeros by default</span>
+    <span class="text-sky-400">double</span> total = <span class="text-orange-300">0</span>;            <span class="text-emerald-400">// compute prefix sum as x[0] + x[1] + ...</span>
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; n; j++) {
+        total += x[j];               <span class="text-emerald-400">// update prefix sum to include x[j]</span>
+        a[j] = total / (j + <span class="text-orange-300">1</span>);      <span class="text-emerald-400">// compute average based on current sum</span>
+    }
+    <span class="text-purple-400">return</span> a;
 }</code></pre>
-                </div>
-            </div>
+                    <p class="pl-5 text-slate-700">- Arithmetic Progression（Slide 59）: <code class="font-mono">prefixAverage1</code> 執行時間為 $O(1 + 2 + \cdots + n)$，前 $n$ 個正整數和為 $n(n+1)/2$，故為 <strong class="text-indigo-700">$O(n^{2})$ time</strong>；<code class="font-mono">prefixAverage2</code> 為 <strong class="text-indigo-700">$O(n)$ time</strong>（Slide 60）。</p>
 
-            <div class="border border-slate-200 rounded-xl bg-white p-4">
-                <div class="space-y-2">
-                    <img src="png/OBJECT_ORIENTED_DESIGN/Slide_82_Throwable_Hierarchy.png" alt="Figure 2.7 Hierarchy of Throwable types" class="w-full h-auto block rounded-lg" />
-                    <div class="text-xs text-slate-600 text-center">Slide 82 (Figure 2.7): Hierarchy of Throwable types (Throwable → Error / Exception / RuntimeException)</div>
+                    <p class="font-semibold text-slate-900 pt-1">- Example 2: Three-Way Set Disjointness（Slides 61 - 63）— 判斷三個集合 $A, B, C$ 交集是否為空（即不存在 $x \in A, x \in B, x \in C$）。</p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// disjoint1 - O(n^3) worst-case running time - Slide 62</span>
+<span class="text-sky-400">public static boolean</span> <span class="text-amber-300">disjoint1</span>(<span class="text-sky-400">int</span>[] groupA, <span class="text-sky-400">int</span>[] groupB, <span class="text-sky-400">int</span>[] groupC) {
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> a : groupA)
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> b : groupB)
+            <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> c : groupC)
+                <span class="text-purple-400">if</span> ((a == b) &amp;&amp; (b == c))
+                    <span class="text-purple-400">return false</span>;       <span class="text-emerald-400">// we found a common value</span>
+    <span class="text-purple-400">return true</span>;                    <span class="text-emerald-400">// if we reach this, sets are disjoint</span>
+}
+
+<span class="text-emerald-400">// disjoint2 - O(n^2) total time - Slide 63</span>
+<span class="text-sky-400">public static boolean</span> <span class="text-amber-300">disjoint2</span>(<span class="text-sky-400">int</span>[] groupA, <span class="text-sky-400">int</span>[] groupB, <span class="text-sky-400">int</span>[] groupC) {
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> a : groupA)
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> b : groupB)
+            <span class="text-purple-400">if</span> (a == b)                 <span class="text-emerald-400">// only check C when we find match from A and B</span>
+                <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> c : groupC)
+                    <span class="text-purple-400">if</span> (a == c)         <span class="text-emerald-400">// and thus b == c as well</span>
+                        <span class="text-purple-400">return false</span>;   <span class="text-emerald-400">// we found a common value</span>
+    <span class="text-purple-400">return true</span>;                        <span class="text-emerald-400">// if we reach this, sets are disjoint</span>
+}</code></pre>
+                    <p class="pl-5 text-slate-700">- <code class="font-mono">disjoint1</code> 最壞情況為 <strong class="text-indigo-700">$O(n^{3})$</strong>；<code class="font-mono">disjoint2</code> 中 <code class="font-mono">a == b</code> 評估 $O(n^{2})$ 次，符合的 $(a,b)$ 配對至多 $n$ 個，總時間約 $cn^{2} + dn$，為 <strong class="text-indigo-700">$O(n^{2})$</strong>。</p>
                 </div>
             </div>
         </div>
-    </section>
+
+        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+            <p class="font-bold text-indigo-900 text-lg">Math Review, Relatives of Big-Oh (Big-Omega, Big-Theta) &amp; Summary（數學複習、Big-Omega / Big-Theta 與總結 — Slides 64 - 70）</p>
+
+            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                <button type="button" onclick="toggleCard('algo-ex-math-review-s64')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                    <span>Math You Need to Review: Powers &amp; Logarithms（需複習的數學：冪次與對數性質 — Slide 64）</span>
+                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                </button>
+                <div id="algo-ex-math-review-s64" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                    <p class="text-slate-800 font-semibold">主題：Summations、Powers、Logarithms、Proof techniques、Basic probability。</p>
+                    <p class="text-slate-800 font-semibold">Properties of powers:</p>
+                    <p class="pl-5 font-mono text-sm">$a^{(b+c)} = a^{b} a^{c}$ | $(a^{b})^{c} = a^{bc}$ | $a^{b}/a^{c} = a^{(b-c)}$ | $b = a^{\log_{a} b}$ | $b^{c} = a^{c \cdot \log_{a} b}$</p>
+                    <p class="text-slate-800 font-semibold">Properties of logarithms:</p>
+                    <p class="pl-5 font-mono text-sm">$\log_{b}(xy) = \log_{b} x + \log_{b} y$ | $\log_{b}(x/y) = \log_{b} x - \log_{b} y$ | $\log_{b} x^{a} = a \log_{b} x$ | $\log_{b} a = \log_{x} a / \log_{x} b$</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Relatives of Big-Oh: big-Omega &amp; big-Theta（大 Ω 與大 Θ 符號 — Slides 65 - 66）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">big-Omega（下界 lower bound — Slide 65）</strong>: <strong class="text-slate-900">$f(n)$ is $\Omega(g(n))$ if there is a constant $c > 0$ and an integer constant $n_{0} \ge 1$ such that $f(n) \ge c g(n)$ for $n \ge n_{0}$</strong>。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">big-Theta（緊界 tight bound — Slide 66）</strong>: <strong class="text-slate-900">$f(n)$ is $\Theta(g(n))$ if there are constants $c_{1} > 0$ and $c_{2} > 0$ and an integer constant $n_{0} \ge 1$ such that $c_{1}g(n) \le f(n) \le c_{2}g(n)$ for $n \ge n_{0}$</strong>。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-imgs-slides65-66')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>big-Omega &amp; big-Theta Graphs（Slides 65 - 66）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-imgs-slides65-66" class="toggle-content hidden p-3 space-y-3 bg-white border-t border-slate-200">
+                            <div class="space-y-1.5">
+                                <img src="png/CISC2003/algo_slide65_omega.png" alt="Big-Omega lower bound graph f(n) = Omega(g(n))" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
+                                <div class="text-xs text-slate-600 text-center">big-Omega Lower Bound（Slide 65）</div>
+                            </div>
+                            <div class="space-y-1.5">
+                                <img src="png/CISC2003/algo_slide66_theta.png" alt="Big-Theta tight bound graph c1*g(n) <= f(n) <= c2*g(n)" class="mx-auto h-auto block rounded-lg" style="width: 280px; max-width: 100%;" />
+                                <div class="text-xs text-slate-600 text-center">big-Theta Tight Bound（Slide 66）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Intuition for Asymptotic Notation（漸近符號直覺 — Slide 67）</strong>:</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">big-Oh</strong>: $f(n)$ is $O(g(n))$ if $f(n)$ is <strong class="text-indigo-700">asymptotically less than or equal to（漸近小於或等於）</strong> $g(n)$。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">big-Omega</strong>: $f(n)$ is $\Omega(g(n))$ if $f(n)$ is <strong class="text-indigo-700">asymptotically greater than or equal to（漸近大於或等於）</strong> $g(n)$。</p>
+                    <p class="pl-5 text-slate-700">- <strong class="text-slate-900">big-Theta</strong>: $f(n)$ is $\Theta(g(n))$ if $f(n)$ is <strong class="text-indigo-700">asymptotically equal to（漸近等於）</strong> $g(n)$。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide67')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Intuition Illustration（Slide 67）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide67" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide67_bulb.png" alt="Light bulb illustration for asymptotic intuition" class="mx-auto h-auto block rounded-lg" style="width: 210px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Intuition for Asymptotic Notation（Slide 67）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-8 space-y-2">
+                    <p class="text-slate-800">■ <strong class="text-indigo-700">Example Uses of the Relatives of Big-Oh（大 O 相關符號使用範例 — Slide 68）</strong>:</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- $5n^{2}$ is $\Omega(n^{2})$: $f(n) \ge cg(n)$ for $n \ge n_{0}$，let $c = 5$ and $n_{0} = 1$。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- $5n^{2}$ is $\Omega(n)$: $f(n) \ge cg(n)$ for $n \ge n_{0}$，let $c = 1$ and $n_{0} = 1$。</p>
+                    <p class="pl-5 text-slate-700 font-mono text-sm">- $5n^{2}$ is $\Theta(n^{2})$: both $\Omega(n^{2})$ and $O(n^{2})$，let $c = 5$ and $n_{0} = 1$（講義另有 $f(n) \le c g(n)$ 字樣）。</p>
+                </div>
+                <div class="lg:col-span-4">
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('algo-img-slide68')" class="w-full p-3 text-left font-bold text-indigo-900 flex justify-between items-center gap-2 bg-slate-50 hover:bg-slate-100 transition text-sm">
+                            <span>Relatives Examples Illustration（Slide 68）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+                        </button>
+                        <div id="algo-img-slide68" class="toggle-content hidden p-3 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/algo_slide68_planets.png" alt="Solar system mobile illustration for Big-Oh relatives" class="mx-auto h-auto block rounded-lg" style="width: 210px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Example Uses of Relatives of Big-Oh（Slide 68）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white rounded-xl border border-slate-200 space-y-2">
+                <p class="font-bold text-indigo-900 text-lg">Summary（總結 — Slides 69 - 70）</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Generally speaking（一般而言 — Slide 69）</strong>:</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">Any algorithm running in or below $O(n \log n)$ time (with a reasonable constant factor) should be considered efficient（具合理常數因子且執行時間在 $O(n \log n)$ 或以下者視為高效）</strong>。</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-rose-700">An algorithm whose running time is an exponential function, e.g., $O(2^{n})$, should almost never be considered efficient（指數時間如 $O(2^{n})$ 幾乎不應視為高效）</strong>。</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Avoid very large constant factors（避免極大常數因子）</strong>: 若 $10^{100}n$（$O(n)$）與 $10n \log n$（$O(n \log n)$）相比，即使線性演算法漸近更快，仍應偏好 $O(n \log n)$ 演算法。</p>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Polynomial vs. Exponential &amp; Equivalent Terms（多項式與指數分界及同義術語 — Slide 70）</strong>:</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">If we must draw a line between efficient and inefficient algorithms, therefore, it is natural to make this distinction be that between those algorithms running in polynomial time and those running in exponential time（高效與低效演算法的分界自然落在多項式時間與指數時間之間）</strong>。</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-indigo-700">The following terms have the same meaning（以下術語具相同涵義）</strong>: Time complexity、Computational complexity、Computation cost、Running time、Big O、Asymptotic analysis of an algorithm。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 
 <!-- ===================================================================== -->
 <!-- 5. RECURSION（遞歸）                                                -->
