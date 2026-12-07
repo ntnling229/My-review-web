@@ -1490,311 +1490,996 @@ public class Test {
     </section>
 
     <!-- ===================================================================== -->
-    <!-- MODULE 3: JAVA BASICS                                                 -->
-    <!-- ===================================================================== -->
+<!-- MODULE: ARRAYS AND LINKED LISTS (第20課 / Slides 1 - 69)             -->
+<!-- ===================================================================== -->
+<section id="sec-arrays-linked-lists" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8 text-base text-slate-800 leading-relaxed">
+    <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5">
+            <span class="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-lg text-2xl md:text-3xl font-bold leading-none">§</span>
+            Data Structure: Arrays and Linked Lists（數據結構：陣列與鏈表 — Slides 1 - 69）
+        </h2>
+    </div>
 
-    <section id="sec-jb-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">3.1</span>
-                Java Compiler, Identifiers, Base Types, String & Array Exercises (Java 編譯器、標識符、基本類型、字串與數組練習)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Java Basics_2.pdf (Slides 1 - 17)</span>
+    <!-- Part 1: Data Structure & Arrays (Slides 1 - 36) -->
+    <div id="sec-all-arrays" class="space-y-5">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            Arrays（陣列 — Slides 1 - 36）
+        </h3>
+
+        <div class="p-4 md:p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Data Structure（數據結構）</strong> is a way to store and organize data so that it can be used efficiently（以有效率的方式儲存與組織數據的方法 — Slide 2）[span_0](start_span)[span_0](end_span)。</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Store（儲存）</strong>[span_1](start_span)[span_1](end_span)</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Search（搜尋）</strong>[span_2](start_span)[span_2](end_span)</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Insert（插入）</strong>[span_3](start_span)[span_3](end_span)</p>
+            <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Delete（刪除）</strong>[span_4](start_span)[span_4](end_span)</p>
         </div>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-terminal text-indigo-500 text-sm"></i> Compiler, Program Components, Identifiers, Base Types & String (Slides 3 - 14)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>The Java Compiler:</strong> Java is a compiled language. Programs are compiled into byte-code executable files, which are executed through the Java virtual machine (JVM). The JVM reads each instruction and executes that instruction. A programmer defines a Java program in advance and saves that program in a text file known as source code. For Java, source code is conventionally stored in a file named with the <code class="bg-white px-1 rounded">.java</code> suffix (e.g., <code class="bg-white px-1 rounded">demo.java</code>) and the byte-code file is stored in a file named with a <code class="bg-white px-1 rounded">.class</code> suffix, which is produced by the Java compiler.</p>
-                <p class="text-slate-800">• <strong>Components of a Java Program:</strong> In Java, executable statements are placed in functions, known as methods（方法）, that belong to class（類） definitions. The static method named <code class="bg-white px-1 rounded">main</code> is the first method to be executed when running a Java program. Any set of statements between the braces <code class="bg-white px-1 rounded">"{"</code> and <code class="bg-white px-1 rounded">"}"</code> define a program block.</p>
-                <p class="text-slate-800">• <strong>Comments:</strong> Inline comment (<code class="bg-white px-1 rounded">// This is an inline comment</code>); Block comment: Multiline comment (<code class="bg-white px-1 rounded">/* ... */</code>).</p>
-                <p class="text-slate-800">• <strong>Identifiers:</strong> The name of a class, method, or variable in Java is called an identifier, which can be any string of characters as long as it begins with a letter and consists of letters. Reserved words: <code class="bg-white px-1 rounded">abstract, assert, boolean, break, byte, case, catch, char, class, const, continue, default, do, double, else, enum, extends, false, final, finally, float, for, goto, if, implements, import, instanceof, int, interface, long, native, new, null, package, private, protected, public, return, short, static, strictfp, super, switch, synchronized, this, throw, throws, transient, true, try, void, volatile, while</code>.</p>
-                <p class="text-slate-800">• <strong>Base Types (Primitive Types):</strong></p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">boolean</code>: a boolean value: true or false</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">char</code>: 16-bit Unicode character</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">byte</code>: 8-bit signed two's complement integer</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">short</code>: 16-bit signed two's complement integer</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">int</code>: 32-bit signed two's complement integer</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">long</code>: 64-bit signed two's complement integer</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">float</code>: 32-bit floating-point number (IEEE 754-1985)</p>
-                <p class="pl-4 text-slate-700">– <code class="bg-white px-1 rounded">double</code>: 64-bit floating-point number (IEEE 754-1985)</p>
-                <p class="text-slate-800">• <strong>Initial Value（Slide 12）:</strong> All numeric type: zero; Boolean: False; Character: null.</p>
-                <p class="text-slate-800">• <strong>Java String type:</strong> In Java, <code class="bg-white px-1 rounded">String</code> is not a primitive data type but rather a class, specifically <code class="bg-white px-1 rounded">java.lang.String</code>. This means that String variables are objects, not direct values like primitive types such as <code class="bg-white px-1 rounded">int</code> or <code class="bg-white px-1 rounded">boolean</code>. A String represents a sequence of characters. Methods: <code class="bg-white px-1 rounded">length()</code>, <code class="bg-white px-1 rounded">toUpperCase()</code>, <code class="bg-white px-1 rounded">toLowerCase()</code>, <code class="bg-white px-1 rounded">trim()</code>, <code class="bg-white px-1 rounded">replace()</code>, <code class="bg-white px-1 rounded">substring()</code>, <code class="bg-white px-1 rounded">equals()</code>.</p>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-jb-exercises-1')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Slides 4, 5, 16, 17: Universe, Hello World, Traversing the array（遍歷數組） & Bubble Sort（冒泡排序） (點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
-                </button>
-                <div id="ex-jb-exercises-1" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>// Slide 16: 1. Traversing the array
-public class Main {
-  public static void main(String[] args) {
-    int[] ns = {1, 4, 9, 16, 25};
-    for (int i = 0; i &lt; ns.length; i++) {
-      int n = ns[i];
-      System.out.println(n);
-    }
-  }
-}
-
-// Slide 17: 2. Bubble Sort
-import java.util.Arrays;
-public class Main {
-  public static void main(String[] args) {
-    int[] ns = {28, 12, 89, 73, 65, 18, 96, 50, 8, 36};
-    for (int i = 0; i &lt; ns.length - 1; i++) {
-      for (int j = 0; j &lt; ns.length - i - 1; j++) {
-        if (ns[j] &gt; ns[j+1]) {
-          int tmp = ns[j];
-          ns[j] = ns[j+1];
-          ns[j+1] = tmp;
-        }
-      }
-    }
-    System.out.println(Arrays.toString(ns));
-  }
-}</code></pre>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/JAVA_BASICS/Slide_04_Universe_Example.png" alt="Universe example class and main method annotations" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 4: Anatomy of public class Universe</div>
-                    </div>
-                </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/JAVA_BASICS/Slide_11_Primitive_Sizes.png" alt="Primitive types size comparison byte short int long float double char" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
-                        <div class="text-xs text-slate-600 text-center">Slide 11: Relative bit widths of Java primitive types</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="sec-jb-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">3.2</span>
-                Classes, Objects（對象）, Constructors（構造函數）, Modifiers, Keyword this & Wrapper Types (Slides 18 - 51)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Java Basics_2.pdf (Slides 18 - 51)</span>
-        </div>
-
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-cubes text-indigo-500 text-sm"></i> Class Members, Constructors, Modifiers, this, Signatures & Wrapper Types (Slides 18 - 51)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Classes and Objects（對象）:</strong> Every object is an instance of a class, which serves as the type of the object, defining the data which the object stores and the methods for accessing and modifying that data. Instance variables（fields） represent the data associated with an object of a class. Accessor method returns information to the caller without changing any instance variables; update method may change one or more instance variables when called.</p>
-                <p class="text-slate-800">• <strong>Creating and Using Objects & Constructors（構造函數）:</strong> Classes are known as reference types in Java, and a variable of that type is known as a reference variable. A constructor（構造函數） is a method that always shares the same name as its class. Constructor cannot be <code class="bg-white px-1 rounded">static</code>, <code class="bg-white px-1 rounded">abstract</code>, or <code class="bg-white px-1 rounded">final</code>; can be <code class="bg-white px-1 rounded">public</code>, <code class="bg-white px-1 rounded">protected</code>, <code class="bg-white px-1 rounded">private</code>; name must be identical to the class; no return type specified. If no constructor are explicitly defined, Java provides an implicit default constructor; if one or more nondefault constructors are defined, no default constructor will be provided.</p>
-                <p class="text-slate-800">• <strong>Modifiers:</strong> <code class="bg-white px-1 rounded">public</code> (all classes may access); <code class="bg-white px-1 rounded">protected</code> (subclasses through inheritance or in the same package); <code class="bg-white px-1 rounded">private</code> (only code within that class); Default modifier (only code in the same package); <code class="bg-white px-1 rounded">static</code> (associated with the class as a whole); <code class="bg-white px-1 rounded">abstract</code> (signature without implementation body; class with abstract methods must be declared abstract); <code class="bg-white px-1 rounded">final</code> (cannot be assigned a new value; final method cannot be overridden; final class cannot be subclassed).</p>
-                <p class="text-slate-800">• <strong>Minimization disclosure principle:</strong> Java manipulate the object through the methods, not through the variables.</p>
-                <p class="text-slate-800">• <strong>The Keyword this:</strong> Three common uses: 1. To store the reference in a variable, or send it as a parameter to another method; 2. To differentiate between an instance variable and a local variable with the same name; 3. To allow one constructor body to invoke another constructor body.</p>
-                <p class="text-slate-800">• <strong>Wrapper Types & Automatic Boxing/Unboxing:</strong> Java defines a wrapper class for each base type (<code class="bg-white px-1 rounded">Boolean</code>, <code class="bg-white px-1 rounded">Character</code>, <code class="bg-white px-1 rounded">Byte</code>, <code class="bg-white px-1 rounded">Short</code>, <code class="bg-white px-1 rounded">Integer</code>, <code class="bg-white px-1 rounded">Long</code>, <code class="bg-white px-1 rounded">Float</code>, <code class="bg-white px-1 rounded">Double</code>) with implicit conversion known as automatic boxing and unboxing. <code class="bg-white px-1 rounded">Integer.parseInt("2013")</code> changes string <code class="bg-white px-1 rounded">"2013"</code> to base type <code class="bg-white px-1 rounded">int</code> <code class="bg-white px-1 rounded">2013</code>.</p>
-                <p class="text-slate-800">• <strong>Signatures:</strong> A method's name combined with the number and types of its parameters is called a method's signature. A reference variable <code class="bg-white px-1 rounded">v</code> can be viewed as a "pointer" to some object <code class="bg-white px-1 rounded">o</code>.</p>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-jb-oop-examples')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code: Counter, CounterDemo, Person Examples & Wrapper Types (Slides 23, 28, 41 - 44, 49 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code & Table</span>
-                </button>
-                <div id="ex-jb-oop-examples" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <div class="overflow-x-auto rounded-lg border border-slate-200">
-                        <table class="w-full text-left border-collapse font-mono">
-                            <thead>
-                                <tr class="bg-slate-100 border-b border-slate-200">
-                                    <th class="py-2 px-3">Base Type</th>
-                                    <th class="py-2 px-3">Class Name</th>
-                                    <th class="py-2 px-3">Creation Example</th>
-                                    <th class="py-2 px-3">Access Example</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200">
-                                <tr><td class="py-1.5 px-3">boolean</td><td class="py-1.5 px-3">Boolean</td><td class="py-1.5 px-3">obj = new Boolean(true);</td><td class="py-1.5 px-3">obj.booleanValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">char</td><td class="py-1.5 px-3">Character</td><td class="py-1.5 px-3">obj = new Character('Z');</td><td class="py-1.5 px-3">obj.charValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">byte</td><td class="py-1.5 px-3">Byte</td><td class="py-1.5 px-3">obj = new Byte((byte) 34);</td><td class="py-1.5 px-3">obj.byteValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">short</td><td class="py-1.5 px-3">Short</td><td class="py-1.5 px-3">obj = new Short((short) 100);</td><td class="py-1.5 px-3">obj.shortValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">int</td><td class="py-1.5 px-3">Integer</td><td class="py-1.5 px-3">obj = new Integer(1045);</td><td class="py-1.5 px-3">obj.intValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">long</td><td class="py-1.5 px-3">Long</td><td class="py-1.5 px-3">obj = new Long(10849L);</td><td class="py-1.5 px-3">obj.longValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">float</td><td class="py-1.5 px-3">Float</td><td class="py-1.5 px-3">obj = new Float(3.934F);</td><td class="py-1.5 px-3">obj.floatValue()</td></tr>
-                                <tr><td class="py-1.5 px-3">double</td><td class="py-1.5 px-3">Double</td><td class="py-1.5 px-3">obj = new Double(3.934);</td><td class="py-1.5 px-3">obj.doubleValue()</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public class Counter {
-  private int count;
-  public Counter() { }
-  public Counter(int initial) { count = initial; }
-  public int getCount() { return count; }
-  public void increment() { count++; }
-  public void increment(int delta) { count += delta; }
-  public void reset() { count = 0; }
-}</code></pre>
-                </div>
-            </div>
-
-            <div class="border border-slate-200 rounded-xl bg-white p-4">
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-img-slide3')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Arrays 示意圖（Slide 3）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-img-slide3" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
                 <div class="space-y-2">
-                    <img src="png/JAVA_BASICS/Slide_20_Person_Instance.png" alt="Person class and Xiao Hong instance diagram" class="w-full h-auto block rounded-lg" />
-                    <div class="text-xs text-slate-600 text-center">Slide 20: Person class and object reference hong pointing to instance</div>
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide3.png" alt="Arrays illustration" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Arrays（陣列示意圖 — Slide 3）</div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="sec-jb-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">3.3</span>
-                Expressions, Operators, Bitwise Shift Examples, Precedence, Casting & Enum（列舉、枚舉） (Slides 52 - 65)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Java Basics_2.pdf (Slides 52 - 65)</span>
+        <div class="p-4 md:p-5 bg-white rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Array Definition（陣列定義 — Slide 4）</strong>: An <strong class="text-slate-900">array（陣列）</strong> is a sequenced collection of variables all of the same type（由相同型別變數組成的有序集合）[span_5](start_span)[span_5](end_span)。</p>
+            <p class="pl-5 text-slate-700">- Each variable, or <strong class="text-indigo-700">cell（單元格）</strong>, in an array has an <strong class="text-indigo-700">index（索引）</strong>, which uniquely refers to the value stored in that cell（每個單元格都有唯一索引以指向所存數值）[span_6](start_span)[span_6](end_span)。</p>
+            <p class="pl-5 text-slate-700">- The cells of an array, $A$, are numbered $0, 1, 2$, and so on（陣列 $A$ 的單元格編號從 $0, 1, 2$ 依序排列）[span_7](start_span)[span_7](end_span)。</p>
+            <p class="pl-5 text-slate-700">- Each value stored in an array is often called an <strong class="text-indigo-700">element（元素）</strong> of that array（存入陣列的每個值稱為元素）[span_8](start_span)[span_8](end_span)。</p>
         </div>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-sliders text-indigo-500 text-sm"></i> Arithmetic, Increment/Decrement, Logical, Bitwise Operators, Casting & Enum (Slides 52 - 65)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Arithmetic Operators:</strong> <code class="bg-white px-1 rounded">+</code> addition, <code class="bg-white px-1 rounded">-</code> subtraction, <code class="bg-white px-1 rounded">*</code> multiplication, <code class="bg-white px-1 rounded">/</code> division, <code class="bg-white px-1 rounded">%</code> the modulo operator. If both operands have type <code class="bg-white px-1 rounded">int</code>, then the result is an <code class="bg-white px-1 rounded">int</code>; if one or both operands have type <code class="bg-white px-1 rounded">float</code>, the result is a <code class="bg-white px-1 rounded">float</code>. Integer division has its result truncated.</p>
-                <p class="text-slate-800">• <strong>Increment and Decrement Ops:</strong> <code class="bg-white px-1 rounded">++</code> and <code class="bg-white px-1 rounded">--</code>. Prefix: 1 is added/subtracted and value read; Postfix: value first read and then incremented/decremented by 1.</p>
-                <p class="text-slate-800">• <strong>Logical Operators:</strong> Relational: <code class="bg-white px-1 rounded">&lt;, &lt;=, ==, !=, &gt;=, &gt;</code>. Boolean: <code class="bg-white px-1 rounded">!</code> not (prefix), <code class="bg-white px-1 rounded">&amp;&amp;</code> conditional and, <code class="bg-white px-1 rounded">||</code> conditional or. The <code class="bg-white px-1 rounded">&amp;&amp;</code> and <code class="bg-white px-1 rounded">||</code> operators short circuit, in that they do not evaluate the second operand if the result can be determined based on the value of the first operand.</p>
-                <p class="text-slate-800">• <strong>Bitwise Operators:</strong> <code class="bg-white px-1 rounded">~</code> bitwise complement (prefix unary operator), <code class="bg-white px-1 rounded">&amp;</code> bitwise and, <code class="bg-white px-1 rounded">|</code> bitwise or, <code class="bg-white px-1 rounded">^</code> bitwise exclusive-or, <code class="bg-white px-1 rounded">&lt;&lt;</code> shift bits left, filling in with zeros, <code class="bg-white px-1 rounded">&gt;&gt;</code> shift bits right, filling in with sign bit, <code class="bg-white px-1 rounded">&gt;&gt;&gt;</code> shift bits right, filling in with zeros.</p>
-                <p class="text-slate-800">• <strong>Casting（類型轉換）:</strong> Explicit casting <code class="bg-white px-1 rounded">(type) exp</code> (primitive-to-primitive or reference-to-reference). Implicit casting: widening cast between primitive types (e.g., <code class="bg-white px-1 rounded">int</code> to <code class="bg-white px-1 rounded">double</code>); implicit narrowing cast causes a compiler error.</p>
-                <p class="text-slate-800">• <strong>Enum Types（列舉、枚舉）:</strong> <code class="bg-white px-1 rounded">public enum Day {MON, TUE, WED, THU, FRI, SAT, SUN}</code>; <code class="bg-white px-1 rounded">Day today; today = Day.TUE;</code></p>
-            </div>
+        <div class="p-4 md:p-5 bg-white rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Array Length and Capacity（陣列長度與容量 — Slide 5）</strong>: Since the length of an array determines the maximum number of things that can be stored in the array, we will sometimes refer to the length of an array as its <strong class="text-indigo-700">capacity（容量）</strong>（陣列長度決定可儲存的最大數量，有時亦稱容量）[span_9](start_span)[span_9](end_span)。</p>
+            <p class="pl-5 text-slate-700">- In Java, the length of an array named <code class="font-mono text-indigo-700">a</code> can be accessed using the syntax <code class="font-mono text-indigo-700">a.length</code>（在 Java 中可透過 <code class="font-mono">a.length</code> 取得陣列 <code class="font-mono">a</code> 的長度）[span_10](start_span)[span_10](end_span)。</p>
+            <p class="pl-5 text-slate-700">- Thus, the cells of an array, <code class="font-mono">a</code>, are numbered $0, 1, 2$, and so on, up through <code class="font-mono">a.length - 1</code>, and the cell with index <code class="font-mono">k</code> can be accessed with syntax <code class="font-mono text-indigo-700">$a[k]$</code>（索引範圍為 $0$ 至 <code class="font-mono">a.length - 1</code>，索引 $k$ 透過 <code class="font-mono">$a[k]$</code> 存取）[span_11](start_span)[span_11](end_span)。</p>
+        </div>
 
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-jb-bitwise')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-binary mr-2 text-indigo-600"></i> Bitwise Examples (1 to 8: XOR, ~, &lt;&lt;, &gt;&gt;, &gt;&gt;&gt;, &amp;) & Operator Precedence (Slides 57 - 61 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Examples & Precedence</span>
-                </button>
-                <div id="ex-jb-bitwise" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm font-mono">
-                    <p>1. XOR ^: 0^0=0, 0^1=1, 1^0=1, 1^1=0</p>
-                    <p>2. ~00000001 : 11111110</p>
-                    <p>3. 6 &lt;&lt; 2 = 24 (0000...0110 → 0000...11000)</p>
-                    <p>4. 12 &gt;&gt; 2 = 3 (0000...1100 → 0000...0011)</p>
-                    <p>5. -12 &gt;&gt; 2 = -3 (two's complement right shift)</p>
-                    <p>6. 12 &gt;&gt;&gt; 2 = 3</p>
-                    <p>7. -12 &gt;&gt;&gt; 2 = 1073741821</p>
-                    <p>8. 3 &amp; 5 = 1 (0011 &amp; 0101 = 0001)</p>
-                    <div class="overflow-x-auto rounded-lg border border-slate-200 mt-2">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-100 border-b border-slate-200">
-                                    <th class="py-1.5 px-3">Precedence</th>
-                                    <th class="py-1.5 px-3">Type</th>
-                                    <th class="py-1.5 px-3">Symbols</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-200">
-                                <tr><td class="py-1 px-3">1</td><td class="py-1 px-3">array index, method call, dot operator</td><td class="py-1 px-3">[] () .</td></tr>
-                                <tr><td class="py-1 px-3">2</td><td class="py-1 px-3">postfix ops</td><td class="py-1 px-3">exp-- exp++</td></tr>
-                                <tr><td class="py-1 px-3">3</td><td class="py-1 px-3">prefix ops, cast, mult./div.</td><td class="py-1 px-3">++exp --exp +exp -exp ~exp !exp (type)exp */%</td></tr>
-                                <tr><td class="py-1 px-3">4</td><td class="py-1 px-3">add./subt., shift</td><td class="py-1 px-3">+- &lt;&lt; &gt;&gt; &gt;&gt;&gt;</td></tr>
-                                <tr><td class="py-1 px-3">5</td><td class="py-1 px-3">comparison</td><td class="py-1 px-3">&lt; &lt;= &gt; &gt;= instanceof</td></tr>
-                                <tr><td class="py-1 px-3">6</td><td class="py-1 px-3">equality</td><td class="py-1 px-3">!= ==</td></tr>
-                                <tr><td class="py-1 px-3">7</td><td class="py-1 px-3">bitwise-and</td><td class="py-1 px-3">&amp;</td></tr>
-                                <tr><td class="py-1 px-3">8</td><td class="py-1 px-3">bitwise-xor</td><td class="py-1 px-3">^</td></tr>
-                                <tr><td class="py-1 px-3">9</td><td class="py-1 px-3">bitwise-or</td><td class="py-1 px-3">|</td></tr>
-                                <tr><td class="py-1 px-3">10</td><td class="py-1 px-3">and</td><td class="py-1 px-3">&amp;&amp;</td></tr>
-                                <tr><td class="py-1 px-3">11</td><td class="py-1 px-3">or</td><td class="py-1 px-3">||</td></tr>
-                                <tr><td class="py-1 px-3">12</td><td class="py-1 px-3">conditional</td><td class="py-1 px-3">booleanExpression ? valueIfTrue : valueIfFalse</td></tr>
-                                <tr><td class="py-1 px-3">13</td><td class="py-1 px-3">assignment</td><td class="py-1 px-3">= += -= *= /= %= &lt;&lt;= &gt;&gt;= &gt;&gt;&gt;= &amp;= ^= |=</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
+        <div class="p-4 md:p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Declaring Arrays (first way)（宣告陣列：第一種方式 — Slide 6）</strong>: The first way to create an array is to use an assignment to a literal form when initially declaring the array, using a syntax as（在初始宣告時直接指派字面量形式）[span_12](start_span)[span_12](end_span):</p>
+            <p class="pl-5 text-slate-800">$$elementType[]\; arrayName = \{initialValue_0, initialValue_1, \ldots, initialValue_{N-1}\};$$</p>
+            <p class="pl-5 text-slate-700">- The <code class="font-mono text-indigo-700">elementType</code> can be any Java base type or class name, and <code class="font-mono text-indigo-700">arrayName</code> can be any valid Java identifier（元素型別可為任意 Java 基本型別或類別名稱，陣列名稱為合法識別字）[span_13](start_span)[span_13](end_span)。</p>
+            <p class="pl-5 text-slate-700">- The initial values must be of the same type as the array（初始值型別必須與陣列相同）[span_14](start_span)[span_14](end_span)。</p>
+        </div>
+
+        <div class="p-4 md:p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Declaring Arrays (second way)（宣告陣列：第二種方式 — Slide 7）</strong>: The second way to create an array is to use the <code class="font-mono text-indigo-700">new</code> operator. However, because an array is not an instance of a class, we do not use a typical constructor. Instead we use the syntax（使用 <code class="font-mono">new</code> 運算子，因陣列非類別實例故不用一般建構子）[span_15](start_span)[span_15](end_span):</p>
+            <p class="pl-5 text-slate-800 font-mono text-sm">new elementType[length], e.g. int[] numbers = new int[5];[span_16](start_span)[span_16](end_span)</p>
+            <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">length</code> is a positive integer denoting the length of the new array（<code class="font-mono">length</code> 為表示新陣列長度的正整數）[span_17](start_span)[span_17](end_span)。</p>
+            <p class="pl-5 text-slate-700">- The <code class="font-mono">new</code> operator returns a reference to the new array, and typically this would be assigned to an array variable（<code class="font-mono">new</code> 回傳指向新陣列的參考，通常指派給陣列變數）[span_18](start_span)[span_18](end_span)。</p>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-img-slide8')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Arrays of Characters or Object References 示意圖與說明（Slide 8）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-img-slide8" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide8.png" alt="Arrays of Characters or Object References" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Arrays of Characters or Object References（字元陣列與物件參考陣列 — Slide 8）</div>
+                </div>
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Arrays of Characters or Object References（字元或物件參考陣列 — Slide 8）</strong>:</p>
+                <p class="pl-5 text-slate-700">- An array can store <strong class="text-slate-900">primitive elements（基本型別元素）</strong>, such as characters（可儲存如字元等基本型別元素，例如 <code class="font-mono">SAMPLE</code>）[span_19](start_span)[span_19](end_span)。</p>
+                <p class="pl-5 text-slate-700">- An array can also store <strong class="text-indigo-700">references to objects（物件參考）</strong>（亦可儲存物件參考，例如指向 <code class="font-mono">'Rene'</code>、<code class="font-mono">'Joseph'</code>、<code class="font-mono">'Janet'</code>、<code class="font-mono">'Jonas'</code>、<code class="font-mono">'Helen'</code>、<code class="font-mono">'Virginia'</code> 等）[span_20](start_span)[span_20](end_span)。</p>
+            </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-img-slide9')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Array Object References &amp; Shifting 示意圖（Slide 9）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-img-slide9" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide9.png" alt="Array object references and shifting" class="mx-auto h-auto block rounded-lg" style="width: 600px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Array Object References &amp; Shifting（物件參考陣列與元素平移示意圖 — Slide 9）</div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <section id="sec-jb-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">3.4</span>
-                Control Flow, I/O Methods, Scanner, Packages & CreditCard Sample (控制流、I/O、Scanner、套件與信用卡範例)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Java Basics_2.pdf (Slides 66 - 98)</span>
-        </div>
+        <!-- Java Example: Game Entries & Scoreboard (Slides 10 - 15) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-scoreboard-s10-15')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Java Example: Game Entries &amp; Scoreboard（遊戲紀錄、計分板插入與刪除 — Slides 10 - 15）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-scoreboard-s10-15" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Java Example: Game Entries（遊戲紀錄類別 — Slide 10）</strong>:</p>
+                <p class="pl-5 text-slate-700">- A game entry stores the <strong class="text-slate-900">name（名稱）</strong> of a player and his <strong class="text-slate-900">best score（最高分）</strong> so far in a game（儲存玩家名稱與目前最佳分數）[span_21](start_span)[span_21](end_span)。</p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">GameEntry</span> {
+    <span class="text-purple-400">private</span> String name;              <span class="text-emerald-400">// name of the person earning this score</span>
+    <span class="text-purple-400">private int</span> score;              <span class="text-emerald-400">// the score value</span>
 
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-repeat text-indigo-500 text-sm"></i> Control Flow, System.out / System.in, Packages & CreditCard Sample (Slides 67 - 98)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Control Flow:</strong> <code class="bg-white px-1 rounded">if ... else</code>, compound <code class="bg-white px-1 rounded">if ... else if ... else</code>, <code class="bg-white px-1 rounded">switch</code> (evaluates integer, string, or enum expression; "falls through" to next case without <code class="bg-white px-1 rounded">break</code>), <code class="bg-white px-1 rounded">break</code> (immediately terminates while, loop, or switch), <code class="bg-white px-1 rounded">continue</code> (stops current iteration of loop body), <code class="bg-white px-1 rounded">while</code>, <code class="bg-white px-1 rounded">do-while</code>, <code class="bg-white px-1 rounded">for (initialization; booleanCondition; increment)</code>, and <code class="bg-white px-1 rounded">for (elementType name : container)</code> (for-each loop).</p>
-                <p class="text-slate-800">• <strong>Simple Output & Input:</strong> <code class="bg-white px-1 rounded">System.out</code> methods <code class="bg-white px-1 rounded">print(...)</code> and <code class="bg-white px-1 rounded">println(...)</code>. <code class="bg-white px-1 rounded">System.in</code> with <code class="bg-white px-1 rounded">new Scanner(System.in)</code> divides input stream into tokens with <code class="bg-white px-1 rounded">hasNext()</code>, <code class="bg-white px-1 rounded">next()</code>, <code class="bg-white px-1 rounded">hasNextType()</code>, <code class="bg-white px-1 rounded">nextType()</code>.</p>
-                <p class="text-slate-800">• <strong>Java Packages:</strong> Every stand alone public class must be in a separate file; package names are lowcased (<code class="bg-white px-1 rounded">package pkg1[.pkg2[.pkg3...]];</code>). Built-in vs user-defined packages; categorizes classes/interfaces, provides access protection, and removes naming collision. Commonly used packages: <code class="bg-white px-1 rounded">java.lang</code> (automatically imported; root class <code class="bg-white px-1 rounded">Object</code>, <code class="bg-white px-1 rounded">Class</code>, <code class="bg-white px-1 rounded">java.lang.Exceptions</code>), <code class="bg-white px-1 rounded">java.io</code>, <code class="bg-white px-1 rounded">java.util</code>, <code class="bg-white px-1 rounded">java.awt</code>, <code class="bg-white px-1 rounded">java.math</code>.</p>
-                <p class="text-slate-800">• <strong>Slide 98 Exercise:</strong> Write a Java class, <code class="bg-white px-1 rounded">Flower</code>, that has three variables of type <code class="bg-white px-1 rounded">String</code>, <code class="bg-white px-1 rounded">int</code>, and <code class="bg-white px-1 rounded">float</code>, which respectively represent the name of the flower, its number, and price. Your class must include a constructor method that initializes each variable to an appropriate value, and your class should include methods for setting the value of each type, and getting the value of each type.</p>
-            </div>
+    <span class="text-emerald-400">/** Constructs a game entry with given parameters.. */</span>
+    <span class="text-purple-400">public</span> <span class="text-amber-300">GameEntry</span>(String n, <span class="text-sky-400">int</span> s) {
+        name = n;
+        score = s;
+    }
 
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-jb-creditcard')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code: CreditCard Sample Program & Flower Exercise Solution (Slides 95 - 98 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code</span>
-                </button>
-                <div id="ex-jb-creditcard" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public class CreditCard {
-  private String customer;
-  private String bank;
-  private String account;
-  private int limit;
-  protected double balance;
+    <span class="text-emerald-400">/** Returns the name field. */</span>
+    <span class="text-purple-400">public</span> String <span class="text-amber-300">getName</span>() { <span class="text-purple-400">return</span> name; }
 
-  public CreditCard(String cust, String bk, String acnt, int lim, double initialBal) {
-    customer = cust; bank = bk; account = acnt; limit = lim; balance = initialBal;
-  }
-  public CreditCard(String cust, String bk, String acnt, int lim) {
-    this(cust, bk, acnt, lim, 0.0);
-  }
-  public String getCustomer() { return customer; }
-  public String getBank() { return bank; }
-  public String getAccount() { return account; }
-  public int getLimit() { return limit; }
-  public double getBalance() { return balance; }
+    <span class="text-emerald-400">/** Returns the score field. */</span>
+    <span class="text-purple-400">public int</span> <span class="text-amber-300">getScore</span>() { <span class="text-purple-400">return</span> score; }
 
-  public boolean charge(double price) {
-    if (price + balance &gt; limit) return false;
-    balance += price;
-    return true;
-  }
-  public void makePayment(double amount) { balance -= amount; }
-
-  public static void printSummary(CreditCard card) {
-    System.out.println("Customer = " + card.customer);
-    System.out.println("Bank = " + card.bank);
-    System.out.println("Account = " + card.account);
-    System.out.println("Balance = " + card.balance);
-    System.out.println("Limit = " + card.limit);
-  }
-}
-
-// Exercise (Slide 98) reference implementation:
-class Flower {
-  private String name;
-  private int count;
-  private float price;
-  public Flower(String n, int c, float p) { name = n; count = c; price = p; }
-  public void setName(String n) { name = n; }
-  public void setCount(int c) { count = c; }
-  public void setPrice(float p) { price = p; }
-  public String getName() { return name; }
-  public int getCount() { return count; }
-  public float getPrice() { return price; }
+    <span class="text-emerald-400">/** Returns a string representation of this entry. */</span>
+    <span class="text-purple-400">public</span> String <span class="text-amber-300">toString</span>() {
+        <span class="text-purple-400">return</span> <span class="text-rose-300">"("</span> + name + <span class="text-rose-300">","</span> + score + <span class="text-rose-300">")"</span>;
+    }
 }</code></pre>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Java Example: Scoreboard（計分板類別 — Slide 11）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Keep track of players and their best scores in an array - <code class="font-mono text-indigo-700">board</code>（以陣列 <code class="font-mono">board</code> 追蹤玩家與最佳分數）[span_22](start_span)[span_22](end_span)。</p>
+                <p class="pl-5 text-slate-700">- The elements of <code class="font-mono">board</code> are objects of class <code class="font-mono text-indigo-700">GameEntry</code>（元素為 <code class="font-mono">GameEntry</code> 物件）[span_23](start_span)[span_23](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Array <code class="font-mono">board</code> is sorted by score（陣列依分數排序，以非遞減／高分排序維護）[span_24](start_span)[span_24](end_span)。</p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Class for storing high scores in an array in nondecreasing order. */</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">Scoreboard</span> {
+    <span class="text-purple-400">private int</span> numEntries = <span class="text-orange-300">0</span>;         <span class="text-emerald-400">// number of actual entries</span>
+    <span class="text-purple-400">private</span> GameEntry[] board;          <span class="text-emerald-400">// array of game entries (names &amp; scores)</span>
+
+    <span class="text-emerald-400">/** Constructs an empty scoreboard with the given capacity for storing entries. */</span>
+    <span class="text-purple-400">public</span> <span class="text-amber-300">Scoreboard</span>(<span class="text-sky-400">int</span> capacity) {
+        board = <span class="text-purple-400">new</span> GameEntry[capacity];
+    }
+    <span class="text-emerald-400">// more methods will go here</span>
+}</code></pre>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Inserting an Entry（插入紀錄 — Slides 12 - 13）</strong>:</p>
+                <p class="pl-5 text-slate-700">- To add an entry <code class="font-mono">e</code> into array <code class="font-mono">board</code> at index <code class="font-mono">i</code>, we need to make room for it by shifting forward the $n - i$ entries <code class="font-mono">$board[i], \ldots, board[n-1]$</code>（在索引 $i$ 插入 <code class="font-mono">e</code> 時，需將 $board[i], \ldots, board[n-1]$ 共 $n - i$ 個元素往後推移騰出空間）[span_25](start_span)[span_25](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide12.png" alt="Inserting an Entry into board array" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Inserting an Entry（插入元素平移示意圖 — Slide 12）</div>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Attempt to add a new score to the collection (if it is high enough) */</span>
+<span class="text-purple-400">public void</span> <span class="text-amber-300">add</span>(GameEntry e) {
+    <span class="text-sky-400">int</span> newScore = e.getScore();
+    <span class="text-emerald-400">// is the new entry e really a high score?</span>
+    <span class="text-purple-400">if</span> (numEntries &lt; board.length || newScore &gt; board[numEntries - <span class="text-orange-300">1</span>].getScore()) {
+        <span class="text-purple-400">if</span> (numEntries &lt; board.length)    <span class="text-emerald-400">// no score drops from the board</span>
+            numEntries++;                   <span class="text-emerald-400">// so overall number increases</span>
+        <span class="text-emerald-400">// shift any lower scores rightward to make room for the new entry</span>
+        <span class="text-sky-400">int</span> j = numEntries - <span class="text-orange-300">1</span>;
+        <span class="text-purple-400">while</span> (j &gt; <span class="text-orange-300">0</span> &amp;&amp; board[j - <span class="text-orange-300">1</span>].getScore() &lt; newScore) {
+            board[j] = board[j - <span class="text-orange-300">1</span>];      <span class="text-emerald-400">// shift entry from j-1 to j</span>
+            j--;                            <span class="text-emerald-400">// and decrement j</span>
+        }
+        board[j] = e;                       <span class="text-emerald-400">// when done, add new entry</span>
+    }
+}</code></pre>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Deleting an Entry（刪除紀錄 — Slides 14 - 15）</strong>:</p>
+                <p class="pl-5 text-slate-700">- To remove the entry <code class="font-mono">e</code> at index <code class="font-mono">i</code>, we need to fill the hole left by <code class="font-mono">e</code> by shifting backward the $n - i - 1$ elements <code class="font-mono">$board[i+1], \ldots, board[n-1]$</code>（移除索引 $i$ 的元素後，將 $board[i+1], \ldots, board[n-1]$ 共 $n - i - 1$ 個元素往前搬移補齊空缺）[span_26](start_span)[span_26](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide14.png" alt="Deleting an Entry from board array" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Deleting an Entry（刪除元素往前搬移示意圖 — Slide 14）</div>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Remove and return the high score at index i. */</span>
+<span class="text-purple-400">public</span> GameEntry <span class="text-amber-300">remove</span>(<span class="text-sky-400">int</span> i) <span class="text-purple-400">throws</span> IndexOutOfBoundsException {
+    <span class="text-purple-400">if</span> (i &lt; <span class="text-orange-300">0</span> || i &gt;= numEntries)
+        <span class="text-purple-400">throw new</span> IndexOutOfBoundsException(<span class="text-rose-300">"Invalid index: "</span> + i);
+    GameEntry temp = board[i];                <span class="text-emerald-400">// save the object to be removed</span>
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = i; j &lt; numEntries - <span class="text-orange-300">1</span>; j++) <span class="text-emerald-400">// count up from i (not down)</span>
+        board[j] = board[j + <span class="text-orange-300">1</span>];            <span class="text-emerald-400">// move one cell to the left</span>
+    board[numEntries - <span class="text-orange-300">1</span>] = <span class="text-purple-400">null</span>;           <span class="text-emerald-400">// null out the old last score</span>
+    numEntries--;
+    <span class="text-purple-400">return</span> temp;                            <span class="text-emerald-400">// return the removed object</span>
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Sorting an Array: Insertion Sort (Slides 16 - 18) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-insertionsort-s16-18')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Sorting an Array: Insertion Sort（插入排序演算法、Java 實作與步驟圖解 — Slides 16 - 18）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-insertionsort-s16-18" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Algorithm Insertion Sort(A)（插入排序高階描述 — Slide 16）</strong>:</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Input（輸入）</strong>: An array $A$ of $n$ comparable elements（包含 $n$ 個可比較元素的陣列 $A$）[span_27](start_span)[span_27](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <strong class="text-slate-900">Output（輸出）</strong>: The array $A$ with elements rearranged in <strong class="text-indigo-700">nondecreasing order（非遞減順序）</strong>（重新排列為非遞減順序的陣列 $A$）[span_28](start_span)[span_28](end_span)。</p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-purple-400">for</span> k <span class="text-purple-400">from</span> <span class="text-orange-300">1</span> <span class="text-purple-400">to</span> n - <span class="text-orange-300">1</span> <span class="text-purple-400">do</span>
+    Insert A[k] at its proper location within A[0], A[1], ..., A[k]</code></pre>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Java Implementation（字元陣列插入排序程式碼 — Slide 17）</strong>:</p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Insertion-sort of an array of characters into nondecreasing order */</span>
+<span class="text-sky-400">public static void</span> <span class="text-amber-300">insertionSort</span>(<span class="text-sky-400">char</span>[] data) {
+    <span class="text-sky-400">int</span> n = data.length;
+    <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> k = <span class="text-orange-300">1</span>; k &lt; n; k++) {          <span class="text-emerald-400">// begin with second character</span>
+        <span class="text-sky-400">char</span> cur = data[k];                 <span class="text-emerald-400">// time to insert cur=data[k]</span>
+        <span class="text-sky-400">int</span> j = k;                          <span class="text-emerald-400">// find correct index j for cur</span>
+        <span class="text-purple-400">while</span> (j &gt; <span class="text-orange-300">0</span> &amp;&amp; data[j - <span class="text-orange-300">1</span>] &gt; cur) { <span class="text-emerald-400">// thus, data[j-1] must go after cur</span>
+            data[j] = data[j - <span class="text-orange-300">1</span>];          <span class="text-emerald-400">// slide data[j-1] rightward</span>
+            j--;                            <span class="text-emerald-400">// and consider previous j for cur</span>
+        }
+        data[j] = cur;                      <span class="text-emerald-400">// this is the proper place for cur</span>
+    }
+}</code></pre>
+
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide18.png" alt="Insertion sort trace on BCDAEHGF" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Insertion Sort Trace（插入排序執行過程示意圖 — Slide 18）</div>
                 </div>
             </div>
         </div>
-    </section>
+
+        <!-- java.util.Arrays (Slides 19 - 20) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-tbl-arrays-s19-20')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>java.util.Arrays Built-in Static Methods（陣列內建靜態方法 — Slides 19 - 20）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-tbl-arrays-s19-20" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">java.util.Arrays</strong>: Provide a number of built-in static methods for performing common tasks on arrays（提供多個內建靜態方法處理常見陣列操作）[span_29](start_span)[span_29](end_span)。</p>
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm md:text-base">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                <th class="py-2.5 px-3.5 font-mono font-semibold">Method</th>
+                                <th class="py-2.5 px-3.5 font-semibold">功能說明（Description）</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">equals(A, B)</td>
+                                <td class="py-2 px-3.5">Returns <code class="font-mono">true</code> if and only if array <code class="font-mono">A</code> and array <code class="font-mono">B</code> are equal—same number of elements and every corresponding pair of elements are equal in the same order（元素數量相同且對應位置元素依序相等時回傳 <code class="font-mono">true</code>）[span_30](start_span)[span_30](end_span)。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">fill(A, x)</td>
+                                <td class="py-2 px-3.5">Stores value <code class="font-mono">x</code> in every cell of array <code class="font-mono">A</code>, provided the type of array <code class="font-mono">A</code> is defined so that it is allowed to store value <code class="font-mono">x</code>（在型別允許前提下，將值 <code class="font-mono">x</code> 填入陣列 <code class="font-mono">A</code> 每個單元格）[span_31](start_span)[span_31](end_span)。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">copyOf(A, n)</td>
+                                <td class="py-2 px-3.5">Returns an array of size <code class="font-mono">n</code> such that the first $k$ elements are copied from <code class="font-mono">A</code>, where $k = \min\{n, A.length\}$. If $n &gt; A.length$, the last $n - A.length$ elements are padded with default values (e.g., <code class="font-mono">0</code> for <code class="font-mono">int</code>, <code class="font-mono">null</code> for objects)（回傳大小為 $n$ 的陣列，複製前 $k = \min\{n, A.length\}$ 個元素；若 $n &gt; A.length$，其餘以預設值補齊）[span_32](start_span)[span_32](end_span)。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">toString(A)</td>
+                                <td class="py-2 px-3.5">Returns a <code class="font-mono">String</code> representation of array <code class="font-mono">A</code>, beginning with <code class="font-mono">[</code>, ending with <code class="font-mono">]</code>, separated by <code class="font-mono">", "</code>, using <code class="font-mono">valueOf(A[i])</code>（回傳以 <code class="font-mono">[</code> 開頭、<code class="font-mono">]</code> 結尾、以 <code class="font-mono">", "</code> 分隔的字串，各元素透過 <code class="font-mono">valueOf(A[i])</code> 轉為字串）[span_33](start_span)[span_33](end_span)。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">sort(A)</td>
+                                <td class="py-2 px-3.5">Sorts array <code class="font-mono">A</code> based on a natural ordering of its comparable elements（依可比較元素的自然順序排序陣列 <code class="font-mono">A</code>）[span_34](start_span)[span_34](end_span)。</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">binarySearch(A, x)</td>
+                                <td class="py-2 px-3.5">Searches the sorted array <code class="font-mono">A</code> for value <code class="font-mono">x</code>, returning the index where found, or else the index where it could be inserted while maintaining sorted order（在已排序陣列 <code class="font-mono">A</code> 搜尋 <code class="font-mono">x</code>，找到回傳索引，否則回傳維持排序的插入索引）[span_35](start_span)[span_35](end_span)。</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simple Cryptography / Caesar Cipher (Slides 21 - 25) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-caesar-s21-25')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Simple Cryptography: Caesar Cipher（簡易加密與凱撒密碼原理及 Java 實作 — Slides 21 - 25）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-caesar-s21-25" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Simple Cryptography (加密)（簡易加密 — Slide 21）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Using character arrays（使用字元陣列）[span_36](start_span)[span_36](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Characters are represented in Unicode by integer code points（字元在 Unicode 中以整數碼點表示）[span_37](start_span)[span_37](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Those points for the uppercase letters are consecutive: <strong class="text-indigo-700">A-Z: 65-90</strong>（大寫字母碼點連續：A 為 65 至 Z 為 90）[span_38](start_span)[span_38](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Subtract two characters from each other, with an integer results equal to their separation distance in the encoding（兩字元相減會得到整數，即編碼間距）[span_39](start_span)[span_39](end_span)。</p>
+
+                <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Caesar Cipher (凱撒密碼)（凱撒密碼原理 — Slides 22 - 23）</strong>:</p>
+                <p class="pl-5 text-slate-700">- The Caesar cipher involves replacing each letter in a message with the letter that is a certain number of letters after it in the alphabet（將訊息中每個字母替換為字母表中往後位移固定數量的字母；位移 3 時 A→D、B→E、…、W→Z，並環繞 X→A、Y→B、Z→C）[span_40](start_span)[span_40](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Given a variable <code class="font-mono">c</code> that is known to be an uppercase letter, <code class="font-mono text-indigo-700">j = c - 'A'</code> produces the desired index <code class="font-mono">j</code>（若 <code class="font-mono">c</code> 為大寫字母，<code class="font-mono">c - 'A'</code> 可得索引 $0 \sim 25$，例如 <code class="font-mono">'T' - 'A' = 84 - 65 = 19</code>）[span_41](start_span)[span_41](end_span)[span_42](start_span)[span_42](end_span)。</p>
+                <p class="pl-5 text-slate-700">- If <code class="font-mono">s = "bird"</code>, <code class="font-mono">s.toCharArray()</code> returns the character array <code class="font-mono">$A = \{'b', 'i', 'r', 'd'\}$</code>[span_43](start_span)[span_43](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Encryption code = <code class="font-mono">DEFGHIJKLMNOPQRSTUVWXYZABC</code>；Decryption code = <code class="font-mono">XYZABCDEFGHIJKLMNOPQRSTUVW</code>[span_44](start_span)[span_44](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Secret: <code class="font-mono">WKH HDJOH LV LQ SODB; PHHW DW MRH'V.</code> → Message: <code class="font-mono text-indigo-700">THE EAGLE IS IN PLAY; MEET AT JOE'S.</code>[span_45](start_span)[span_45](end_span)</p>
+
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide22.png" alt="Caesar cipher encoder array diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Caesar Cipher Encoder Array（凱撒密碼加密陣列示意圖 — Slide 22）</div>
+                </div>
+
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Class for doing encryption and decryption using the Caesar Cipher. */</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">CaesarCipher</span> {
+    <span class="text-purple-400">protected char</span>[] encoder = <span class="text-purple-400">new char</span>[<span class="text-orange-300">26</span>];    <span class="text-emerald-400">// Encryption array</span>
+    <span class="text-purple-400">protected char</span>[] decoder = <span class="text-purple-400">new char</span>[<span class="text-orange-300">26</span>];    <span class="text-emerald-400">// Decryption array</span>
+
+    <span class="text-emerald-400">/** Constructor that initializes the encryption and decryption arrays */</span>
+    <span class="text-purple-400">public</span> <span class="text-amber-300">CaesarCipher</span>(<span class="text-sky-400">int</span> rotation) {
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> k = <span class="text-orange-300">0</span>; k &lt; <span class="text-orange-300">26</span>; k++) {
+            encoder[k] = (<span class="text-sky-400">char</span>) (<span class="text-rose-300">'A'</span> + (k + rotation) % <span class="text-orange-300">26</span>);
+            decoder[k] = (<span class="text-sky-400">char</span>) (<span class="text-rose-300">'A'</span> + (k - rotation + <span class="text-orange-300">26</span>) % <span class="text-orange-300">26</span>);
+        }
+    }
+
+    <span class="text-emerald-400">/** Returns String representing encrypted message. */</span>
+    <span class="text-purple-400">public</span> String <span class="text-amber-300">encrypt</span>(String message) {
+        <span class="text-purple-400">return</span> transform(message, encoder);          <span class="text-emerald-400">// use encoder array</span>
+    }
+
+    <span class="text-emerald-400">/** Returns decrypted message given encrypted secret. */</span>
+    <span class="text-purple-400">public</span> String <span class="text-amber-300">decrypt</span>(String secret) {
+        <span class="text-purple-400">return</span> transform(secret, decoder);            <span class="text-emerald-400">// use decoder array</span>
+    }
+
+    <span class="text-emerald-400">/** Returns transformation of original String using given code. */</span>
+    <span class="text-purple-400">private</span> String <span class="text-amber-300">transform</span>(String original, <span class="text-sky-400">char</span>[] code) {
+        <span class="text-sky-400">char</span>[] msg = original.toCharArray();
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> k = <span class="text-orange-300">0</span>; k &lt; msg.length; k++)
+            <span class="text-purple-400">if</span> (Character.isUpperCase(msg[k])) {      <span class="text-emerald-400">// we have a letter to change</span>
+                <span class="text-sky-400">int</span> j = msg[k] - <span class="text-rose-300">'A'</span>;               <span class="text-emerald-400">// will be value from 0 to 25</span>
+                msg[k] = code[j];                   <span class="text-emerald-400">// replace the character</span>
+            }
+        <span class="text-purple-400">return new</span> String(msg);
+    }
+
+    <span class="text-emerald-400">/** Simple main method for testing the Caesar cipher */</span>
+    <span class="text-purple-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        CaesarCipher cipher = <span class="text-purple-400">new</span> CaesarCipher(<span class="text-orange-300">3</span>);
+        System.out.println(<span class="text-rose-300">"Encryption code = "</span> + <span class="text-purple-400">new</span> String(cipher.encoder));
+        System.out.println(<span class="text-rose-300">"Decryption code = "</span> + <span class="text-purple-400">new</span> String(cipher.decoder));
+        String message = <span class="text-rose-300">"THE EAGLE IS IN PLAY; MEET AT JOE'S."</span>;
+        String coded = cipher.encrypt(message);
+        System.out.println(<span class="text-rose-300">"Secret: "</span> + coded);
+        String answer = cipher.decrypt(coded);
+        System.out.println(<span class="text-rose-300">"Message: "</span> + answer);        <span class="text-emerald-400">// should be plaintext again</span>
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Two-Dimensional Arrays & Tic-Tac-Toe (Slides 26 - 33) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-tictactoe-s26-33')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Two-Dimensional Arrays &amp; Tic-Tac-Toe Game（二維陣列與井字遊戲 — Slides 26 - 33）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-tictactoe-s26-33" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Two-Dimensional Arrays（二維陣列 — Slide 26）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Example: <code class="font-mono text-indigo-700">int[][] data = new int[8][10];</code>（8 列 10 欄的二維整數陣列）[span_46](start_span)[span_46](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono">$data[i][i+1] = data[i][i] + 3;</code>；<code class="font-mono">j = data.length;</code>（<code class="font-mono">j</code> 為 8）；<code class="font-mono">k = data[4].length;</code>（<code class="font-mono">k</code> 為 10）[span_47](start_span)[span_47](end_span)。</p>
+
+                <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Tic-Tac-Toe Game (井字遊戲)（井字遊戲規則與提示 — Slides 27 - 28）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Two players—<strong class="text-indigo-700">X</strong> and <strong class="text-indigo-700">O</strong>—alternate in placing their respective marks in the cells of this board, starting with player <strong class="text-slate-900">X</strong>. If either player succeeds in getting three of his or her marks in a row, column, or diagonal, then that player wins（X 與 O 輪流落子，X 先手；任一方在同行、同列或對角線連成三子即獲勝）[span_48](start_span)[span_48](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Hint（提示 — Slide 28）: Two dimensional array（二維陣列 $3 \times 3$；講義列示要點：Two players, X: 1, O: -1, empty: 0；The values of a row, column, or diagonal add up to 3 or -3, there is a winner；Print out the board）[span_49](start_span)[span_49](end_span)。</p>
+
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide27.png" alt="Tic-Tac-Toe board array and playing board" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Tic-Tac-Toe Board（井字遊戲棋盤與二維陣列對應示意圖 — Slide 27）</div>
+                </div>
+
+                <p class="text-slate-700 pt-1">- <strong class="text-slate-900">StringBuilder</strong>（Slide 32）: <code class="font-mono text-indigo-700">StringBuilder()</code> creates an empty <code class="font-mono">StringBuilder</code> with the initial capacity of 16；<code class="font-mono text-indigo-700">append</code> appends the specified string to the character sequence[span_50](start_span)[span_50](end_span)。</p>
+
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Simulation of a Tic-Tac-Toe game (does not do strategy). */</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">TicTacToe</span> {
+    <span class="text-purple-400">public static final int</span> X = <span class="text-orange-300">1</span>, O = -<span class="text-orange-300">1</span>;       <span class="text-emerald-400">// players</span>
+    <span class="text-purple-400">public static final int</span> EMPTY = <span class="text-orange-300">0</span>;            <span class="text-emerald-400">// empty cell</span>
+    <span class="text-purple-400">private int</span> board[][] = <span class="text-purple-400">new int</span>[<span class="text-orange-300">3</span>][<span class="text-orange-300">3</span>];     <span class="text-emerald-400">// game board</span>
+    <span class="text-purple-400">private int</span> player;                           <span class="text-emerald-400">// current player</span>
+
+    <span class="text-emerald-400">/** Constructor */</span>
+    <span class="text-purple-400">public</span> <span class="text-amber-300">TicTacToe</span>() { clearBoard(); }
+
+    <span class="text-emerald-400">/** Clears the board */</span>
+    <span class="text-purple-400">public void</span> <span class="text-amber-300">clearBoard</span>() {
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> i = <span class="text-orange-300">0</span>; i &lt; <span class="text-orange-300">3</span>; i++)
+            <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; <span class="text-orange-300">3</span>; j++)
+                board[i][j] = EMPTY;              <span class="text-emerald-400">// every cell should be empty</span>
+        player = X;                               <span class="text-emerald-400">// the first player is 'X'</span>
+    }
+
+    <span class="text-emerald-400">/** Puts an X or O mark at position i,j. */</span>
+    <span class="text-purple-400">public void</span> <span class="text-amber-300">putMark</span>(<span class="text-sky-400">int</span> i, <span class="text-sky-400">int</span> j) <span class="text-purple-400">throws</span> IllegalArgumentException {
+        <span class="text-purple-400">if</span> ((i &lt; <span class="text-orange-300">0</span>) || (i &gt; <span class="text-orange-300">2</span>) || (j &lt; <span class="text-orange-300">0</span>) || (j &gt; <span class="text-orange-300">2</span>))
+            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Invalid board position"</span>);
+        <span class="text-purple-400">if</span> (board[i][j] != EMPTY)
+            <span class="text-purple-400">throw new</span> IllegalArgumentException(<span class="text-rose-300">"Board position occupied"</span>);
+        board[i][j] = player;                     <span class="text-emerald-400">// place the mark for the current player</span>
+        player = -player;                         <span class="text-emerald-400">// switch players (uses fact that O = -X)</span>
+    }
+
+    <span class="text-emerald-400">/** Checks whether the board configuration is a win for the given player. */</span>
+    <span class="text-purple-400">public boolean</span> <span class="text-amber-300">isWin</span>(<span class="text-sky-400">int</span> mark) {
+        <span class="text-purple-400">return</span> ((board[<span class="text-orange-300">0</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">0</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">0</span>][<span class="text-orange-300">2</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// row 0</span>
+             || (board[<span class="text-orange-300">1</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">2</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// row 1</span>
+             || (board[<span class="text-orange-300">2</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">2</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">2</span>][<span class="text-orange-300">2</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// row 2</span>
+             || (board[<span class="text-orange-300">0</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">2</span>][<span class="text-orange-300">0</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// column 0</span>
+             || (board[<span class="text-orange-300">0</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">2</span>][<span class="text-orange-300">1</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// column 1</span>
+             || (board[<span class="text-orange-300">0</span>][<span class="text-orange-300">2</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">2</span>] + board[<span class="text-orange-300">2</span>][<span class="text-orange-300">2</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// column 2</span>
+             || (board[<span class="text-orange-300">0</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">2</span>][<span class="text-orange-300">2</span>] == mark * <span class="text-orange-300">3</span>)      <span class="text-emerald-400">// diagonal</span>
+             || (board[<span class="text-orange-300">2</span>][<span class="text-orange-300">0</span>] + board[<span class="text-orange-300">1</span>][<span class="text-orange-300">1</span>] + board[<span class="text-orange-300">0</span>][<span class="text-orange-300">2</span>] == mark * <span class="text-orange-300">3</span>));     <span class="text-emerald-400">// rev diag</span>
+    }
+
+    <span class="text-emerald-400">/** Returns the winning player's code, or 0 to indicate a tie (or unfinished game). */</span>
+    <span class="text-purple-400">public int</span> <span class="text-amber-300">winner</span>() {
+        <span class="text-purple-400">if</span> (isWin(X))
+            <span class="text-purple-400">return</span> (X);
+        <span class="text-purple-400">else if</span> (isWin(O))
+            <span class="text-purple-400">return</span> (O);
+        <span class="text-purple-400">else</span>
+            <span class="text-purple-400">return</span> (<span class="text-orange-300">0</span>);
+    }
+
+    <span class="text-emerald-400">/** Returns a simple character string showing the current board. */</span>
+    <span class="text-purple-400">public</span> String <span class="text-amber-300">toString</span>() {
+        StringBuilder sb = <span class="text-purple-400">new</span> StringBuilder();
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> i = <span class="text-orange-300">0</span>; i &lt; <span class="text-orange-300">3</span>; i++) {
+            <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> j = <span class="text-orange-300">0</span>; j &lt; <span class="text-orange-300">3</span>; j++) {
+                <span class="text-purple-400">switch</span> (board[i][j]) {
+                    <span class="text-purple-400">case</span> X:     sb.append(<span class="text-rose-300">"X"</span>); <span class="text-purple-400">break</span>;
+                    <span class="text-purple-400">case</span> O:     sb.append(<span class="text-rose-300">"O"</span>); <span class="text-purple-400">break</span>;
+                    <span class="text-purple-400">case</span> EMPTY: sb.append(<span class="text-rose-300">" "</span>); <span class="text-purple-400">break</span>;
+                }
+                <span class="text-purple-400">if</span> (j &lt; <span class="text-orange-300">2</span>) sb.append(<span class="text-rose-300">"|"</span>);          <span class="text-emerald-400">// column boundary</span>
+            }
+            <span class="text-purple-400">if</span> (i &lt; <span class="text-orange-300">2</span>) sb.append(<span class="text-rose-300">"\n-----\n"</span>);    <span class="text-emerald-400">// row boundary</span>
+        }
+        <span class="text-purple-400">return</span> sb.toString();
+    }
+
+    <span class="text-emerald-400">/** Test run of a simple game */</span>
+    <span class="text-purple-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        TicTacToe game = <span class="text-purple-400">new</span> TicTacToe();
+        <span class="text-emerald-400">/* X moves: */</span>                <span class="text-emerald-400">/* O moves: */</span>
+        game.putMark(<span class="text-orange-300">1</span>, <span class="text-orange-300">1</span>);          game.putMark(<span class="text-orange-300">0</span>, <span class="text-orange-300">2</span>);
+        game.putMark(<span class="text-orange-300">2</span>, <span class="text-orange-300">2</span>);          game.putMark(<span class="text-orange-300">0</span>, <span class="text-orange-300">0</span>);
+        game.putMark(<span class="text-orange-300">0</span>, <span class="text-orange-300">1</span>);          game.putMark(<span class="text-orange-300">2</span>, <span class="text-orange-300">1</span>);
+        game.putMark(<span class="text-orange-300">1</span>, <span class="text-orange-300">2</span>);          game.putMark(<span class="text-orange-300">1</span>, <span class="text-orange-300">0</span>);
+        game.putMark(<span class="text-orange-300">2</span>, <span class="text-orange-300">0</span>);
+        System.out.println(game);
+        <span class="text-sky-400">int</span> winningPlayer = game.winner();
+        String[] outcome = {<span class="text-rose-300">"O wins"</span>, <span class="text-rose-300">"Tie"</span>, <span class="text-rose-300">"X wins"</span>}; <span class="text-emerald-400">// rely on ordering</span>
+        System.out.println(outcome[<span class="text-orange-300">1</span> + winningPlayer]);
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Advantage & Disadvantage of Array (Slides 34 - 36) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-tbl-array-adv-s34-36')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Advantage and Disadvantage of Array &amp; Memory Layout（陣列優缺點、記憶體配置與課後練習 — Slides 34 - 36）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-tbl-array-adv-s34-36" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm md:text-base">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                <th class="py-2.5 px-3.5 font-semibold">操作面向</th>
+                                <th class="py-2.5 px-3.5 font-semibold text-emerald-800">Advantage（優點）</th>
+                                <th class="py-2.5 px-3.5 font-semibold text-rose-800">Disadvantage（缺點）</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Store（儲存）</td>
+                                <td class="py-2 px-3.5">Compact storage space（儲存空間緊湊）[span_51](start_span)[span_51](end_span)</td>
+                                <td class="py-2 px-3.5">Fixed length（長度固定）[span_52](start_span)[span_52](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Search（搜尋）</td>
+                                <td class="py-2 px-3.5">Give <code class="font-mono">i</code>, can easily locate <code class="font-mono">a[i]</code>（給定 <code class="font-mono">i</code> 可直接定位 <code class="font-mono">a[i]</code>）[span_53](start_span)[span_53](end_span)</td>
+                                <td class="py-2 px-3.5 text-slate-500">—[span_54](start_span)[span_54](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Insert（插入）</td>
+                                <td class="py-2 px-3.5">Easy to insert at the end（在尾端插入容易）[span_55](start_span)[span_55](end_span)</td>
+                                <td class="py-2 px-3.5">Not efficient to insert at the front or in the middle of the array（在前端或中間插入效率不佳）[span_56](start_span)[span_56](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Delete（刪除）</td>
+                                <td class="py-2 px-3.5">Easy to delete at the end（在尾端刪除容易）[span_57](start_span)[span_57](end_span)</td>
+                                <td class="py-2 px-3.5">Not efficient to delete at the front or in the middle of the array（在前端或中間刪除效率不佳）[span_58](start_span)[span_58](end_span)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide35.png" alt="Contiguous array memory layout" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Array Contiguous Layout（陣列連續記憶體配置示意圖 — Slide 35）</div>
+                </div>
+
+                <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Self practice at home（課後自主練習 — Slide 36）</strong>:</p>
+                <p class="pl-5 text-slate-700">- 1. Caesar Cipher: Understand the principle and implement the code（理解凱撒密碼原理並實作程式碼）[span_59](start_span)[span_59](end_span)。</p>
+                <p class="pl-5 text-slate-700">- 2. Tic-Tac-Toe Game: Understand the principle and implement the code（理解井字遊戲原理並實作程式碼）[span_60](start_span)[span_60](end_span)。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Part 2: Singly Linked Lists (Slides 37 - 57) -->
+    <div id="sec-all-singly" class="space-y-5 pt-4 border-t border-slate-200">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            Singly Linked Lists（單向鏈表 — Slides 37 - 57）
+        </h3>
+
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-img-slide38')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Singly Linked List 示意圖（Slide 38）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-img-slide38" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide38.png" alt="Singly Linked List node and head tail diagram" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Singly Linked List（單向鏈表節點、head 與 tail 示意圖 — Slide 38）</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 md:p-5 bg-white rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Singly Linked List（單向鏈表 — Slide 38）</strong>: A singly linked list is a concrete data structure consisting of a sequence of <strong class="text-indigo-700">nodes（節點）</strong>, starting from a <strong class="text-indigo-700">head pointer（頭指標）</strong>（由節點序列組成的具體數據結構，從 head 開始）[span_61](start_span)[span_61](end_span)。</p>
+            <p class="pl-5 text-slate-700">- Each node stores（每個節點儲存）[span_62](start_span)[span_62](end_span):</p>
+            <p class="pl-10 text-slate-700">• <strong class="text-slate-900">element（元素）</strong>[span_63](start_span)[span_63](end_span)</p>
+            <p class="pl-10 text-slate-700">• <strong class="text-slate-900">link to the next node（指向下一個節點的連結）</strong>[span_64](start_span)[span_64](end_span)</p>
+        </div>
+
+        <!-- Singly Linked List Operations & Algorithms (Slides 39 - 45) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-singly-ops-s39-45')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Singly Linked List Operations &amp; ADT Methods（頭尾插入、頭尾移除、演算法與 ADT 方法 — Slides 39 - 45）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-singly-ops-s39-45" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Inserting at the Head（在表頭插入 — Slide 39）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Allocate new node → Insert new element → Have new node point to old head → Update <code class="font-mono">head</code> to point to new node（配置新節點、存入元素、新節點指向原 head、更新 head 指向新節點）[span_65](start_span)[span_65](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide39.png" alt="Inserting at the Head" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Inserting at the Head（在表頭插入示意圖 — Slide 39）</div>
+                </div>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Inserting at the Tail（在表尾插入 — Slide 40）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Allocate a new node → Insert new element → Have new node point to <code class="font-mono">null</code> → Have old last node point to new node → Update <code class="font-mono">tail</code> to point to new node（配置新節點、存入元素、新節點指向 null、原尾節點指向新節點、更新 tail）[span_66](start_span)[span_66](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide40.png" alt="Inserting at the Tail" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Inserting at the Tail（在表尾插入示意圖 — Slide 40）</div>
+                </div>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Java Methods: addFirst(e) &amp; addLast(e)（演算法描述 — Slide 41）</strong>:</p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-amber-300">Algorithm addFirst</span>(e):
+    newest = Node(e)          <span class="text-emerald-400">{create new node instance storing reference to element e}</span>
+    newest.next = head        <span class="text-emerald-400">{set new node's next to reference the old head node}</span>
+    head = newest             <span class="text-emerald-400">{set variable head to reference the new node}</span>
+    size = size + <span class="text-orange-300">1</span>           <span class="text-emerald-400">{increment the node count}</span>
+
+<span class="text-amber-300">Algorithm addLast</span>(e):
+    newest = Node(e)          <span class="text-emerald-400">{create new node instance storing reference to element e}</span>
+    newest.next = <span class="text-purple-400">null</span>        <span class="text-emerald-400">{set new node's next to reference the null object}</span>
+    tail.next = newest        <span class="text-emerald-400">{make old tail node point to new node}</span>
+    tail = newest             <span class="text-emerald-400">{set variable tail to reference the new node}</span>
+    size = size + <span class="text-orange-300">1</span>           <span class="text-emerald-400">{increment the node count}</span></code></pre>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">Removing at the Head（移除表頭節點 — Slides 42 - 43）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Update <code class="font-mono">head</code> to point to next node in the list；Allow garbage collector to reclaim the former first node（更新 head 指向下一個節點，讓垃圾回收器回收原首節點）[span_67](start_span)[span_67](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide42.png" alt="Removing at the Head" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Removing at the Head（移除表頭節點示意圖 — Slide 42）</div>
+                </div>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-amber-300">Algorithm removeFirst</span>():
+    <span class="text-purple-400">if</span> head == <span class="text-purple-400">null</span> <span class="text-purple-400">then</span>
+        the list is empty.
+    head = head.next          <span class="text-emerald-400">{make head point to next node (or null)}</span>
+    size = size - <span class="text-orange-300">1</span>           <span class="text-emerald-400">{decrement the node count}</span></code></pre>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-rose-700">Removing at the Tail（移除表尾節點 — Slide 44）</strong>:</p>
+                <p class="pl-5 text-slate-700">- Removing at the tail of a singly linked list is not efficient!（在單向鏈表表尾移除效率不佳）[span_68](start_span)[span_68](end_span)。</p>
+                <p class="pl-5 text-slate-700">- There is no constant-time way to update the tail to point to the previous node（沒有常數時間 $O(1)$ 方法可將 tail 更新為前驅節點）[span_69](start_span)[span_69](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide44.png" alt="Removing at the Tail" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Removing at the Tail（移除表尾節點示意圖 — Slide 44）</div>
+                </div>
+
+                <p class="font-semibold text-slate-900">■ <strong class="text-indigo-700">SinglyLinkedList Supported Methods（支援方法 — Slide 45）</strong>:</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">size()</code>: Returns the number of elements in the list（回傳元素數量）[span_70](start_span)[span_70](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">isEmpty()</code>: Returns <code class="font-mono">true</code> if the list is empty, and <code class="font-mono">false</code> otherwise（判斷是否為空）[span_71](start_span)[span_71](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">first()</code>: Returns (but does not remove) the first element in the list（回傳但不移除第一個元素）[span_72](start_span)[span_72](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">last()</code>: Returns (but does not remove) the last element in the list（回傳但不移除最後一個元素）[span_73](start_span)[span_73](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">addFirst(e)</code>: Adds a new element to the front of the list（在前端新增元素）[span_74](start_span)[span_74](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">addLast(e)</code>: Adds a new element to the end of the list（在尾端新增元素）[span_75](start_span)[span_75](end_span)。</p>
+                <p class="pl-5 text-slate-700">- <code class="font-mono text-indigo-700">removeFirst()</code>: Removes and returns the first element of the list（移除並回傳第一個元素）[span_76](start_span)[span_76](end_span)。</p>
+            </div>
+        </div>
+
+        <!-- SinglyLinkedList Java Implementation (Slides 46 - 49) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-singly-java-s46-49')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>SinglyLinkedList Java Implementation（泛型、巢狀 Node 類別與完整 Java 實作 — Slides 46 - 49）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-singly-java-s46-49" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Generics Framework（泛型框架 — Slide 46）</strong>: Because it does not matter to us what type of elements are stored in the list, we use generics framework to define our class with a formal type parameter <code class="font-mono text-indigo-700">E</code> that represents the user's desired element type（以型別參數 <code class="font-mono">E</code> 定義元素型別）[span_77](start_span)[span_77](end_span)。</p>
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">SinglyLinkedList</span>&lt;E&gt; {
+    <span class="text-emerald-400">//---------------- nested Node class ----------------</span>
+    <span class="text-purple-400">private static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; {
+        <span class="text-purple-400">private</span> E element;                  <span class="text-emerald-400">// reference to the element stored at this node</span>
+        <span class="text-purple-400">private</span> Node&lt;E&gt; next;               <span class="text-emerald-400">// reference to the subsequent node in the list</span>
+
+        <span class="text-purple-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; n) {
+            element = e;
+            next = n;
+        }
+
+        <span class="text-purple-400">public</span> E <span class="text-amber-300">getElement</span>() { <span class="text-purple-400">return</span> element; }
+        <span class="text-purple-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getNext</span>() { <span class="text-purple-400">return</span> next; }
+        <span class="text-purple-400">public void</span> <span class="text-amber-300">setNext</span>(Node&lt;E&gt; n) { next = n; }
+    } <span class="text-emerald-400">//----------- end of nested Node class -----------</span>
+
+    <span class="text-emerald-400">// instance variables of the SinglyLinkedList</span>
+    <span class="text-purple-400">private</span> Node&lt;E&gt; head = <span class="text-purple-400">null</span>;            <span class="text-emerald-400">// head node of the list (or null if empty)</span>
+    <span class="text-purple-400">private</span> Node&lt;E&gt; tail = <span class="text-purple-400">null</span>;            <span class="text-emerald-400">// last node of the list (or null if empty)</span>
+    <span class="text-purple-400">private int</span> size = <span class="text-orange-300">0</span>;                   <span class="text-emerald-400">// number of nodes in the list</span>
+
+    <span class="text-purple-400">public</span> <span class="text-amber-300">SinglyLinkedList</span>() { }             <span class="text-emerald-400">// constructs an initially empty list</span>
+
+    <span class="text-emerald-400">// access methods</span>
+    <span class="text-purple-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
+    <span class="text-purple-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size == <span class="text-orange-300">0</span>; }
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">first</span>() {                    <span class="text-emerald-400">// returns (but does not remove) the first element</span>
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+        <span class="text-purple-400">return</span> head.getElement();
+    }
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">last</span>() {                     <span class="text-emerald-400">// returns (but does not remove) the last element</span>
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+        <span class="text-purple-400">return</span> tail.getElement();
+    }
+
+    <span class="text-emerald-400">// update methods</span>
+    <span class="text-purple-400">public void</span> <span class="text-amber-300">addFirst</span>(E e) {            <span class="text-emerald-400">// adds element e to the front of the list</span>
+        head = <span class="text-purple-400">new</span> Node&lt;&gt;(e, head);        <span class="text-emerald-400">// create and link a new node</span>
+        <span class="text-purple-400">if</span> (size == <span class="text-orange-300">0</span>)
+            tail = head;                    <span class="text-emerald-400">// special case: new node becomes tail also</span>
+        size++;
+    }
+
+    <span class="text-purple-400">public void</span> <span class="text-amber-300">addLast</span>(E e) {             <span class="text-emerald-400">// adds element e to the end of the list</span>
+        Node&lt;E&gt; newest = <span class="text-purple-400">new</span> Node&lt;&gt;(e, <span class="text-purple-400">null</span>); <span class="text-emerald-400">// node will eventually be the tail</span>
+        <span class="text-purple-400">if</span> (isEmpty())
+            head = newest;                  <span class="text-emerald-400">// special case: previously empty list</span>
+        <span class="text-purple-400">else</span>
+            tail.setNext(newest);           <span class="text-emerald-400">// new node after existing tail</span>
+        tail = newest;                      <span class="text-emerald-400">// new node becomes the tail</span>
+        size++;
+    }
+
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">removeFirst</span>() {               <span class="text-emerald-400">// removes and returns the first element</span>
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;       <span class="text-emerald-400">// nothing to remove</span>
+        E answer = head.getElement();
+        head = head.getNext();              <span class="text-emerald-400">// will become null if list had only one node</span>
+        size--;
+        <span class="text-purple-400">if</span> (size == <span class="text-orange-300">0</span>)
+            tail = <span class="text-purple-400">null</span>;                    <span class="text-emerald-400">// special case as list is now empty</span>
+        <span class="text-purple-400">return</span> answer;
+    }
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- Circularly Linked Lists (Slides 50 - 54) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-circular-s50-54')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Circularly Linked Lists (循環鏈表)（循環結構、Round-Robin 調度與設計示意圖 — Slides 50 - 54）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-circular-s50-54" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Circularly Linked Lists (循環鏈表)（循環鏈表概念 — Slide 50）</strong>: There are many applications in which data can be more naturally viewed as having a cyclic order, with well-defined neighboring relationships, but no fixed beginning or end（許多應用中數據具循環順序與相鄰關係，但無固定起點或終點）[span_78](start_span)[span_78](end_span)。</p>
+
+                <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Round-Robin Scheduling (循環調度)（作業系統循環調度 — Slides 51 - 52）</strong>:</p>
+                <p class="pl-5 text-slate-700">- One of the most important roles of an operating system is in managing the many processes that are currently active on a computer, including the scheduling of those processes on one or more central processing units (CPUs)（作業系統重要職責之一是管理活躍行程與 CPU 排程）[span_79](start_span)[span_79](end_span)。</p>
+                <p class="pl-5 text-slate-700">- Most operating systems allow processes to effectively share use of the CPUs, using some form of an algorithm known as <strong class="text-indigo-700">round-robin scheduling（循環調度）</strong>（多數作業系統透過循環調度讓行程共享 CPU）[span_80](start_span)[span_80](end_span)。</p>
+                <p class="pl-5 text-slate-700">- A process is given a short turn to execute, known as a <strong class="text-indigo-700">time slice（時間片）</strong>, but it is interrupted when the slice ends, even if its job is not yet complete（每個行程分得短暫時間片執行，時間片結束即中斷並移回等待池尾端）[span_81](start_span)[span_81](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide52.png" alt="Round-Robin Scheduling diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Round-Robin Scheduling（循環調度示意圖：1. 取出等待行程 → 2. 分配 CPU 時間片 → 3. 加回等待池尾端 — Slide 52）</div>
+                </div>
+
+                <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Designing and Implementing a Circularly Linked List（循環鏈表設計與實作 — Slides 53 - 54）</strong>:</p>
+                <p class="pl-5 text-slate-700">- We no longer explicitly maintain the <code class="font-mono">head</code> reference. So long as we maintain a reference to the <code class="font-mono text-indigo-700">tail</code>, we can locate the head as <code class="font-mono text-indigo-700">tail.getNext()</code>（不再明確維護 <code class="font-mono">head</code> 參考，只要維護 <code class="font-mono">tail</code>，即可透過 <code class="font-mono">tail.getNext()</code> 找到表頭）[span_82](start_span)[span_82](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide53.png" alt="Circularly linked list tail and head" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Circularly Linked List Structure（循環鏈表 tail 指向 head 示意圖 — Slide 53）</div>
+                </div>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide54.png" alt="Circularly linked list insertion diagram" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Circularly Linked List Node Insertion（循環鏈表插入新節點示意圖 — Slide 54）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advantage & Disadvantage of Singly Linked List + java.util.LinkedList (Slides 55 - 57) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-singly-adv-s55-57')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Advantage &amp; Disadvantage of Singly Linked List &amp; java.util.LinkedList（單向鏈表優缺點與 Java 範例 — Slides 55 - 57）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-singly-adv-s55-57" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm md:text-base">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                <th class="py-2.5 px-3.5 font-semibold">操作面向</th>
+                                <th class="py-2.5 px-3.5 font-semibold text-emerald-800">Advantage（優點）</th>
+                                <th class="py-2.5 px-3.5 font-semibold text-rose-800">Disadvantage（缺點）</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Store（儲存）</td>
+                                <td class="py-2 px-3.5">The length of the data is dynamic（資料長度具動態性）[span_83](start_span)[span_83](end_span)</td>
+                                <td class="py-2 px-3.5">Extra space for the points（指標需額外儲存空間）[span_84](start_span)[span_84](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Search（搜尋）</td>
+                                <td class="py-2 px-3.5 text-slate-500">—[span_85](start_span)[span_85](end_span)</td>
+                                <td class="py-2 px-3.5">Need search one by one from head（需從 head 逐一走訪搜尋）[span_86](start_span)[span_86](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Insert（插入）</td>
+                                <td class="py-2 px-3.5">Can easily insert node at head and tail（在頭尾插入節點容易）[span_87](start_span)[span_87](end_span)</td>
+                                <td class="py-2 px-3.5">Not efficient to insert in the middle（在中間插入效率不佳）[span_88](start_span)[span_88](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Delete（刪除）</td>
+                                <td class="py-2 px-3.5">Can easily delete node at head（在表頭刪除節點容易）[span_89](start_span)[span_89](end_span)</td>
+                                <td class="py-2 px-3.5">Not efficient to delete at the tail; Not efficiently delete an arbitrary node from an interior position of the list if only given a reference to that node, because we cannot determine the node that immediately precedes the node to be deleted（在表尾刪除效率不佳；若僅有內部節點參考，因無法得知其前驅節點而難以高效刪除）[span_90](start_span)[span_90](end_span)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide56.png" alt="Singly linked list node memory representation" class="mx-auto h-auto block rounded-lg" style="width: 300px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Linked List Memory Representation（鏈表節點與指標連結示意圖 — Slide 56）</div>
+                </div>
+
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-purple-400">import</span> java.util.LinkedList;
+<span class="text-sky-400">public class</span> <span class="text-amber-300">Test</span> {
+    <span class="text-purple-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+        LinkedList&lt;String&gt; sites = <span class="text-purple-400">new</span> LinkedList&lt;String&gt;();
+        sites.addLast(<span class="text-rose-300">"Google"</span>);
+        sites.addLast(<span class="text-rose-300">"Runoob"</span>);
+        sites.addLast(<span class="text-rose-300">"Taobao"</span>);
+        sites.addFirst(<span class="text-rose-300">"Wiki"</span>);
+        System.out.println(sites);
+    }
+}
+<span class="text-emerald-400">// Output: [Wiki, Google, Runoob, Taobao]</span></code></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- Part 3: Doubly Linked Lists (Slides 58 - 69) -->
+    <div id="sec-all-doubly" class="space-y-5 pt-4 border-t border-slate-200">
+        <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+            Doubly Linked Lists（雙向鏈表 — Slides 58 - 69）
+        </h3>
+
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-img-slide58')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Doubly Linked Lists 封面示意圖（Slide 58）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-img-slide58" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide58.png" alt="Doubly Linked Lists cover illustration" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Doubly Linked Lists（雙向鏈表章節封面圖 — Slide 58）</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-img-slide59')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Doubly Linked List 結構與 Sentinels 示意圖（Slide 59）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-img-slide59" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide59.png" alt="Doubly Linked List with header and trailer sentinels" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Doubly Linked List（雙向鏈表節點、header 與 trailer 哨兵節點示意圖 — Slide 59）</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 md:p-5 bg-white rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Doubly Linked List（雙向鏈表 — Slide 59）</strong>: A doubly linked list can be traversed <strong class="text-indigo-700">forward and backward（向前與向後雙向走訪）</strong>[span_91](start_span)[span_91](end_span)。</p>
+            <p class="pl-5 text-slate-700">- Nodes store（節點儲存）[span_92](start_span)[span_92](end_span):</p>
+            <p class="pl-10 text-slate-700">• <strong class="text-slate-900">element（元素）</strong>[span_93](start_span)[span_93](end_span)</p>
+            <p class="pl-10 text-slate-700">• <strong class="text-slate-900">link to the previous node（指向前一個節點的連結 <code class="font-mono">prev</code>）</strong>[span_94](start_span)[span_94](end_span)</p>
+            <p class="pl-10 text-slate-700">• <strong class="text-slate-900">link to the next node（指向下一個節點的連結 <code class="font-mono">next</code>）</strong>[span_95](start_span)[span_95](end_span)</p>
+            <p class="pl-5 text-slate-700">- Special <strong class="text-indigo-700">trailer</strong> and <strong class="text-indigo-700">header</strong> nodes（特殊的頭尾哨兵節點 <code class="font-mono">header</code> 與 <code class="font-mono">trailer</code>）[span_96](start_span)[span_96](end_span)。</p>
+        </div>
+
+        <div class="p-4 md:p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Initialization &amp; Nonempty List（初始化與非空鏈表 — Slides 60 - 61）</strong>:</p>
+            <p class="pl-5 text-slate-700">- An empty list is initialized（空鏈表初始化）[span_97](start_span)[span_97](end_span):</p>
+            <p class="pl-10 text-slate-700">• <code class="font-mono">next</code> field of the <code class="font-mono">header</code> points to the <code class="font-mono">trailer</code>（<code class="font-mono">header</code> 的 <code class="font-mono">next</code> 指向 <code class="font-mono">trailer</code>）[span_98](start_span)[span_98](end_span)</p>
+            <p class="pl-10 text-slate-700">• <code class="font-mono">prev</code> field of the <code class="font-mono">trailer</code> points to the <code class="font-mono">header</code>（<code class="font-mono">trailer</code> 的 <code class="font-mono">prev</code> 指向 <code class="font-mono">header</code>）[span_99](start_span)[span_99](end_span)</p>
+            <p class="pl-10 text-slate-700">• The remaining fields are <code class="font-mono">null</code>（其餘欄位為 <code class="font-mono">null</code>）[span_100](start_span)[span_100](end_span)</p>
+            <p class="pl-5 text-slate-700">- A nonempty list（非空鏈表）[span_101](start_span)[span_101](end_span):</p>
+            <p class="pl-10 text-slate-700">• Header's <code class="font-mono">next</code> will refer to a node containing the first real element of a sequence（<code class="font-mono">header.next</code> 指向第一個實際元素節點）[span_102](start_span)[span_102](end_span)</p>
+            <p class="pl-10 text-slate-700">• Trailer's <code class="font-mono">prev</code> references the node containing the last element of a sequence（<code class="font-mono">trailer.prev</code> 指向最後一個實際元素節點）[span_103](start_span)[span_103](end_span)</p>
+            <div class="space-y-2 pt-1">
+                <img src="png/CISC2003/螢幕截圖_arrays_slide61.png" alt="Empty doubly linked list header and trailer" class="mx-auto h-auto block rounded-lg" style="width: 420px; max-width: 100%;" />
+                <div class="text-sm text-slate-600 text-center">Empty Doubly Linked List（空雙向鏈表哨兵初始化示意圖 — Slide 61）</div>
+            </div>
+        </div>
+
+        <div class="p-4 md:p-5 bg-white rounded-xl border border-slate-200 space-y-2">
+            <p class="text-slate-800">■ <strong class="text-indigo-700">Advantage of Sentinels（哨兵節點優勢 — Slide 62）</strong>:</p>
+            <p class="pl-5 text-slate-700">- The <code class="font-mono">header</code> and <code class="font-mono">trailer</code> nodes never change—only the nodes between them change（<code class="font-mono">header</code> 與 <code class="font-mono">trailer</code> 永不變動，僅中間節點改變）[span_104](start_span)[span_104](end_span)。</p>
+            <p class="pl-10 text-slate-700">• A new node will always be placed between a pair of existing nodes（新節點總是插入在兩個既有節點之間）[span_105](start_span)[span_105](end_span)。</p>
+            <p class="pl-5 text-slate-700">- The slight extra memory devoted to the sentinels greatly simplifies the logic of our operations（哨兵節點僅佔用極少額外記憶體，卻大幅簡化操作邏輯）[span_106](start_span)[span_106](end_span)。</p>
+        </div>
+
+        <!-- Insertion & Deletion in Doubly Linked List (Slides 63 - 64) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-doubly-insdel-s63-64')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Doubly Linked List Insertion &amp; Deletion（雙向鏈表插入與刪除圖解 — Slides 63 - 64）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-doubly-insdel-s63-64" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <p class="text-slate-800">■ <strong class="text-indigo-700">Insertion（插入 — Slide 63）</strong>: Insert a new node, $q$, between $p$ and its successor（在節點 $p$ 與其後繼節點之間插入新節點 $q$）[span_107](start_span)[span_107](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide63.png" alt="Insertion in a doubly linked list" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Doubly Linked List Insertion（雙向鏈表插入示意圖 — Slide 63）</div>
+                </div>
+
+                <p class="text-slate-800 pt-1">■ <strong class="text-indigo-700">Deletion（刪除 — Slide 64）</strong>: Remove a node, $p$, from a doubly linked list（從雙向鏈表中移除節點 $p$）[span_108](start_span)[span_108](end_span)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖_arrays_slide64.png" alt="Deletion from a doubly linked list" class="mx-auto h-auto block rounded-lg" style="width: 560px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">Doubly Linked List Deletion（雙向鏈表刪除示意圖 — Slide 64）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DoublyLinkedList Java Implementation (Slides 65 - 68) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-ex-doubly-java-s65-68')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Doubly-Linked List in Java（雙向鏈表完整 Java 實作 — Slides 65 - 68）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-ex-doubly-java-s65-68" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** A basic doubly linked list implementation. */</span>
+<span class="text-sky-400">public class</span> <span class="text-amber-300">DoublyLinkedList</span>&lt;E&gt; {
+    <span class="text-emerald-400">//---------------- nested Node class ----------------</span>
+    <span class="text-purple-400">private static class</span> <span class="text-amber-300">Node</span>&lt;E&gt; {
+        <span class="text-purple-400">private</span> E element;                  <span class="text-emerald-400">// reference to the element stored at this node</span>
+        <span class="text-purple-400">private</span> Node&lt;E&gt; prev;               <span class="text-emerald-400">// reference to the previous node in the list</span>
+        <span class="text-purple-400">private</span> Node&lt;E&gt; next;               <span class="text-emerald-400">// reference to the subsequent node in the list</span>
+
+        <span class="text-purple-400">public</span> <span class="text-amber-300">Node</span>(E e, Node&lt;E&gt; p, Node&lt;E&gt; n) {
+            element = e;
+            prev = p;
+            next = n;
+        }
+
+        <span class="text-purple-400">public</span> E <span class="text-amber-300">getElement</span>() { <span class="text-purple-400">return</span> element; }
+        <span class="text-purple-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getPrev</span>() { <span class="text-purple-400">return</span> prev; }
+        <span class="text-purple-400">public</span> Node&lt;E&gt; <span class="text-amber-300">getNext</span>() { <span class="text-purple-400">return</span> next; }
+        <span class="text-purple-400">public void</span> <span class="text-amber-300">setPrev</span>(Node&lt;E&gt; p) { prev = p; }
+        <span class="text-purple-400">public void</span> <span class="text-amber-300">setNext</span>(Node&lt;E&gt; n) { next = n; }
+    } <span class="text-emerald-400">//----------- end of nested Node class -----------</span>
+
+    <span class="text-purple-400">private</span> Node&lt;E&gt; header;               <span class="text-emerald-400">// header sentinel</span>
+    <span class="text-purple-400">private</span> Node&lt;E&gt; trailer;              <span class="text-emerald-400">// trailer sentinel</span>
+    <span class="text-purple-400">private int</span> size = <span class="text-orange-300">0</span>;                   <span class="text-emerald-400">// number of elements in the list</span>
+
+    <span class="text-emerald-400">/** Constructs a new empty list. */</span>
+    <span class="text-purple-400">public</span> <span class="text-amber-300">DoublyLinkedList</span>() {
+        header = <span class="text-purple-400">new</span> Node&lt;&gt;(<span class="text-purple-400">null</span>, <span class="text-purple-400">null</span>, <span class="text-purple-400">null</span>); <span class="text-emerald-400">// create header</span>
+        trailer = <span class="text-purple-400">new</span> Node&lt;&gt;(<span class="text-purple-400">null</span>, header, <span class="text-purple-400">null</span>); <span class="text-emerald-400">// trailer is preceded by header</span>
+        header.setNext(trailer);            <span class="text-emerald-400">// header is followed by trailer</span>
+    }
+
+    <span class="text-emerald-400">/** Returns the number of elements in the linked list. */</span>
+    <span class="text-purple-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> size; }
+
+    <span class="text-emerald-400">/** Tests whether the linked list is empty. */</span>
+    <span class="text-purple-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> size == <span class="text-orange-300">0</span>; }
+
+    <span class="text-emerald-400">/** Returns (but does not remove) the first element of the list. */</span>
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">first</span>() {
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+        <span class="text-purple-400">return</span> header.getNext().getElement(); <span class="text-emerald-400">// first element is beyond header</span>
+    }
+
+    <span class="text-emerald-400">/** Returns (but does not remove) the last element of the list. */</span>
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">last</span>() {
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+        <span class="text-purple-400">return</span> trailer.getPrev().getElement(); <span class="text-emerald-400">// last element is before trailer</span>
+    }
+
+    <span class="text-emerald-400">// public update methods</span>
+    <span class="text-emerald-400">/** Adds element e to the front of the list. */</span>
+    <span class="text-purple-400">public void</span> <span class="text-amber-300">addFirst</span>(E e) {
+        addBetween(e, header, header.getNext()); <span class="text-emerald-400">// place just after the header</span>
+    }
+
+    <span class="text-emerald-400">/** Adds element e to the end of the list. */</span>
+    <span class="text-purple-400">public void</span> <span class="text-amber-300">addLast</span>(E e) {
+        addBetween(e, trailer.getPrev(), trailer); <span class="text-emerald-400">// place just before the trailer</span>
+    }
+
+    <span class="text-emerald-400">/** Removes and returns the first element of the list. */</span>
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">removeFirst</span>() {
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;       <span class="text-emerald-400">// nothing to remove</span>
+        <span class="text-purple-400">return</span> remove(header.getNext());      <span class="text-emerald-400">// first element is beyond header</span>
+    }
+
+    <span class="text-emerald-400">/** Removes and returns the last element of the list. */</span>
+    <span class="text-purple-400">public</span> E <span class="text-amber-300">removeLast</span>() {
+        <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;       <span class="text-emerald-400">// nothing to remove</span>
+        <span class="text-purple-400">return</span> remove(trailer.getPrev());     <span class="text-emerald-400">// last element is before trailer</span>
+    }
+
+    <span class="text-emerald-400">// private update methods</span>
+    <span class="text-emerald-400">/** Adds element e to the linked list in between the given nodes. */</span>
+    <span class="text-purple-400">private void</span> <span class="text-amber-300">addBetween</span>(E e, Node&lt;E&gt; predecessor, Node&lt;E&gt; successor) {
+        <span class="text-emerald-400">// create and link a new node</span>
+        Node&lt;E&gt; newest = <span class="text-purple-400">new</span> Node&lt;&gt;(e, predecessor, successor);
+        predecessor.setNext(newest);
+        successor.setPrev(newest);
+        size++;
+    }
+
+    <span class="text-emerald-400">/** Removes the given node from the list and returns its element. */</span>
+    <span class="text-purple-400">private</span> E <span class="text-amber-300">remove</span>(Node&lt;E&gt; node) {
+        Node&lt;E&gt; predecessor = node.getPrev();
+        Node&lt;E&gt; successor = node.getNext();
+        predecessor.setNext(successor);
+        successor.setPrev(predecessor);
+        size--;
+        <span class="text-purple-400">return</span> node.getElement();
+    }
+} <span class="text-emerald-400">//---- end of DoublyLinkedList class</span></code></pre>
+            </div>
+        </div>
+
+        <!-- Advantage & Disadvantage of Doubly Linked List (Slide 69) -->
+        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+            <button type="button" onclick="toggleCard('all-tbl-doubly-adv-s69')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                <span>Advantage and Disadvantage of Doubly Linked List（雙向鏈表優缺點比較表 — Slide 69）</span>
+                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand / Collapse</span>
+            </button>
+            <div id="all-tbl-doubly-adv-s69" class="toggle-content hidden p-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                <div class="overflow-x-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm md:text-base">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                <th class="py-2.5 px-3.5 font-semibold">操作面向</th>
+                                <th class="py-2.5 px-3.5 font-semibold text-emerald-800">Advantage（優點）</th>
+                                <th class="py-2.5 px-3.5 font-semibold text-rose-800">Disadvantage（缺點）</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-slate-700">
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Store（儲存）</td>
+                                <td class="py-2 px-3.5">The length of the data is dynamic（資料長度具動態性）[span_109](start_span)[span_109](end_span)</td>
+                                <td class="py-2 px-3.5">More extra space for the points（指標需更多額外儲存空間）[span_110](start_span)[span_110](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Search（搜尋）</td>
+                                <td class="py-2 px-3.5 text-slate-500">—[span_111](start_span)[span_111](end_span)</td>
+                                <td class="py-2 px-3.5">Need search one by one from head（需從 head 逐一走訪搜尋）[span_112](start_span)[span_112](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Insert（插入）</td>
+                                <td class="py-2 px-3.5">Can easily insert node at head and tail; Can easily insert node in the middle（在頭尾與中間插入節點皆容易）[span_113](start_span)[span_113](end_span)</td>
+                                <td class="py-2 px-3.5 text-slate-500">—[span_114](start_span)[span_114](end_span)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-3.5 font-semibold text-slate-900">Delete（刪除）</td>
+                                <td class="py-2 px-3.5">Can easily delete node at head and tail; Can easily delete node in the middle（在頭尾與中間刪除節點皆容易）[span_115](start_span)[span_115](end_span)</td>
+                                <td class="py-2 px-3.5 text-slate-500">—[span_116](start_span)[span_116](end_span)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 
 <!-- ===================================================================== -->
 <!-- 4. ANALYSIS OF ALGORITHMS（演算法分析）                              -->
