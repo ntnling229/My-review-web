@@ -2321,7 +2321,7 @@ public static double power(double x, int n) {
         </div>
     </section>
 
-            <!-- ===================================================================== -->
+    <!-- ===================================================================== -->
     <!-- MODULE 6: STACKS AND QUEUES                                           -->
     <!-- ===================================================================== -->
     <section id="sec-stacks-and-queues" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8 text-base text-slate-800 leading-relaxed">
@@ -2455,6 +2455,10 @@ public static double power(double x, int n) {
                             </tbody>
                         </table>
                     </div>
+                    <div class="space-y-2 pt-2">
+                        <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.39.24.png" alt="Example stack operations table and LIFO push/pop diagram" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Stack 操作序列與 LIFO push/pop 示意圖（Slide 9）</div>
+                    </div>
                 </div>
             </div>
 
@@ -2497,7 +2501,9 @@ public static double power(double x, int n) {
                     <p class="text-slate-700">■ A simple way of implementing the Stack ADT uses an <strong class="text-indigo-700">array（陣列）</strong>。</p>
                     <p class="text-slate-700">■ We add elements from <strong class="text-slate-900">left to right（由左至右）</strong>。</p>
                     <p class="text-slate-700">■ A variable keeps track of the <strong class="text-indigo-700">index of the top element（堆棧頂元素的索引）</strong>。</p>
-                    <p class="text-slate-700">■ The array storing the stack elements may become full; a <code class="font-mono">push</code> operation will then throw a <code class="font-mono text-rose-700 font-semibold">FullStackException</code>（或 <code class="font-mono text-rose-700 font-semibold">IllegalStateException</code>），which is a <strong class="text-slate-900">limitation of the array-based implementation（陣列實作的限制）</strong> and <strong class="text-indigo-700">not intrinsic to the Stack ADT（非堆棧 ADT 本身固有）</strong>（Slide 13）。</p>
+                    <p class="text-slate-700">■ The array storing the stack elements may become full; a <code class="font-mono">push</code> operation will then throw a <code class="font-mono text-rose-700 font-semibold">FullStackException</code>（或 <code class="font-mono text-rose-700 font-semibold">IllegalStateException</code>）</p>
+                    <p class="pl-4 text-slate-700">– Which is a <strong class="text-slate-900">limitation of the array-based implementation（陣列實作的限制）</strong> </p>
+                    <p class="pl-4 text-slate-700">– <strong class="text-indigo-700">Not intrinsic to the Stack ADT（非堆棧 ADT 本身固有）</strong>（Slide 13）。</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2529,8 +2535,13 @@ public static double power(double x, int n) {
 
                 <div class="pt-3 border-t border-slate-200 space-y-2">
                     <p class="font-bold text-indigo-900 text-lg">Performance and Limitations（效能與限制 — Slide 14）</p>
-                    <p class="text-slate-700">■ <strong class="text-indigo-700">Performance（效能）</strong>: Let <code class="font-mono font-semibold">n</code> be the number of elements in the stack. The space used is $O(n)$, and each operation runs in time $O(1)$。</p>
-                    <p class="text-slate-700">■ <strong class="text-rose-700">Limitations（限制）</strong>: The maximum size of the stack must be <strong class="text-slate-900">defined a priori（事先定義）</strong> and <strong class="text-rose-700">cannot be changed（無法變更）</strong>；trying to push a new element into a full stack causes an <strong class="text-slate-900">implementation-specific exception（特定於實作的例外）</strong>。</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Performance（效能）</strong>: 
+                    <p class="pl-4 text-slate-700">– Let <code class="font-mono font-semibold">n</code> be the number of elements in the stack. </p>
+                    <p class="pl-4 text-slate-700">– The space used is $O(n)$</p>
+                    <p class="pl-4 text-slate-700">– Each operation runs in time $O(1)$。</p>
+                    <p class="text-slate-700">■ <strong class="text-rose-700">Limitations（限制）</strong>:
+                    <p class="pl-4 text-slate-700">– The maximum size of the stack must be <strong class="text-slate-900">defined a priori（事先定義）</strong> and <strong class="text-rose-700">cannot be changed（無法變更）</p>
+                    <p class="pl-4 text-slate-700">– </strong>Trying to push a new element into a full stack causes an <strong class="text-slate-900">implementation-specific exception（特定於實作的例外）</strong>。</p>
                 </div>
             </div>
 
@@ -2577,7 +2588,9 @@ public static double power(double x, int n) {
 
             <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
                 <p class="font-bold text-indigo-900 text-lg">Implementing a Stack with a Singly Linked List（以單向鏈結串列實作堆棧 — Slides 17 - 19）</p>
-                <p class="text-slate-700">■ <strong class="text-indigo-700">Advantages（優點 — Slide 17）</strong>: The linked-list approach has <strong class="text-slate-900">memory usage that is always proportional to the number of actual elements currently in the stack（記憶體用量始終與目前堆棧內實際元素數量成正比）</strong>，<strong class="text-emerald-700">without an arbitrary capacity limit（沒有任意容量上限）</strong>。</p>
+                <p class="text-slate-700">■ <strong class="text-indigo-700">Advantages（優點 — Slide 17）</strong>: 
+                <p class="pl-4 text-slate-700">– The linked-list approach has <strong class="text-slate-900">memory usage that is always proportional to the number of actual elements currently in the stack（記憶體用量始終與目前堆棧內實際元素數量成正比）</strong></p>
+                <p class="pl-4 text-slate-700">– <strong class="text-emerald-700">Without an arbitrary capacity limit（沒有任意容量上限）</strong>。</p>
                 <p class="text-slate-700">■ <strong class="text-indigo-700">Top Orientation（堆棧頂位置選擇 — Slide 18）</strong>: We need to decide if the top of the stack is at the <strong class="text-slate-900">front or back（前端或後端）</strong> of the list. Since we can insert and delete elements in <strong class="text-indigo-700">constant time only at the front（僅在前端支援常數時間插入與刪除）</strong>, with the <strong class="text-slate-900">top of the stack stored at the front of the list（將堆棧頂設於串列前端）</strong>, all methods execute in constant time ($O(1)$)。</p>
                 <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
                     <table class="w-full text-left border-collapse text-sm md:text-base">
@@ -2617,39 +2630,47 @@ public static double power(double x, int n) {
                 </div>
             </div>
 
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
+                        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
                 <p class="font-bold text-indigo-900 text-lg">Parentheses Matching（括號配對 — Slides 20 - 23）</p>
                 <p class="text-slate-700">■ Each <code class="font-mono font-semibold">"("</code>, <code class="font-mono font-semibold">"{"</code>, or <code class="font-mono font-semibold">"["</code> must be paired with a matching <code class="font-mono font-semibold">")"</code>, <code class="font-mono font-semibold">"}"</code>, or <code class="font-mono font-semibold">"]"</code>（Slide 20）。</p>
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-parens-cases')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — Correct / Incorrect Parentheses — Slide 20）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-parens-cases" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <p class="font-semibold text-emerald-700">■ Correct（合法括號）：</p>
+                        <p class="pl-4 font-mono">()(()){([()])}</p>
+                        <p class="pl-4 font-mono">(( )(( )))){([()])}</p>
+                        <p class="font-semibold text-rose-700 pt-1">■ Incorrect（不合法括號）：</p>
+                        <p class="pl-4 font-mono">)(()){([()])}</p>
+                        <p class="pl-4 font-mono">({[ ])}</p>
+                        <p class="pl-4 font-mono">(</p>
+                        
+                    </div>
+                </div>
+
                 <p class="text-slate-700">■ <code class="font-mono text-indigo-700 font-semibold">indexOf(String str, int fromIndex)</code>: returns the first index of the passed <code class="font-mono">str</code> at or after the passed <code class="font-mono">fromIndex</code>, if it is found. If not found, returns <code class="font-mono text-rose-700 font-semibold">-1</code>（Slide 21）。</p>
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-indexof')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — <code class="font-mono">indexOf(String str, int fromIndex)</code> — Slide 21）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-indexof" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <p class="font-mono">String letter = "That which is, is. That which is not, is not.";</p>
+                        <p class="font-mono">System.out.println(letter.indexOf("is", 13)); → <strong class="text-indigo-700">15</strong></p>
+                       
+                    </div>
+                </div>
+
                 <p class="text-slate-700">■ <code class="font-mono text-indigo-700 font-semibold">indexOf(String str)</code>: returns the first index of the passed <code class="font-mono">str</code> from beginning, if it is found. If not found, returns <code class="font-mono text-rose-700 font-semibold">-1</code>（Slide 21）。</p>
                 <p class="text-slate-700">■ The java string <code class="font-mono text-indigo-700 font-semibold">toCharArray()</code> method converts the given string into a sequence of characters（將字串轉換為字元序列 — Slide 23）。</p>
             </div>
 
-            <!-- Example: Parentheses Matching Cases & indexOf (Slides 20 - 22) -->
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('l6-ex-parens')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Example（範例 — Parentheses Matching Cases 與 <code class="font-mono">indexOf</code> — Slides 20 - 22）</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
-                </button>
-                <div id="l6-ex-parens" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <p class="font-semibold text-emerald-700">■ Correct（合法括號 — Slide 20）：</p>
-                    <p class="pl-4 font-mono">()(()){([()])}</p>
-                    <p class="pl-4 font-mono">(( )(( )))){([()])}</p>
-                    <p class="font-semibold text-rose-700 pt-1">■ Incorrect（不合法括號 — Slide 20）：</p>
-                    <p class="pl-4 font-mono">)(()){([()])}</p>
-                    <p class="pl-4 font-mono">({[ ])}</p>
-                    <p class="pl-4 font-mono">(</p>
-                    <p class="font-semibold text-slate-900 pt-1">■ <code class="font-mono">indexOf</code> Example（Slide 21）：</p>
-                    <p class="pl-4 font-mono">String letter = "That which is, is. That which is not, is not.";</p>
-                    <p class="pl-4 font-mono">System.out.println(letter.indexOf("is", 13)); → <strong class="text-indigo-700">15</strong></p>
-                    <p class="font-semibold text-indigo-700 pt-1">■ Example Expression（Slide 22）：<code class="font-mono">[(5+x)-(y+z)]</code> → <strong class="text-emerald-700">true</strong></p>
-                </div>
-            </div>
-
-            <!-- Code: Parenthesis Matching (Java) (Slide 22) -->
+            <!-- Code & Example: Parenthesis Matching (Java) (Slide 22) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
                 <button type="button" onclick="toggleCard('l6-code-parens')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Code（程式碼 — Parenthesis Matching (Java) <code class="font-mono">isMatched</code> — Slide 22）</span>
+                    <span>Code &amp; Example（程式碼與範例 — Parenthesis Matching (Java) <code class="font-mono">isMatched</code> — Slide 22）</span>
                     <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
                 </button>
                 <div id="l6-code-parens" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
@@ -2669,30 +2690,22 @@ public static double power(double x, int n) {
     }
     <span class="text-purple-400">return</span> buffer.isEmpty(); <span class="text-emerald-400">// were all opening delimiters matched?</span>
 }</code></pre>
+                    <p class="font-semibold text-indigo-700">■ Example（範例）：<code class="font-mono">[(5+x)-(y+z)]</code> → <strong class="text-emerald-700">true</strong></p>
+                    
                 </div>
             </div>
 
-            <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
+
+                        <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
                 <p class="font-bold text-indigo-900 text-lg">HTML (Hypertext Markup Language) Tag Matching（HTML 標籤配對 — Slides 24 - 27）</p>
                 <p class="text-slate-700">■ For fully-correct HTML, each <code class="font-mono font-semibold">&lt;name&gt;</code> should pair with a matching <code class="font-mono font-semibold">&lt;/name&gt;</code>（Slide 24）。</p>
-                <p class="text-slate-700">■ Common HTML tags（Slide 25）：<code class="font-mono text-indigo-700 font-semibold">&lt;body&gt;</code> (document body), <code class="font-mono text-indigo-700 font-semibold">&lt;h1&gt;</code> (section header), <code class="font-mono text-indigo-700 font-semibold">&lt;center&gt;</code> (center justify), <code class="font-mono text-indigo-700 font-semibold">&lt;p&gt;</code> (paragraph), <code class="font-mono text-indigo-700 font-semibold">&lt;ol&gt;</code> (numbered (ordered) list), <code class="font-mono text-indigo-700 font-semibold">&lt;li&gt;</code> (list item)。</p>
-                <p class="text-slate-700">■ <code class="font-mono text-indigo-700 font-semibold">substring(int n, int m)</code>: returns a new string which is a substring of the string starting at the <code class="font-mono">n</code>th and proceeding up to <strong class="text-rose-700">but not including</strong> the <code class="font-mono">m</code>th character（Slide 26）。</p>
-                <p class="text-slate-700">■ <code class="font-mono text-indigo-700 font-semibold">substring(int n)</code>: returns a new string which is a substring of the string starting at the <code class="font-mono">n</code>th until the end of the string（Slide 26）。</p>
-            </div>
-
-            <!-- Example: HTML Sample & substring (Slides 24, 26) -->
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button type="button" onclick="toggleCard('l6-ex-html-tag')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
-                    <span>Example（範例 — HTML Document 與 <code class="font-mono">substring</code> — Slides 24, 26）</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
-                </button>
-                <div id="l6-ex-html-tag" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
-                    <p class="font-semibold text-slate-900">■ <code class="font-mono">substring</code> Example（Slide 26）：</p>
-                    <p class="pl-4 font-mono">String str2 = "Do you go to school?";</p>
-                    <p class="pl-4 font-mono">String str3 = str2.substring(3, 6);</p>
-                    <p class="pl-4 font-mono">System.out.println(str3); → <strong class="text-indigo-700">you</strong></p>
-                    <p class="font-semibold text-slate-900 pt-1">■ HTML Sample（Slide 24）：</p>
-                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code>&lt;body&gt;
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-html-sample')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — HTML Document 與渲染效果 — Slide 24）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-html-sample" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code>&lt;body&gt;
 &lt;center&gt;
 &lt;h1&gt; The Little Boat &lt;/h1&gt;
 &lt;/center&gt;
@@ -2703,8 +2716,39 @@ public static double power(double x, int n) {
 &lt;li&gt; And what about Naomi? &lt;/li&gt;
 &lt;/ol&gt;
 &lt;/body&gt;</code></pre>
+                        <div class="space-y-2 pt-1">
+                            <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.57.42.png" alt="HTML Tag Matching sample source code and rendered output" class="mx-auto h-auto block rounded-lg" style="width: 640px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">HTML Tag Matching 範例原始碼與渲染結果（Slide 24）</div>
+                        </div>
+                    </div>
                 </div>
+
+                <p class="text-slate-700">■ Common HTML tags（Slide 25）：<code class="font-mono text-indigo-700 font-semibold">&lt;body&gt;</code> (document body), <code class="font-mono text-indigo-700 font-semibold">&lt;h1&gt;</code> (section header), <code class="font-mono text-indigo-700 font-semibold">&lt;center&gt;</code> (center justify), <code class="font-mono text-indigo-700 font-semibold">&lt;p&gt;</code> (paragraph), <code class="font-mono text-indigo-700 font-semibold">&lt;ol&gt;</code> (numbered (ordered) list), <code class="font-mono text-indigo-700 font-semibold">&lt;li&gt;</code> (list item)。</p>
+                <div class="space-y-2">
+                    <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.57.44.png" alt="Common HTML tags list" class="mx-auto h-auto block rounded-lg" style="width: 540px; max-width: 100%;" />
+                    <div class="text-sm text-slate-600 text-center">常見 HTML 標籤說明（Slide 25）</div>
+                </div>
+
+                <p class="text-slate-700">■ <code class="font-mono text-indigo-700 font-semibold">substring(int n, int m)</code>: returns a new string which is a substring of the string starting at the <code class="font-mono">n</code>th and proceeding up to <strong class="text-rose-700">but not including</strong> the <code class="font-mono">m</code>th character（Slide 26）。</p>
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-substring')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — <code class="font-mono">substring(3, 6)</code> — Slide 26）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-substring" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <p class="font-mono">String str2 = "Do you go to school?";</p>
+                        <p class="font-mono">String str3 = str2.substring(3, 6);</p>
+                        <p class="font-mono">System.out.println(str3); → <strong class="text-indigo-700">you</strong></p>
+                        <div class="space-y-2 pt-2">
+                            <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.57.47.png" alt="substring(int n, int m) and substring(int n) explanation and example" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">substring 方法說明與範例（Slide 26）</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="text-slate-700">■ <code class="font-mono text-indigo-700 font-semibold">substring(int n)</code>: returns a new string which is a substring of the string starting at the <code class="font-mono">n</code>th until the end of the string（Slide 26）。</p>
             </div>
+
 
             <!-- Code: HTML Tag Matching (Java) (Slide 27) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
@@ -3016,8 +3060,8 @@ public static double power(double x, int n) {
                 <div class="space-y-2">
                     <p class="font-bold text-indigo-900 text-lg"><code class="font-mono">java.util.Queue</code> Exception vs. Special Value（Slide 46）</p>
                     <p class="text-slate-700">■ The <code class="font-mono text-indigo-700 font-semibold">java.util.Queue</code> interface supports <strong class="text-slate-900">two styles（兩種風格）</strong> for most operations, which vary in the way that they treat exceptional cases。</p>
-                    <p class="text-slate-700">■ When a queue is empty, the <code class="font-mono text-rose-700 font-semibold">remove()</code> and <code class="font-mono text-rose-700 font-semibold">element()</code> methods throw a <code class="font-mono text-rose-700 font-semibold">NoSuchElementException</code>。</p>
-                    <p class="text-slate-700">■ While the corresponding methods <code class="font-mono text-indigo-700 font-semibold">poll()</code> and <code class="font-mono text-indigo-700 font-semibold">peek()</code> return <code class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-rose-700 font-semibold">null</code>。</p>
+                    <p class="pl-4 text-slate-700">– When a queue is empty, the <code class="font-mono text-rose-700 font-semibold">remove()</code> and <code class="font-mono text-rose-700 font-semibold">element()</code> methods throw a <code class="font-mono text-rose-700 font-semibold">NoSuchElementException</code>。</p>
+                    <p class="pl-4 text-slate-700">– While the corresponding methods <code class="font-mono text-indigo-700 font-semibold">poll()</code> and <code class="font-mono text-indigo-700 font-semibold">peek()</code> return <code class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-rose-700 font-semibold">null</code>。</p>
                 </div>
 
                 <div class="pt-3 border-t border-slate-200 space-y-2">
@@ -3055,8 +3099,14 @@ public static double power(double x, int n) {
                     <p class="text-slate-700">■ <strong class="text-indigo-700">$O(1)$ worst-case time（最壞情況時間複雜度為 $O(1)$）</strong>（Slide 49）。</p>
                     <p class="text-slate-700">■ Because each node stores a <code class="font-mono">next</code> reference in addition to the element reference, a linked list <strong class="text-rose-700">uses more space per element（每元素使用更多空間）</strong> than a properly sized array of references（Slide 49）。</p>
                     <p class="text-slate-700">■ The operations involving linked lists have a <strong class="text-amber-700">large number of primitive operations per call（每次呼叫的基礎操作數較多）</strong>（Slide 49）。</p>
-                    <p class="text-slate-700">■ <strong class="text-indigo-700">Array-based queue（陣列隊列插入步驟 — Slide 50）</strong>：Calculating an index with modular arithmetic（以模運算計算索引）、Storing the element in the array cell（存入陣列格）、Incrementing the size counter（遞增大小計數器）。</p>
-                    <p class="text-slate-700">■ <strong class="text-indigo-700">A linked list（鏈結串列插入步驟 — Slide 50）</strong>：An insertion includes the instantiation and initialization of a new node（實例化並初始化新節點）、Relinking an existing node to the new node（重新連結現有節點至新節點）、Incrementing the size counter（遞增大小計數器）。</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Array-based queue（陣列隊列插入步驟 — Slide 50）</strong>：
+                    <p class="pl-4 text-slate-700">– Calculating an index with modular arithmetic（以模運算計算索引）</p>
+                    <p class="pl-4 text-slate-700">– Storing the element in the array cell（存入陣列格）</p>
+                    <p class="pl-4 text-slate-700">– Incrementing the size counter（遞增大小計數器）。</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">A linked list（鏈結串列插入步驟 — Slide 50）</strong>：
+                    <p class="pl-4 text-slate-700">– An insertion includes the instantiation and initialization of a new node（實例化並初始化新節點）</p>
+                    <p class="pl-4 text-slate-700">– Relinking an existing node to the new node（重新連結現有節點至新節點）</p>
+                    <p class="pl-4 text-slate-700">– Incrementing the size counter（遞增大小計數器）。</p>
                 </div>
 
                 <div class="pt-3 border-t border-slate-200 space-y-2">
@@ -3151,18 +3201,26 @@ public static double power(double x, int n) {
                 <div class="space-y-2">
                     <p class="font-bold text-indigo-900 text-lg">Double-Ended Queues (Deque)（雙端隊列 — Slides 56 - 57）</p>
                     <p class="text-slate-700">■ Supports <strong class="text-indigo-700">insertion and deletion at both the front and the back（在前端與後端皆支援插入與刪除）</strong> of the queue（Slide 56）。</p>
-                    <p class="text-slate-700">■ For example: in a restaurant that a table might not be available for first group, typically, the restaurant will reinsert the person at the first position in the queue; a customer at the end of the queue may grow impatient and leave the restaurant（Slide 56）。</p>
-                    <p class="text-slate-700 font-semibold text-slate-900 pt-1">■ Deque Operations（雙端隊列操作 — Slide 57）：</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addFirst(e)</code>: Insert a new element <code class="font-mono">e</code> at the front of the deque。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addLast(e)</code>: Insert a new element <code class="font-mono">e</code> at the back of the deque。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">removeFirst()</code>: Remove and return the first element of the deque (or <code class="font-mono">null</code> if the deque is empty)。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">removeLast()</code>: Remove and return the last element of the deque (or <code class="font-mono">null</code> if the deque is empty)。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">first()</code>: Returns the first element of the deque, without removing it (or <code class="font-mono">null</code> if the deque is empty)。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">last()</code>: Returns the last element of the deque, without removing it (or <code class="font-mono">null</code> if the deque is empty)。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">size()</code>: Returns the number of elements in the deque。</p>
-                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">isEmpty()</code>: Returns a boolean indicating whether the deque is empty。</p>
+                    <p class="pl-4 text-slate-700">□ For example: in a restaurant that a table might not be available for first group, typically, the restaurant will reinsert the person at the <strong class="text-slate-900">first</strong> position in the queue（餐廳若第一組客人暫無座位，通常會將其重新插回隊列首位 — Slide 56）。</p>
+                    <p class="pl-4 text-slate-700">□ A customer at the end of the queue may grow impatient and leave the restaurant（隊列尾端的客人可能失去耐性而離開餐廳 — Slide 56）。</p>
+
+                    <div class="space-y-2 pt-2">
+                        <img src="png/CISC2003/螢幕截圖 2026-12-07 下午5.10.57.png" alt="Double-Ended Queues (Deque) example diagram and operations list" class="mx-auto h-auto block rounded-lg" style="width: 620px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">Double-Ended Queues 範例陣列示意圖與操作清單（Slides 56 - 57）</div>
+                    </div>
+
+                    <p class="text-slate-700 font-semibold text-slate-900 pt-2">■ Deque Operations（雙端隊列操作 — Slide 57）：</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addFirst(e)</code>: Insert a new element <code class="font-mono">e</code> at the front of the deque（在雙端隊列前端插入新元素 <code class="font-mono">e</code>）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addLast(e)</code>: Insert a new element <code class="font-mono">e</code> at the back of the deque（在雙端隊列後端插入新元素 <code class="font-mono">e</code>）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">removeFirst()</code>: Remove and return the first element of the deque (or <code class="font-mono">null</code> if the deque is empty)（移除並回傳首元素，空時回傳 <code class="font-mono">null</code>）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">removeLast()</code>: Remove and return the last element of the deque (or <code class="font-mono">null</code> if the deque is empty)（移除並回傳尾元素，空時回傳 <code class="font-mono">null</code>）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">first()</code>: Returns the first element of the deque, without removing it (or <code class="font-mono">null</code> if the deque is empty)（回傳首元素但不移除，空時回傳 <code class="font-mono">null</code>）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">last()</code>: Returns the last element of the deque, without removing it (or <code class="font-mono">null</code> if the deque is empty)（回傳尾元素但不移除，空時回傳 <code class="font-mono">null</code>）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">size()</code>: Returns the number of elements in the deque（回傳元素數量）。</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">isEmpty()</code>: Returns a boolean indicating whether the deque is empty（回傳布林值指出是否為空）。</p>
                 </div>
             </div>
+
 
             <!-- Example: Sequence of Deque Operations (Slide 58) -->
             <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
