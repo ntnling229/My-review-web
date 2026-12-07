@@ -2321,101 +2321,752 @@ public static double power(double x, int n) {
         </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODULE 6: STACKS AND QUEUES                                           -->
-    <!-- ===================================================================== -->
-
-    <section id="sec-sq-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8">
-        <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-xl md:text-2xl font-bold text-slate-900 flex items-center gap-2">
-                <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-base md:text-lg">6.1</span>
-                Stack ADT（堆棧）, ArrayStack, LinkedStack & Stack Applications (堆棧抽象數據類型、陣列／鏈表堆棧與應用)
-            </h2>
-            <span class="text-xs text-slate-500 font-mono">Stacks and Queues_2.pdf (Slides 1 - 30)</span>
-        </div>
-
-        <div class="space-y-4">
-            <h3 class="font-bold text-lg text-indigo-800 flex items-center gap-2">
-                <i class="fa-solid fa-layer-group text-indigo-500 text-sm"></i> LIFO, Operations, JVM Stack, ArrayStack, LinkedStack, Matching & EvalExp (Slides 3 - 30)
-            </h3>
-            <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm">
-                <p class="text-slate-800">• <strong>Abstract Data Types (ADTs):</strong> An ADT is an abstraction of a data structure that specifies: Data stored (sequential storage, non-sequential storage); Operations on the data; Error conditions associated with operations.</p>
-                <p class="text-slate-800">• <strong>The Stack ADT:</strong> Stores arbitrary objects; Insertions and deletions follow the <strong>last-in first-out (LIFO)</strong> scheme (like a spring-loaded plate dispenser). Applications: Internet Web browsers ("back" button) and Text editors ("undo" mechanism). Main operations: <code class="bg-white px-1 rounded">push(object)</code>, <code class="bg-white px-1 rounded">pop()</code>. Auxiliary operations: <code class="bg-white px-1 rounded">top()</code>, <code class="bg-white px-1 rounded">size()</code>, <code class="bg-white px-1 rounded">isEmpty()</code>. In our Stack ADT, <code class="bg-white px-1 rounded">pop()</code> and <code class="bg-white px-1 rounded">top()</code> return <code class="bg-white px-1 rounded">null</code> when empty (different from <code class="bg-white px-1 rounded">java.util.Stack</code> <code class="bg-white px-1 rounded">pop</code> vs <code class="bg-white px-1 rounded">peek</code>).</p>
-                <p class="text-slate-800">• <strong>Method Stack in the JVM:</strong> Keeps track of active methods with frames containing Local variables and return value, and Program counter (<code class="bg-white px-1 rounded">PC</code>); allows recursion.</p>
-                <p class="text-slate-800">• <strong>Array-based Stack:</strong> Space $O(n)$, each operation $O(1)$; limitation: maximum size defined a priori. <strong>LinkedStack:</strong> Top stored at front of singly linked list so <code class="bg-white px-1 rounded">push(e)</code> → <code class="bg-white px-1 rounded">list.addFirst(e)</code>, <code class="bg-white px-1 rounded">pop()</code> → <code class="bg-white px-1 rounded">list.removeFirst()</code>, <code class="bg-white px-1 rounded">top()</code> → <code class="bg-white px-1 rounded">list.first()</code>, <code class="bg-white px-1 rounded">size()</code> → <code class="bg-white px-1 rounded">list.size()</code>, <code class="bg-white px-1 rounded">isEmpty()</code> → <code class="bg-white px-1 rounded">list.isEmpty()</code> in constant time without arbitrary capacity limit.</p>
-                <p class="text-slate-800">• <strong>Parentheses & HTML Tag Matching & Evaluating Arithmetic Expressions:</strong> Parentheses <code class="bg-white px-1 rounded">( )</code>, <code class="bg-white px-1 rounded">{ }</code>, <code class="bg-white px-1 rounded">[ ]</code>; HTML tags <code class="bg-white px-1 rounded">&lt;name&gt;</code> and <code class="bg-white px-1 rounded">&lt;/name&gt;</code>; <code class="bg-white px-1 rounded">EvalExp()</code> uses two stacks (<code class="bg-white px-1 rounded">opStk</code> and <code class="bg-white px-1 rounded">valStk</code>) with <code class="bg-white px-1 rounded">$</code> as lowest-precedence end token.</p>
+        <!-- ===================================================================== -->
+        <!-- MODULE 6: STACKS AND QUEUES                                           -->
+        <!-- ===================================================================== -->
+        <section id="sec-stacks-and-queues" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 space-y-8 text-base text-slate-800 leading-relaxed">
+            <div class="border-b pb-4 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 flex items-center gap-2.5">
+                    <span class="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-lg text-2xl md:text-3xl font-bold leading-none">§6</span>
+                    Stacks and Queues（堆棧與隊列）
+                </h2>
             </div>
-
-            <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
-                <button onclick="toggleCard('ex-sq-stack-code')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-xs md:text-sm">
-                    <span><i class="fa-solid fa-code mr-2 text-indigo-600"></i> Code & Trace Table: Stack Interface, ArrayStack, LinkedStack, isMatched, isHTMLMatched & Slide 11 Example (Slides 8, 11, 17 - 19, 22, 27 — 點擊展開)</span>
-                    <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand Code & Table</span>
-                </button>
-                <div id="ex-sq-stack-code" class="toggle-content p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-xs md:text-sm">
-                    <div class="overflow-x-auto rounded-lg border border-slate-200">
-                        <table class="w-full text-center border-collapse font-mono">
+    
+            <!-- Part 1: Abstract Data Types & Stacks (Slides 1 - 30) -->
+            <div id="sec-stacks" class="space-y-5">
+                <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+                    Stacks（堆棧）
+                </h3>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Abstract Data Types (ADTs)（抽象數據類型 — Slide 3）</p>
+                        <p class="text-slate-700">■ An <strong class="text-indigo-700">abstract data type (ADT)（抽象數據類型）</strong> is an <strong class="text-slate-900">abstraction of a data structure（數據結構的抽象）</strong>[span_0](start_span)[span_0](end_span).</p>
+                        <p class="text-slate-700">■ An ADT specifies[span_1](start_span)[span_1](end_span):</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-indigo-700">Data stored（儲存的數據）</strong>: <strong class="text-slate-900">sequential storage（順序儲存）</strong>、<strong class="text-slate-900">non-sequential storage（非順序儲存）</strong>[span_2](start_span)[span_2](end_span).</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-indigo-700">Operations on the data（對數據的操作）</strong>[span_3](start_span)[span_3](end_span).</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-rose-700">Error conditions associated with operations（與操作相關的錯誤條件）</strong>[span_4](start_span)[span_4](end_span).</p>
+                    </div>
+                </div>
+    
+                <!-- Example: Stock Trading System ADT (Slide 4) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-stock-adt')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — ADT modeling a simple stock trading system 簡易股票交易系統 ADT — Slide 4）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-stock-adt" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <p class="font-semibold text-slate-900">■ The data stored are <strong class="text-indigo-700">buy/sell orders（買／賣訂單）</strong>[span_5](start_span)[span_5](end_span).</p>
+                        <p class="font-semibold text-slate-900">■ The operations supported are[span_6](start_span)[span_6](end_span):</p>
+                        <p class="pl-6 font-mono text-indigo-700 font-semibold">order buy(stock, shares, price)</p>
+                        <p class="pl-6 font-mono text-indigo-700 font-semibold">order sell(stock, shares, price)</p>
+                        <p class="pl-6 font-mono text-indigo-700 font-semibold">void cancel(order)</p>
+                        <p class="font-semibold text-rose-700 pt-1">Error conditions（錯誤條件）[span_7](start_span)[span_7](end_span):</p>
+                        <p class="pl-6">■ Buy/sell a nonexistent stock（買入／賣出不存在的股票）[span_8](start_span)[span_8](end_span).</p>
+                        <p class="pl-6">■ Cancel a nonexistent order（取消不存在的訂單）[span_9](start_span)[span_9](end_span).</p>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">The Stack ADT &amp; Applications（堆棧 ADT 與應用 — Slides 5 - 7）</p>
+                        <p class="text-slate-700">■ The <strong class="text-indigo-700">Stack ADT（堆棧抽象數據類型）</strong> stores <strong class="text-slate-900">arbitrary objects（任意物件）</strong>[span_10](start_span)[span_10](end_span).</p>
+                        <p class="text-slate-700">■ Insertions and deletions follow the <strong class="text-indigo-700">last-in first-out (LIFO)（後進先出）</strong> scheme[span_11](start_span)[span_11](end_span).</p>
+                        <p class="text-slate-700">■ Think of a <strong class="text-slate-900">spring-loaded plate dispenser（彈簧式餐盤架）</strong>[span_12](start_span)[span_12](end_span).</p>
+                        <p class="text-slate-700 pt-1 font-semibold text-slate-900">■ Applications（應用 — Slide 6）:</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-indigo-700">Internet Web browsers（網頁瀏覽器）</strong> store the addresses of recently visited sites on a stack. Each time a user visits a new site, that site's address is <strong class="text-slate-900">"pushed onto the stack of addresses（壓入網址堆棧）"</strong>. The browser then allows the user to <strong class="text-slate-900">"pop back"</strong> to previously visited sites using the <strong class="text-indigo-700">"back" button（上一頁按鈕）</strong>[span_13](start_span)[span_13](end_span).</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-indigo-700">Text editors（文字編輯器）</strong> usually provide an <strong class="text-slate-900">“undo” mechanism（復原／撤銷機制）</strong> that cancels recent editing operations and reverts to former states of a document. This undo operation can be accomplished by <strong class="text-slate-900">keeping text changes in a stack（將文字變更保存在堆棧中）</strong>[span_14](start_span)[span_14](end_span).</p>
+                    </div>
+    
+                    <div class="pt-3 border-t border-slate-200 space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Stack Operations &amp; Exceptions vs. Returning Null（堆棧操作與例外處理 vs. 回傳 Null — Slides 7, 10）</p>
+                        <p class="text-slate-700 font-semibold text-slate-900">■ Main stack operations（主要堆棧操作）[span_15](start_span)[span_15](end_span):</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">push(object)</code>: <strong class="text-slate-900">inserts an element（插入元素）</strong>[span_16](start_span)[span_16](end_span).</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">object pop()</code>: <strong class="text-rose-700">removes and returns the last inserted element（移除並回傳最後插入的元素）</strong>[span_17](start_span)[span_17](end_span).</p>
+                        <p class="text-slate-700 font-semibold text-slate-900 pt-1">■ Auxiliary stack operations（輔助堆棧操作）[span_18](start_span)[span_18](end_span):</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">object top()</code>: <strong class="text-indigo-700">returns the last inserted element without removing it（回傳最後插入的元素但不移除）</strong>[span_19](start_span)[span_19](end_span).</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>: <strong class="text-slate-900">returns the number of elements stored（回傳儲存的元素數量）</strong>[span_20](start_span)[span_20](end_span).</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>: <strong class="text-slate-900">indicates whether no elements are stored（指出是否未儲存任何元素）</strong>[span_21](start_span)[span_21](end_span).</p>
+                        <p class="text-slate-700">■ By convention, we assume that elements added to the stack can have <strong class="text-slate-900">arbitrary type（任意型別）</strong> and that a newly created stack is <strong class="text-indigo-700">empty（空堆棧）</strong>[span_22](start_span)[span_22](end_span).</p>
+                        <p class="text-slate-700 pt-1">■ <strong class="text-indigo-700">Exceptions vs. Returning Null（例外與回傳 Null — Slide 10）</strong>: Attempting the execution of an operation of an ADT may sometimes cause an <strong class="text-rose-700">error condition（錯誤條件）</strong>; Java supports a general abstraction for <strong class="text-slate-900">exception（例外）</strong> ("thrown" by an operation that cannot be properly executed)[span_23](start_span)[span_23](end_span). In our Stack ADT, we <strong class="text-indigo-700">do not use exceptions（不使用例外）</strong>; instead, we allow operations <code class="font-mono font-semibold">pop</code> and <code class="font-mono font-semibold">top</code> to be performed even if the stack is empty, simply returning <code class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-rose-700 font-semibold">null</code>[span_24](start_span)[span_24](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Stack Interface in Java（Slide 8）</strong>: Assumes <code class="font-mono">null</code> is returned from <code class="font-mono">top()</code> and <code class="font-mono">pop()</code> when stack is empty; <strong class="text-amber-700">Different from the built-in Java class <code class="font-mono">java.util.Stack</code> (<code class="font-mono">pop</code> vs <code class="font-mono">peek</code>)（與內建 <code class="font-mono">java.util.Stack</code> 不同，後者用 <code class="font-mono">peek</code> 代替 <code class="font-mono">top</code>）</strong>[span_25](start_span)[span_25](end_span).</p>
+                    </div>
+                </div>
+    
+                <!-- Code: Stack Interface in Java (Slide 8) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-stack-interface')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code（程式碼 — <code class="font-mono">Stack&lt;E&gt;</code> Interface in Java — Slide 8）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-stack-interface" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public interface</span> <span class="text-amber-300">Stack</span>&lt;E&gt; {
+        <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
+        E <span class="text-amber-300">top</span>();
+        <span class="text-sky-400">void</span> <span class="text-amber-300">push</span>(E element);
+        E <span class="text-amber-300">pop</span>();
+    }</code></pre>
+                    </div>
+                </div>
+    
+                <!-- Example: Sequence of Stack Operations (Slide 9) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-stack-seq')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — Sequence of Stack Operations 堆棧操作序列 — Slide 9）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-stack-seq" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm md:text-base">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                        <th class="py-2.5 px-3.5 font-mono font-semibold">Method</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Return Value</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Stack Contents（最右端為 top）</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(5)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(3)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(5, 3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5 font-mono">2</td><td class="py-2 px-3.5 font-mono">(5, 3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">pop()</td><td class="py-2 px-3.5 font-mono">3</td><td class="py-2 px-3.5 font-mono">(5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5 font-mono">false</td><td class="py-2 px-3.5 font-mono">(5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">pop()</td><td class="py-2 px-3.5 font-mono">5</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5 font-mono">true</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">pop()</td><td class="py-2 px-3.5 font-mono text-rose-600">null</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(7)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(9)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(7, 9)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">top()</td><td class="py-2 px-3.5 font-mono">9</td><td class="py-2 px-3.5 font-mono">(7, 9)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(4)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(7, 9, 4)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5 font-mono">3</td><td class="py-2 px-3.5 font-mono">(7, 9, 4)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">pop()</td><td class="py-2 px-3.5 font-mono">4</td><td class="py-2 px-3.5 font-mono">(7, 9)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(6)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(7, 9, 6)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(8)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(7, 9, 6, 8)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">pop()</td><td class="py-2 px-3.5 font-mono">8</td><td class="py-2 px-3.5 font-mono">(7, 9, 6)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Method Stack in the JVM（JVM 方法堆棧 — Slide 11）</p>
+                        <p class="text-slate-700">■ The <strong class="text-indigo-700">Java Virtual Machine (JVM)（Java 虛擬機）</strong> keeps track of the <strong class="text-slate-900">chain of active methods（作用中方法呼叫鏈）</strong> with a stack[span_26](start_span)[span_26](end_span).</p>
+                        <p class="text-slate-700">■ When a method is called, the JVM pushes on the stack a <strong class="text-indigo-700">frame（堆棧幀）</strong> containing[span_27](start_span)[span_27](end_span):</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-slate-900">Local variables and return value（區域變數與回傳值）</strong>[span_28](start_span)[span_28](end_span).</p>
+                        <p class="pl-4 text-slate-700">– <strong class="text-slate-900">Program counter（程式計數器，PC）</strong>, keeping track of the statement being executed[span_29](start_span)[span_29](end_span).</p>
+                        <p class="text-slate-700">■ When a method ends, its frame is <strong class="text-rose-700">popped from the stack（從堆棧彈出）</strong> and control is passed to the method on top of the stack[span_30](start_span)[span_30](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Allows for recursion（支援遞歸呼叫）</strong>[span_31](start_span)[span_31](end_span).</p>
+                    </div>
+    
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('l6-img-slide11')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                            <span>JVM Method Stack 示意圖（<code class="font-mono">main</code> → <code class="font-mono">foo</code> → <code class="font-mono">bar</code> — Slide 11）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                        </button>
+                        <div id="l6-img-slide11" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.01.png" alt="JVM method stack frames for main, foo, and bar" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">JVM 方法堆棧幀（main、foo、bar 與 PC — Slide 11）</div>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div class="pt-3 border-t border-slate-200 space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Array-based Stack, Performance &amp; Limitations（陣列實作堆棧、效能與限制 — Slides 12 - 16）</p>
+                        <p class="text-slate-700">■ A simple way of implementing the Stack ADT uses an <strong class="text-indigo-700">array（陣列）</strong>; we add elements from <strong class="text-slate-900">left to right（由左至右）</strong>, and a variable <code class="font-mono font-semibold">t</code> keeps track of the <strong class="text-indigo-700">index of the top element（堆棧頂元素的索引，初始為 -1）</strong>[span_32](start_span)[span_32](end_span)[span_33](start_span)[span_33](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Performance（效能 — Slide 14）</strong>: Let <code class="font-mono font-semibold">n</code> be the number of elements in the stack. The space used is $O(n)$, and each operation runs in time $O(1)$[span_34](start_span)[span_34](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-rose-700">Limitations（限制 — Slide 13 - 14）</strong>: The array storing the stack elements may become full; a <code class="font-mono">push</code> operation will then throw an exception (e.g., <code class="font-mono text-rose-700 font-semibold">FullStackException</code> / <code class="font-mono text-rose-700 font-semibold">IllegalStateException</code>), which is a limitation of the array-based implementation <strong class="text-slate-900">not intrinsic to the Stack ADT（非堆棧 ADT 本身固有）</strong>. Also, the maximum size must be defined a priori and cannot be changed[span_35](start_span)[span_35](end_span)[span_36](start_span)[span_36](end_span).</p>
+                    </div>
+    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l6-img-slide12')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Array-based Stack <code class="font-mono">size()</code> &amp; <code class="font-mono">pop()</code>（Slide 12）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l6-img-slide12" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.02.png" alt="Array-based stack size() and pop() algorithms with array S and index t" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">陣列堆棧 size() 與 pop() 演算法示意圖（Slide 12）</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l6-img-slide13')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Array-based Stack <code class="font-mono">push(o)</code>（Slide 13）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l6-img-slide13" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.03.png" alt="Array-based stack push(o) algorithm and full array condition" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">陣列堆棧 push(o) 演算法示意圖（Slide 13）</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Code: Array-based Stack in Java (Slides 15 - 16) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-array-stack')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code（程式碼 — <code class="font-mono">ArrayStack&lt;E&gt;</code> in Java — Slides 15 - 16）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-array-stack" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">ArrayStack</span>&lt;E&gt; <span class="text-sky-400">implements</span> Stack&lt;E&gt; {
+        <span class="text-sky-400">public static final int</span> CAPACITY = <span class="text-orange-300">1000</span>; <span class="text-emerald-400">// default array capacity</span>
+        <span class="text-sky-400">private</span> E[] data;                        <span class="text-emerald-400">// generic array used for storage</span>
+        <span class="text-sky-400">private int</span> t = <span class="text-orange-300">-1</span>;                      <span class="text-emerald-400">// index of the top element in stack</span>
+    
+        <span class="text-sky-400">public</span> <span class="text-amber-300">ArrayStack</span>() { <span class="text-purple-400">this</span>(CAPACITY); } <span class="text-emerald-400">// constructs stack with default capacity</span>
+        <span class="text-sky-400">public</span> <span class="text-amber-300">ArrayStack</span>(<span class="text-sky-400">int</span> capacity) {      <span class="text-emerald-400">// constructs stack with given capacity</span>
+            data = (E[]) <span class="text-purple-400">new</span> Object[capacity];   <span class="text-emerald-400">// safe cast; compiler may give warning</span>
+        }
+    
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> (t + <span class="text-orange-300">1</span>); }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> (t == <span class="text-orange-300">-1</span>); }
+    
+        <span class="text-sky-400">public void</span> <span class="text-amber-300">push</span>(E e) <span class="text-purple-400">throws</span> IllegalStateException {
+            <span class="text-purple-400">if</span> (size() == data.length) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Stack is full"</span>);
+            data[++t] = e; <span class="text-emerald-400">// increment t before storing new item</span>
+        }
+    
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">top</span>() {
+            <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+            <span class="text-purple-400">return</span> data[t];
+        }
+    
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">pop</span>() {
+            <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+            E answer = data[t];
+            data[t] = <span class="text-orange-300">null</span>; <span class="text-emerald-400">// dereference to help garbage collection</span>
+            t--;
+            <span class="text-purple-400">return</span> answer;
+        }
+    }</code></pre>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
+                    <p class="font-bold text-indigo-900 text-lg">Implementing a Stack with a Singly Linked List（以單向鏈結串列實作堆棧 — Slides 17 - 19）</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Advantages（優點 — Slide 17）</strong>: The linked-list approach has <strong class="text-slate-900">memory usage that is always proportional to the number of actual elements currently in the stack（記憶體用量始終與目前堆棧內實際元素數量成正比）</strong>, <strong class="text-emerald-700">without an arbitrary capacity limit（沒有任意容量上限）</strong>[span_37](start_span)[span_37](end_span).</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Top Orientation（堆棧頂位置選擇 — Slide 18）</strong>: We need to decide if the top of the stack is at the <strong class="text-slate-900">front or back（前端或後端）</strong> of the list. Since we can insert and delete elements in <strong class="text-indigo-700">constant time only at the front（僅在前端支援常數時間插入與刪除）</strong>, with the <strong class="text-slate-900">top of the stack stored at the front of the list（將堆棧頂設於串列前端）</strong>, all methods execute in constant time ($O(1)$)[span_38](start_span)[span_38](end_span).</p>
+                    <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+                        <table class="w-full text-left border-collapse text-sm md:text-base">
                             <thead>
-                                <tr class="bg-slate-100 border-b border-slate-200">
-                                    <th class="py-1.5 px-3">Method (Slide 11)</th>
-                                    <th class="py-1.5 px-3">Return Value</th>
-                                    <th class="py-1.5 px-3">Stack Contents</th>
+                                <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                    <th class="py-2.5 px-3.5 font-mono font-semibold">Stack Method</th>
+                                    <th class="py-2.5 px-3.5 font-mono font-semibold">Singly Linked List Method</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-200">
-                                <tr><td class="py-1 px-3">push(5)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(5)</td></tr>
-                                <tr><td class="py-1 px-3">push(3)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(5, 3)</td></tr>
-                                <tr><td class="py-1 px-3">size()</td><td class="py-1 px-3">2</td><td class="py-1 px-3">(5, 3)</td></tr>
-                                <tr><td class="py-1 px-3">pop()</td><td class="py-1 px-3">3</td><td class="py-1 px-3">(5)</td></tr>
-                                <tr><td class="py-1 px-3">isEmpty()</td><td class="py-1 px-3">false</td><td class="py-1 px-3">(5)</td></tr>
-                                <tr><td class="py-1 px-3">pop()</td><td class="py-1 px-3">5</td><td class="py-1 px-3">()</td></tr>
-                                <tr><td class="py-1 px-3">isEmpty()</td><td class="py-1 px-3">true</td><td class="py-1 px-3">()</td></tr>
-                                <tr><td class="py-1 px-3">pop()</td><td class="py-1 px-3">null</td><td class="py-1 px-3">()</td></tr>
-                                <tr><td class="py-1 px-3">push(7)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(7)</td></tr>
-                                <tr><td class="py-1 px-3">push(9)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(7, 9)</td></tr>
-                                <tr><td class="py-1 px-3">top()</td><td class="py-1 px-3">9</td><td class="py-1 px-3">(7, 9)</td></tr>
-                                <tr><td class="py-1 px-3">push(4)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(7, 9, 4)</td></tr>
-                                <tr><td class="py-1 px-3">size()</td><td class="py-1 px-3">3</td><td class="py-1 px-3">(7, 9, 4)</td></tr>
-                                <tr><td class="py-1 px-3">pop()</td><td class="py-1 px-3">4</td><td class="py-1 px-3">(7, 9)</td></tr>
-                                <tr><td class="py-1 px-3">push(6)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(7, 9, 6)</td></tr>
-                                <tr><td class="py-1 px-3">push(8)</td><td class="py-1 px-3">—</td><td class="py-1 px-3">(7, 9, 6, 8)</td></tr>
-                                <tr><td class="py-1 px-3">pop()</td><td class="py-1 px-3">8</td><td class="py-1 px-3">(7, 9, 6)</td></tr>
+                            <tbody class="divide-y divide-slate-200 text-slate-700">
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5 font-mono">list.size()</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5 font-mono">list.isEmpty()</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">push(e)</td><td class="py-2 px-3.5 font-mono">list.addFirst(e)</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">pop()</td><td class="py-2 px-3.5 font-mono">list.removeFirst()</td></tr>
+                                <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">top()</td><td class="py-2 px-3.5 font-mono">list.first()</td></tr>
                             </tbody>
                         </table>
                     </div>
-                    <pre class="bg-slate-900 text-slate-100 p-3.5 rounded-lg overflow-x-auto"><code>public static boolean isMatched(String expression) {
-  final String opening = "({[";
-  final String closing = ")}]";
-  Stack&lt;Character&gt; buffer = new LinkedStack&lt;&gt;();
-  for (char c : expression.toCharArray()) {
-    if (opening.indexOf(c) != -1)
-      buffer.push(c);
-    else if (closing.indexOf(c) != -1) {
-      if (buffer.isEmpty()) return false;
-      if (closing.indexOf(c) != opening.indexOf(buffer.pop()))
-        return false;
+                </div>
+    
+                <!-- Code: LinkedStack Implementation (Slide 19) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-linked-stack')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code（程式碼 — <code class="font-mono">LinkedStack&lt;E&gt;</code> Implementation — Slide 19）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-linked-stack" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedStack</span>&lt;E&gt; <span class="text-sky-400">implements</span> Stack&lt;E&gt; {
+        <span class="text-sky-400">private</span> SinglyLinkedList&lt;E&gt; list = <span class="text-purple-400">new</span> SinglyLinkedList&lt;&gt;(); <span class="text-emerald-400">// an empty list</span>
+        <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedStack</span>() { } <span class="text-emerald-400">// new stack relies on the initially empty list</span>
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> list.size(); }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> list.isEmpty(); }
+        <span class="text-sky-400">public void</span> <span class="text-amber-300">push</span>(E element) { list.addFirst(element); }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">top</span>() { <span class="text-purple-400">return</span> list.first(); }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">pop</span>() { <span class="text-purple-400">return</span> list.removeFirst(); }
+    }</code></pre>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Parentheses Matching, HTML Tag Matching &amp; String Helpers（括號配對、HTML 標籤配對與字串方法 — Slides 20 - 27）</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Parentheses Matching（括號配對 — Slide 20）</strong>: Each <code class="font-mono font-semibold">"("</code>, <code class="font-mono font-semibold">"{"</code>, or <code class="font-mono font-semibold">"["</code> must be paired with a matching <code class="font-mono font-semibold">")"</code>, <code class="font-mono font-semibold">"}"</code>, or <code class="font-mono font-semibold">"]"</code>[span_39](start_span)[span_39](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">HTML Tag Matching（HTML 標籤配對 — Slide 24）</strong>: For fully-correct HTML, each <code class="font-mono font-semibold">&lt;name&gt;</code> should pair with a matching <code class="font-mono font-semibold">&lt;/name&gt;</code>[span_40](start_span)[span_40](end_span). Common tags（Slide 25）: <code class="font-mono text-indigo-700 font-semibold">&lt;body&gt;</code> (document body), <code class="font-mono text-indigo-700 font-semibold">&lt;h1&gt;</code> (section header), <code class="font-mono text-indigo-700 font-semibold">&lt;center&gt;</code> (center justify), <code class="font-mono text-indigo-700 font-semibold">&lt;p&gt;</code> (paragraph), <code class="font-mono text-indigo-700 font-semibold">&lt;ol&gt;</code> (numbered / ordered list), <code class="font-mono text-indigo-700 font-semibold">&lt;li&gt;</code> (list item)[span_41](start_span)[span_41](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">String Methods（字串方法 — Slides 21, 23, 26）</strong>:</p>
+                        <p class="pl-4 text-slate-700">– <code class="font-mono text-indigo-700 font-semibold">indexOf(String str, int fromIndex)</code>: returns the first index of the passed <code class="font-mono">str</code> at or after the passed <code class="font-mono">fromIndex</code>, if it is found; if not found, returns <code class="font-mono text-rose-700 font-semibold">-1</code>[span_42](start_span)[span_42](end_span). <code class="font-mono text-indigo-700 font-semibold">indexOf(String str)</code>: returns the first index of the passed <code class="font-mono">str</code> from beginning, if found; otherwise <code class="font-mono text-rose-700 font-semibold">-1</code>[span_43](start_span)[span_43](end_span).</p>
+                        <p class="pl-4 text-slate-700">– <code class="font-mono text-indigo-700 font-semibold">toCharArray()</code>: converts the given string into a sequence of characters（將字串轉換為字元陣列）[span_44](start_span)[span_44](end_span).</p>
+                        <p class="pl-4 text-slate-700">– <code class="font-mono text-indigo-700 font-semibold">substring(int n, int m)</code>: returns a new string which is a substring of the string starting at the <code class="font-mono">n</code>th and proceeding up to <strong class="text-rose-700">but not including</strong> the <code class="font-mono">m</code>th character[span_45](start_span)[span_45](end_span). <code class="font-mono text-indigo-700 font-semibold">substring(int n)</code>: returns a new string starting at the <code class="font-mono">n</code>th until the end of the string[span_46](start_span)[span_46](end_span).</p>
+                    </div>
+                </div>
+    
+                <!-- Example: Parentheses & HTML Tag Matching Cases (Slides 20, 22, 24, 26) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-matching')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — Parentheses &amp; HTML Tag Matching 範例與字串輸出 — Slides 20 - 26）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-matching" class="toggle-content hidden p-4 space-y-2 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <p class="font-semibold text-emerald-700">■ Correct parentheses（合法括號）[span_47](start_span)[span_47](end_span):</p>
+                        <p class="pl-4 font-mono">()(()){([()])}</p>
+                        <p class="pl-4 font-mono">(( )(( )))){([()])}</p>
+                        <p class="font-semibold text-rose-700 pt-1">■ Incorrect parentheses（不合法括號）[span_48](start_span)[span_48](end_span):</p>
+                        <p class="pl-4 font-mono">)(()){([()])}</p>
+                        <p class="pl-4 font-mono">({[ ])}</p>
+                        <p class="pl-4 font-mono">(</p>
+                        <p class="font-semibold text-indigo-700 pt-1">■ Example Expression（Slide 22）: <code class="font-mono">[(5+x)-(y+z)]</code> → <strong class="text-emerald-700">true</strong>[span_49](start_span)[span_49](end_span).</p>
+                        <p class="font-semibold text-slate-900 pt-1">■ String Helper Examples（Slides 21, 26）:</p>
+                        <p class="pl-4 font-mono">String letter = "That which is, is. That which is not, is not.";</p>
+                        <p class="pl-4 font-mono">letter.indexOf("is", 13) → <strong class="text-indigo-700">15</strong>（索引 0 為 'T'，索引 13 為 "is" 之後，下一個 "is" 在索引 15）[span_50](start_span)[span_50](end_span).</p>
+                        <p class="pl-4 font-mono">String str2 = "Do you go to school?"; str2.substring(3, 6) → <strong class="text-indigo-700">"you"</strong>[span_51](start_span)[span_51](end_span).</p>
+                    </div>
+                </div>
+    
+                <!-- Code: isMatched & isHTMLMatched (Slides 22, 27) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-matching')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code（程式碼 — <code class="font-mono">isMatched</code> 與 <code class="font-mono">isHTMLMatched</code> — Slides 22, 27）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-matching" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// Parenthesis Matching (Slide 22)</span>
+    <span class="text-sky-400">public static boolean</span> <span class="text-amber-300">isMatched</span>(String expression) {
+        <span class="text-sky-400">final</span> String opening = <span class="text-rose-300">"({["</span>; <span class="text-emerald-400">// opening delimiters</span>
+        <span class="text-sky-400">final</span> String closing = <span class="text-rose-300">")}]"</span>; <span class="text-emerald-400">// respective closing delimiters</span>
+        Stack&lt;Character&gt; buffer = <span class="text-purple-400">new</span> LinkedStack&lt;&gt;();
+        <span class="text-purple-400">for</span> (<span class="text-sky-400">char</span> c : expression.toCharArray()) {
+            <span class="text-purple-400">if</span> (opening.indexOf(c) != <span class="text-orange-300">-1</span>)       <span class="text-emerald-400">// this is a left delimiter</span>
+                buffer.push(c);
+            <span class="text-purple-400">else if</span> (closing.indexOf(c) != <span class="text-orange-300">-1</span>) { <span class="text-emerald-400">// this is a right delimiter</span>
+                <span class="text-purple-400">if</span> (buffer.isEmpty())               <span class="text-emerald-400">// nothing to match with</span>
+                    <span class="text-purple-400">return false</span>;
+                <span class="text-purple-400">if</span> (closing.indexOf(c) != opening.indexOf(buffer.pop()))
+                    <span class="text-purple-400">return false</span>;                   <span class="text-emerald-400">// mismatched delimiter</span>
+            }
+        }
+        <span class="text-purple-400">return</span> buffer.isEmpty(); <span class="text-emerald-400">// were all opening delimiters matched?</span>
     }
-  }
-  return buffer.isEmpty();
-}</code></pre>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/STACKS_AND_QUEUES/Slide_13_JVM_Method_Stack.png" alt="Method Stack in the JVM main foo bar" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 13: Method Stack in the JVM (main, foo, bar)</div>
+    
+    <span class="text-emerald-400">// HTML Tag Matching (Slide 27)</span>
+    <span class="text-sky-400">public static boolean</span> <span class="text-amber-300">isHTMLMatched</span>(String html) {
+        Stack&lt;String&gt; buffer = <span class="text-purple-400">new</span> LinkedStack&lt;&gt;();
+        <span class="text-sky-400">int</span> j = html.indexOf(<span class="text-rose-300">'&lt;'</span>); <span class="text-emerald-400">// find first '&lt;' character (if any)</span>
+        <span class="text-purple-400">while</span> (j != <span class="text-orange-300">-1</span>) {
+            <span class="text-sky-400">int</span> k = html.indexOf(<span class="text-rose-300">'&gt;'</span>, j + <span class="text-orange-300">1</span>); <span class="text-emerald-400">// find next '&gt;' character</span>
+            <span class="text-purple-400">if</span> (k == <span class="text-orange-300">-1</span>)
+                <span class="text-purple-400">return false</span>; <span class="text-emerald-400">// invalid tag</span>
+            String tag = html.substring(j + <span class="text-orange-300">1</span>, k); <span class="text-emerald-400">// strip away &lt; &gt;</span>
+            <span class="text-purple-400">if</span> (!tag.startsWith(<span class="text-rose-300">"/"</span>)) <span class="text-emerald-400">// this is an opening tag</span>
+                buffer.push(tag);
+            <span class="text-purple-400">else</span> { <span class="text-emerald-400">// this is a closing tag</span>
+                <span class="text-purple-400">if</span> (buffer.isEmpty())
+                    <span class="text-purple-400">return false</span>; <span class="text-emerald-400">// no tag to match</span>
+                <span class="text-purple-400">if</span> (!tag.substring(<span class="text-orange-300">1</span>).equals(buffer.pop()))
+                    <span class="text-purple-400">return false</span>; <span class="text-emerald-400">// mismatched tag</span>
+            }
+            j = html.indexOf(<span class="text-rose-300">'&lt;'</span>, k + <span class="text-orange-300">1</span>); <span class="text-emerald-400">// find next '&lt;' character (if any)</span>
+        }
+        <span class="text-purple-400">return</span> buffer.isEmpty(); <span class="text-emerald-400">// were all opening tags matched?</span>
+    }</code></pre>
                     </div>
                 </div>
-                <div class="border border-slate-200 rounded-xl bg-white p-4">
-                    <div class="space-y-2">
-                        <img src="png/STACKS_AND_QUEUES/Slide_29_EvalExp_Trace.png" alt="Algorithm on an Example Expression with operators and values" class="w-full h-auto block rounded-lg" />
-                        <div class="text-xs text-slate-600 text-center">Slide 29: Evaluating arithmetic expression with operator and value stacks</div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
+                    <p class="font-bold text-indigo-900 text-lg">Evaluating Arithmetic Expressions（算術表達式求值 — Slides 28 - 30）</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Operator precedence（運算子優先級）</strong>: <code class="font-mono font-semibold">*</code> has precedence over <code class="font-mono font-semibold">+</code> or <code class="font-mono font-semibold">-</code>（乘號優先級高於加減號）[span_52](start_span)[span_52](end_span).</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Associativity（結合性）</strong>: operators of the same precedence group evaluated from <strong class="text-slate-900">left to right（由左至右）</strong>，例如 $(x - y) + z$ 而非 $x - (y + z)$[span_53](start_span)[span_53](end_span).</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Idea（核心想法）</strong>: push each operator on the stack, but first <strong class="text-slate-900">pop and perform higher and equal precedence operations（先彈出並執行優先級大於或等於目前運算子的運算）</strong>[span_54](start_span)[span_54](end_span).</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Two stacks（雙堆棧演算法 — Slide 30）</strong>: <code class="font-mono text-indigo-700 font-semibold">opStk</code> holds operators（存放運算子），<code class="font-mono text-indigo-700 font-semibold">valStk</code> holds values（存放數值），並以 <code class="font-mono text-rose-700 font-semibold">$</code> 作為特殊「輸入結束（end of input）」標記，具有 <strong class="text-slate-900">lowest precedence（最低優先級）</strong>[span_55](start_span)[span_55](end_span).</p>
+                </div>
+    
+                <!-- Example & Diagram: Algorithm on 14 <= 4 - 3 * 2 + 7 & EvalExp (Slides 29 - 30) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-eval-exp')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example &amp; Diagram（範例與示意圖 — <code class="font-mono">EvalExp</code> 與 <code class="font-mono">14 &lt;= 4 - 3 * 2 + 7</code> — Slides 29 - 30）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-eval-exp" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <div class="space-y-2">
+                            <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.04.png" alt="Algorithm on example expression 14 <= 4 - 3 * 2 + 7 with valStk and opStk" class="mx-auto h-auto block rounded-lg" style="width: 660px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">雙堆棧求值範例（14 &le; 4 - 3 * 2 + 7，運算子 &le; 優先級低於 +/- — Slide 29）</div>
+                        </div>
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-amber-300">Algorithm</span> <span class="text-amber-300">doop</span>()
+        x &larr; valStk.pop();
+        y &larr; valStk.pop();
+        op &larr; opStk.pop();
+        valStk.push(y op x)
+    
+    <span class="text-amber-300">Algorithm</span> <span class="text-amber-300">repeatOps</span>(refOp):
+        <span class="text-purple-400">while</span> (valStk.size() &gt; <span class="text-orange-300">1</span> <span class="text-purple-400">and</span> prec(refOp) &le; prec(opStk.top()))
+            doop()
+    
+    <span class="text-amber-300">Algorithm</span> <span class="text-amber-300">EvalExp</span>()
+        Input: a stream of tokens representing an arithmetic expression (with numbers)
+        Output: the value of the expression
+        <span class="text-purple-400">while</span> there's another token z
+            <span class="text-purple-400">if</span> isNumber(z) <span class="text-purple-400">then</span>
+                valStk.push(z)
+            <span class="text-purple-400">else</span>
+                repeatOps(z);
+                opStk.push(z)
+        repeatOps(<span class="text-rose-300">$</span>);
+        <span class="text-purple-400">return</span> valStk.top()</code></pre>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+    
+            <!-- Part 2: Queues, Circular Queue & Deque (Slides 31 - 59) -->
+            <div id="sec-queues" class="space-y-5 pt-4 border-t border-slate-200">
+                <h3 class="text-xl md:text-2xl font-bold text-indigo-900 border-l-4 border-indigo-600 pl-3">
+                    Queues（隊列）
+                </h3>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">The Queue ADT &amp; Operations（隊列 ADT 與操作 — Slides 32 - 36）</p>
+                        <p class="text-slate-700">■ The <strong class="text-indigo-700">Queue ADT（隊列抽象數據類型）</strong> stores <strong class="text-slate-900">arbitrary objects（任意物件）</strong>[span_56](start_span)[span_56](end_span).</p>
+                        <p class="text-slate-700">■ Insertions and deletions follow the <strong class="text-indigo-700">first-in first-out (FIFO)（先進先出）</strong> scheme[span_57](start_span)[span_57](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Insertions are at the rear of the queue（在隊列後端插入）</strong> and <strong class="text-rose-700">removals are at the front of the queue（在隊列前端移除）</strong>[span_58](start_span)[span_58](end_span).</p>
+                        <p class="text-slate-700">■ FIFO queues are used by many computing devices: <strong class="text-slate-900">networked printer（網路印表機）</strong>、<strong class="text-slate-900">Web server responding to requests（回應請求的網頁伺服器）</strong>[span_59](start_span)[span_59](end_span).</p>
+                        <p class="text-slate-700 font-semibold text-slate-900 pt-1">■ Main queue operations（主要隊列操作 — Slide 33）:</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">enqueue(object)</code>: <strong class="text-slate-900">inserts an element at the end of the queue（在隊列尾端插入元素）</strong>[span_60](start_span)[span_60](end_span).</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">object dequeue()</code>: <strong class="text-rose-700">removes and returns the element at the front of the queue（移除並回傳隊列前端元素）</strong>[span_61](start_span)[span_61](end_span).</p>
+                        <p class="text-slate-700 font-semibold text-slate-900 pt-1">■ Auxiliary queue operations（輔助隊列操作 — Slide 33）:</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">object first()</code>: <strong class="text-indigo-700">returns the element at the front without removing it（回傳隊列前端元素但不移除）</strong>[span_62](start_span)[span_62](end_span).</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">integer size()</code>: <strong class="text-slate-900">returns the number of elements stored（回傳儲存的元素數量）</strong>[span_63](start_span)[span_63](end_span).</p>
+                        <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">boolean isEmpty()</code>: <strong class="text-slate-900">indicates whether no elements are stored（指出是否未儲存任何元素）</strong>[span_64](start_span)[span_64](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-rose-700">Boundary cases（邊界情況）</strong>: Attempting the execution of <code class="font-mono font-semibold">dequeue</code> and <code class="font-mono font-semibold">first</code> on an empty queue returns <code class="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-mono text-rose-700 font-semibold">null</code>[span_65](start_span)[span_65](end_span).</p>
+                        <p class="text-slate-700">■ By convention, elements added to the queue can have <strong class="text-slate-900">arbitrary type（任意型別）</strong> and a newly created queue is <strong class="text-indigo-700">empty（空隊列）</strong>[span_66](start_span)[span_66](end_span).</p>
+                    </div>
+                </div>
+    
+                <!-- Example: Sequence of Queue Operations (Slide 35) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-queue-seq')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — Sequence of Queue Operations 隊列操作序列 — Slide 35）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-queue-seq" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm md:text-base">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                        <th class="py-2.5 px-3.5 font-mono font-semibold">Operation</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Output</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Q（左端為 front，右端為 rear）</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(5)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(3)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(5, 3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue()</td><td class="py-2 px-3.5 font-mono">5</td><td class="py-2 px-3.5 font-mono">(3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(7)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(3, 7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue()</td><td class="py-2 px-3.5 font-mono">3</td><td class="py-2 px-3.5 font-mono">(7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">first()</td><td class="py-2 px-3.5 font-mono">7</td><td class="py-2 px-3.5 font-mono">(7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue()</td><td class="py-2 px-3.5 font-mono">7</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue()</td><td class="py-2 px-3.5 font-mono text-rose-600">null</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5 font-mono">true</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(9)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(9)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(7)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(9, 7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5 font-mono">2</td><td class="py-2 px-3.5 font-mono">(9, 7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(3)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(9, 7, 3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(5)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(9, 7, 3, 5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue()</td><td class="py-2 px-3.5 font-mono">9</td><td class="py-2 px-3.5 font-mono">(7, 3, 5)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Code: Queue Interface in Java (Slide 36) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-queue-interface')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code（程式碼 — <code class="font-mono">Queue&lt;E&gt;</code> Interface in Java — Slide 36）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-queue-interface" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-sky-400">public interface</span> <span class="text-amber-300">Queue</span>&lt;E&gt; {
+        <span class="text-sky-400">int</span> <span class="text-amber-300">size</span>();
+        <span class="text-sky-400">boolean</span> <span class="text-amber-300">isEmpty</span>();
+        E <span class="text-amber-300">first</span>();
+        <span class="text-sky-400">void</span> <span class="text-amber-300">enqueue</span>(E e);
+        E <span class="text-amber-300">dequeue</span>();
+    }</code></pre>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Array-Based Queue &amp; Using an Array Circularly（陣列隊列與環狀陣列 — Slides 37 - 46）</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Circular Array（環狀陣列 — Slide 38）</strong>: Use an array of size $N$ in a <strong class="text-slate-900">circular fashion（環狀方式）</strong>. Two variables keep track of the front and size: <code class="font-mono text-indigo-700 font-semibold">f</code> = index of the front element（前端元素索引）; <code class="font-mono text-indigo-700 font-semibold">sz</code> = number of stored elements（已儲存元素數量）[span_67](start_span)[span_67](end_span). When the queue has fewer than $N$ elements, array location $r = (f + sz) \bmod N$ is the <strong class="text-slate-900">first empty slot past the rear of the queue（隊列後端之後的第一個空槽位）</strong>[span_68](start_span)[span_68](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Queue Operations &amp; Modulo（隊列操作與模運算 — Slides 39 - 41）</strong>: <code class="font-mono">size()</code> returns <code class="font-mono">sz</code>; <code class="font-mono">isEmpty()</code> returns <code class="font-mono">(sz == 0)</code>[span_69](start_span)[span_69](end_span); <code class="font-mono">enqueue(o)</code> throws an implementation-dependent exception if full, else sets $r \leftarrow (f + sz) \bmod N$, $Q[r] \leftarrow o$, $sz \leftarrow (sz + 1)$[span_70](start_span)[span_70](end_span); <code class="font-mono">dequeue()</code> returns <code class="font-mono">null</code> if empty, else saves $o \leftarrow Q[f]$, updates $f \leftarrow (f + 1) \bmod N$, $sz \leftarrow (sz - 1)$, returns $o$[span_71](start_span)[span_71](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Comparison to <code class="font-mono">java.util.Queue</code>（Slides 45 - 46）</strong>: <code class="font-mono">java.util.Queue</code> supports two styles for most operations: <code class="font-mono text-rose-700 font-semibold">add(e)</code> / <code class="font-mono text-rose-700 font-semibold">remove()</code> / <code class="font-mono text-rose-700 font-semibold">element()</code> throw exceptions (<code class="font-mono">NoSuchElementException</code> when empty), while <code class="font-mono text-indigo-700 font-semibold">offer(e)</code> / <code class="font-mono text-indigo-700 font-semibold">poll()</code> / <code class="font-mono text-indigo-700 font-semibold">peek()</code> return a special value (<code class="font-mono">null</code> when empty)[span_72](start_span)[span_72](end_span)[span_73](start_span)[span_73](end_span).</p>
+                    </div>
+    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l6-img-slide38')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Normal vs. Wrapped-Around Configuration（Slide 38）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l6-img-slide38" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.05.png" alt="Normal configuration and wrapped-around configuration of circular array Q with f and r" class="mx-auto h-auto block rounded-lg" style="width: 520px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">環狀陣列一般狀態（normal）與折返狀態（wrapped-around — Slide 38）</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                            <button type="button" onclick="toggleCard('l6-img-slide40')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                                <span>Circular Queue <code class="font-mono">enqueue(o)</code> &amp; <code class="font-mono">dequeue()</code>（Slides 40 - 41）</span>
+                                <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                            </button>
+                            <div id="l6-img-slide40" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                                <div class="space-y-2">
+                                    <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.06.png" alt="Circular queue enqueue(o) and dequeue() pseudocode" class="mx-auto h-auto block rounded-lg" style="width: 480px; max-width: 100%;" />
+                                    <div class="text-sm text-slate-600 text-center">環狀隊列 enqueue(o) 演算法示意圖（Slide 40）</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Code: ArrayQueue Implementation (Slides 42 - 43) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-array-queue')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code（程式碼 — <code class="font-mono">ArrayQueue&lt;E&gt;</code> Implementation — Slides 42 - 43）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-array-queue" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">/** Implementation of the queue ADT using a fixed-length array. */</span>
+    <span class="text-sky-400">public class</span> <span class="text-amber-300">ArrayQueue</span>&lt;E&gt; <span class="text-sky-400">implements</span> Queue&lt;E&gt; {
+        <span class="text-emerald-400">// instance variables</span>
+        <span class="text-sky-400">private</span> E[] data;     <span class="text-emerald-400">// generic array used for storage</span>
+        <span class="text-sky-400">private int</span> f = <span class="text-orange-300">0</span>;  <span class="text-emerald-400">// index of the front element</span>
+        <span class="text-sky-400">private int</span> sz = <span class="text-orange-300">0</span>; <span class="text-emerald-400">// current number of elements</span>
+    
+        <span class="text-emerald-400">// constructors</span>
+        <span class="text-sky-400">public</span> <span class="text-amber-300">ArrayQueue</span>() { <span class="text-purple-400">this</span>(CAPACITY); } <span class="text-emerald-400">// constructs queue with default capacity</span>
+        <span class="text-sky-400">public</span> <span class="text-amber-300">ArrayQueue</span>(<span class="text-sky-400">int</span> capacity) {    <span class="text-emerald-400">// constructs queue with given capacity</span>
+            data = (E[]) <span class="text-purple-400">new</span> Object[capacity]; <span class="text-emerald-400">// safe cast; compiler may give warning</span>
+        }
+    
+        <span class="text-emerald-400">// methods</span>
+        <span class="text-emerald-400">/** Returns the number of elements in the queue. */</span>
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> sz; }
+    
+        <span class="text-emerald-400">/** Tests whether the queue is empty. */</span>
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> (sz == <span class="text-orange-300">0</span>); }
+    
+        <span class="text-emerald-400">/** Inserts an element at the rear of the queue. */</span>
+        <span class="text-sky-400">public void</span> <span class="text-amber-300">enqueue</span>(E e) <span class="text-purple-400">throws</span> IllegalStateException {
+            <span class="text-purple-400">if</span> (sz == data.length) <span class="text-purple-400">throw new</span> IllegalStateException(<span class="text-rose-300">"Queue is full"</span>);
+            <span class="text-sky-400">int</span> avail = (f + sz) % data.length; <span class="text-emerald-400">// use modular arithmetic</span>
+            data[avail] = e;
+            sz++;
+        }
+    
+        <span class="text-emerald-400">/** Returns, but does not remove, the first element of the queue (null if empty). */</span>
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">first</span>() {
+            <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+            <span class="text-purple-400">return</span> data[f];
+        }
+    
+        <span class="text-emerald-400">/** Removes and returns the first element of the queue (null if empty). */</span>
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">dequeue</span>() {
+            <span class="text-purple-400">if</span> (isEmpty()) <span class="text-purple-400">return null</span>;
+            E answer = data[f];
+            data[f] = <span class="text-orange-300">null</span>; <span class="text-emerald-400">// dereference to help garbage collection</span>
+            f = (f + <span class="text-orange-300">1</span>) % data.length;
+            sz--;
+            <span class="text-purple-400">return</span> answer;
+        }
+    }</code></pre>
+                    </div>
+                </div>
+    
+                <!-- Table: Array-Based Queue Efficiency & java.util.Queue Comparison (Slides 44 - 45) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-tbl-queue-perf')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Table（表格 — Array-Based Queue Efficiency 與 <code class="font-mono">java.util.Queue</code> 對照 — Slides 44 - 45）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-tbl-queue-perf" class="toggle-content hidden p-4 space-y-4 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm md:text-base">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                        <th class="py-2.5 px-3.5 font-semibold">Method</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Running Time（執行時間）</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size</td><td class="py-2 px-3.5 font-mono">$O(1)$</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty</td><td class="py-2 px-3.5 font-mono">$O(1)$</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">first</td><td class="py-2 px-3.5 font-mono">$O(1)$</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue</td><td class="py-2 px-3.5 font-mono">$O(1)$</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue</td><td class="py-2 px-3.5 font-mono">$O(1)$</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm md:text-base">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                        <th class="py-2.5 px-3.5 font-semibold">Our Queue ADT</th>
+                                        <th class="py-2.5 px-3.5 font-semibold"><code class="font-mono">java.util.Queue</code>（throws exceptions）</th>
+                                        <th class="py-2.5 px-3.5 font-semibold"><code class="font-mono">java.util.Queue</code>（returns special value）</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">enqueue(e)</td><td class="py-2 px-3.5 font-mono">add(e)</td><td class="py-2 px-3.5 font-mono">offer(e)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">dequeue()</td><td class="py-2 px-3.5 font-mono">remove()</td><td class="py-2 px-3.5 font-mono">poll()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">first()</td><td class="py-2 px-3.5 font-mono">element()</td><td class="py-2 px-3.5 font-mono">peek()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5 font-mono">size()</td><td class="py-2 px-3.5 font-mono">size()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5 font-mono">isEmpty()</td><td class="py-2 px-3.5 font-mono">isEmpty()</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-4 text-base text-slate-800">
+                    <div class="space-y-2">
+                        <p class="font-bold text-indigo-900 text-lg">Singly Linked List Queue, Efficiency &amp; Circular Queue（單向鏈結隊列、效能與環狀隊列 — Slides 47 - 55）</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Orientation（方向對齊 — Slide 47）</strong>: Align <strong class="text-slate-900">the front of the queue with the front of the list（隊列前端對應串列前端）</strong> and <strong class="text-slate-900">the back of the queue with the tail of the list（隊列後端對應串列尾端）</strong>, because the only update operation that singly linked lists support at the back end is an insertion[span_74](start_span)[span_74](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">Efficiency of a Linked Queue（鏈結隊列效能 — Slides 49 - 50）</strong>: $O(1)$ worst-case time; each node stores a <code class="font-mono">next</code> reference in addition to the element reference, so a linked list <strong class="text-rose-700">uses more space per element（每元素佔用較多空間）</strong> than a properly sized array of references, and operations have a <strong class="text-amber-700">large number of primitive operations per call（每次呼叫的基礎操作數較多）</strong>[span_75](start_span)[span_75](end_span).</p>
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">A Circular Queue（環狀隊列 — Slides 51 - 52）</strong>: Add <code class="font-mono text-indigo-700 font-semibold">rotate()</code> method in the singly linked list that efficiently moves the first element to the end of the list[span_76](start_span)[span_76](end_span). <code class="font-mono text-indigo-700 font-semibold">CircularQueue&lt;E&gt; extends Queue&lt;E&gt;</code> adds <code class="font-mono text-indigo-700 font-semibold">void rotate()</code> (rotates the front element of the queue to the back of the queue; does nothing if empty)[span_77](start_span)[span_77](end_span).</p>
+                    </div>
+    
+                    <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                        <button type="button" onclick="toggleCard('l6-img-slide51')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                            <span>Circular Queue <code class="font-mono">rotate()</code> 示意圖（(a) 旋轉前 → (b) 旋轉後 — Slide 51）</span>
+                            <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                        </button>
+                        <div id="l6-img-slide51" class="toggle-content hidden p-4 bg-white border-t border-slate-200">
+                            <div class="space-y-2">
+                                <img src="png/CISC2003/螢幕截圖 2026-12-07 下午4.25.07.png" alt="Circular queue rotation from (a) to (b) with BOS, LAX, MSP, ATL" class="mx-auto h-auto block rounded-lg" style="width: 580px; max-width: 100%;" />
+                                <div class="text-sm text-slate-600 text-center">Circular Queue rotate() 操作示意圖（Slide 51）</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Code: LinkedQueue & Josephus Problem (Slides 48, 53 - 55) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-code-linked-queue-josephus')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Code &amp; Example（程式碼與範例 — <code class="font-mono">LinkedQueue</code> 與 The Josephus Problem 約瑟夫問題 — Slides 48, 53 - 55）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-code-linked-queue-josephus" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <p class="text-slate-700">■ <strong class="text-indigo-700">The Josephus Problem（約瑟夫問題 — Slide 53）</strong>: A group of $n$ children sit in a circle passing an object, called the "potato," around the circle until a leader rings a bell, at which point the child holding the potato must leave the game after handing the potato to the next child; repeated until one child remains as winner[span_78](start_span)[span_78](end_span).</p>
+                        <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl overflow-x-auto leading-relaxed font-mono text-sm"><code><span class="text-emerald-400">// LinkedQueue Implementation (Slide 48)</span>
+    <span class="text-sky-400">public class</span> <span class="text-amber-300">LinkedQueue</span>&lt;E&gt; <span class="text-sky-400">implements</span> Queue&lt;E&gt; {
+        <span class="text-sky-400">private</span> SinglyLinkedList&lt;E&gt; list = <span class="text-purple-400">new</span> SinglyLinkedList&lt;&gt;(); <span class="text-emerald-400">// an empty list</span>
+        <span class="text-sky-400">public</span> <span class="text-amber-300">LinkedQueue</span>() { } <span class="text-emerald-400">// new queue relies on the initially empty list</span>
+        <span class="text-sky-400">public int</span> <span class="text-amber-300">size</span>() { <span class="text-purple-400">return</span> list.size(); }
+        <span class="text-sky-400">public boolean</span> <span class="text-amber-300">isEmpty</span>() { <span class="text-purple-400">return</span> list.isEmpty(); }
+        <span class="text-sky-400">public void</span> <span class="text-amber-300">enqueue</span>(E element) { list.addLast(element); }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">first</span>() { <span class="text-purple-400">return</span> list.first(); }
+        <span class="text-sky-400">public</span> E <span class="text-amber-300">dequeue</span>() { <span class="text-purple-400">return</span> list.removeFirst(); }
+    }
+    
+    <span class="text-emerald-400">// Josephus Problem (Slides 54 - 55)</span>
+    <span class="text-sky-400">public class</span> <span class="text-amber-300">Josephus</span> {
+        <span class="text-emerald-400">/** Computes the winner of the Josephus problem using a circular queue. */</span>
+        <span class="text-sky-400">public static</span> &lt;E&gt; E <span class="text-amber-300">Josephus</span>(CircularQueue&lt;E&gt; queue, <span class="text-sky-400">int</span> k) {
+            <span class="text-purple-400">if</span> (queue.isEmpty()) <span class="text-purple-400">return null</span>;
+            <span class="text-purple-400">while</span> (queue.size() &gt; <span class="text-orange-300">1</span>) {
+                <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> i = <span class="text-orange-300">0</span>; i &lt; k - <span class="text-orange-300">1</span>; i++)
+                    queue.rotate(); <span class="text-emerald-400">// skip past k-1 elements</span>
+                E e = queue.dequeue(); <span class="text-emerald-400">// remove the front element from the collection</span>
+                System.out.println(<span class="text-rose-300">"    "</span> + e + <span class="text-rose-300">" is out"</span>);
+            }
+            <span class="text-purple-400">return</span> queue.dequeue(); <span class="text-emerald-400">// the winner</span>
+        }
+    
+        <span class="text-emerald-400">/** Builds a circular queue from an array of objects. */</span>
+        <span class="text-sky-400">public static</span> &lt;E&gt; CircularQueue&lt;E&gt; <span class="text-amber-300">buildQueue</span>(E a[]) {
+            CircularQueue&lt;E&gt; queue = <span class="text-purple-400">new</span> LinkedCircularQueue&lt;&gt;();
+            <span class="text-purple-400">for</span> (<span class="text-sky-400">int</span> i = <span class="text-orange-300">0</span>; i &lt; a.length; i++)
+                queue.enqueue(a[i]);
+            <span class="text-purple-400">return</span> queue;
+        }
+    
+        <span class="text-emerald-400">/** Tester method */</span>
+        <span class="text-sky-400">public static void</span> <span class="text-amber-300">main</span>(String[] args) {
+            String[] a1 = {<span class="text-rose-300">"Alice"</span>, <span class="text-rose-300">"Bob"</span>, <span class="text-rose-300">"Cindy"</span>, <span class="text-rose-300">"Doug"</span>, <span class="text-rose-300">"Ed"</span>, <span class="text-rose-300">"Fred"</span>};
+            String[] a2 = {<span class="text-rose-300">"Gene"</span>, <span class="text-rose-300">"Hope"</span>, <span class="text-rose-300">"Irene"</span>, <span class="text-rose-300">"Jack"</span>, <span class="text-rose-300">"Kim"</span>, <span class="text-rose-300">"Lance"</span>};
+            String[] a3 = {<span class="text-rose-300">"Mike"</span>, <span class="text-rose-300">"Roberto"</span>};
+            System.out.println(<span class="text-rose-300">"First winner is "</span> + Josephus(buildQueue(a1), <span class="text-orange-300">3</span>));
+            System.out.println(<span class="text-rose-300">"Second winner is "</span> + Josephus(buildQueue(a2), <span class="text-orange-300">10</span>));
+            System.out.println(<span class="text-rose-300">"Third winner is "</span> + Josephus(buildQueue(a3), <span class="text-orange-300">7</span>));
+        }
+    }</code></pre>
+                    </div>
+                </div>
+    
+                <div class="p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-base text-slate-800">
+                    <p class="font-bold text-indigo-900 text-lg">Double-Ended Queues (Deque)（雙端隊列 — Slides 56 - 59）</p>
+                    <p class="text-slate-700">■ <strong class="text-indigo-700">Deque（雙端隊列）</strong> supports <strong class="text-slate-900">insertion and deletion at both the front and the back（在前端與後端皆支援插入與刪除）</strong> of the queue[span_79](start_span)[span_79](end_span). Example: in a restaurant, a group without a table yet may be reinserted at the first position, while a customer at the end may grow impatient and leave[span_80](start_span)[span_80](end_span).</p>
+                    <p class="text-slate-700 font-semibold text-slate-900 pt-1">■ Deque Operations（雙端隊列操作 — Slide 57）[span_81](start_span)[span_81](end_span):</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addFirst(e)</code>: Insert a new element <code class="font-mono">e</code> at the front of the deque[span_82](start_span)[span_82](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">addLast(e)</code>: Insert a new element <code class="font-mono">e</code> at the back of the deque[span_83](start_span)[span_83](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">removeFirst()</code>: Remove and return the first element of the deque (or <code class="font-mono">null</code> if empty)[span_84](start_span)[span_84](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">removeLast()</code>: Remove and return the last element of the deque (or <code class="font-mono">null</code> if empty)[span_85](start_span)[span_85](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">first()</code>: Returns the first element of the deque, without removing it (or <code class="font-mono">null</code> if empty)[span_86](start_span)[span_86](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">last()</code>: Returns the last element of the deque, without removing it (or <code class="font-mono">null</code> if empty)[span_87](start_span)[span_87](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">size()</code>: Returns the number of elements in the deque[span_88](start_span)[span_88](end_span).</p>
+                    <p class="pl-4 text-slate-700"><code class="text-indigo-700 font-semibold">isEmpty()</code>: Returns a boolean indicating whether the deque is empty[span_89](start_span)[span_89](end_span).</p>
+                    <p class="text-slate-700 pt-1 font-semibold text-indigo-900">■ Implementing a Deque with a Circular Array（環狀陣列索引更新公式 — Slide 59）[span_90](start_span)[span_90](end_span):</p>
+                    <p class="pl-4 text-slate-700">– Removing the first element（移除首元素）: $f = (f + 1) \bmod N$[span_91](start_span)[span_91](end_span).</p>
+                    <p class="pl-4 text-slate-700">– Inserting at the front（在前端插入）: $f = (f - 1 + N) \bmod N$[span_92](start_span)[span_92](end_span).</p>
+                    <p class="pl-4 text-slate-700">– Removing the last element（移除末元素）: $r = (r - 1 + N) \bmod N$[span_93](start_span)[span_93](end_span).</p>
+                    <p class="pl-4 text-slate-700">– Insert at the rear（在後端插入）: $r = (f + sz) \bmod N$[span_94](start_span)[span_94](end_span).</p>
+                    <p class="text-slate-700">■ Also supports <strong class="text-indigo-700">Implementing a Deque with a Doubly Linked List（以雙向鏈結串列實作雙端隊列）</strong>[span_95](start_span)[span_95](end_span).</p>
+                </div>
+    
+                <!-- Example: Sequence of Deque Operations (Slide 58) -->
+                <div class="border border-slate-200 rounded-xl bg-white overflow-hidden">
+                    <button type="button" onclick="toggleCard('l6-ex-deque-seq')" class="w-full p-4 text-left font-bold text-indigo-900 flex justify-between items-center gap-3 bg-slate-50 hover:bg-slate-100 transition text-sm md:text-base">
+                        <span>Example（範例 — Sequence of Deque Operations 雙端隊列操作序列 — Slide 58）</span>
+                        <span class="text-xs bg-indigo-600 text-white px-2.5 py-1 rounded-full shrink-0">Expand</span>
+                    </button>
+                    <div id="l6-ex-deque-seq" class="toggle-content hidden p-4 space-y-3 text-slate-700 border-t border-slate-200 bg-white text-sm md:text-base">
+                        <div class="overflow-x-auto rounded-lg border border-slate-200">
+                            <table class="w-full text-left border-collapse text-sm md:text-base">
+                                <thead>
+                                    <tr class="bg-slate-100 border-b border-slate-200 text-slate-900">
+                                        <th class="py-2.5 px-3.5 font-mono font-semibold">Method</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">Return Value</th>
+                                        <th class="py-2.5 px-3.5 font-semibold">D（左端為 front，右端為 rear）</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 text-slate-700">
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addLast(5)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addFirst(3)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(3, 5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addFirst(7)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(7, 3, 5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">first()</td><td class="py-2 px-3.5 font-mono">7</td><td class="py-2 px-3.5 font-mono">(7, 3, 5)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">removeLast()</td><td class="py-2 px-3.5 font-mono">5</td><td class="py-2 px-3.5 font-mono">(7, 3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">size()</td><td class="py-2 px-3.5 font-mono">2</td><td class="py-2 px-3.5 font-mono">(7, 3)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">removeLast()</td><td class="py-2 px-3.5 font-mono">3</td><td class="py-2 px-3.5 font-mono">(7)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">removeFirst()</td><td class="py-2 px-3.5 font-mono">7</td><td class="py-2 px-3.5 font-mono">()</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addFirst(6)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(6)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">last()</td><td class="py-2 px-3.5 font-mono">6</td><td class="py-2 px-3.5 font-mono">(6)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">addFirst(8)</td><td class="py-2 px-3.5 font-mono">-</td><td class="py-2 px-3.5 font-mono">(8, 6)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">isEmpty()</td><td class="py-2 px-3.5 font-mono">false</td><td class="py-2 px-3.5 font-mono">(8, 6)</td></tr>
+                                    <tr><td class="py-2 px-3.5 font-mono text-indigo-700 font-semibold">last()</td><td class="py-2 px-3.5 font-mono">6</td><td class="py-2 px-3.5 font-mono">(8, 6)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- ===================================================================== -->
         <!-- MODULE 7: LIST ABSTRACTIONS AND TREE STRUCTURES                       -->
