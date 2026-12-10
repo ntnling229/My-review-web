@@ -56,14 +56,36 @@
             </div>
         </div>
 
-        <!-- 導航選單 -->
+        <!-- 導航選單 
         <nav class="flex flex-wrap items-center gap-2 text-xs font-medium">
             <a href="#sec20-overview" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">總覽</a>
             <a href="#part-1" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Part 1 網際網路與網頁原理</a>
             <a href="#part-2" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Part 2 HTML 與多媒體</a>
             <a href="#part-3" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Part 3 CSS、RWD 與 JS</a>
             <a href="#part-4" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 transition">Part 4 發佈網站與附錄</a>
+        </nav> -->
+
+        <nav id="course-nav" class="relative text-xs font-medium select-none">
+            <!-- 第一層：主觸發按鈕 -->
+            <button type="button" id="nav-root-btn" onclick="toggleRootMenu()"
+                class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-semibold shadow transition flex items-center gap-2">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>課程導航（20 課）</span>
+                <i id="nav-root-chevron" class="fa-solid fa-chevron-down text-[10px] transition-transform"></i>
+            </button>
+        
+            <!-- 第二層：20 課清單面板 -->
+            <div id="nav-lesson-list"
+                class="hidden absolute right-0 mt-2 w-72 rounded-xl bg-slate-800 border border-slate-700 shadow-2xl p-2 z-50">
+                <div class="px-2.5 py-1.5 text-[11px] text-slate-400 border-b border-slate-700/80 mb-1 flex justify-between">
+                    <span>選擇課程（移入或點擊展開 Part）</span>
+                    <span>共 20 課</span>
+                </div>
+                <!-- 由 JS 自動渲染 20 課，避免手動寫 20 組重複 HTML -->
+                <div id="nav-lesson-items" class="max-h-[70vh] overflow-y-auto space-y-0.5 pr-0.5"></div>
+            </div>
         </nav>
+
     </div>
 </header>
 
@@ -9074,6 +9096,147 @@ img { max-width: 100%; height: auto; }</code></pre>
         el.classList.toggle('show');
     }
 </script>
+
+
+<script>
+// 1. 20 課設定資料（對應你的 id 規則）
+const lessonsData = [
+    { num: '01', label: '#01', title: '二進位數與進位制', overviewId: 'sec01-overview', partPrefix: 'part01' },
+    { num: '02-03', label: '#02,#03', title: '字元與文字編碼', overviewId: 'sec02-03-overview', partPrefix: 'part02-03' },
+    { num: '04', label: '#04', title: '點陣圖形', overviewId: 'sec04-overview', partPrefix: 'part04' },
+    { num: '05', label: '#05', title: '點陣圖形色彩屬性', overviewId: 'sec05-overview', partPrefix: 'part05' },
+    { num: '06', label: '#06', title: '點陣影像資料壓縮', overviewId: 'sec06-overview', partPrefix: 'part06' },
+    { num: '07', label: '#07', title: '有損壓縮與其他方法', overviewId: 'sec07-overview', partPrefix: 'part07' },
+    { num: '08', label: '#08', title: '向量圖形與應用', overviewId: 'sec08-overview', partPrefix: 'part08' },
+    { num: '09', label: '#09', title: '圖像檔案格式', overviewId: 'sec09-overview', partPrefix: 'part09' },
+    { num: '10', label: '#10', title: '第 10 課主題', overviewId: 'sec10-overview', partPrefix: 'part10' },
+    { num: '11', label: '#11', title: '第 11 課主題', overviewId: 'sec11-overview', partPrefix: 'part11' },
+    { num: '12', label: '#12', title: '第 12 課主題', overviewId: 'sec12-overview', partPrefix: 'part12' },
+    { num: '13', label: '#13', title: '第 13 課主題', overviewId: 'sec13-overview', partPrefix: 'part13' },
+    { num: '14', label: '#14', title: 'Video Compression 視訊壓縮', overviewId: 'sec14-overview', partPrefix: 'part14' },
+    { num: '15', label: '#15', title: '第 15 課主題', overviewId: 'sec15-overview', partPrefix: 'part15' },
+    { num: '16', label: '#16', title: '第 16 課主題', overviewId: 'sec16-overview', partPrefix: 'part16' },
+    { num: '17', label: '#17', title: '第 17 課主題', overviewId: 'sec17-overview', partPrefix: 'part17' },
+    { num: '18', label: '#18', title: '第 18 課主題', overviewId: 'sec18-overview', partPrefix: 'part18' },
+    { num: '19', label: '#19', title: '第 19 課主題', overviewId: 'sec19-overview', partPrefix: 'part19' },
+    { num: '20', label: '#20', title: '第 20 課主題', overviewId: 'sec20-overview', partPrefix: 'part20' }
+];
+
+// 2. 渲染第二層（20課）與第三層（每課總覽 + Part 1~4）
+function renderNestedNav() {
+    const container = document.getElementById('nav-lesson-items');
+    if (!container) return;
+
+    container.innerHTML = lessonsData.map((les, idx) => `
+        <div class="lesson-group rounded-lg bg-slate-800/60 hover:bg-slate-700/70 transition"
+             onmouseenter="openSubParts(${idx})">
+            <!-- 第二層單課列 -->
+            <div class="flex items-center justify-between px-2.5 py-1.5 cursor-pointer"
+                 onclick="toggleSubParts(${idx})">
+                <div class="truncate pr-2">
+                    <span class="font-bold text-emerald-400 mr-1">${les.label}</span>
+                    <span class="text-slate-200">${les.title}</span>
+                </div>
+                <i id="sub-icon-${idx}" class="fa-solid fa-chevron-right text-[10px] text-slate-400 transition-transform"></i>
+            </div>
+
+            <!-- 第三層：該課總覽 + Part 1 ~ Part 4（內嵌手風琴式展開，不會被 overflow 裁切） -->
+            <div id="sub-parts-${idx}" class="hidden bg-slate-900/90 border-t border-slate-700/70 px-2 py-1.5 rounded-b-lg grid grid-cols-5 gap-1 text-center">
+                <a href="#${les.overviewId}" onclick="closeAllMenus()"
+                   class="col-span-1 py-1 rounded bg-emerald-800/80 hover:bg-emerald-600 text-emerald-100 font-semibold transition">
+                   總覽
+                </a>
+                <a href="#${les.partPrefix}-1" onclick="closeAllMenus()"
+                   class="py-1 rounded bg-slate-800 hover:bg-slate-600 text-slate-200 transition">
+                   Part 1
+                </a>
+                <a href="#${les.partPrefix}-2" onclick="closeAllMenus()"
+                   class="py-1 rounded bg-slate-800 hover:bg-slate-600 text-slate-200 transition">
+                   Part 2
+                </a>
+                <a href="#${les.partPrefix}-3" onclick="closeAllMenus()"
+                   class="py-1 rounded bg-slate-800 hover:bg-slate-600 text-slate-200 transition">
+                   Part 3
+                </a>
+                <a href="#${les.partPrefix}-4" onclick="closeAllMenus()"
+                   class="py-1 rounded bg-slate-800 hover:bg-slate-600 text-slate-200 transition">
+                   Part 4
+                </a>
+            </div>
+        </div>
+    `).join('');
+}
+
+// 3. 控制選單開關
+function toggleRootMenu() {
+    const list = document.getElementById('nav-lesson-list');
+    const chevron = document.getElementById('nav-root-chevron');
+    list.classList.toggle('hidden');
+    chevron.classList.toggle('rotate-180');
+}
+
+function openSubParts(activeIdx) {
+    lessonsData.forEach((_, idx) => {
+        const panel = document.getElementById(`sub-parts-${idx}`);
+        const icon = document.getElementById(`sub-icon-${idx}`);
+        if (!panel) return;
+        if (idx === activeIdx) {
+            panel.classList.remove('hidden');
+            if (icon) icon.classList.add('rotate-90', 'text-emerald-400');
+        } else {
+            panel.classList.add('hidden');
+            if (icon) icon.classList.remove('rotate-90', 'text-emerald-400');
+        }
+    });
+}
+
+function toggleSubParts(idx) {
+    const panel = document.getElementById(`sub-parts-${idx}`);
+    if (!panel) return;
+    const isHidden = panel.classList.contains('hidden');
+    if (isHidden) {
+        openSubParts(idx);
+    } else {
+        panel.classList.add('hidden');
+        const icon = document.getElementById(`sub-icon-${idx}`);
+        if (icon) icon.classList.remove('rotate-90', 'text-emerald-400');
+    }
+}
+
+function closeAllMenus() {
+    document.getElementById('nav-lesson-list')?.classList.add('hidden');
+    document.getElementById('nav-root-chevron')?.classList.remove('rotate-180');
+}
+
+// 點擊導航外部自動收合
+document.addEventListener('click', (e) => {
+    const nav = document.getElementById('course-nav');
+    if (nav && !nav.contains(e.target)) {
+        closeAllMenus();
+    }
+});
+
+// 4. 自動幫頁面上未有 id 的總覽大卡補上對應的 secXX-overview（包含 #14）
+function autoAssignMissingOverviewIds() {
+    const sections = document.querySelectorAll('section, main > div, div');
+    sections.forEach(el => {
+        if (el.id) return;
+        const heading = el.querySelector('h1, h2, h3');
+        if (!heading) return;
+        const m = heading.textContent.match(/#(\d{1,2})\b/);
+        if (m && (el.textContent.includes('Complete Study Guide') || el.textContent.includes('總覽'))) {
+            const num = m[1].padStart(2, '0');
+            el.id = `sec${num}-overview`;
+        }
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderNestedNav();
+    autoAssignMissingOverviewIds();
+});
+</script>
+
 
 </body>
 </html>
