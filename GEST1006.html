@@ -2578,36 +2578,77 @@
 
 <!-- Interactive Script -->
 <script>
-    function toggleAnswer(id) {
-        const el = document.getElementById(`ans-${id}`);
-        if (el) {
+    function toggleVisibility(el) {
+        if (!el) return;
+
+        // 如果元素本身用 .show class 控制顯示
+        if (el.classList.contains('show') || getComputedStyle(el).display === 'none') {
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+            }
+            if (el.style.display === 'none') {
+                el.style.display = '';
+            }
             el.classList.toggle('show');
+            return;
         }
+
+        // 否則用 Tailwind 嘅 hidden class 切換
+        el.classList.toggle('hidden');
+    }
+
+    function toggleCard(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        toggleVisibility(el);
+
+        const btn = document.querySelector(`button[onclick="toggleCard('${id}')"]`);
+        const icon = btn ? btn.querySelector('i') : null;
+        if (icon) {
+            icon.classList.toggle('rotate-180');
+            icon.classList.add('transition-transform', 'duration-200');
+        }
+    }
+
+    function toggleAnswer(id) {
+        const el = document.getElementById(`ans-${id}`) || document.getElementById(id);
+        if (!el) return;
+        toggleVisibility(el);
     }
 
     function toggleAllAnswers() {
         const contents = document.querySelectorAll('.toggle-content');
-        const anyHidden = Array.from(contents).some(c => !c.classList.contains('show'));
+        const anyClosed = Array.from(contents).some(c => {
+            if (c.classList.contains('hidden')) return true;
+            if (c.style.display === 'none') return true;
+            if (c.dataset.usesShow === '1' && !c.classList.contains('show')) return true;
+            return false;
+        });
+
         contents.forEach(c => {
-            if (anyHidden) {
-                c.classList.add('show');
+            if (anyClosed) {
+                c.classList.remove('hidden');
+                if (c.style.display === 'none') c.style.display = '';
+                if (c.dataset.usesShow === '1') c.classList.add('show');
             } else {
-                c.classList.remove('show');
+                if (c.dataset.usesShow === '1') {
+                    c.classList.remove('show');
+                } else {
+                    c.classList.add('hidden');
+                }
             }
         });
     }
 
     function filterContent() {
-        const input = document.getElementById('searchInput').value.toLowerCase();
+        const inputEl = document.getElementById('searchInput');
+        if (!inputEl) return;
+        const input = inputEl.value.toLowerCase();
         const tfItems = document.querySelectorAll('.tf-item');
 
         tfItems.forEach(item => {
             const text = item.innerText.toLowerCase();
-            if (text.includes(input)) {
-                item.style.display = '';
-            } else {
-                item.style.display = 'none';
-            }
+            item.style.display = text.includes(input) ? '' : 'none';
         });
     }
 </script>
