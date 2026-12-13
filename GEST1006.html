@@ -3326,382 +3326,656 @@
     </div>
 </section>
 
-<!-- CHAPTER 7 -->
-<section id="ch7" class="searchable-section bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mt-10 space-y-8">
-    <!-- 章節頂部標題 -->
-    <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<!-- ============================================================ -->
+<!-- SECTION #07 - PROPOSITIONAL LOGIC II: VALIDITY AND SYNTHETIC METHODS -->
+<!-- ============================================================ -->
+<section id="sec07-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-6">
+    <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-scale-balanced text-lg"></i>
+            </span>
+            <span>Chapter 7 — Propositional Logic II: Validity and Synthetic Methods (命題邏輯 II：有效性與綜合方法)</span>
+        </h2>
+        <span class="px-3 py-1 rounded-md bg-indigo-100 text-indigo-900 border border-indigo-300 text-xs md:text-sm font-mono font-semibold">GEST1006 • Chapter 7</span>
+    </div>
+
+    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+        本課教材為 <strong class="text-indigo-950 font-bold">Logic and Reasoning for Business（商業邏輯與推理）</strong> 第 7 課 <strong class="text-rose-700 font-bold">Chapter 7 - Propositional Logic II: Validity and Synthetic Methods</strong>，涵蓋 <strong class="text-indigo-950 font-bold">Valid and Invalid Arguments（有效與無效論據、前提與結論、條件陳述四種形式、肯定前件 Form i 與否定後件 Form iii 有效、肯定後件 Form ii 與否定前件 Form iv 無效謬誤）</strong>、<strong class="text-teal-950 font-bold">Other Valid Form of Arguments（分離三段論 Disjunctive syllogism 與假設三段論 Hypothetical syllogism）</strong>、<strong class="text-purple-950 font-bold">Testing Validity of An Argument — The Truth Table Method（真值表建構六步驟、原子命題／前提拆解／前提／結論排列、範例 1 與範例 2、練習 1 與練習 2）</strong>、<strong class="text-rose-950 font-bold">The Short Method（前向鏈 Forward Chaining、後向鏈 Backward Chaining、歸謬法 Reductio ad Absurdum / 減少的荒謬、範例 3–4 與練習 3–9）</strong>，以及 <strong class="text-amber-950 font-bold">Review of Previous Lectures &amp; Practical Exercise（先前講座回顧：MPP、MTT、Disjunctive Syllogism、Conjunctive Syllogism、Hypothetical Syllogism、無效謬誤與真值練習題組）</strong>。本課主色採用 <strong class="text-indigo-700 font-bold">Indigo（靛藍）</strong>，搭配 <strong class="text-teal-700 font-bold">Teal</strong>、<strong class="text-purple-700 font-bold">Purple</strong> 與 <strong class="text-amber-700 font-bold">Amber</strong> 標示不同層次與考點。
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+        <a href="#part07-1" class="block p-3.5 bg-indigo-50/70 rounded-xl border border-indigo-200 hover:border-indigo-500 hover:bg-indigo-100/60 transition">
+            <span class="font-extrabold text-indigo-800 text-sm block mb-1">1. Valid &amp; Invalid Arguments</span>
+            <p class="text-slate-700 text-xs leading-snug">論據結構、有效性與條件陳述四種形式（Form i–iv）。</p>
+        </a>
+        <a href="#part07-2" class="block p-3.5 bg-teal-50/70 rounded-xl border border-teal-200 hover:border-teal-500 hover:bg-teal-100/60 transition">
+            <span class="font-extrabold text-teal-800 text-sm block mb-1">2. Other Valid Forms</span>
+            <p class="text-slate-700 text-xs leading-snug">分離三段論與假設三段論真值驗證及 Exercise 1。</p>
+        </a>
+        <a href="#part07-3" class="block p-3.5 bg-purple-50/70 rounded-xl border border-purple-200 hover:border-purple-500 hover:bg-purple-100/60 transition">
+            <span class="font-extrabold text-purple-800 text-sm block mb-1">3. The Truth Table Method</span>
+            <p class="text-slate-700 text-xs leading-snug">真值表六步驟、範例 1–2、練習 2 與符號化解析。</p>
+        </a>
+        <a href="#part07-4" class="block p-3.5 bg-rose-50/70 rounded-xl border border-rose-200 hover:border-rose-500 hover:bg-rose-100/60 transition">
+            <span class="font-extrabold text-rose-800 text-sm block mb-1">4. The Short Method</span>
+            <p class="text-slate-700 text-xs leading-snug">前向／後向鏈、歸謬法、範例 3–4 與練習 3–9。</p>
+        </a>
+        <a href="#part07-5" class="block p-3.5 bg-amber-50/70 rounded-xl border border-amber-200 hover:border-amber-500 hover:bg-amber-100/60 transition">
+            <span class="font-extrabold text-amber-800 text-sm block mb-1">5. Review &amp; Practical Exercise</span>
+            <p class="text-slate-700 text-xs leading-snug">有效／無效三段論總覽與真值填空選擇題組。</p>
+        </a>
+    </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- PART 07-1 - VALID AND INVALID ARGUMENTS                        -->
+<!-- ============================================================== -->
+<section id="part07-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-indigo-200 space-y-8">
+    <div class="border-b border-indigo-200 pb-4 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-3">
-            <div class="bg-blue-100 text-blue-700 px-3.5 py-1.5 rounded-lg text-base md:text-lg font-bold">Ch 7</div>
-            <div>
-                <h2 class="text-xl md:text-2xl font-bold text-slate-900">Propositional Logic II: Validity &amp; Synthetic Methods (命題邏輯 II：有效性與綜合推演方法)</h2>
-                <p class="text-xs md:text-sm text-slate-500 mt-0.5">重點整理與高頻考點總覽（論據有效性、推論形式、真值表法、簡捷法／歸謬法）</p>
-            </div>
+            <span class="px-4 py-1.5 rounded-xl bg-indigo-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Valid and Invalid Arguments (有效與無效論據及條件陳述四形式)</h3>
         </div>
-        <div class="bg-blue-50 text-blue-800 border border-blue-200 px-3 py-1 rounded-lg text-xs md:text-sm font-mono font-bold self-start sm:self-auto">
-            GEST1006 • Chapter 7
-        </div>
+        <span class="px-3 py-1 rounded-md bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs md:text-sm font-mono">Slides 3–12</span>
     </div>
 
-    <!-- 考點總覽卡片 -->
-    <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 md:p-6 space-y-3">
-        <h3 class="font-bold text-amber-950 text-base md:text-lg flex items-center gap-2">
-            <i class="fa-solid fa-bullseye text-amber-600"></i>
-            Chapter 7 核心考點速覽（Exam Focus）
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs md:text-sm">
-            <div class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-2xs space-y-1">
-                <strong class="text-blue-700 block font-bold">考點 1：有效 vs. 無效與真假區分</strong>
-                <p class="text-slate-700">命題有「真假」，論據有「有效／無效」。前提全真時結論必真即為<strong>有效（Valid）</strong>。</p>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-2xs space-y-1">
-                <strong class="text-blue-700 block font-bold">考點 2：條件四式與兩大謬誤</strong>
-                <p class="text-slate-700">MPP（有效）、MTT（有效）；<strong>肯定後件</strong>與<strong>否定前件</strong>皆為<strong>無效謬誤（Invalid）</strong>。</p>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-2xs space-y-1">
-                <strong class="text-blue-700 block font-bold">考點 3：三段論與真值表檢驗</strong>
-                <p class="text-slate-700">分離三段論、假設三段論有效；真值表只要出現<strong>前提全真但結論假</strong>即<strong>無效</strong>。</p>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-2xs space-y-1">
-                <strong class="text-blue-700 block font-bold">考點 4：簡捷法（歸謬法）判定規則</strong>
-                <p class="text-slate-700">先設<strong>前提真且結論假</strong>：<strong>出現矛盾（Inconsistency）＝有效</strong>；<strong>無矛盾＝無效</strong>。</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- 1. 論據結構、有效／無效定義與條件式四種形式 -->
+    <!-- 論據定義、有效性與條件陳述四種形式 -->
     <div class="space-y-4">
-        <h3 class="font-bold text-slate-900 text-lg md:text-xl flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-blue-600"></div>
-            1. Valid vs. Invalid Arguments &amp; Four Conditional Forms（有效／無效論據與條件四式）
-        </h3>
+        <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+            <span>Argument, Validity &amp; Four Forms of Conditional Arguments (論據定義、有效與無效、四種形式)</span>
+        </h4>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- 左卡：論據定義與有效性 -->
-            <div class="bg-slate-50 p-5 md:p-6 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="font-bold text-blue-800 text-base md:text-lg flex items-center gap-2">
-                    <i class="fa-solid fa-scale-balanced text-blue-600"></i> 論據結構與有效性核心定義
-                </h4>
-                <ul class="space-y-2.5 text-sm md:text-base text-slate-700">
-                    <li class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-                        <strong class="text-slate-900">組成結構：</strong>由述句或命題（Statements / Propositions）組成，包含<strong>前提（Premises）</strong>與<strong>結論（Conclusion）</strong>兩部分。
-                    </li>
-                    <li class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-                        <strong class="text-emerald-700">有效論據（Valid Argument）：</strong>結論在邏輯上必然從前提推出；在命題邏輯中，指<strong>前提為真蘊涵結論為真</strong>（若前提全真，結論必真）。
-                    </li>
-                    <li class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-                        <strong class="text-rose-700">無效論據（Invalid Argument）：</strong>存在至少一種情況使前提全真但結論為假，結論並非必然推出。
-                    </li>
-                    <li class="bg-blue-50/80 p-3.5 rounded-xl border border-blue-200 text-xs md:text-sm text-blue-950">
-                        <strong>【必考辨析】真假 vs. 有效／無效：</strong>述句或命題只有<strong>真（True）或假（False）</strong>；論據只有<strong>有效（Valid）或無效（Invalid）</strong>。有效論據即使前提或結論在現實中為假，只要推論結構保證「前提真則結論必真」仍屬有效。
-                    </li>
+        <div class="bg-indigo-50/60 border-l-4 border-indigo-600 border border-indigo-200 rounded-r-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="space-y-2 pl-2">
+                <div class="font-bold text-indigo-900 text-base md:text-lg">■ Recall “What is an argument (<strong class="text-rose-700 font-bold">論據</strong>) ?”</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- It is made up of <strong class="text-indigo-950 font-semibold">statements or propositions</strong></li>
+                    <li>- It has <strong class="text-rose-700 font-bold">two parts: premises and conclusion</strong></li>
+                    <li class="pl-4">◆ If the conclusion follows logically from the premises, the argument is <strong class="text-emerald-700 font-bold">valid (<strong class="text-emerald-800">有效</strong>)</strong></li>
+                    <li class="pl-4">◆ If the conclusion does not follow logically from the premises, the argument is <strong class="text-rose-700 font-bold">invalid (<strong class="text-rose-800">無效</strong>)</strong></li>
                 </ul>
             </div>
 
-            <!-- 右卡：條件陳述四種形式 -->
-            <div class="bg-slate-50 p-5 md:p-6 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="font-bold text-blue-800 text-base md:text-lg flex items-center gap-2">
-                    <i class="fa-solid fa-code-branch text-indigo-600"></i> 條件論據四種形式（肯定／否定前件與後件）
-                </h4>
-                <p class="text-xs md:text-sm text-slate-600">
-                    以條件句 $p \to q$ 為基礎（$p$ 為前件 Antecedent，$q$ 為後件 Consequent），肯定或否定前後件共有 4 種形式：
-                </p>
-                <div class="space-y-2.5 text-xs md:text-sm">
-                    <div class="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-2xs flex items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <strong class="text-emerald-800 block">(i) 肯定前件（Affirming the Antecedent / MPP）</strong>
-                            <div class="font-mono text-slate-800">$p \to q,\; p \;\therefore\; q$</div>
-                            <p class="text-slate-600">例：若洗碗（$p$）則太太開心（$q$）；洗碗了（$p$）$\therefore$ 太太開心（$q$）。</p>
-                        </div>
-                        <div class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg font-bold shrink-0">VALID</div>
-                    </div>
+            <div class="space-y-2 pl-2 pt-2 border-t border-indigo-200/70">
+                <div class="font-bold text-indigo-900 text-base md:text-lg">■ Validity in Propositional Logic &amp; Truth Value Distinction (命題邏輯中的有效性與真假值區分)</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- In propositional logic, the <strong class="text-rose-700 font-bold">validity of an argument</strong> means that the <strong class="text-indigo-950 font-semibold">truth of premises implies the truth of the conclusion</strong></li>
+                    <li>- In this instance, <strong class="text-rose-700 font-semibold">if the premises are true, then the conclusion must be true</strong></li>
+                    <li>- <strong class="text-amber-800 font-bold">Note:</strong> A <strong class="text-teal-800 font-semibold">statement or proposition</strong> is either <strong class="text-emerald-700 font-bold">true or false</strong>. An <strong class="text-purple-800 font-semibold">argument</strong> is either <strong class="text-emerald-700 font-bold">valid or invalid</strong>.</li>
+                </ul>
+            </div>
 
-                    <div class="bg-white p-3.5 rounded-xl border border-rose-200 shadow-2xs flex items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <strong class="text-rose-800 block">(ii) 肯定後件（Affirming the Consequent）— 謬誤</strong>
-                            <div class="font-mono text-slate-800">$p \to q,\; q \;\therefore\; p$</div>
-                            <p class="text-slate-600">例：若得流感（$p$）會發燒（$q$）；現在發燒（$q$）$\therefore$ 必得流感（$p$）。（發燒可由其他原因引起）</p>
-                        </div>
-                        <div class="bg-rose-100 text-rose-800 px-2.5 py-1 rounded-lg font-bold shrink-0">INVALID</div>
-                    </div>
+            <div class="space-y-2 pl-2 pt-2 border-t border-indigo-200/70">
+                <div class="font-bold text-indigo-900 text-base md:text-lg">■ Argument Based on Conditional Statements &amp; Four Possible Forms (基於條件陳述的論據與四種形式)</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- A <strong class="text-indigo-950 font-semibold">common form of an argument is based on a conditional statement</strong></li>
+                    <li>- A <strong class="text-teal-900 font-semibold">conclusion is reached by affirming or denying the conditional statement</strong></li>
+                    <li>- Each <strong class="text-rose-700 font-bold">antecedent (<strong class="text-rose-800">前因</strong>)</strong> or <strong class="text-purple-700 font-bold">consequent (<strong class="text-purple-800">結果</strong>)</strong> of the conditional (<strong class="text-indigo-800 font-semibold">有條件的</strong>) statement can be either <strong class="text-emerald-700 font-semibold">affirmed or denied</strong>, <strong class="text-rose-700 font-bold">four possible forms</strong>:</li>
+                    <li class="pl-4">◆ <strong class="text-indigo-900">Affirming the antecedent:</strong> $p \rightarrow q$, $p \therefore q$</li>
+                    <li class="pl-4">◆ <strong class="text-indigo-900">Affirming the consequent:</strong> $p \rightarrow q$, $q \therefore p$</li>
+                    <li class="pl-4">◆ <strong class="text-indigo-900">Denying the consequent:</strong> $p \rightarrow q$, $\sim q \therefore \sim p$</li>
+                    <li class="pl-4">◆ <strong class="text-indigo-900">Denying the antecedent:</strong> $p \rightarrow q$, $\sim p \therefore \sim q$</li>
+                    <li class="pl-4">▸ <strong class="text-rose-700 font-bold">Note:</strong> <strong class="text-emerald-800 font-bold">only form (i) and (iii) of the of the above arguments are valid, the other two are invalid.</strong></li>
+                </ul>
+            </div>
 
-                    <div class="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-2xs flex items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <strong class="text-emerald-800 block">(iii) 否定後件（Denying the Consequent / MTT）</strong>
-                            <div class="font-mono text-slate-800">$p \to q,\; \neg q \;\therefore\; \neg p$</div>
-                            <p class="text-slate-600">例：若為美國總統（$p$）必為美國公民（$q$）；非美國公民（$\neg q$）$\therefore$ 非美國總統（$\neg p$）。</p>
-                        </div>
-                        <div class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-lg font-bold shrink-0">VALID</div>
-                    </div>
+            <!-- Collapsible Example: Rainy day & wet floor argument (Slide 3) -->
+            <div class="border border-indigo-300 rounded-xl overflow-hidden bg-white mt-2">
+                <button type="button" onclick="toggleCard('ex07-1-1')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Example (Slide 3): The floor will be wet if it is a rainy day</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white font-mono">
+                    <p>The floor will be wet if it is a rainy day. &nbsp;&larr;&nbsp; <span class="font-sans font-bold text-indigo-800">premise (前提)</span></p>
+                    <p>It is a rainy day. &nbsp;&larr;&nbsp; <span class="font-sans font-bold text-indigo-800">premise (前提)</span></p>
+                    <p>---------------------------------------------------</p>
+                    <p>&there4;&nbsp; The floor will be wet. &nbsp;&larr;&nbsp; <span class="font-sans font-bold text-emerald-700">conclusion (結論)</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-                    <div class="bg-white p-3.5 rounded-xl border border-rose-200 shadow-2xs flex items-start justify-between gap-3">
-                        <div class="space-y-1">
-                            <strong class="text-rose-800 block">(iv) 否定前件（Denying the Antecedent）— 謬誤</strong>
-                            <div class="font-mono text-slate-800">$p \to q,\; \neg p \;\therefore\; \neg q$</div>
-                            <p class="text-slate-600">例：車有汽油（$p$）就能開（$q$）；沒汽油（$\neg p$）$\therefore$ 不能開（$\neg q$）。（沒油仍可能因其他原因無法開動）</p>
+    <!-- 有效形式（Form i & Form iii）與無效形式（Form ii & Form iv） -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+            <span>Valid vs. Invalid Conditional Argument Forms (肯定前件、否定後件、肯定後件謬誤與否定前件謬誤)</span>
+        </h4>
+
+        <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="space-y-2 pl-2">
+                <div class="font-bold text-emerald-800 text-base md:text-lg">■ The following form of argument is valid — Affirming the antecedent (form i)</div>
+                <ul class="space-y-1 pl-6 font-mono text-sm">
+                    <li>- <span class="font-sans text-slate-800">Symbolic form:</span> $p \rightarrow q$, $p$, $q$</li>
+                    <li>- <span class="font-sans text-slate-800">Example: If I do the dishes(p), then my wife will be happy with me(q). I do the dishes(p). Therefore, my wife is happy with me(q).</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2 pl-2 pt-2 border-t border-teal-200/70">
+                <div class="font-bold text-emerald-800 text-base md:text-lg">■ The following form of argument is valid — Denying the consequent (form iii)</div>
+                <ul class="space-y-1 pl-6 font-mono text-sm">
+                    <li>- <span class="font-sans text-slate-800">Symbolic form:</span> $p \rightarrow q$, $\sim q$, $\sim p$</li>
+                    <li>- <span class="font-sans text-slate-800">Example: If I’m the POTUS(p), then I’m an American citizen(q). I’m not an American citizen(~q). Therefore, I’m not the POTUS(~p).</span></li>
+                </ul>
+            </div>
+
+            <div class="space-y-2 pl-2 pt-2 border-t border-teal-200/70">
+                <div class="font-bold text-rose-800 text-base md:text-lg">■ The following form of argument is invalid — Affirming the Consequent (form ii) / Fallacy of affirming the consequent</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- <strong class="text-rose-700 font-semibold">We can infer the truth of the consequent from the truth of the antecedent, but we cannot infer the truth of the antecedent from the truth of the consequent.</strong></li>
+                    <li class="font-mono text-sm">- $p \rightarrow q$, $q \therefore p$</li>
+                    <li>- <strong class="text-amber-800">If it is a rainy day, then the floor is wet. However, it dose not mean that when the floor is wet, it must be a rainy day.</strong></li>
+                    <li>- <strong class="text-indigo-900">Recall:</strong> If I have a flu, then I will have a fever. I have a fever. Therefore, I have a flu.</li>
+                </ul>
+
+                <!-- Collapsible Example: Floor will be wet (q) if rainy day (p) - Form ii (Slide 9) -->
+                <div class="border border-rose-200 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex07-1-2')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                        <span>Example (Slide 9): Affirming the Consequent argument layout</span>
+                        <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                    </button>
+                    <div id="ex07-1-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1 bg-white font-mono">
+                        <p>The floor will be wet(q) if it is a rainy day(p).</p>
+                        <p>The floor is wet(q)</p>
+                        <p>---------------------------------------------------</p>
+                        <p>&there4;&nbsp; It is a rainy day(p).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2 pl-2 pt-2 border-t border-teal-200/70">
+                <div class="font-bold text-rose-800 text-base md:text-lg">■ The following form of argument is invalid — Denying the Antecedent (form iv) / Fallacy of denying the antecedent</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- <strong class="text-rose-700 font-semibold">We can infer the falsity of the antecedent from the falsity of the consequent, but we cannot infer the falsity of the consequent from the falsity of the antecedent</strong></li>
+                    <li class="font-mono text-sm">- $p \rightarrow q$, $\sim p \therefore \sim q$</li>
+                    <li>- <strong class="text-amber-800">If it is a rainy day, then the floor is wet. However, even if it is not a rainy day, we cannot infer that the floor is not wet or cannot be wet.</strong></li>
+                    <li>- <strong class="text-indigo-900">Recall:</strong> If there is gas in the car, then the car can run. There is no gas in the car. Therefore, the car cannot run.</li>
+                </ul>
+
+                <!-- Collapsible Example: Floor will be wet (q) if rainy day (p) - Form iv (Slide 10) -->
+                <div class="border border-rose-200 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex07-1-3')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                        <span>Example (Slide 10): Denying the Antecedent argument layout</span>
+                        <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                    </button>
+                    <div id="ex07-1-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1 bg-white font-mono">
+                        <p>The floor will be wet(q) if it is a rainy day(p).</p>
+                        <p>It is not a rainy day(~p).</p>
+                        <p>---------------------------------------------------</p>
+                        <p>&there4;&nbsp; The floor will not be wet(~q).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- PART 07-2 - OTHER VALID FORM OF ARGUMENTS                      -->
+<!-- ============================================================== -->
+<section id="part07-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-teal-200 space-y-8">
+    <div class="border-b border-teal-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-teal-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Other Valid Form of Arguments (分離三段論、假設三段論與 Exercise 1)</h3>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-teal-50 text-teal-900 border border-teal-200 text-xs md:text-sm font-mono">Slides 13–17</span>
+    </div>
+
+    <!-- Disjunctive Syllogism & Hypothetical Syllogism -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-teal-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-teal-600 rounded-full shrink-0"></span>
+            <span>Disjunctive Syllogism &amp; Hypothetical Syllogism (分離三段論與假設三段論)</span>
+        </h4>
+
+        <div class="bg-teal-50/55 border border-teal-200 rounded-xl p-5 space-y-4 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="space-y-2 pl-2">
+                <div class="font-bold text-teal-900 text-base md:text-lg">■ Disjunctive syllogism (<strong class="text-rose-700 font-bold">分離三段論</strong>)</div>
+                <ul class="space-y-1 pl-6 font-mono text-sm">
+                    <li>- $p \lor q$</li>
+                    <li>- $\sim p$</li>
+                    <li>- $q$</li>
+                </ul>
+
+                <!-- Collapsible Example & Truth Table: Steven rich father / rich wife (Slides 13-14) -->
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex07-2-1')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                        <span>Example &amp; Truth Table (Slides 13–14): Steven rich father or rich wife</span>
+                        <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                    </button>
+                    <div id="ex07-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-3 bg-white">
+                        <p><strong>Example:</strong> Steven has a rich father or rich wife. He does not have a rich father. So he has a rich wife.</p>
+                        <p class="font-mono">A: Steven has a rich father &nbsp;|&nbsp; W: Steven has a rich wife &nbsp;|&nbsp; $A \lor W$, $\sim A \therefore W$</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full max-w-md border-collapse border border-slate-300 text-center font-mono text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-teal-100 text-teal-950">
+                                        <th class="border border-slate-300 px-3 py-1.5">A</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">W</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">A &or; W</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td></tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="bg-rose-100 text-rose-800 px-2.5 py-1 rounded-lg font-bold shrink-0">INVALID</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-2 pl-2 pt-3 border-t border-teal-200/70">
+                <div class="font-bold text-teal-900 text-base md:text-lg">■ Hypothetical syllogism (<strong class="text-rose-700 font-bold">假設三段論</strong>)</div>
+                <ul class="space-y-1 pl-6 font-mono text-sm">
+                    <li>- $p \rightarrow q$</li>
+                    <li>- $q \rightarrow r$</li>
+                    <li>- $p \rightarrow r$</li>
+                </ul>
+
+                <!-- Collapsible Example & Verification Truth Table: GEST1006 exercises (Slides 14-16) -->
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex07-2-2')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                        <span>Example &amp; Verification Truth Table (Slides 14–16): Verify Hypothetical syllogism</span>
+                        <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                    </button>
+                    <div id="ex07-2-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-3 bg-white">
+                        <p><strong>Example:</strong> If you do all exercises in the assignments, you can learn GEST1006 well. If you learn GEST1006 well, you can get better grade in the course. So if you do all exercises in the assignments, you can get better grade in GEST1006.</p>
+                        <p class="font-mono">E: You do all exercises in the assignment &nbsp;|&nbsp; L: You can learn GEST1006 well &nbsp;|&nbsp; G: You can get better grade in GEST1006 &nbsp;|&nbsp; $E \rightarrow L$, $L \rightarrow G \therefore E \rightarrow G$</p>
+                        <p class="font-semibold text-teal-900">Verify the validity of the Hypothetical syllogism (<strong class="text-rose-700">假設三段論</strong>): $p \rightarrow q$, $q \rightarrow r$, $p \rightarrow r$</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full max-w-xl border-collapse border border-slate-300 text-center font-mono text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-teal-100 text-teal-950">
+                                        <th class="border border-slate-300 px-3 py-1.5">p</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">q</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">r</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">p &rarr; q</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">q &rarr; r</th>
+                                        <th class="border border-slate-300 px-3 py-1.5">p &rarr; r</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                    <tr><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">F</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td><td class="border border-slate-300 px-3 py-1.5">T</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Exercise 1 & Solution (Slides 16-17) -->
+            <div class="space-y-2 pl-2 pt-3 border-t border-teal-200/70">
+                <div class="font-bold text-teal-950 text-base md:text-lg">■ Exercise 1: Determine whether the following arguments are valid (Slides 16–17)</div>
+                <div class="border border-teal-300 rounded-xl overflow-hidden bg-white mt-2">
+                    <button type="button" onclick="toggleCard('ex07-2-3')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                        <span>Exercise 1 &amp; Solution (Slides 16–17): Four statements &amp; John's wife in Macau solution</span>
+                        <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                    </button>
+                    <div id="ex07-2-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                        <ul class="list-disc pl-6 space-y-1">
+                            <li>If John’s wife is in Macau, John would not be cooking his own foods. But John is cooking his own foods, so his wife is not in Macau.</li>
+                            <li>The Apple iPhone or the Samsung phone was developed by Steve Jobs. The Apple iPhone was developed by Steve Jobs. So the Samsung phone was not developed by Steve Jobs.</li>
+                            <li>If my boy-friend has been disloyal (<strong class="text-rose-700">不忠的</strong>) to me, he would buy me flowers in normal days. Now he brought me bundle of flowers in a normal day. So he must have been disloyal to me.</li>
+                            <li>Coco is either a student of the AIM or a student of the FM. She is not a student of the AIM. Therefore, she is a student of the FM.</li>
+                        </ul>
+                        <div class="pt-2 border-t border-slate-200 font-mono space-y-1">
+                            <p class="font-sans font-bold text-emerald-800">Exercise 1 (Solution):</p>
+                            <p>If John’s wife is in Macau, John would not be cooking his own foods. But John is cooking his own foods, so his wife is not in Macau.</p>
+                            <p>M: John’s wife is in Macau &nbsp;|&nbsp; C: John cooking his own foods &nbsp;|&nbsp; $M \rightarrow \sim C$, $C \therefore \sim M$ &nbsp;|&nbsp; <strong class="font-sans text-emerald-700">Ans.: It is Valid</strong></p>
+                            <p class="font-sans text-xs text-slate-600">（其餘三題按教材第 16–17 頁僅列題目未附解答；完整解析已補齊：第 2 題為肯定析取項無效謬誤 Invalid；第 3 題為肯定後件無效謬誤 Invalid；第 4 題為分離三段論 Valid。）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- PART 07-3 - THE TRUTH TABLE METHOD                             -->
+<!-- ============================================================== -->
+<section id="part07-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-purple-200 space-y-8">
+    <div class="border-b border-purple-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-purple-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Testing Validity of An Argument — The Truth Table Method (真值表法)</h3>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-purple-50 text-purple-900 border border-purple-200 text-xs md:text-sm font-mono">Slides 18–35, 72–76, 80</span>
+    </div>
+
+    <!-- 真值表建構六步驟與結構佈局 -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-purple-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-purple-600 rounded-full shrink-0"></span>
+            <span>Steps for Constructing a Truth Table &amp; Table Layout (真值表六步驟與表格位置配置)</span>
+        </h4>
+
+        <div class="bg-purple-50/55 border border-purple-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="space-y-2 pl-2">
+                <div class="font-bold text-purple-900 text-base md:text-lg">■ Testing Validity of An Argument &amp; The steps for constructing a truth table (Slides 18–19)</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- When an argument is <strong class="text-indigo-950 font-semibold">accurately put into propositional form</strong>, its <strong class="text-rose-700 font-bold">deductive validity</strong> can then be tested using <strong class="text-purple-800 font-semibold">the truth table method, or the short method, or other method that discussed at a later stage</strong></li>
+                    <li>- <strong class="text-rose-700 font-bold">The steps for constructing a truth table:</strong></li>
+                    <li class="pl-4">1. <strong class="text-indigo-900">List the atomic statements at the top left corner of the table</strong></li>
+                    <li class="pl-4">2. <strong class="text-indigo-900">List the premises of the argument in the middle position at the top of the table (with the break-down of premises on the left-most of middle position and the premises on the right-most of the middle position)</strong></li>
+                    <li class="pl-4">3. <strong class="text-indigo-900">List the conclusion of the argument at the top right corner of the table</strong></li>
+                    <li class="pl-4">4. <strong class="text-indigo-900">List all the possible combinations of the truth values of the atomic statements on the left hand side of the table</strong></li>
+                    <li class="pl-4">5. <strong class="text-indigo-900">Determine the truth value of each premise and the conclusion for each combination, according to the truth values of the atomic statements</strong></li>
+                </ul>
+            </div>
+
+            <!-- Collapsible Figure: Truth table layout diagram (Slide 20) -->
+            <div class="border border-purple-300 rounded-xl overflow-hidden bg-white mt-2">
+                <button type="button" onclick="toggleCard('fig07-3-1')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Layout Diagram (Slide 20): Truth table header &amp; body regions</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="fig07-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-center font-semibold border border-slate-300 rounded-lg overflow-hidden">
+                        <div class="p-3 bg-purple-100 text-purple-950 border-b md:border-b-0 md:border-r border-slate-300">The top left corner, place the atomic Statements</div>
+                        <div class="p-3 bg-indigo-100 text-indigo-950 border-b md:border-b-0 md:border-r border-slate-300">The top middle of the table, list the premises of argument</div>
+                        <div class="p-3 bg-emerald-100 text-emerald-950">The top right corner of the table, list the conclusion of argument</div>
+                        <div class="p-3 bg-slate-50 text-slate-700 border-t md:border-r border-slate-300">List the possible combination of truth values of the atomic statements</div>
+                        <div class="p-3 bg-amber-50 text-amber-950 border-t md:border-r border-slate-300">The breakdown of premises list in here</div>
+                        <div class="p-3 bg-teal-50 text-teal-950 border-t border-slate-300">Determine the truth values of each premises and conclusion</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 2. 其他有效論據形式與 Exercise 1 -->
-    <div class="space-y-4 border-t border-slate-100 pt-6">
-        <h3 class="font-bold text-slate-900 text-lg md:text-xl flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-indigo-600"></div>
-            2. Other Valid Argument Forms &amp; Exercise 1（其他有效論據形式與習題 1）
-        </h3>
+    <!-- 範例 1、範例 2、練習 2 與命題符號化補充 -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+            <span>Truth Table Examples, Exercise 2 &amp; Argument Symbolization (範例 1–2、練習 2 與符號化補充)</span>
+        </h4>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-blue-50/60 p-5 rounded-2xl border border-blue-100 space-y-2">
-                <h4 class="font-bold text-blue-900 text-base">Disjunctive Syllogism（分離三段論）— 有效</h4>
-                <div class="font-mono text-sm bg-white p-3 rounded-xl border border-blue-200 text-blue-900 font-bold">
-                    $p \lor q,\; \neg p \;\therefore\; q$
+        <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <!-- Collapsible Example 1: Frog comic strip (Slides 21-26, 72) -->
+            <div class="border border-purple-300 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-3-1')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Example 1 (Slides 21–26, 72): Frog comic strip truth table &amp; textbook approach</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-3 bg-white">
+                    <p><strong>Example 1:</strong> The frog in a comic strip (<strong class="text-rose-700">漫畫</strong>) explains why he did not turn into a prince after a woman had kissed him: "The kiss of a beautiful woman will turn me back into a prince. You kissed me but I did not turn back into a prince. This means that you are not a beautiful woman.”</p>
+                    <p class="font-mono">Let B = You are a beautiful woman &nbsp;|&nbsp; K = You kiss me &nbsp;|&nbsp; P = I will turn back into a prince &nbsp;|&nbsp; $(B \&amp; K) \rightarrow P$, $K \&amp; \sim P \therefore \sim B$ (Slide 72 亦列 $(K \&amp; B) \rightarrow P$, $K \&amp; \sim P \therefore \sim B$)</p>
+                    <p class="text-emerald-800 font-semibold">The argument is valid. As there is only one case (out of 8) in which the premises are true and its corresponding conclusion also be true.</p>
                 </div>
-                <p class="text-xs md:text-sm text-slate-700">
-                    <strong>範例：</strong>Steven 有富爸爸或富妻子（$A \lor W$）；他沒有富爸爸（$\neg A$）$\therefore$ 他有富妻子（$W$）。
-                </p>
             </div>
 
-            <div class="bg-indigo-50/60 p-5 rounded-2xl border border-indigo-100 space-y-2">
-                <h4 class="font-bold text-indigo-900 text-base">Hypothetical Syllogism（假設三段論）— 有效</h4>
-                <div class="font-mono text-sm bg-white p-3 rounded-xl border border-indigo-200 text-indigo-900 font-bold">
-                    $p \to q,\; q \to r \;\therefore\; p \to r$
+            <!-- Collapsible Example 2: Tuition fee argument (Slides 27-30, 73-74) -->
+            <div class="border border-purple-300 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-3-2')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Example 2 (Slides 27–30, 73–74): Tuition fee argument, necessary condition &amp; invalid result</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-3-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-3 bg-white">
+                    <p><strong>Example 2:</strong> "A necessary condition that must be satisfied if our university is to become an outstanding institution is the addition of scholars-teachers to the faculty. The university will hire such people just in case tuition is raised. Consequently, if we raise the tuition, our university will become an outstanding institution."</p>
+                    <p class="font-mono">Let O = Our university will become an outstanding institution &nbsp;|&nbsp; A = Scholar-teachers are added to the faculty &nbsp;|&nbsp; R = The tuition is raised &nbsp;|&nbsp; $\sim A \rightarrow \sim O$, $A \rightarrow R \therefore R \rightarrow O$</p>
+                    <p class="text-rose-800 font-semibold">As there exists at least one row (i.e. row 5 or 7) which the premises are true but the conclusion is false. The argument is INVALID.</p>
+                    <p class="text-xs text-slate-600"><strong>Slide 73 Note:</strong> “Addition of scholars-teachers to the faculty” is the necessary condition for “our university is to become an outstanding institute”, i.e. O only if A or if not A then not O or $\sim A \rightarrow \sim O$; contrapositive law allows $O \rightarrow A$. “x only if y” – y is a necessary condition for x, i.e. “if not y then not x”, or “if x then y” (Source: slide #64).</p>
                 </div>
-                <p class="text-xs md:text-sm text-slate-700">
-                    <strong>範例：</strong>做完作業習題（$E$）能學好 GEST1006（$L$）；學好 GEST1006（$L$）能拿更好成績（$G$）$\therefore$ 做完習題能拿更好成績（$E \to G$）。
-                </p>
             </div>
-        </div>
 
-        <!-- Exercise 1 解答表 -->
-        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-            <h4 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                <i class="fa-solid fa-pen-to-square text-blue-600"></i> Exercise 1 考點演練（判斷有效／無效）
-            </h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                        <strong class="text-slate-900">1. John 煮飯與妻子在澳門</strong>
-                        <strong class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded font-bold">VALID</strong>
-                    </div>
-                    <p class="text-slate-700">妻子在澳門（$M$）則不自己煮飯（$\neg C$）；現在自己煮飯（$C$）$\therefore$ 妻子不在澳門（$\neg M$）。屬 MTT（$M \to \neg C,\; C \therefore \neg M$）。</p>
-                </div>
-
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                        <strong class="text-slate-900">2. iPhone 或 Samsung 由 Steve Jobs 開發</strong>
-                        <strong class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded font-bold">INVALID</strong>
-                    </div>
-                    <p class="text-slate-700">形式為 $I \lor S,\; I \therefore \neg S$。析取式（$\lor$）可兩者皆真，肯定其中一項不能否定另一項。</p>
-                </div>
-
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                        <strong class="text-slate-900">3. 男友不忠與平常送花</strong>
-                        <strong class="bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded font-bold">INVALID</strong>
-                    </div>
-                    <p class="text-slate-700">形式為 $D \to F,\; F \therefore D$。屬於<strong>肯定後件謬誤（Fallacy of Affirming the Consequent）</strong>。</p>
-                </div>
-
-                <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
-                    <div class="flex items-center justify-between gap-2">
-                        <strong class="text-slate-900">4. Coco 就讀 AIM 或 FM</strong>
-                        <strong class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded font-bold">VALID</strong>
-                    </div>
-                    <p class="text-slate-700">形式為 $A \lor F,\; \neg A \therefore F$。屬於<strong>分離三段論（Disjunctive Syllogism）</strong>。</p>
+            <!-- Collapsible Exercise 2 & Additional Symbolization / Modus Slides (Slides 31-35, 75-76, 80) -->
+            <div class="border border-purple-300 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-3-3')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Exercise 2 &amp; Slides 75–76, 80: Body divisible / mind indivisible &amp; truth table proofs</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-3-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                    <p><strong>Exercise 2:</strong> Symbolize and test the validity of the following argument with a truth table “Body is by nature divisible. If so and if mind and body are one and the same, then mind is also divisible. However, the mind is entirely indivisible. Consequently, mind and body are not the same.”</p>
+                    <p class="font-mono">Let B = Body is divisible &nbsp;|&nbsp; S = Mind and body are one and the same &nbsp;|&nbsp; M = Mind is divisible &nbsp;|&nbsp; B, $(B \&amp; S) \rightarrow M$, $\sim M \therefore \sim S$</p>
+                    <p class="text-emerald-800 font-semibold">The argument is valid. As the only one case (out of 8) in which the premises are true while its corresponding conclusion is true.</p>
+                    <p class="text-xs text-slate-600"><strong>Slides 75–76:</strong> Modus Ponendo Ponens ($p \rightarrow q$, $p \therefore q$ — valid) 與 Fallacy of Affirming Consequent ($p \rightarrow q$, $q \therefore p$ — invalid) 真值表證明；<strong>Slide 80:</strong> Exercise 2 符號化重述。</p>
                 </div>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- 3. 真值表法檢驗有效性 -->
-    <div class="space-y-4 border-t border-slate-100 pt-6">
-        <h3 class="font-bold text-slate-900 text-lg md:text-xl flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-emerald-600"></div>
-            3. Testing Validity — The Truth Table Method（真值表法步驟與經典案例）
-        </h3>
-
-        <div class="bg-slate-50 p-5 md:p-6 rounded-2xl border border-slate-200 space-y-4">
-            <h4 class="font-bold text-slate-900 text-base md:text-lg">建構真值表五步驟（Steps for Constructing a Truth Table）</h4>
-            <ol class="list-decimal list-inside text-xs md:text-sm text-slate-700 space-y-2 bg-white p-4 rounded-xl border border-slate-200">
-                <li><strong>列原子述句（左上角）：</strong>列出所有基本原子述句（Atomic Statements）。</li>
-                <li><strong>列前提（上方中間）：</strong>列出論據各前提，前提拆解項放中間偏左，完整前提放中間偏右。</li>
-                <li><strong>列結論（右上角）：</strong>在表格右上角列出結論。</li>
-                <li><strong>列真值組合（左側）：</strong>列出原子述句所有可能的真值組合（共 $2^n$ 列，$n$ 為原子述句數量）。</li>
-                <li><strong>計算真值並判定有效性：</strong>依原子述句真值求各前提與結論真值。若<strong>所有前提皆為 True 的列中，結論也全為 True</strong>，則論據<strong>有效（Valid）</strong>；只要出現<strong>前提全真但結論為 False 的列</strong>，即為<strong>無效（Invalid）</strong>。</li>
-            </ol>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
-                <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <strong class="text-slate-900">Example 1：青蛙王子與吻</strong>
-                        <strong class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">VALID</strong>
-                    </div>
-                    <p class="font-mono text-xs text-slate-700">$(B \land K) \to P,\; K \land \neg P \;\therefore\; \neg B$</p>
-                    <p class="text-slate-600">8 種組合中，僅 1 種使前提全真，且該列結論亦為真，故有效。</p>
-                </div>
-
-                <div class="bg-white p-4 rounded-xl border border-rose-200 shadow-2xs space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <strong class="text-slate-900">Example 2：大學學費與卓越機構</strong>
-                        <strong class="bg-rose-100 text-rose-800 px-2 py-0.5 rounded font-bold">INVALID</strong>
-                    </div>
-                    <p class="font-mono text-xs text-slate-700">$\neg A \to \neg O,\; A \to R \;\therefore\; R \to O$</p>
-                    <p class="text-slate-600">存在前提全真但結論為假的列（如第 5 列或第 7 列），故無效。</p>
-                </div>
-
-                <div class="bg-white p-4 rounded-xl border border-emerald-200 shadow-2xs space-y-1.5">
-                    <div class="flex items-center justify-between">
-                        <strong class="text-slate-900">Exercise 2：身體可分與心靈不可分</strong>
-                        <strong class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">VALID</strong>
-                    </div>
-                    <p class="font-mono text-xs text-slate-700">$B,\; (B \land S) \to M,\; \neg M \;\therefore\; \neg S$</p>
-                    <p class="text-slate-600">8 種組合中，僅 1 種使前提全真，且該列結論亦為真，故有效。</p>
-                </div>
-            </div>
+<!-- ============================================================== -->
+<!-- PART 07-4 - THE SHORT METHOD                                   -->
+<!-- ============================================================== -->
+<section id="part07-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-rose-200 space-y-8">
+    <div class="border-b border-rose-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-rose-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">The Short Method &amp; Reductio ad Absurdum (簡捷法、前向／後向鏈與歸謬法)</h3>
         </div>
+        <span class="px-3 py-1 rounded-md bg-rose-50 text-rose-900 border border-rose-200 text-xs md:text-sm font-mono">Slides 36–71, 77–79</span>
     </div>
 
-    <!-- 4. 簡捷法（歸謬法）與總複習考點 -->
-    <div class="space-y-4 border-t border-slate-100 pt-6">
-        <h3 class="font-bold text-slate-900 text-lg md:text-xl flex items-center gap-2">
-            <div class="w-3 h-3 rounded-full bg-purple-600"></div>
-            4. The Short Method / Reductio ad Absurdum &amp; Review（簡捷法／歸謬法與總複習）
-        </h3>
+    <!-- Forward Chaining, Backward Chaining & Reductio ad Absurdum -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-rose-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-rose-600 rounded-full shrink-0"></span>
+            <span>Forward Chaining, Backward Chaining &amp; How Short Method Works (前向鏈、後向鏈與歸謬法運作原則)</span>
+        </h4>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Forward vs Backward Chaining -->
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="font-bold text-blue-900 text-base md:text-lg">Forward Chaining vs. Backward Chaining（正向 vs. 逆向推演）</h4>
-                <div class="space-y-2.5 text-xs md:text-sm">
-                    <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                        <strong class="text-blue-700 block">Forward Chaining（正向推演法）：</strong>
-                        <p class="text-slate-700">假設前提為真，觀察能否推導出結論為真；若能推出，論據有效。</p>
-                    </div>
-                    <div class="bg-white p-3.5 rounded-xl border border-slate-200">
-                        <strong class="text-indigo-700 block">Backward Chaining（逆向推演法／簡捷法核心）：</strong>
-                        <p class="text-slate-700">假設結論為假，觀察前提為假是否不可避免；若至少一前提必假，代表不可能「前提真且結論假」，論據有效。</p>
-                    </div>
-                </div>
+        <div class="bg-rose-50/55 border border-rose-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="space-y-2 pl-2">
+                <div class="font-bold text-rose-900 text-base md:text-lg">■ Two Distinctive Approaches &amp; Chaining Methods (Slides 36–38)</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- Methods to determine the validity of an argument can be classified into <strong class="text-rose-700 font-bold">two distinctive approaches</strong>:</li>
+                    <li class="pl-4">◆ <strong class="text-indigo-900">Forward Chaining Method:</strong> Assume the premises to be true and then see if we can derive the truth of the conclusion from the truth of the premises. If the truth of the conclusion can be derived from the truth of the premises, then the conclusion follows from the premises, the argument is valid</li>
+                    <li class="pl-4">◆ <strong class="text-purple-900">Backward Chaining Method (Approach adopted by Short Method):</strong> Assume the falsity of the conclusion, and then see if the falsity of the premises is inescapable. If the falsity of at least one premise can be derived from the falsity of the conclusion, then the argument cannot have true premises and a false conclusion, the argument must be valid</li>
+                </ul>
             </div>
 
-            <!-- Short Method 判定規則與 Reductio ad Absurdum -->
-            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
-                <h4 class="font-bold text-purple-900 text-base md:text-lg">簡捷法規則與歸謬法（Reductio ad Absurdum）</h4>
-                <ul class="space-y-2 text-xs md:text-sm text-slate-700">
-                    <li class="bg-white p-3.5 rounded-xl border border-slate-200">
-                        <strong class="text-slate-900">起手假設：</strong>直接假設<strong>前提全為 True，且結論為 False</strong>。
-                    </li>
-                    <li class="bg-white p-3.5 rounded-xl border border-emerald-200">
-                        <strong class="text-emerald-700">出現矛盾（Inconsistency / Contradiction）$\implies$ VALID：</strong>同一變數或式子被迫同時為 T 與 F（或無法有合法真值），原假設不成立，論據<strong>有效</strong>。
-                    </li>
-                    <li class="bg-white p-3.5 rounded-xl border border-rose-200">
-                        <strong class="text-rose-700">無矛盾（No Inconsistency）$\implies$ INVALID：</strong>只要有一組賦值能使前提全真且結論為假，論據即<strong>無效</strong>。
-                    </li>
-                    <li class="bg-white p-3.5 rounded-xl border border-purple-200">
-                        <strong class="text-purple-800">Reductio ad Absurdum（歸謬法）：</strong>拉丁文意為「歸結至荒謬」。透過推演某命題的邏輯後果至荒謬或矛盾來反駁該命題；反證法（Proof by Contradiction）即證明命題不可能為假，從而證明其為真。
-                    </li>
+            <div class="space-y-2 pl-2 pt-2 border-t border-rose-200/70">
+                <div class="font-bold text-rose-900 text-base md:text-lg">■ How it works &amp; Reductio ad Absurdum (Slides 39, 77)</div>
+                <ul class="space-y-1.5 pl-6">
+                    <li>- <strong class="text-rose-700 font-semibold">Start with the assumption that the argument has true premises and a false conclusion</strong></li>
+                    <li>- If this assumption leads to <strong class="text-emerald-800 font-bold">inconsistency</strong>: Have to withdraw the assumption and conclude that the argument cannot have true premises and a false conclusion. Means that the argument is <strong class="text-emerald-700 font-bold">valid</strong></li>
+                    <li>- If this assumption does not lead to <strong class="text-rose-700 font-bold">inconsistency</strong>: Possible for the argument to have true premises and a false conclusion. Means that the argument is <strong class="text-rose-700 font-bold">invalid</strong></li>
+                    <li>- <strong class="text-indigo-950 font-semibold">Objective is no instance that does not lead to inconsistency / contradiction (i.e. even one instance does not lead to inconsistency it can imply that the argument is invalid)</strong></li>
+                    <li>- <strong class="text-purple-950 font-bold">Reductio ad absurdum</strong> (Latin: "reduction to the absurd") is a form of argument in which a proposition is disproven by following its implications logically to an absurd consequence. A common type of reductio ad absurdum is <strong class="text-rose-700 font-semibold">proof by contradiction (also called indirect proof)</strong>, where a proposition is proved true by proving that it is impossible for it to be false. That is to say, if A being false implies that B must also be false and it is known that B is true, then A cannot be false and therefore A is true.</li>
                 </ul>
             </div>
         </div>
+    </div>
 
-        <!-- Examples 3-4 & Exercises 3-9 速查表 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
-            <h4 class="font-bold text-slate-900 text-base">Examples 3–4 &amp; Exercises 3–9 簡捷法結論速查</h4>
-            <div class="overflow-x-auto">
-                <table class="w-full text-xs md:text-sm text-left border-collapse">
-                    <thead>
-                        <tr class="bg-slate-800 text-white font-bold">
-                            <th class="p-2.5 border border-slate-700">題號</th>
-                            <th class="p-2.5 border border-slate-700">論據形式</th>
-                            <th class="p-2.5 border border-slate-700">判定</th>
-                            <th class="p-2.5 border border-slate-700">考點說明</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 text-slate-700">
-                        <tr>
-                            <td class="p-2.5 font-bold">Example 3</td>
-                            <td class="p-2.5 font-mono">$\neg A \to \neg O,\; A \to R \;\therefore\; R \to O$</td>
-                            <td class="p-2.5 font-bold text-rose-600">INVALID</td>
-                            <td class="p-2.5">$O=F, R=T$（$A$ 可為 $T$ 或 $F$）時無矛盾，可使前提真且結論假。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Example 4</td>
-                            <td class="p-2.5 font-mono">$B,\; (B \land S) \to M,\; \neg M \;\therefore\; \neg S$</td>
-                            <td class="p-2.5 font-bold text-emerald-700">VALID</td>
-                            <td class="p-2.5">$M$ 出現矛盾（同時為真與假），故有效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 3</td>
-                            <td class="p-2.5 font-mono">$(B \land K) \to P,\; K \land \neg P \;\therefore\; \neg B$</td>
-                            <td class="p-2.5 font-bold text-emerald-700">VALID</td>
-                            <td class="p-2.5">$K$ 出現矛盾（既為真又為假），故有效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 4</td>
-                            <td class="p-2.5 font-mono">$A \lor B,\; A \to D,\; \neg D \;\therefore\; B$</td>
-                            <td class="p-2.5 font-bold text-emerald-700">VALID</td>
-                            <td class="p-2.5">$A$ 在前提與推導中出現矛盾，故有效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 5</td>
-                            <td class="p-2.5 font-mono">$B \lor \neg S,\; U \lor P,\; S \land \neg U \;\therefore\; B \land P$</td>
-                            <td class="p-2.5 font-bold text-emerald-700">VALID</td>
-                            <td class="p-2.5">$P$ 出現矛盾（同時為真與假），故有效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 6</td>
-                            <td class="p-2.5 font-mono">$p \to (q \lor r),\; \neg(p \to q) \;\therefore\; r$</td>
-                            <td class="p-2.5 font-bold text-emerald-700">VALID</td>
-                            <td class="p-2.5">$r$ 出現矛盾（既為假又為真），故有效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 7</td>
-                            <td class="p-2.5 font-mono">$(p \land q) \to r,\; \neg p \lor \neg q \;\therefore\; \neg r$</td>
-                            <td class="p-2.5 font-bold text-rose-600">INVALID</td>
-                            <td class="p-2.5">存在無矛盾賦值（如 $\neg p=T, \neg q=F$），故無效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 8</td>
-                            <td class="p-2.5 font-mono">$p,\; p \lor q,\; q \to (r \to s),\; t \to r \;\therefore\; \neg s \to \neg t$</td>
-                            <td class="p-2.5 font-bold text-rose-600">INVALID</td>
-                            <td class="p-2.5">無矛盾，可使前提全真且結論為假，故無效。</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold">Exercise 9</td>
-                            <td class="p-2.5 font-mono">$(\neg p \to r) \land \neg s,\; t \to s,\; u \to \neg p,\; \neg w,\; u \lor w \;\therefore\; t \to w$</td>
-                            <td class="p-2.5 font-bold text-emerald-700">VALID</td>
-                            <td class="p-2.5">$(\neg p \to r)$ 無法取得合法真值而產生矛盾，故有效。</td>
-                        </tr>
-                    </tbody>
-                </table>
+    <!-- Examples 3–4 與 Exercises 3–9 -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+            <span>Short Method Examples 3–4 &amp; Exercises 3–9 (簡捷法範例 3–4 與練習 3–9)</span>
+        </h4>
+
+        <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <!-- Collapsible Example 3 (Slides 40-43) -->
+            <div class="border border-rose-200 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-4-1')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Example 3 (Slides 40–43): Tuition argument with reductio method (~A &rarr; ~O, A &rarr; R &there4; R &rarr; O)</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                    <p>Apply the <strong class="text-rose-700">reductio method (<strong class="text-rose-800">減少的荒謬</strong>) / Short Method</strong> to $\sim A \rightarrow \sim O$, $A \rightarrow R \therefore R \rightarrow O$.</p>
+                    <p class="font-mono">A &rarr; R to be “T” with R = “T”, the value of A can be “T” or “F”.</p>
+                    <p class="text-rose-800 font-semibold">The argument is invalid. Since the argument has true premises and a false conclusion, when “O" is false, "A" is true/false, and "R" is true. That is to say, the argument is possible to have true premises and a false conclusion.</p>
+                </div>
+            </div>
+
+            <!-- Collapsible Example 4 (Slides 44-47) -->
+            <div class="border border-rose-200 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-4-2')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Example 4 (Slides 44–47): Body &amp; mind argument with reductio ad absurdum (VALID)</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-4-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-1.5 bg-white">
+                    <p class="font-mono">B, $(B \&amp; S) \rightarrow M$, $\sim M \therefore \sim S$</p>
+                    <p class="text-emerald-800 font-semibold">The argument is VALID. As the assumption that the argument has true premises and a false conclusion leads to contradiction ("M" is shown to be true in step 9 and false in step 10). The assumption has to be withdrawn. This means that the argument impossible to have true premises and a false conclusion.</p>
+                </div>
+            </div>
+
+            <!-- Collapsible Exercises 3–6 (Slides 48-61) -->
+            <div class="border border-rose-200 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-4-3')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Exercises 3–6 (Slides 48–61): Frog, A&or;B/A&rarr;D/~D&there4;B, Kevin/Steven &amp; p&rarr;(q&or;r)/~(p&rarr;q)&there4;r</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-4-3" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                    <p><strong>Exercise 3 (Slides 48–52):</strong> Frog argument symbolized as $(B \&amp; K) \rightarrow P$, $K \&amp; \sim P \therefore \sim B$. <strong>The argument is VALID.</strong> Contradiction (“K" is shown to be true in step 6 and false in step 11).</p>
+                    <p><strong>Exercise 4 (Slides 53–55):</strong> $A \lor B$, $A \rightarrow D$, $\sim D \therefore B$. <strong>The argument is VALID.</strong> Contradiction (“A" in premise #1 shown to be true in step 8 but the same “A” in premise #2 shown to be false in step 9).</p>
+                    <p><strong>Exercise 5 (Slides 56–59):</strong> Kevin invested in Bonds(B) or he did not invest in Stocks(~S). Steven invested in Security Futures(U) or invest in Bank Products(P). Kevin invested in Stocks(S) and Steven did not invest in Security Futures(~U). Therefore, Kevin invest in Bonds and Steven invest in Bank Products ($B \lor \sim S$, $U \lor P$, $S \&amp; \sim U \therefore B \&amp; P$). <strong>The argument is VALID.</strong> Contradiction (“P" is shown to be true in step 10 but false in step 14 / proposition false in step 4 cannot have “B” &amp; “P” true in steps 13 &amp; 14).</p>
+                    <p><strong>Exercise 6 (Slides 60–61):</strong> $p \rightarrow (q \lor r)$, $\sim(p \rightarrow q) \therefore r$. <strong>The argument is VALID.</strong> Contradiction (“r" is shown to be false in step 3 but true in step 10).</p>
+                </div>
+            </div>
+
+            <!-- Collapsible Exercises 7–9 & MTT / Denying Antecedent Slides (Slides 62-71, 78-79) -->
+            <div class="border border-rose-200 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-4-4')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Exercises 7–9 &amp; Slides 78–79: Variations 6(i)–(iii), Exercise 8, Exercise 9 &amp; MTT / Denying Antecedent</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-4-4" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                    <p><strong>Exercise 7 (Slides 62–66):</strong> $(p \land q) \rightarrow r$, $\sim p \lor \sim q \therefore \sim r$. 3 possibilities make this premise be “T”: ~p be true &amp; ~q be false [Variation 6(i)], ~p be true &amp; ~q be true [Variation 6(ii)], ~p be false &amp; ~q be true [Variation 6(iii)]. <strong>The argument is invalid.</strong> Since the argument has true premises and a false conclusion does not lead to contradiction.</p>
+                    <p><strong>Exercise 8 (Slides 67–68):</strong> $p$, $p \lor q$, $q \rightarrow (r \rightarrow s)$, $t \rightarrow r \therefore \sim s \rightarrow \sim t$. <strong>The argument is invalid.</strong> Since the assumption that the argument has true premises and a false conclusion does not lead to contradiction.</p>
+                    <p><strong>Exercise 9 (Slides 69–70):</strong> $(\sim p \rightarrow r) \land \sim s$, $t \rightarrow s$, $u \rightarrow \sim p$, $\sim w$, $u \lor w \therefore t \rightarrow w$. <strong>The argument is VALID.</strong> Contradiction (impossible to have any legitimate value of (~p &rarr; r) in step 19).</p>
+                    <p><strong>Slides 78–79:</strong> Modus Tollendo Tollens ($p \rightarrow q$, $\sim q \therefore \sim p$ — VALID, contradiction) 與 Fallacy of Denying Antecedent ($p \rightarrow q$, $\sim p \therefore \sim q$ — INVALID, no contradiction).</p>
+                </div>
             </div>
         </div>
+    </div>
+</section>
 
-        <!-- 總複習：必背有效／無效形式對照 -->
-        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md space-y-4">
-            <h4 class="font-bold text-lg text-emerald-400 flex items-center gap-2">
-                <i class="fa-solid fa-list-check"></i> 總複習必背：恆有效（Always Valid） vs. 恆無效（Always Invalid）形式
-            </h4>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
-                <div class="bg-slate-800 p-4 rounded-xl border border-emerald-500/30 space-y-1.5">
-                    <strong class="text-emerald-400 text-base block">恆有效形式（Always Valid）</strong>
-                    <p class="font-mono text-slate-200">MPP: $p \to q,\; p \;\therefore\; q$</p>
-                    <p class="font-mono text-slate-200">MTT: $p \to q,\; \neg q \;\therefore\; \neg p$</p>
-                    <p class="font-mono text-slate-200">Disjunctive Syllogism: $p \lor q,\; \neg p \;\therefore\; q$（或 $\neg q \;\therefore\; p$）</p>
-                    <p class="font-mono text-slate-200">Conjunctive Syllogism: $\neg(p \land q),\; p \;\therefore\; \neg q$（或 $q \;\therefore\; \neg p$）</p>
-                    <p class="font-mono text-slate-200">Hypothetical Syllogism: $p \to q,\; q \to r \;\therefore\; p \to r$</p>
+<!-- ============================================================== -->
+<!-- PART 07-5 - REVIEW OF PREVIOUS LECTURES & PRACTICAL EXERCISE   -->
+<!-- ============================================================== -->
+<section id="part07-5" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+    <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 5</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Review of Previous Lectures &amp; Practical Exercise (先前講座三段論總覽與真值練習題組)</h3>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs md:text-sm font-mono">Slides 81–122</span>
+    </div>
+
+    <!-- Review of Previous Lectures (Slides 81-90) -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+            <span>Review of Previous Lectures: Always Valid vs. Always Invalid Argument Formats (Slides 81–90)</span>
+        </h4>
+
+        <div class="bg-amber-50/55 border border-amber-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <ul class="space-y-1.5 pl-4">
+                <li>- <strong class="text-amber-950 font-bold">Some concepts learnt from Previous Lectures:</strong> Arguments has two parts; premises and conclusion. Statements / propositions can be true or false. Arguments can be valid or invalid.</li>
+                <li>- <strong class="text-indigo-950 font-bold">Arguments have variety of forms:</strong> Argument as conditional statements; Argument as disjunctive statements (i.e. by disjunctive syllogism); Argument as conjunctive statements (i.e. by conjunctive syllogism); Argument as hypothetical statements (i.e. by hypothetical syllogism).</li>
+                <li>- <strong class="text-emerald-800 font-bold">Format of Conditional Arguments that are always Valid:</strong> MPP (affirming the antecedent, type i: $p \rightarrow q$, $p \therefore q$); MTT (denying the consequent, type iii: $p \rightarrow q$, $\sim q \therefore \sim p$).</li>
+                <li>- <strong class="text-emerald-800 font-bold">Format of Arguments that are always Valid (cont’d):</strong> Disjunctive Syllogism ($p \lor q$, $\sim p \therefore q$; $p \lor q$, $\sim q \therefore p$); Conjunctive Syllogism ($\sim(p \&amp; q)$, $p \therefore \sim q$; $\sim(p \&amp; q)$, $q \therefore \sim p$); Hypothetical Syllogism ($p \rightarrow q$, $q \rightarrow r \therefore p \rightarrow r$).</li>
+                <li>- <strong class="text-rose-800 font-bold">Format of Conditional Arguments that are always Invalid:</strong> Fallacy of affirming consequent (type ii: $p \rightarrow q$, $q \therefore p$); Fallacy of denying antecedent (type iv: $p \rightarrow q$, $\sim p \therefore \sim q$).</li>
+                <li>- <strong class="text-rose-800 font-bold">Format of Arguments that are always Invalid (cont’d):</strong> Fallacy of affirming a parameter in disjunctive statement ($p \lor q$, $p \therefore q$; $p \lor q$, $p \therefore \sim q$); Fallacy of affirming a parameter in conjunctive statement ($\sim(p \&amp; q)$, $\sim p \therefore q$; $\sim(p \&amp; q)$, $\sim p \therefore \sim q$); Invalid hypothetical-like form ($p \rightarrow q$, $p \rightarrow r \therefore q \rightarrow r$).</li>
+                <li>- <strong class="text-indigo-950 font-bold">To test the validity of other arguments (i.e. arguments that are more complicate) we may make use of the followings:</strong> Truth table method (discussed in chapter 7); Short method (discussed in chapter 7); Tree method (discussed in chapter 8); Nature Deduction (discussed in chapter 9).</li>
+            </ul>
+
+            <!-- Collapsible Truth Tables: Disjunctive & Conjunctive Review (Slides 86-89) -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-2">
+                <button type="button" onclick="toggleCard('ex07-5-1')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Review Truth Tables (Slides 86–89): p &or; q, ~(p &amp; q) &amp; p&rarr;q, p&rarr;r, q&rarr;r</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-5-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-3 bg-white">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-center">
+                        <table class="w-full border-collapse border border-slate-300">
+                            <thead><tr class="bg-amber-100 text-amber-950"><th class="border border-slate-300 px-2 py-1">p</th><th class="border border-slate-300 px-2 py-1">q</th><th class="border border-slate-300 px-2 py-1">p &or; q</th></tr></thead>
+                            <tbody>
+                                <tr><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">T</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">T</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">T</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">F</td></tr>
+                            </tbody>
+                        </table>
+                        <table class="w-full border-collapse border border-slate-300">
+                            <thead><tr class="bg-amber-100 text-amber-950"><th class="border border-slate-300 px-2 py-1">p</th><th class="border border-slate-300 px-2 py-1">q</th><th class="border border-slate-300 px-2 py-1">~(p &amp; q)</th></tr></thead>
+                            <tbody>
+                                <tr><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">F</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">T</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">T</td><td class="border border-slate-300 px-2 py-1">T</td></tr>
+                                <tr><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">F</td><td class="border border-slate-300 px-2 py-1">T</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <div class="bg-slate-800 p-4 rounded-xl border border-rose-500/30 space-y-1.5">
-                    <strong class="text-rose-400 text-base block">恆無效形式（Always Invalid）</strong>
-                    <p class="font-mono text-slate-200">肯定後件： $p \to q,\; q \;\therefore\; p$</p>
-                    <p class="font-mono text-slate-200">否定前件： $p \to q,\; \neg p \;\therefore\; \neg q$</p>
-                    <p class="font-mono text-slate-200">析取肯定謬誤： $p \lor q,\; p \;\therefore\; q$ 或 $\neg q$</p>
-                    <p class="font-mono text-slate-200">合取否定謬誤： $\neg(p \land q),\; \neg p \;\therefore\; q$ 或 $\neg q$</p>
-                    <p class="font-mono text-slate-200">無效鏈式推論： $p \to q,\; p \to r \;\therefore\; q \to r$</p>
+    <!-- Practical Exercise: Slides 91-122 -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-indigo-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-indigo-600 rounded-full shrink-0"></span>
+            <span>Practical Exercise: Basic, Advanced &amp; More Advanced Truth Value Questions (Slides 91–122)</span>
+        </h4>
+
+        <div class="bg-indigo-50/55 border border-indigo-200 rounded-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <!-- Collapsible Practical Exercise (Slides 91-122) -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white">
+                <button type="button" onclick="toggleCard('ex07-5-2')" class="w-full text-sm md:text-base font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
+                    <span>Practical Exercise (Slides 91–122): All 31 truth-value underscore items &amp; Selective Answers</span>
+                    <i class="fa-solid fa-chevron-down text-indigo-600 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-5-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-3 bg-white font-mono">
+                    <p class="font-sans font-bold text-indigo-950">Basic Truth Value Items (Slides 91–105, Points: 3 each):</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Slide 91: <code class="text-slate-900">p &rarr; q | T F __</code> &rarr; <strong>B: False (F)</strong></li>
+                        <li>Slide 92: <code class="text-slate-900">p &and; q | __ T __</code> &rarr; <strong>A: True (T), True (T)</strong></li>
+                        <li>Slide 93: <code class="text-slate-900">p &rarr; q | __ T F</code> &rarr; <strong>B: False (F)</strong></li>
+                        <li>Slide 94: <code class="text-slate-900">p &or; q | F F __</code> &rarr; <strong>B: False (F)</strong></li>
+                        <li>Slide 95: <code class="text-slate-900">p &rarr; q | T T __</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 96: <code class="text-slate-900">p &or; q | T __ F</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 97: <code class="text-slate-900">p &or; q | F T __</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 98: <code class="text-slate-900">p &and; q | __ F F</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                        <li>Slide 99: <code class="text-slate-900">p &or; q | T T __</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                        <li>Slide 100: <code class="text-slate-900">p &or; q | __ T F</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 101: <code class="text-slate-900">p &and; q | T F __</code> &rarr; <strong>B: False (F)</strong></li>
+                        <li>Slide 102: <code class="text-slate-900">p &rarr; q | F T __</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                        <li>Slide 103: <code class="text-slate-900">p &and; q | T T __</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 104: <code class="text-slate-900">p &and; q | T __ F</code> &rarr; <strong>B: False (F)</strong></li>
+                        <li>Slide 105: <code class="text-slate-900">p &rarr; q | __ T T</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                    </ul>
+                    <p class="font-sans font-bold text-indigo-950 pt-2">Advanced Exercise (Slides 106–111, Points: 5 each):</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Slide 106: <code class="text-slate-900">~p &rarr; q | __ F __</code> &rarr; <strong>D: False (F), False (F)</strong></li>
+                        <li>Slide 107: <code class="text-slate-900">~p &rarr; q | __ T F</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 108: <code class="text-slate-900">~p &amp; q | T F __</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                        <li>Slide 109: <code class="text-slate-900">~p &or; q | __ F F</code> &rarr; <strong>A: True (T)</strong></li>
+                        <li>Slide 110: <code class="text-slate-900">~p &amp; ~q | __ T __</code> &rarr; <strong>D: False (F), False (F)</strong></li>
+                        <li>Slide 111: <code class="text-slate-900">~p &or; q | __ T F</code> &rarr; <strong>B: False (F)</strong></li>
+                    </ul>
+                    <p class="font-sans font-bold text-indigo-950 pt-2">More Advanced Exercise (Slides 112–121, Points: 6 each):</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>Slide 112: <code class="text-slate-900">~(p &or; r) &and; q | __ __ F F F</code> &rarr; <strong>B: True (T), False (F)</strong></li>
+                        <li>Slide 113: <code class="text-slate-900">~p &rarr; (r &and; q) | __ F __ F T</code> &rarr; <strong>D: False (F), False (F)</strong></li>
+                        <li>Slide 114: <code class="text-slate-900">~p &and; (r &rarr; q) | T __ T __ F</code> &rarr; <strong>D: False (F), False (F)</strong></li>
+                        <li>Slide 115: <code class="text-slate-900">~p &rarr; (r &and; q) | F __ __ T __</code> &rarr; <strong>A: True (T), True (T)</strong></li>
+                        <li>Slide 116: <code class="text-slate-900">(p &rarr; r) &or; ~q | T __ F __ T</code> &rarr; <strong>D: False (F), False (F)</strong></li>
+                        <li>Slide 117: <code class="text-slate-900">~(p &rarr; r) &and; ~q | F __ F __</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                        <li>Slide 118: <code class="text-slate-900">(p &rarr; r) &and; ~q | F __ F __ T</code> &rarr; <strong>B: True (T), False (F)</strong></li>
+                        <li>Slide 119: <code class="text-slate-900">~p &rarr; (r &or; q) | F __ F T __</code> &rarr; <strong>A: True (T), True (T)</strong></li>
+                        <li>Slide 120: <code class="text-slate-900">~p &or; (r &and; q) | T __ T __</code> &rarr; <strong>A: True (T), True (T)</strong></li>
+                        <li>Slide 121: <code class="text-slate-900">~p &rarr; (r &rarr; q) | F __ __ F</code> &rarr; <strong>C: True (T) / False (F)</strong></li>
+                    </ul>
+                    <p class="font-sans font-bold text-amber-950 pt-2">Answers on Selective Questions (Slide 122):</p>
+                    <p>Exercise on Short Method: 1(B); 2 (A); 3(B); 4(B); 5(A); 6(A); 7(A); 8(C); 9(C); 10(A)</p>
+                    <p>Advanced Exercise on Short Method: 1(D); 2 (A); 3(C); 4(A); 5(D); 6(B)</p>
+                    <p>More Advanced Exercise on Short Method: 1(B); 2 (D); 3(D); 4(A); 5(D); 6(C); 7(B); 8(A); 9(A); 10(C)</p>
                 </div>
             </div>
         </div>
