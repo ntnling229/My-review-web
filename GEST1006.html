@@ -3326,360 +3326,376 @@
     </div>
 </section>
 
-<!-- CHAPTER 7 -->
-<section id="ch7" class="searchable-section bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 mt-10">
-    <div class="space-y-7">
-
-        <!-- 章節頂部標題 -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b-2 border-slate-100">
-            <div class="flex items-center gap-3">
-                <span class="px-3.5 py-1.5 bg-indigo-600 text-white font-bold text-base md:text-lg rounded-lg shadow-xs">
-                    Ch 7
-                </span>
-                <div>
-                    <h2 class="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-                        Propositional Logic II: Validity and Synthetic Methods
-                    </h2>
-                    <p class="text-xs md:text-sm font-medium text-indigo-600 mt-0.5">
-                        命題邏輯 II：論證有效性（Validity）、常見推論形式、真值表法與簡捷法（Short Method）
-                    </p>
-                </div>
-            </div>
-            <span class="text-xs font-mono bg-slate-100 text-slate-600 px-3 py-1 rounded-full border border-slate-200 self-start sm:self-center">
-                Exam Core · 重點考點
+<!--7 ============================================================ -->
+<!-- SECTION #07 - LOSSY COMPRESSION AND OTHER SIZE REDUCTION METHODS -->
+<!-- ============================================================== -->
+<section id="sec07-overview" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-6">
+    <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-compress text-lg"></i>
             </span>
+            <span>#07 Lossy Compression and Other Size Reduction Methods — Complete Study Guide (有損壓縮與其他縮減檔案大小方法完整複習指南)</span>
+        </h2>
+        <span class="px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 text-xs md:text-sm font-mono font-semibold">2026_1_GEST1009_001 • Pages 1–4</span>
+    </div>
+
+    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+        本課教材為 <strong>GEST1009 Multimedia Technology in Modern Society</strong> 第 7 課 <strong>Section: #07 Lossy Compression and Other Size Reduction Methods（Lossy Compression）</strong>（p.1–4，本段只涵蓋第 7 課 p.1–4）。內容涵蓋 <strong>Lossy compression（有損壓縮／不可逆壓縮）與 Chroma subsampling（色度取樣／色度降取樣）</strong>（RGB 轉 Y, Cb, Cr、2×4 區塊 4:2:2 壓縮比 $24/16 = 3/2 = 1.5$、$J:a:b$ 表示法與 $24/(8+2(a+b))$ 公式、不可逆本質與 Lossless vs. Lossy 比較）、<strong>Reducing color depth（降低色彩深度）與 Color Palette（調色盤 $0 \sim 2^n-1$ 索引與 24-bit 轉 8-bit 調色盤 $400\times 300\times 1 + 256\times 3 + \text{header} = 120,768\text{ byte} + \text{header}$ vs. $360,000\text{ byte} + \text{header}$）</strong>，以及 <strong>Dithering（抖色）</strong>（並列雙色產生第三色視覺效果、灰階印刷與 4-bit 色彩抖色比較）。本課主色採用 <strong>Amber（琥珀黃）</strong>，搭配 <strong>Orange（橙色）</strong>、<strong>Yellow（黃色）</strong> 與 <strong>Rose（玫紅）</strong> 強化層次與色彩對比。
+    </p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-sm">
+        <a href="#part07-1" class="block p-4 bg-amber-50/70 rounded-xl border border-amber-200 hover:border-amber-500 hover:bg-amber-100/60 transition">
+            <span class="font-extrabold text-amber-800 text-base block mb-1">1. 有損壓縮與色度取樣</span>
+            <p class="text-slate-700 text-sm leading-snug">Lossy compression 定義、Y/Cb/Cr 轉換與 2×4 區塊 4:2:2 範例。</p>
+        </a>
+        <a href="#part07-2" class="block p-4 bg-orange-50/70 rounded-xl border border-orange-200 hover:border-orange-500 hover:bg-orange-100/60 transition">
+            <span class="font-extrabold text-orange-800 text-base block mb-1">2. $J:a:b$ 與無損／有損比較</span>
+            <p class="text-slate-700 text-sm leading-snug">色度取樣比例公式 $24/(8+2(a+b))$、不可逆性與 Lossless 比較。</p>
+        </a>
+        <a href="#part07-3" class="block p-4 bg-yellow-50/70 rounded-xl border border-yellow-200 hover:border-yellow-500 hover:bg-yellow-100/60 transition">
+            <span class="font-extrabold text-yellow-800 text-base block mb-1">3. 色彩深度與調色盤</span>
+            <p class="text-slate-700 text-sm leading-snug">$0 \sim 2^n-1$ 索引表、400×300 容量計算與適用影像類型。</p>
+        </a>
+        <a href="#part07-4" class="block p-4 bg-amber-50/70 rounded-xl border border-amber-200 hover:border-amber-500 hover:bg-amber-100/60 transition">
+            <span class="font-extrabold text-amber-900 text-base block mb-1">4. 抖色技術（Dithering）</span>
+            <p class="text-slate-700 text-sm leading-snug">並列雙色產生第三色視覺效果、灰階印刷與 4-bit 色彩抖色。</p>
+        </a>
+    </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- PART 07-1 - LOSSY COMPRESSION & CHROMA SUBSAMPLING             -->
+<!-- ============================================================== -->
+<section id="part07-1" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+    <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-amber-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 1</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Lossy Compression &amp; Chroma Subsampling (有損壓縮與色度取樣)</h3>
         </div>
+        <span class="px-3 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs md:text-sm font-mono">Page 1</span>
+    </div>
 
-        <!-- 1. Valid vs. Invalid Arguments & Conditional Forms -->
-        <div class="space-y-4">
-            <div class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-black text-lg">◆</span>
-                <h3 class="font-bold text-slate-900 text-lg md:text-xl">
-                    1. Valid vs. Invalid Arguments &amp; 4 Conditional Forms
-                </h3>
-                <span class="text-xs md:text-sm font-semibold text-slate-500">（有效與無效論證・條件句四種形式）</span>
-            </div>
+    <!-- Lossy Compression -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+            <span>Lossy Compression (有損壓縮／不可逆壓縮定義、應用與計算背景)</span>
+        </h4>
 
-            <!-- 核心定義雙分欄小卡 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-2 md:pl-4">
-                <div class="p-4 rounded-xl bg-sky-50/70 border-l-4 border-sky-500 space-y-1.5">
-                    <div class="text-xs font-bold uppercase tracking-wider text-sky-700">Argument &amp; Validity 核心定義</div>
-                    <p class="text-sm text-slate-800 leading-relaxed">
-                        An <span class="text-sky-700 font-bold">argument</span> <span class="text-xs text-slate-500">（論據／論證）</span> has two parts: <span class="text-slate-900 font-bold underline decoration-sky-300">premises</span> <span class="text-xs text-slate-500">（前提）</span> and <span class="text-slate-900 font-bold underline decoration-sky-300">conclusion</span> <span class="text-xs text-slate-500">（結論）</span>.
-                    </p>
-                    <p class="text-xs md:text-sm text-slate-700 pt-1 border-t border-sky-200/70">
-                        If the conclusion follows logically from the premises, the argument is <span class="text-emerald-700 font-bold">valid</span> <span class="text-xs text-slate-500">（有效）</span>; otherwise it is <span class="text-rose-700 font-bold">invalid</span> <span class="text-xs text-slate-500">（無效）</span>.
-                    </p>
-                </div>
-
-                <div class="p-4 rounded-xl bg-amber-50/70 border-l-4 border-amber-500 space-y-1.5">
-                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Truth vs. Validity 考點區分</div>
-                    <p class="text-sm text-slate-800 leading-relaxed">
-                        In propositional logic, <span class="text-amber-800 font-bold">validity</span> <span class="text-xs text-slate-500">（有效性）</span> means the <span class="text-slate-900 font-semibold">truth of premises implies the truth of the conclusion</span> <span class="text-xs text-slate-500">（前提為真必推出結論為真）</span>.
-                    </p>
-                    <p class="text-xs md:text-sm text-slate-700 pt-1 border-t border-amber-200/70">
-                        A <span class="text-indigo-700 font-bold">statement / proposition</span> <span class="text-xs text-slate-500">（陳述／命題）</span> is <span class="font-mono font-bold text-slate-900">True (T)</span> or <span class="font-mono font-bold text-slate-900">False (F)</span>; an <span class="text-indigo-700 font-bold">argument</span> <span class="text-xs text-slate-500">（論證）</span> is <span class="font-bold text-emerald-700">valid</span> or <span class="font-bold text-rose-700">invalid</span>.
-                    </p>
+        <div class="bg-amber-50/60 border-l-4 border-amber-600 border border-amber-200 rounded-r-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="font-bold text-amber-950 text-base md:text-lg">■ Lossy Compression (有損壓縮)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-amber-300">
+                <div>• <strong class="text-rose-700 font-bold">Lossy compression (or irreversible compression 有損壓縮或不可逆壓縮)</strong> is the <strong class="text-amber-950 font-semibold">class of data encoding methods that use inexact approximations and partial data discarding to represent the content（使用不精確近似與部分資料丟棄來表示內容的資料編碼方法類別）</strong>.</div>
+                <div>• These techniques are used to <strong class="text-orange-950 font-semibold">reduce data size for storage, handling, and transmitting content</strong>.</div>
+                <div>• Lossy compression reduces file size by <strong class="text-rose-700 font-semibold">permanently discarding some data, which is often imperceptible to the human eye or ear</strong>.</div>
+                <div>• <strong class="text-amber-950 font-semibold">Well-designed lossy compression technology often reduces file sizes significantly before degradation is noticed by the end user</strong>.</div>
+                <div>• <strong class="text-rose-700 font-semibold">Even when noticeable by the user, further data reduction may be desirable</strong> (e.g., for <strong class="text-orange-950 font-semibold">real-time communication, to reduce transmission times, or to reduce storage needs</strong>).</div>
+                <div>• Lossy compression is <strong class="text-rose-700 font-bold">most commonly used to compress multimedia data (audio, video, and images), especially in applications such as streaming media and internet telephony</strong>.</div>
+                <div>• It is the compression method used by graphics file formats such as <strong class="text-rose-700 font-mono font-bold">.jpg</strong>.</div>
+                <div>• The computation behind lossy compression is much more complicated, it often involves <strong class="text-amber-950 font-semibold">statistical coding and signal processing</strong>. The details of these computations are thus outside the scope of this course.</div>
+                <div class="pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                    <div>◦ 補充解說：解壓縮後得到的資料屬於近似值（approximated binary data），無法還原成與原始位元組完全相同的資料，因此稱為 irreversible compression。</div>
                 </div>
             </div>
 
-            <!-- 條件句四種形式（2 Valid vs 2 Fallacy） -->
-            <div class="pl-2 md:pl-4 space-y-2.5">
-                <div class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <span class="text-indigo-500">▸</span>
-                    Conditional Statement Four Forms <span class="text-xs font-normal text-slate-500">（前因 <span class="font-mono font-bold text-slate-700">antecedent</span> 與結果 <span class="font-mono font-bold text-slate-700">consequent</span> 的肯定／否定組合）</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <!-- Form (i) MPP -->
-                    <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">VALID · Form (i)</span>
-                            <span class="text-xs font-mono font-bold text-emerald-800">MPP</span>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900">Affirming the antecedent <span class="text-xs font-normal text-slate-600">（肯定前件）</span></div>
-                        <div class="font-mono text-xs bg-white p-2 rounded border border-emerald-100 text-slate-800 leading-relaxed">
-                            $p \to q$<br>$p \implies \therefore q$
-                        </div>
-                    </div>
-
-                    <!-- Form (iii) MTT -->
-                    <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-600 text-white">VALID · Form (iii)</span>
-                            <span class="text-xs font-mono font-bold text-emerald-800">MTT</span>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900">Denying the consequent <span class="text-xs font-normal text-slate-600">（否定後件）</span></div>
-                        <div class="font-mono text-xs bg-white p-2 rounded border border-emerald-100 text-slate-800 leading-relaxed">
-                            $p \to q$<br>$\neg q \implies \therefore \neg p$
-                        </div>
-                    </div>
-
-                    <!-- Form (ii) Fallacy -->
-                    <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white">INVALID · Form (ii)</span>
-                            <span class="text-[11px] font-bold text-rose-700">謬誤</span>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900">Affirming the consequent <span class="text-xs font-normal text-slate-600">（肯定後件謬誤）</span></div>
-                        <div class="font-mono text-xs bg-white p-2 rounded border border-rose-100 text-slate-800 leading-relaxed">
-                            $p \to q$<br>$q \implies \therefore p$ <span class="text-rose-600 font-bold">(✗)</span>
-                        </div>
-                    </div>
-
-                    <!-- Form (iv) Fallacy -->
-                    <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-rose-600 text-white">INVALID · Form (iv)</span>
-                            <span class="text-[11px] font-bold text-rose-700">謬誤</span>
-                        </div>
-                        <div class="text-sm font-bold text-slate-900">Denying the antecedent <span class="text-xs font-normal text-slate-600">（否定前件謬誤）</span></div>
-                        <div class="font-mono text-xs bg-white p-2 rounded border border-rose-100 text-slate-800 leading-relaxed">
-                            $p \to q$<br>$\neg p \implies \therefore \neg q$ <span class="text-rose-600 font-bold">(✗)</span>
-                        </div>
+            <!-- Collapsible Figure: Lossy Compression diagram (Page 1) -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('fig07-1-1')" class="w-full text-sm md:text-base font-bold text-amber-950 bg-amber-100/80 hover:bg-amber-200/70 px-4 py-3 border-b border-amber-200 transition flex items-center justify-between gap-2">
+                    <span>Lossy Compression Diagram (教材第 1 頁示意圖)</span>
+                    <i class="fa-solid fa-chevron-down text-amber-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="fig07-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                    <div class="space-y-2">
+                        <img src="png/GEST1009/07_p1_lossy_compression_diagram.png" alt="Lossy Compression diagram showing original binary data, Compression to smaller binary data, and Decompression to approximated binary data" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">FIGURE 1 Lossy Compression and Decompression process diagram.</div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <hr class="border-slate-200/80">
+    <!-- A Simple Example of Lossy Compression Step - Chroma Subsampling -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-orange-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-orange-600 rounded-full shrink-0"></span>
+            <span>A Simple Example of Lossy Compression Step — Chroma Subsampling (色度取樣／色度降取樣)</span>
+        </h4>
 
-        <!-- 2. Other Valid & Invalid Argument Forms -->
-        <div class="space-y-4">
-            <div class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-black text-lg">◆</span>
-                <h3 class="font-bold text-slate-900 text-lg md:text-xl">
-                    2. Other Valid Forms &amp; Invalid Fallacies
-                </h3>
-                <span class="text-xs md:text-sm font-semibold text-slate-500">（其他有效三段論與常見無效謬誤）</span>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-2 md:pl-4">
-                <!-- Disjunctive & Hypothetical & Conjunctive Valid -->
-                <div class="space-y-3">
-                    <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-check"></i> Always Valid Forms（恆有效推論形式）
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                        <div class="text-sm font-bold text-indigo-900">
-                            Disjunctive syllogism <span class="text-xs font-semibold text-indigo-600">（分離三段論）</span>
-                        </div>
-                        <p class="font-mono text-xs text-slate-800">$p \lor q,\ \neg p \implies \therefore q$ <span class="text-slate-400">|</span> $p \lor q,\ \neg q \implies \therefore p$</p>
-                        <p class="text-xs text-slate-600">排中／析取排除：肯定其中一支的否定，推出另一支為真。</p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                        <div class="text-sm font-bold text-indigo-900">
-                            Hypothetical syllogism <span class="text-xs font-semibold text-indigo-600">（假設三段論）</span>
-                        </div>
-                        <p class="font-mono text-xs text-slate-800">$p \to q,\ q \to r \implies \therefore p \to r$</p>
-                        <p class="text-xs text-slate-600">條件鏈鎖傳遞（$2^3 = 8$ 種真值組合中無前提全真且結論為假的情況）。</p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                        <div class="text-sm font-bold text-indigo-900">
-                            Conjunctive syllogism <span class="text-xs font-semibold text-indigo-600">（聯言三段論）</span>
-                        </div>
-                        <p class="font-mono text-xs text-slate-800">$\neg(p \land q),\ p \implies \therefore \neg q$ <span class="text-slate-400">|</span> $\neg(p \land q),\ q \implies \therefore \neg p$</p>
-                        <p class="text-xs text-slate-600">「並非兩者皆真」加上其中之一為真，必推出另一者為假。</p>
-                    </div>
-                </div>
-
-                <!-- Always Invalid Forms -->
-                <div class="space-y-3">
-                    <div class="text-xs font-bold uppercase tracking-wider text-rose-700 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-xmark"></i> Always Invalid Forms（恆無效謬誤形式）
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-rose-50/40 border border-rose-200/80 space-y-1">
-                        <div class="text-sm font-bold text-rose-900">
-                            Fallacy of affirming a parameter in disjunctive statement <span class="text-xs font-semibold text-rose-600">（析取肯定謬誤）</span>
-                        </div>
-                        <p class="font-mono text-xs text-slate-800">$p \lor q,\ p \implies \therefore q$ <span class="text-rose-600 font-bold">(✗)</span> <span class="text-slate-400">|</span> $p \lor q,\ p \implies \therefore \neg q$ <span class="text-rose-600 font-bold">(✗)</span></p>
-                        <p class="text-xs text-slate-600">$p \lor q$ 在 $p = \text{T}, q = \text{T}$ 時亦成立，故不能單憑 $p$ 為真就斷定 $q$ 真或假。</p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-rose-50/40 border border-rose-200/80 space-y-1">
-                        <div class="text-sm font-bold text-rose-900">
-                            Fallacy of affirming a parameter in conjunctive statement <span class="text-xs font-semibold text-rose-600">（聯言否定謬誤）</span>
-                        </div>
-                        <p class="font-mono text-xs text-slate-800">$\neg(p \land q),\ \neg p \implies \therefore q$ <span class="text-rose-600 font-bold">(✗)</span> <span class="text-slate-400">|</span> $\neg(p \land q),\ \neg p \implies \therefore \neg q$ <span class="text-rose-600 font-bold">(✗)</span></p>
-                        <p class="text-xs text-slate-600">$\neg p$ 已使 $p \land q$ 為假，故 $\neg(p \land q)$ 為真，但 $q$ 可真可假。</p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-rose-50/40 border border-rose-200/80 space-y-1">
-                        <div class="text-sm font-bold text-rose-900">
-                            Reversed Hypothetical Syllogism <span class="text-xs font-semibold text-rose-600">（反向假設謬誤）</span>
-                        </div>
-                        <p class="font-mono text-xs text-slate-800">$p \to q,\ r \to q \implies \therefore r \to p$ <span class="text-rose-600 font-bold">(✗)</span></p>
-                        <p class="text-xs text-slate-600">共用同一結果 $q$ 無法建立 $r$ 與 $p$ 之間的必然條件蘊涵。</p>
-                    </div>
+        <div class="bg-orange-50/55 border-l-4 border-orange-600 border border-orange-200 rounded-r-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="font-bold text-orange-950 text-base md:text-lg">■ Chroma Subsampling (色度取樣／色度降取樣)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-orange-300">
+                <div>• It is known that the <strong class="text-rose-700 font-bold">human eye is more sensitive to changes in values (darkness) than in color (hue)（人眼對亮度／明暗變化的敏感度高於對色彩／色相變化的敏感度）</strong>.</div>
+                <div>• Taking advantage of the above, a <strong class="text-rose-700 font-bold">chroma subsampling (or chroma downsampling 色度取樣或色度降取樣)</strong> operates with the following two steps:</div>
+                <div class="pl-5 space-y-1.5">
+                    <div>◦ 1. <strong class="text-amber-950 font-semibold">RGB values are converted to Y, Cb, Cr where Y is luminance (similar to value)</strong>. For this step, <strong class="text-rose-700 font-semibold">the data size is not changed, and the process is reversible</strong>.</div>
+                    <div>◦ 2. <strong class="text-orange-950 font-semibold">The image is divided into blocks of 2×4 pixels. For a 2×4 pixel block (8 pixels), only some pairs of Cb and Cr values are sampled/recorded while the rest are ignored</strong>.</div>
                 </div>
             </div>
-        </div>
 
-        <hr class="border-slate-200/80">
-
-        <!-- 3. Argument Symbolization & Truth Table Method -->
-        <div class="space-y-4">
-            <div class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-black text-lg">◆</span>
-                <h3 class="font-bold text-slate-900 text-lg md:text-xl">
-                    3. Argument Symbolization &amp; The Truth Table Method
-                </h3>
-                <span class="text-xs md:text-sm font-semibold text-slate-500">（語句符號化・真值表檢驗步驟與判定規則）</span>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pl-2 md:pl-4">
-                <!-- Symbolization Key Rules -->
-                <div class="lg:col-span-5 p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2.5">
-                    <div class="text-sm font-bold text-indigo-900">
-                        Symbolization Key Rules <span class="text-xs font-normal text-indigo-700">（必考語句轉譯）</span>
-                    </div>
-                    <ul class="space-y-2 text-xs md:text-sm text-slate-700">
-                        <li class="pl-2 border-l-2 border-indigo-400">
-                            <span class="font-bold text-slate-900">Necessary condition / “only if”</span> <span class="text-slate-500">（必要條件／「唯有……」）：</span><br>
-                            <span class="font-mono text-indigo-700 font-semibold">“$x$ only if $y$”</span> $\equiv$ <span class="font-mono">$\neg y \to \neg x$</span> 或 <span class="font-mono">$x \to y$</span>（逆否等價 <span class="text-slate-500">contrapositive law</span>）。
-                        </li>
-                        <li class="pl-2 border-l-2 border-indigo-400">
-                            <span class="font-bold text-slate-900">“just in case”</span> <span class="text-slate-500">（以防萬一／當……時）：</span><br>
-                            例：聘請學者 <span class="font-mono font-semibold">$A$</span> 僅在學費上調 <span class="font-mono font-semibold">$R$</span> 時 $\implies$ <span class="font-mono text-indigo-700 font-semibold">$A \to R$</span>。
-                        </li>
+            <!-- Collapsible Example: 2x4 pixel block 4:2:2 -->
+            <div class="border border-orange-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('ex07-1-1')" class="w-full text-sm md:text-base font-bold text-orange-950 bg-orange-100/80 hover:bg-orange-200/70 px-4 py-3 border-b border-orange-200 transition flex items-center justify-between gap-2">
+                    <span>Example: 2x4 Pixel Block &amp; 4:2:2 Chroma Subsampling (教材第 1 頁範例)</span>
+                    <i class="fa-solid fa-chevron-down text-orange-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-1-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                    <p>For example, let's assume that out of these 8 pixels, we select only <strong class="text-rose-700 font-bold">4 of them to sample/record their Cb and Cr values while keeping all Y values (8 of them) of all the pixels</strong> (the <strong class="text-orange-950 font-bold">4:2:2 scheme</strong> as described in the following section). Thus:</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li>For each "compressed" <strong class="font-mono">2×4</strong> pixel block, there are <strong class="text-amber-950 font-bold">4 Cb's, 4 Cr's, and 8 Y's, thus requiring 16 bytes</strong></li>
+                        <li>In the original <strong class="font-mono">2×4</strong> pixels block, there are <strong class="text-amber-950 font-bold">8 R's, 8 G's, and 8 B's, thus requiring 24 bytes</strong></li>
+                        <li>The <strong class="text-rose-700 font-bold">compression ratio</strong> for each block (and for the entire image as well) is <strong class="text-rose-700 font-mono font-bold">$24/16 = 3/2 = 1.5$</strong></li>
                     </ul>
                 </div>
+            </div>
 
-                <!-- Truth Table 5 Steps & Validity Criterion -->
-                <div class="lg:col-span-7 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-                    <div class="text-sm font-bold text-slate-900">
-                        Truth Table Construction Steps &amp; Validity Rule <span class="text-xs font-normal text-slate-500">（真值表法步驟與判定標準）</span>
-                    </div>
-                    <ol class="list-decimal list-inside text-xs md:text-sm text-slate-700 space-y-1">
-                        <li><span class="font-semibold text-slate-900">Top-left:</span> List <span class="text-indigo-700 font-semibold">atomic statements</span> <span class="text-slate-500">（原子命題）</span>; left rows = all <span class="font-mono font-bold text-slate-900">$2^n$</span> truth combinations.</li>
-                        <li><span class="font-semibold text-slate-900">Top-middle:</span> List <span class="text-indigo-700 font-semibold">premises</span> <span class="text-slate-500">（前提，左側可放 breakdown 子式）</span>; <span class="font-semibold text-slate-900">Top-right:</span> List <span class="text-indigo-700 font-semibold">conclusion</span> <span class="text-slate-500">（結論）</span>.</li>
-                        <li>Evaluate truth values for each row and check <span class="font-bold text-slate-900">all premises = T</span> rows:</li>
-                    </ol>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
-                        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-950">
-                            <span class="font-bold text-emerald-700">VALID（有效）：</span>在所有前提皆為 <span class="font-mono font-bold">T</span> 的列中，結論也全為 <span class="font-mono font-bold">T</span>（不存在「前提全真、結論為假」的反例）。
+            <!-- Collapsible Figures: Lily chroma/luminance & 2x4 RGB to YCbCr 4:2:2 -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('fig07-1-2')" class="w-full text-sm md:text-base font-bold text-amber-950 bg-amber-100/80 hover:bg-amber-200/70 px-4 py-3 border-b border-amber-200 transition flex items-center justify-between gap-2">
+                    <span>Chroma Subsampling Visual &amp; 2x4 Block Diagram (教材第 1 頁示意圖)</span>
+                    <i class="fa-solid fa-chevron-down text-amber-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="fig07-1-2" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-4 bg-white">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p1_chroma_subsampling_lily.png" alt="Chroma subsampling demonstration showing color channel, luminance channel, and combined lily image" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 2 Chroma component, luminance component, and reconstructed lily image.</div>
                         </div>
-                        <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-950">
-                            <span class="font-bold text-rose-700">INVALID（無效）：</span>只要存在<strong>至少一列</strong>前提全為 <span class="font-mono font-bold">T</span> 但結論為 <span class="font-mono font-bold">F</span>。
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p1_rgb_to_ycbcr_422.png" alt="2x4 pixel block RGB to YCbCr conversion and 4:2:2 chroma subsampling diagram" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 3 2×4 block RGB to Y, Cb, Cr and 4:2:2 subsampling block diagram.</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+</section>
 
-        <hr class="border-slate-200/80">
+<!-- ============================================================== -->
+<!-- PART 07-2 - SUBSAMPLING CHOICES, RATIO FORMULA & LOSSLESS VS LOSSY -->
+<!-- ============================================================== -->
+<section id="part07-2" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+    <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-orange-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 2</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Chroma Subsampling Choices ($J:a:b$), Irreversible Nature &amp; Lossless vs. Lossy</h3>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-orange-50 text-orange-900 border border-orange-200 text-xs md:text-sm font-mono">Pages 1–2</span>
+    </div>
 
-        <!-- 4. The Short Method (Reductio ad Absurdum / Backward Chaining) -->
-        <div class="space-y-4">
-            <div class="flex items-center gap-2.5">
-                <span class="text-indigo-600 font-black text-lg">◆</span>
-                <h3 class="font-bold text-slate-900 text-lg md:text-xl">
-                    4. The Short Method: Reductio ad Absurdum &amp; Backward Chaining
-                </h3>
-                <span class="text-xs md:text-sm font-semibold text-slate-500">（簡捷法・歸謬法／逆向鏈鎖・考試須寫步驟）</span>
+    <!-- Chroma Subsampling Choices & Compression Ratio Formula -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-orange-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-orange-600 rounded-full shrink-0"></span>
+            <span>Chroma Subsampling Choices ($J:a:b$) &amp; Compression Ratio Formula (色度取樣比例與壓縮比公式)</span>
+        </h4>
+
+        <div class="bg-orange-50/55 border-l-4 border-orange-600 border border-orange-200 rounded-r-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="font-bold text-orange-950 text-base md:text-lg">■ Chroma Subsampling Choices ($J:a:b$)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-orange-300">
+                <div>• The following is the notation commonly used for chroma subsampling: <strong class="text-rose-700 font-mono font-bold">$J:a:b$</strong>, for example <strong class="text-amber-950 font-mono font-bold">4:2:2</strong>, <strong class="text-amber-950 font-mono font-bold">4:1:1</strong>, <strong class="text-amber-950 font-mono font-bold">4:2:0</strong>, etc.</div>
+                <div>• For <strong class="text-rose-700 font-mono font-bold">$J:a:b$</strong>, in a block of <strong class="text-amber-950 font-semibold">2 rows and <span class="font-mono">J</span> columns of pixels</strong>:</div>
+                <div class="pl-5 space-y-1">
+                    <div>◦ <strong class="text-rose-700 font-mono font-bold">a</strong> is the <strong class="text-orange-950 font-semibold">number of chrominance samples (Cb, Cr) in the first row of <span class="font-mono">J</span> pixels</strong></div>
+                    <div>◦ <strong class="text-rose-700 font-mono font-bold">b</strong> is the <strong class="text-orange-950 font-semibold">number of (additional) chrominance samples (Cb, Cr) in the second row of <span class="font-mono">J</span> pixels</strong></div>
+                </div>
+                <div>• The <strong class="text-rose-700 font-bold">compression ratio</strong> for a <strong class="font-mono">2×J</strong> block is:
+                    $$\text{compression ratio} = \frac{24}{8 + 2(a + b)}$$
+                </div>
+                <div class="pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                    <div>◦ 公式說明：原 24-bit（3 bytes）RGB 每像素在 <span class="font-mono">2×J</span> 區塊共需 <span class="font-mono">$24 \times (2 \times J) = 48J$</span> bits（<span class="font-mono">$6J$</span> bytes）；壓縮後每像素保留 1 個 8-bit <span class="font-mono">Y</span>（共 <span class="font-mono">$2J$</span> 個 <span class="font-mono">Y</span>），加上首列 <span class="font-mono">a</span> 對與次列 <span class="font-mono">b</span> 對（共 <span class="font-mono">$a+b$</span> 對）各 8-bit 的 <span class="font-mono">Cb</span> 與 <span class="font-mono">Cr</span>（共 <span class="font-mono">$16(a+b)$</span> bits = <span class="font-mono">$2(a+b)$</span> bytes），總位元組數為 <span class="font-mono">$2J + 2(a+b)$</span> bytes。當 <span class="font-mono">$J=4$</span>（如 4:2:2、<span class="font-mono">$a=2, b=2$</span>），原大小為 <span class="font-mono">$6 \times 4 = 24$</span> bytes，壓縮後為 <span class="font-mono">$2 \times 4 + 2(2+2) = 16$</span> bytes，故比值為 <span class="font-mono">$24 / (8 + 2(a+b))$</span>。</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lossy Compression is Irreversible & Lossless vs Lossy Compression -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+            <span>Irreversible Nature &amp; Lossless vs. Lossy Compression (不可逆性與無損／有損壓縮比較)</span>
+        </h4>
+
+        <div class="bg-amber-50/55 border-l-4 border-amber-600 border border-amber-200 rounded-r-xl p-5 space-y-3 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="font-bold text-amber-950 text-base md:text-lg">■ Lossy Compression is Irreversible (有損壓縮具有不可逆性)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-amber-300">
+                <div>• In the chroma subsampling example above, for a block of <strong class="font-mono">2×4</strong> pixels, we have <strong class="text-amber-950 font-semibold">only 4 pairs of Cb and Cr for the 8 pixels</strong>. We cannot reconstruct the missing Cb and Cr values, thus the <strong class="text-rose-700 font-bold">compression is not reversible（壓縮是不可逆的）</strong>.</div>
+                <div>• In general, <strong class="text-rose-700 font-bold">lossy compression is not reversible（有損壓縮一般而言皆不可逆）</strong>.</div>
             </div>
 
-            <!-- 兩大方向對比 -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pl-2 md:pl-4">
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                    <div class="text-xs font-bold text-slate-500 uppercase">Approach 1 · Forward Chaining <span class="font-normal">（正向鏈鎖）</span></div>
-                    <p class="text-xs md:text-sm text-slate-700">Assume premises are <span class="font-mono font-bold text-emerald-700">True (T)</span> and derive whether conclusion must be <span class="font-mono font-bold text-emerald-700">True (T)</span>.</p>
-                </div>
+            <div class="font-bold text-orange-950 text-base md:text-lg pt-1">■ Lossless vs. Lossy Compression (無損壓縮與有損壓縮比較)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-orange-300">
+                <div>• <strong class="text-rose-700 font-bold">Lossless compression:</strong> <strong class="text-amber-950 font-semibold">allows the original data to be perfectly reconstructed from the compressed data（可從壓縮資料完整重建原始資料）</strong>.</div>
+                <div>• <strong class="text-rose-700 font-bold">Lossy compression:</strong> <strong class="text-orange-950 font-semibold">uses inexact approximations and partial data discarding to represent the content（使用不精確近似與部分資料丟棄來表示內容）</strong>.</div>
+            </div>
 
-                <div class="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 space-y-1">
-                    <div class="text-xs font-bold text-purple-700 uppercase">Approach 2 · Backward Chaining <span class="font-normal">（逆向鏈鎖・Short Method 採用）</span></div>
-                    <p class="text-xs md:text-sm text-slate-800">Start by assuming <span class="font-bold text-purple-900">all premises = T</span> and <span class="font-bold text-rose-700">conclusion = F</span>（<span class="text-xs text-slate-500">Reductio ad absurdum 歸謬法／反證法</span>）.</p>
+            <!-- Collapsible Table: Lossless vs Lossy Compression -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('tbl07-2-1')" class="w-full text-sm md:text-base font-bold text-amber-950 bg-amber-100/80 hover:bg-amber-200/70 px-4 py-3 border-b border-amber-200 transition flex items-center justify-between gap-2">
+                    <span>Comparison Table: Lossless vs. Lossy Compression (教材第 2 頁表格)</span>
+                    <i class="fa-solid fa-chevron-down text-amber-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="tbl07-2-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 bg-white overflow-x-auto">
+                    <table class="w-full border-collapse border border-slate-300 text-left">
+                        <thead>
+                            <tr class="bg-amber-100 text-amber-950">
+                                <th class="border border-slate-300 px-3 py-2 font-bold">Aspect</th>
+                                <th class="border border-slate-300 px-3 py-2 font-bold">Lossless Compression</th>
+                                <th class="border border-slate-300 px-3 py-2 font-bold">Lossy Compression</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-300 px-3 py-2 font-bold text-slate-900">Reconstruction</td>
+                                <td class="border border-slate-300 px-3 py-2 text-amber-950">Original data can be perfectly reconstructed from compressed data</td>
+                                <td class="border border-slate-300 px-3 py-2 text-rose-700 font-semibold">Uses inexact approximations and permanently discards partial data</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 px-3 py-2 font-bold text-slate-900">Reversibility</td>
+                                <td class="border border-slate-300 px-3 py-2 text-amber-950">Reversible</td>
+                                <td class="border border-slate-300 px-3 py-2 text-rose-700 font-semibold">Not reversible (irreversible)</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-300 px-3 py-2 font-bold text-slate-900">Typical Use Cases</td>
+                                <td class="border border-slate-300 px-3 py-2 text-amber-950">Executable programs, text documents, source code; formats such as PNG, GIF, zip, rar</td>
+                                <td class="border border-slate-300 px-3 py-2 text-orange-950 font-semibold">Multimedia data (audio, video, images), streaming media, internet telephony; .jpg</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================== -->
+<!-- PART 07-3 - REDUCING COLOR DEPTH & COLOR PALETTE               -->
+<!-- ============================================================== -->
+<section id="part07-3" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+    <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-yellow-600 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 3</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Reducing Color Depth &amp; Color Palette (降低色彩深度與調色盤)</h3>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-yellow-50 text-yellow-900 border border-yellow-200 text-xs md:text-sm font-mono">Pages 2–3</span>
+    </div>
+
+    <!-- Reducing Color Depth & Color Palette -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-yellow-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-yellow-600 rounded-full shrink-0"></span>
+            <span>Reducing Color Depth &amp; Color Palette (調色盤索引原理、容量計算與應用限制)</span>
+        </h4>
+
+        <div class="bg-yellow-50/55 border-l-4 border-yellow-600 border border-yellow-200 rounded-r-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="font-bold text-yellow-950 text-base md:text-lg">■ Reducing Color Depth (降低色彩深度)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-yellow-300">
+                <div>• One simple way to reduce the image file size is to <strong class="text-rose-700 font-bold">reduce the number of colors used in the image</strong>.</div>
+                <div>• For example, <strong class="text-amber-950 font-semibold">instead of using 24-bit color (16.7 million colors), we can use 8-bit color (256 colors)</strong>.</div>
+                <div>• However, <strong class="text-rose-700 font-semibold">which 256 colors out of the 16.7 million colors should be selected?</strong></div>
+            </div>
+
+            <div class="font-bold text-amber-950 text-base md:text-lg pt-1">■ Color Palette (調色盤)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-amber-300">
+                <div>• <strong class="text-rose-700 font-bold">Color Palette（調色盤）</strong> is a <strong class="text-amber-950 font-semibold">table that stores the selected colors (in RGB format)</strong>.</div>
+                <div>• If a palette can store <strong class="text-rose-700 font-mono font-bold">$2^n$</strong> colors, then each color in the palette is <strong class="text-orange-950 font-semibold">assigned an index (a number) from <span class="font-mono">$0$ to $2^n - 1$</span></strong>.</div>
+                <div>• Instead of storing the <strong class="text-amber-950 font-semibold">RGB value of each pixel</strong>, we <strong class="text-rose-700 font-bold">store the index of the color in the palette</strong>.</div>
+                <div>• <strong class="text-rose-700 font-bold">Note:</strong> <strong class="text-amber-950 font-semibold">Color palette is not good for photos with lots of colors and smooth color transitions, but good for graphics like logos, cartoons, etc</strong>.</div>
+                <div class="pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                    <div>◦ 補充解說：以 8-bit 調色盤（<span class="font-mono">$n=8$</span>）為例，調色盤可容納 <span class="font-mono">$2^8 = 256$</span> 種顏色，索引值範圍為 <span class="font-mono">$0$</span> 至 <span class="font-mono">$255$</span>，每個像素只需儲存 1 byte 的索引值即可指向對應的 24-bit RGB 顏色。</div>
                 </div>
             </div>
 
-            <!-- 簡捷法運作邏輯與考試提醒 -->
-            <div class="pl-2 md:pl-4 space-y-3">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="p-4 rounded-xl bg-emerald-50/60 border-l-4 border-emerald-600 space-y-1.5">
-                        <div class="text-sm font-bold text-emerald-900">
-                            Lead to Contradiction / Inconsistency <span class="text-xs font-normal text-emerald-700">（推導出矛盾／不一致）</span> $\implies$ <span class="px-2 py-0.5 bg-emerald-600 text-white rounded text-xs">VALID 有效</span>
-                        </div>
-                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
-                            同一命題變元被迫同時賦予 <span class="font-mono font-bold">T</span> 與 <span class="font-mono font-bold">F</span>，或違反連接詞真值規則（如 <span class="font-mono">$p \to q$</span> 為 <span class="font-mono">T</span> 時不可 <span class="font-mono">$p=\text{T}, q=\text{F}$</span>；結論為 <span class="font-mono">$B \land P$</span> 設為 <span class="font-mono">F</span> 時不可兩者皆 <span class="font-mono">T</span>）。必須撤回假設 <span class="text-xs text-slate-500">（withdraw the assumption）</span>，故不可能「前提全真且結論為假」。
-                        </p>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-rose-50/60 border-l-4 border-rose-600 space-y-1.5">
-                        <div class="text-sm font-bold text-rose-900">
-                            No Contradiction Found <span class="text-xs font-normal text-rose-700">（無矛盾・存在合法賦值）</span> $\implies$ <span class="px-2 py-0.5 bg-rose-600 text-white rounded text-xs">INVALID 無效</span>
-                        </div>
-                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
-                            只要找到<strong>至少一個</strong>一致的真值指派，使所有前提為 <span class="font-mono font-bold">T</span> 且結論為 <span class="font-mono font-bold">F</span>，即證明反例存在，立刻判定為 <span class="font-bold text-rose-700">INVALID</span>，無需再測試其他分支。
-                        </p>
+            <!-- Collapsible Example: 400x300 24-bit to 8-bit color palette -->
+            <div class="border border-yellow-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('ex07-3-1')" class="w-full text-sm md:text-base font-bold text-yellow-950 bg-yellow-100/80 hover:bg-yellow-200/70 px-4 py-3 border-b border-yellow-200 transition flex items-center justify-between gap-2">
+                    <span>Example: 400x300 Image With 8-Bit Color Palette (教材第 2–3 頁範例)</span>
+                    <i class="fa-solid fa-chevron-down text-yellow-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="ex07-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-800 space-y-2 bg-white">
+                    <p>Suppose we have a <strong class="text-rose-700 font-mono font-bold">400x300</strong> image, the original size (without using color palette) is <strong class="text-amber-950 font-mono font-bold">$400 \times 300 \times 3 + \text{header} = 360,000\text{ byte} + \text{header}$</strong>.</p>
+                    <p>If we use an <strong class="text-rose-700 font-bold">8-bit color palette</strong>, we have to store:</p>
+                    <ul class="list-disc pl-6 space-y-1">
+                        <li><strong class="text-amber-950 font-semibold">the index of each pixel:</strong> <strong class="font-mono">$400 \times 300 \times 1 = 120,000\text{ byte}$</strong></li>
+                        <li><strong class="text-amber-950 font-semibold">the color palette:</strong> <strong class="font-mono">$256 \times 3 = 768\text{ byte}$</strong> (since there are 256 colors in the palette and each color requires 3 bytes to represent its RGB value)</li>
+                    </ul>
+                    <p>Thus, the total size is <strong class="text-rose-700 font-mono font-bold">$400 \times 300 \times 1 + 256 \times 3 + \text{header} = 120,768\text{ byte} + \text{header}$</strong>.</p>
+                    <div class="pl-5 space-y-1 text-xs text-slate-700 border-t border-slate-200 pt-2">
+                        <div>◦ 補充解說：壓縮比（忽略 header）為 <span class="font-mono">$360,000 / 120,768 \approx 2.98$</span>，檔案大小縮減至約原本的三分之一；若用於色彩漸層豐富的相片，因僅能從 256 色中挑選，容易出現色帶（banding）或色彩失真。</div>
                     </div>
                 </div>
+            </div>
 
-                <!-- 重要考場提示 -->
-                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs md:text-sm text-amber-950">
-                    <div class="flex items-start sm:items-center gap-2">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5 sm:mt-0"></i>
-                        <span>
-                            <strong>Exam Tip（考試得分關鍵）：</strong><span class="italic">“Please be aware that you need to show the steps for full scores in both mid-term and exam.”</span>
-                            <span class="text-amber-800">（期中與期末考皆須完整標註推導步驟編號以拿滿分；遇分支如 <span class="font-mono">$p \lor q = \text{T}$</span> 或 <span class="font-mono">$\neg p \lor \neg q = \text{T}$</span> 需逐一檢驗各 variation。）</span>
-                        </span>
+            <!-- Collapsible Figure: Palette & image example on page 3 -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('fig07-3-1')" class="w-full text-sm md:text-base font-bold text-amber-950 bg-amber-100/80 hover:bg-amber-200/70 px-4 py-3 border-b border-amber-200 transition flex items-center justify-between gap-2">
+                    <span>Color Palette &amp; Image Illustration (教材第 3 頁示意圖)</span>
+                    <i class="fa-solid fa-chevron-down text-amber-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="fig07-3-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-2 bg-white">
+                    <div class="space-y-2">
+                        <img src="png/GEST1009/07_p3_color_palette_example.png" alt="Color palette index table and example graphic image on page 3" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                        <div class="text-sm text-slate-600 text-center">FIGURE 1 Color palette table and graphic illustration on page 3.</div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+</section>
 
-        <!-- 5. Quick Reference Table: Connective Truth Shortcuts -->
-        <div class="space-y-3 pt-1">
-            <div class="flex items-center gap-2.5 pl-2 md:pl-4">
-                <span class="text-indigo-600 font-bold text-sm">▸</span>
-                <h4 class="font-bold text-slate-800 text-sm md:text-base">
-                    5. Quick Truth Shortcut for Short Method <span class="text-xs font-normal text-slate-500">（簡捷法速查真值條件）</span>
-                </h4>
+<!-- ============================================================== -->
+<!-- PART 07-4 - DITHERING                                          -->
+<!-- ============================================================== -->
+<section id="part07-4" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-amber-200 space-y-8">
+    <div class="border-b border-amber-200 pb-4 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+            <span class="px-4 py-1.5 rounded-xl bg-amber-700 text-white text-xl md:text-2xl font-extrabold tracking-tight shadow-xs">Part 4</span>
+            <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">Dithering (抖色技術：視覺混色、灰階印刷與低色深色彩表現)</h3>
+        </div>
+        <span class="px-3 py-1 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs md:text-sm font-mono">Pages 3–4</span>
+    </div>
+
+    <!-- Dithering -->
+    <div class="space-y-4">
+        <h4 class="text-lg md:text-xl font-extrabold text-amber-950 flex items-center gap-2.5">
+            <span class="w-2.5 h-6 bg-amber-600 rounded-full shrink-0"></span>
+            <span>Dithering (並列雙色產生第三色視覺效果、灰階印刷與 4-bit 色彩比較)</span>
+        </h4>
+
+        <div class="bg-amber-50/55 border-l-4 border-amber-600 border border-amber-200 rounded-r-xl p-5 space-y-2.5 text-sm md:text-base text-slate-800 leading-relaxed">
+            <div class="font-bold text-amber-950 text-base md:text-lg">■ Dithering (抖色)</div>
+            <div class="pl-4 space-y-2 border-l-2 border-amber-300">
+                <div>• <strong class="text-rose-700 font-bold">Dithering（抖色）</strong> is a technique used to <strong class="text-amber-950 font-semibold">create the illusion of color depth in images with a limited color palette（在調色盤色彩有限的影像中營造出色彩深度的視覺錯覺）</strong>.</div>
+                <div>• The <strong class="text-rose-700 font-bold">basic idea of dithering is to place two colors side-by-side so that from a distance, the human eye perceives a third color that is a mixture of the two（抖色的基本概念是將兩種顏色並列放置，使人眼在遠處觀看時感知到兩者混合而成的第三種顏色）</strong>.</div>
+                <div>• <strong class="text-orange-950 font-bold">In general, this technique has been used</strong> to <strong class="text-amber-950 font-semibold">increase the perceived number of colors (or shades of grey) in an image</strong>.</div>
+                <div>• For example, <strong class="text-rose-700 font-semibold">in grayscale printing, dithering is used to create the illusion of shades of gray using only black and white ink</strong>.</div>
+                <div>• It is also used in <strong class="text-orange-950 font-semibold">color images with a limited color palette, such as those with a 4-bit color palette</strong>.</div>
+                <div class="pl-5 space-y-1 text-xs md:text-sm text-slate-700">
+                    <div>◦ 補充解說：以 4-bit 色彩為例（僅 16 種顏色），無抖色（no dithering）容易出現明顯色塊或色階斷層，加入抖色（with dithering）後透過相鄰像素交錯排列，可提升視覺上的色彩豐富度與平滑度，但可能略微增加局部顆粒感或噪點。</div>
+                </div>
             </div>
 
-            <div class="pl-2 md:pl-4 overflow-x-auto">
-                <table class="w-full text-xs md:text-sm text-left border-collapse rounded-xl overflow-hidden border border-slate-200">
-                    <thead>
-                        <tr class="bg-slate-800 text-white">
-                            <th class="p-2.5">Connective 連接詞</th>
-                            <th class="p-2.5">Symbol 符號</th>
-                            <th class="p-2.5">Unique / Forced Case 唯一確定情況</th>
-                            <th class="p-2.5">Branching Case 多重可能情況</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
-                        <tr>
-                            <td class="p-2.5 font-bold text-slate-900">Negation <span class="text-xs font-normal text-slate-500">（否定）</span></td>
-                            <td class="p-2.5 font-mono text-indigo-700 font-bold">$\neg p$ / $\sim p$</td>
-                            <td class="p-2.5">若 $\neg p = \text{T} \Rightarrow p = \text{F}$；若 $\neg p = \text{F} \Rightarrow p = \text{T}$</td>
-                            <td class="p-2.5 text-slate-400">無分支（一一對應）</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold text-slate-900">Conditional <span class="text-xs font-normal text-slate-500">（條件）</span></td>
-                            <td class="p-2.5 font-mono text-indigo-700 font-bold">$p \to q$</td>
-                            <td class="p-2.5 text-rose-700 font-semibold">為 F 僅有一種：$p = \text{T},\ q = \text{F}$</td>
-                            <td class="p-2.5">為 T 有三種：$p=\text{F}$；或 $q=\text{T}$；或 $p=\text{F}, q=\text{F}$</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold text-slate-900">Conjunction <span class="text-xs font-normal text-slate-500">（聯言）</span></td>
-                            <td class="p-2.5 font-mono text-indigo-700 font-bold">$p \land q$ / $p\ \&\ q$</td>
-                            <td class="p-2.5 text-emerald-700 font-semibold">為 T 僅有一種：$p = \text{T},\ q = \text{T}$</td>
-                            <td class="p-2.5">為 F 有三種：至少一項為 F</td>
-                        </tr>
-                        <tr>
-                            <td class="p-2.5 font-bold text-slate-900">Disjunction <span class="text-xs font-normal text-slate-500">（析取）</span></td>
-                            <td class="p-2.5 font-mono text-indigo-700 font-bold">$p \lor q$</td>
-                            <td class="p-2.5 text-rose-700 font-semibold">為 F 僅有一種：$p = \text{F},\ q = \text{F}$</td>
-                            <td class="p-2.5">為 T 有三種：至少一項為 T</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- Collapsible Figures: Dithering 24-bit / 4-bit no dithering / 4-bit with dithering (Page 3-4) -->
+            <div class="border border-amber-300 rounded-xl overflow-hidden bg-white mt-3">
+                <button type="button" onclick="toggleCard('fig07-4-1')" class="w-full text-sm md:text-base font-bold text-amber-950 bg-amber-100/80 hover:bg-amber-200/70 px-4 py-3 border-b border-amber-200 transition flex items-center justify-between gap-2">
+                    <span>Dithering Comparison Figures (教材第 3–4 頁示意圖)</span>
+                    <i class="fa-solid fa-chevron-down text-amber-800 text-xs md:text-sm"></i>
+                </button>
+                <div id="fig07-4-1" class="toggle-content hidden p-4 text-xs sm:text-sm text-slate-700 space-y-4 bg-white">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p3_dithering_24bit_vs_4bit.png" alt="Comparison of 24-bit image, 4-bit no dithering, and 4-bit with dithering on page 3" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 1 24-bit color, 4-bit no dithering, and 4-bit with dithering on page 3.</div>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="png/GEST1009/07_p4_dithering_4bit_comparison.png" alt="Additional 4-bit dithering comparison on page 4" class="mx-auto h-auto block rounded-lg" style="width: 340px; max-width: 100%;" />
+                            <div class="text-sm text-slate-600 text-center">FIGURE 2 Dithering comparison illustration on page 4.</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-
     </div>
 </section>
 
