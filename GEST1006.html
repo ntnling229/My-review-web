@@ -5400,6 +5400,57 @@
             item.style.display = text.includes(input) ? '' : 'none';
         });
     }
+
+    // 導覽選單控制
+    let closeMenuTimer = null;
+
+    function getMenuElements() {
+        return {
+            list: document.getElementById('nav-lesson-list'),
+            chevron: document.getElementById('nav-root-chevron'),
+            nav: document.getElementById('course-nav')
+        };
+    }
+
+    function showRootMenu() {
+        clearTimeout(closeMenuTimer);
+        const { list, chevron } = getMenuElements();
+        if (!list) return;
+        list.classList.remove('hidden');
+        if (chevron) chevron.classList.add('rotate-180');
+    }
+
+    function scheduleCloseRootMenu() {
+        clearTimeout(closeMenuTimer);
+        closeMenuTimer = setTimeout(() => {
+            closeRootMenu();
+        }, 180);
+    }
+
+    function closeRootMenu() {
+        clearTimeout(closeMenuTimer);
+        const { list, chevron } = getMenuElements();
+        if (!list) return;
+        list.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+    }
+
+    function toggleRootMenu() {
+        const { list } = getMenuElements();
+        if (!list) return;
+        if (list.classList.contains('hidden')) {
+            showRootMenu();
+        } else {
+            closeRootMenu();
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const { nav } = getMenuElements();
+        if (nav && !nav.contains(e.target)) {
+            closeRootMenu();
+        }
+    });
 </script>
 
 </body>
