@@ -25,6 +25,23 @@
         .toggle-content.show {
             display: block;
         }
+
+        #ch1,
+        #ch2,
+        #ch3,
+        #midterm,
+        #appendix,
+        #sec04-overview,
+        #part04-1,
+        #part04-2,
+        #part04-3,
+        #part04-4,
+        #ch6,
+        #ch7, 
+        #sec08-overview{
+          scroll-margin-top: 5.5rem; 
+        }
+
     </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans leading-relaxed">
@@ -5444,6 +5461,24 @@
             closeRootMenu();
         }
     }
+
+    function syncHeaderScrollMargin() {
+    const header = document.querySelector('header');
+    const offset = (header ? header.getBoundingClientRect().height : 72) + 12;
+    const ids = [
+        'ch1', 'ch2', 'ch3', 'midterm', 'appendix',
+        'sec04-overview', 'part04-1', 'part04-2', 'part04-3', 'part04-4',
+        'ch6', 'ch7'
+    ];
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.scrollMarginTop = `${offset}px`;
+    });
+}
+
+window.addEventListener('load', syncHeaderScrollMargin);
+window.addEventListener('resize', syncHeaderScrollMargin);
+
 
     document.addEventListener('click', (e) => {
         const { nav } = getMenuElements();
