@@ -3641,10 +3641,17 @@
             <!-- 2.1 Disjunctive Syllogism (Slides 12–13) -->
             <div class="space-y-2">
                 <p class="font-bold text-teal-900"><span class="text-teal-600 font-bold mr-2">•</span> 2.1 Disjunctive Syllogism <span class="text-slate-600 font-semibold">（分離三段論 / 選言三段論 · Slides 12–13）</span></p>
-                <div class="pl-6 font-bold text-teal-950 leading-relaxed">
-                    <p>p $\lor$ q</p>
-                    <p>~p</p>
-                    <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-32">&there4; q</p>
+                <div class="pl-6 flex flex-wrap gap-8 font-bold text-teal-950 leading-relaxed">
+                    <div>
+                        <p>p $\lor$ q</p>
+                        <p>~p</p>
+                        <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-24">&there4; q</p>
+                    </div>
+                    <div>
+                        <p>p $\lor$ q</p>
+                        <p>~q</p>
+                        <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-24">&there4; p</p>
+                    </div>
                 </div>
 
                 <!-- Collapsible Example & Truth Table (Slides 12–13) -->
@@ -3817,6 +3824,14 @@
                 <p class="pl-6">4. List all the possible combinations of the truth values of the atomic statements on the left hand side of the table（在表格左側列出原子陳述所有可能的真假值組合，共 $2^n$ 行）</p>
                 <p class="pl-6">5. Determine the truth value of each premise and the conclusion for each combination, according to the truth values of the atomic statements（根據原子陳述的真假值，逐一判斷每個前提與結論在各組合下的真假值）</p>
                 <p class="pl-6 text-indigo-900 font-semibold">◦ <strong>判定準則</strong>：若所有「前提全為 T（真）」的行中，結論亦全為 T（真），則論據 <strong>Valid（有效）</strong>；只要存在至少一行「前提全為 T 而結論為 F（假）」，則論據 <strong>INVALID（無效）</strong>。</p>
+                
+                <!-- 插入圖片位置（Slide 20 真值表結構示意圖） -->
+                <div class="pl-6 pt-2">
+                    <figure class="max-w-3xl bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+                        <img src="你的圖片路徑.png" alt="Truth Table Layout Diagram (Slide 20)" class="w-full h-auto rounded-lg border border-slate-200">
+                        <figcaption class="text-sm md:text-base text-slate-600 text-center">真值表版面位置示意圖（Slide 20）</figcaption>
+                    </figure>
+                </div>
             </div>
 
             <!-- Collapsible Example 1: Frog & Princess (Slides 21–26) -->
@@ -3985,19 +4000,82 @@
                 <p class="pl-6 text-slate-700">◦ <strong>Objective（目標）</strong>：No instance that does not lead to inconsistency / contradiction (i.e. even one instance does not lead to inconsistency it can imply that the argument is invalid)（目標是確保沒有任何不產生矛盾的賦值情況；只要存在哪怕一種不產生矛盾的情況，即可判定論據無效）。</p>
             </div>
 
-            <!-- Collapsible Examples 3 & 4 (Slides 40–47) -->
+                        <!-- Collapsible Examples 3 & 4 (Slides 40–47) -->
             <div>
                 <button type="button" onclick="toggleCard('ch7-sm-ex34')" class="w-full text-base md:text-lg font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-4 py-3 rounded-xl border border-indigo-200 transition flex items-center justify-between gap-2">
                     <span>Examples 3 &amp; 4: Short Method Worked Solutions（簡捷法例題 3 與 4 詳解 · Slides 40–47）</span>
                     <i class="fa-solid fa-chevron-down text-indigo-600 text-sm md:text-base"></i>
                 </button>
                 <div id="ch7-sm-ex34" class="toggle-content hidden mt-2.5 p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4 text-base md:text-lg">
-                    <div class="space-y-1.5">
+                    <div class="space-y-2">
                         <p class="font-bold text-rose-900">◦ Example 3（例三 · Slides 40–43）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>~A &rarr; ~O</p>
                             <p>A &rarr; R</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; R &rarr; O</p>
+                        </div>
+                        <!-- SVG Solution 1 (Slide 42: A = T branch) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ A &rarr; ~ O ,</text>
+                                <text x="195" y="34" font-size="22" font-weight="bold" fill="#b91c1c">A &rarr; R</text>
+                                <text x="295" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">R &rarr; O</text>
+
+                                <text x="24" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="54" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="95" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="128" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="202" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="234" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="266" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="352" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="386" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="420" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+
+                                <text x="20" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                <text x="53" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                <text x="98" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="131" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                <text x="205" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="237" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                <text x="269" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                <text x="355" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                <text x="389" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">3</text>
+                                <text x="423" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                            </svg>
+                        </div>
+                        <!-- SVG Solution 2 (Slide 43: A = F branch) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 640 110" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ A &rarr; ~ O ,</text>
+                                <text x="195" y="34" font-size="22" font-weight="bold" fill="#b91c1c">A &rarr; R</text>
+                                <text x="295" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">R &rarr; O</text>
+
+                                <text x="24" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="54" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="95" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="128" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="202" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="234" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="266" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="352" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="386" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="420" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+
+                                <text x="20" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                <text x="53" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                <text x="98" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="131" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                <text x="205" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="237" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                <text x="269" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="355" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                <text x="389" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                <text x="423" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">3</text>
+                                <text x="456" y="92" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                            </svg>
                         </div>
                         <p class="pl-5">1) 假設前提皆為 T、結論為 F：令 <span class="font-bold">(~A &rarr; ~O) = T</span>（第 1 步），<span class="font-bold">(A &rarr; R) = T</span>（第 2 步），<span class="font-bold">(R &rarr; O) = F</span>（第 3 步）。</p>
                         <p class="pl-5">2) 由結論 (R &rarr; O) = F，得 <span class="font-bold">R = T</span>（第 4 步）且 <span class="font-bold">O = F</span>（第 5 步）；故 <span class="font-bold">~O = T</span>（第 6 步）。</p>
@@ -4005,13 +4083,45 @@
                         <p class="pl-5">4) 當 <span class="font-bold">O = F、R = T、A = T（或 F）</span> 時，所有前提皆為 T 且結論為 F，<strong>沒有矛盾（No contradiction）</strong>。</p>
                         <p class="pl-5 font-bold text-rose-800">&rArr; The argument is INVALID（論據無效）。</p>
                     </div>
-                    <div class="space-y-1.5 border-t border-slate-200 pt-3">
+
+                    <div class="space-y-2 border-t border-slate-200 pt-3">
                         <p class="font-bold text-emerald-900">◦ Example 4（例四 · Slides 44–47）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>B</p>
                             <p>(B &amp; S) &rarr; M</p>
                             <p>~M</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; ~S</p>
+                        </div>
+                        <!-- SVG Solution (Slide 47) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 560 112" class="w-full max-w-xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B ,</text>
+                                <text x="72" y="34" font-size="22" font-weight="bold" fill="#b91c1c">(B &amp; S) &rarr; M ,</text>
+                                <text x="235" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ M</text>
+                                <text x="305" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="355" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ S</text>
+
+                                <text x="22" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="84" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="115" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="145" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="182" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="214" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="255" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+                                <text x="362" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="385" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                <text x="24" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="86" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="117" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                <text x="147" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                <text x="184" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="210" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9=</text>
+                                <text x="255" y="90" font-size="13" font-weight="bold" fill="#b91c1c">3</text>
+                                <text x="357" y="90" font-size="13" font-weight="bold" fill="#b91c1c">10=</text>
+                                <text x="384" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                <text x="405" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                            </svg>
                         </div>
                         <p class="pl-5">1) 假設前提皆為 T、結論為 F：令 <span class="font-bold">B = T</span>（第 1 步），<span class="font-bold">[(B &amp; S) &rarr; M] = T</span>（第 2 步），<span class="font-bold">~M = T</span>（第 3 步），<span class="font-bold">~S = F</span>（第 4 步）。</p>
                         <p class="pl-5">2) 由 ~S = F 得 <span class="font-bold">S = T</span>（第 5 步）；結合 B = T 與 S = T，得 <span class="font-bold">(B &amp; S) = T</span>（第 6–8 步）。</p>
@@ -4029,16 +4139,52 @@
                     <i class="fa-solid fa-chevron-down text-indigo-600 text-sm md:text-base"></i>
                 </button>
                 <div id="ch7-sm-ex35" class="toggle-content hidden mt-2.5 p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4 text-base md:text-lg">
-                    <div class="space-y-1">
+                    <!-- Exercise 3 (Slides 48–52) -->
+                    <div class="space-y-2">
                         <p class="font-bold text-slate-900">◦ Exercise 3（練習 3 · Slides 48–52）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>(B &amp; K) &rarr; P</p>
                             <p>K &amp; ~P</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; ~B</p>
                         </div>
+                        <!-- SVG Solution (Slide 52) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 600 112" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">(B &amp; K) &rarr; P ,</text>
+                                <text x="195" y="34" font-size="22" font-weight="bold" fill="#b91c1c">K &amp; ~ P</text>
+                                <text x="315" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="365" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ B</text>
+
+                                <text x="32" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="64" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="92" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="132" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="166" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="202" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="236" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="272" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="295" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="372" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="394" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                <text x="34" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                <text x="61" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                <text x="86" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">11=</text>
+                                <text x="134" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="166" y="90" font-size="13" font-weight="bold" fill="#b91c1c">9</text>
+                                <text x="204" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6=</text>
+                                <text x="238" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="274" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="297" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                <text x="372" y="90" font-size="13" font-weight="bold" fill="#b91c1c">3</text>
+                                <text x="396" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                            </svg>
+                        </div>
                         <p class="pl-5">假設前提皆為 T、~B = F &rArr; B = T；由 K &amp; ~P = T 得 K = T、~P = T（即 P = F）；由 (B &amp; K) &rarr; P = T 且 P = F 得 (B &amp; K) = F，因 B = T 故必須 K = F，與前面 K = T <strong>產生矛盾</strong> &rArr; <strong class="text-emerald-800">VALID（有效，選 A）</strong>。</p>
                     </div>
-                    <div class="space-y-1 border-t border-slate-200 pt-3">
+
+                    <!-- Exercise 4 (Slides 53–55) -->
+                    <div class="space-y-2 border-t border-slate-200 pt-3">
                         <p class="font-bold text-slate-900">◦ Exercise 4（練習 4 · Slides 53–55）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>A $\lor$ B</p>
@@ -4046,17 +4192,147 @@
                             <p>~D</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; B</p>
                         </div>
+                        <!-- SVG Solution (Slide 55) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 540 112" class="w-full max-w-xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B &or; A ,</text>
+                                <text x="115" y="34" font-size="22" font-weight="bold" fill="#b91c1c">A &rarr; D ,</text>
+                                <text x="220" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ D</text>
+                                <text x="295" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B</text>
+
+                                <text x="24" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="54" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="82" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="122" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="155" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="186" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="228" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="252" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="350" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+
+                                <text x="26" y="90" font-size="13" font-weight="bold" fill="#b91c1c">6</text>
+                                <text x="56" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="78" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8=</text>
+                                <text x="118" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9=</text>
+                                <text x="157" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="188" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="230" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">3</text>
+                                <text x="254" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                <text x="352" y="90" font-size="13" font-weight="bold" fill="#b91c1c">4</text>
+                            </svg>
+                        </div>
                         <p class="pl-5">假設前提皆為 T、結論 B = F：由 A $\lor$ B = T 且 B = F 得 <strong>A = T</strong>；由 ~D = T 得 D = F，再由 A &rarr; D = T 且 D = F 得 <strong>A = F</strong>。變元 A 同時為 T 與 F，<strong>產生矛盾</strong> &rArr; <strong class="text-emerald-800">VALID（有效，選 A）</strong>。</p>
                     </div>
-                    <div class="space-y-1 border-t border-slate-200 pt-3">
-                        <p class="font-bold text-slate-900">◦ Exercise 5（練習 5 · Slides 56–59）：</p>
+
+                    <!-- Exercise 5 (Slides 56–59 — Two Solutions in PPT) -->
+                    <div class="space-y-2 border-t border-slate-200 pt-3">
+                        <p class="font-bold text-slate-900">◦ Exercise 5（練習 5 · Slides 56–59 · 含 PPT 兩種解法）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>B $\lor$ ~S</p>
                             <p>U $\lor$ P</p>
                             <p>S &amp; ~U</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; B &amp; P</p>
                         </div>
-                        <p class="pl-5">假設前提皆為 T、結論 (B &amp; P) = F：由 S &amp; ~U = T 得 S = T、~U = T（即 U = F）；由 B $\lor$ ~S = T 且 ~S = F 得 <strong>B = T</strong>；由 U $\lor$ P = T 且 U = F 得 <strong>P = T</strong>；此時 B = T 且 P = T 令結論 (B &amp; P) = T，與假設 (B &amp; P) = F <strong>產生矛盾</strong> &rArr; <strong class="text-emerald-800">VALID（有效）</strong>。</p>
+                        <!-- SVG Solution 1 (Slide 58: contradiction on P) -->
+                        <div class="pl-5 space-y-1">
+                            <p class="text-sm md:text-base font-semibold text-indigo-900">解法一（Slide 58）：</p>
+                            <div class="overflow-x-auto">
+                                <svg viewBox="0 0 740 118" class="w-full max-w-3xl h-auto bg-white rounded-xl border border-slate-200">
+                                    <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B &or; ~ S ,</text>
+                                    <text x="205" y="34" font-size="22" font-weight="bold" fill="#b91c1c">U &or; P ,</text>
+                                    <text x="375" y="34" font-size="22" font-weight="bold" fill="#b91c1c">S &amp; ~ U</text>
+                                    <text x="530" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                    <text x="585" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B &amp; P</text>
+
+                                    <text x="24" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="64" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="102" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="136" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="210" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="248" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="285" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="380" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="418" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="454" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="488" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+
+                                    <text x="590" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+                                    <text x="624" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                    <text x="658" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+
+                                    <text x="20" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">12</text>
+                                    <text x="66" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                    <text x="98" y="90" font-weight="bold" font-size="13" fill="#1e3a8a">11</text>
+                                    <text x="138" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+
+                                    <text x="212" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                    <text x="250" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                    <text x="281" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+
+                                    <text x="382" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                    <text x="420" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">3</text>
+                                    <text x="456" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                    <text x="490" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+
+                                    <text x="584" y="90" font-size="13" font-weight="bold" fill="#b91c1c">13=</text>
+                                    <text x="626" y="90" font-size="13" font-weight="bold" fill="#b91c1c">4</text>
+                                    <text x="652" y="90" font-size="13" font-weight="bold" fill="#b91c1c">14=</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- SVG Solution 2 (Slide 59: contradiction on conclusion B & P) -->
+                        <div class="pl-5 space-y-1">
+                            <p class="text-sm md:text-base font-semibold text-indigo-900">解法二（Slide 59）：</p>
+                            <div class="overflow-x-auto">
+                                <svg viewBox="0 0 740 118" class="w-full max-w-3xl h-auto bg-white rounded-xl border border-slate-200">
+                                    <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B &or; ~ S ,</text>
+                                    <text x="205" y="34" font-size="22" font-weight="bold" fill="#b91c1c">U &or; P ,</text>
+                                    <text x="375" y="34" font-size="22" font-weight="bold" fill="#b91c1c">S &amp; ~ U</text>
+                                    <text x="530" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                    <text x="585" y="34" font-size="22" font-weight="bold" fill="#b91c1c">B &amp; P</text>
+
+                                    <text x="24" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="64" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="102" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="136" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="210" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="248" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="285" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="380" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="418" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="454" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="488" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+
+                                    <text x="590" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+                                    <text x="624" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                    <text x="658" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+
+                                    <text x="20" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">12</text>
+                                    <text x="66" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                    <text x="98" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                    <text x="138" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+
+                                    <text x="212" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                    <text x="250" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                    <text x="281" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+
+                                    <text x="382" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                    <text x="420" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">3</text>
+                                    <text x="456" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                    <text x="490" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+
+                                    <text x="584" y="90" font-size="13" font-weight="bold" fill="#b91c1c">13=</text>
+                                    <text x="620" y="90" font-size="13" font-weight="bold" fill="#b91c1c">4=</text>
+                                    <text x="652" y="90" font-size="13" font-weight="bold" fill="#b91c1c">14=</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="pl-5">假設前提皆為 T、結論 (B &amp; P) = F：由 S &amp; ~U = T 得 S = T、~U = T（即 U = F）；由 B $\lor$ ~S = T 且 ~S = F 得 <strong>B = T</strong>；由 U $\lor$ P = T 且 U = F 得 <strong>P = T</strong>；此時 P 同時為 T 與 F，且 B = T、P = T 令結論 (B &amp; P) = T 與假設 F <strong>產生矛盾</strong> &rArr; <strong class="text-emerald-800">VALID（有效）</strong>。</p>
                     </div>
                 </div>
             </div>
@@ -4068,25 +4344,175 @@
                     <i class="fa-solid fa-chevron-down text-indigo-600 text-sm md:text-base"></i>
                 </button>
                 <div id="ch7-sm-ex69" class="toggle-content hidden mt-2.5 p-5 rounded-xl bg-slate-50 border border-slate-200 space-y-4 text-base md:text-lg">
-                    <div class="space-y-1">
+                    <!-- Exercise 6 (Slides 60–61) -->
+                    <div class="space-y-2">
                         <p class="font-bold text-slate-900">◦ Exercise 6（練習 6 · Slides 60–61）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>p &rarr; (q $\lor$ r)</p>
                             <p>~(p &rarr; q)</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; r</p>
                         </div>
+                        <!-- SVG Solution (Slide 61) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 600 112" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">p &rarr; (q &or; r) ,</text>
+                                <text x="205" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ (p &rarr; q)</text>
+                                <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="405" y="34" font-size="22" font-weight="bold" fill="#b91c1c">r</text>
+
+                                <text x="24" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="72" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="108" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="138" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="166" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="212" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="246" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="275" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="298" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="410" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+
+                                <text x="26" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="74" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="110" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                <text x="140" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                <text x="162" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10=</text>
+                                <text x="214" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="248" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                <text x="277" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                <text x="300" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                <text x="406" y="90" font-size="13" font-weight="bold" fill="#b91c1c">3=</text>
+                            </svg>
+                        </div>
                         <p class="pl-5">假設前提皆為 T、結論 <strong>r = F</strong>：由 ~(p &rarr; q) = T 得 (p &rarr; q) = F，故 <strong>p = T</strong> 且 <strong>q = F</strong>；代入第一前提 p &rarr; (q $\lor$ r) = T 且 p = T，得 (q $\lor$ r) = T，又因 q = F 故必須 <strong>r = T</strong>，與前面 r = F <strong>產生矛盾</strong> &rArr; <strong class="text-emerald-800">VALID（有效）</strong>。</p>
                     </div>
-                    <div class="space-y-1 border-t border-slate-200 pt-3">
-                        <p class="font-bold text-slate-900">◦ Exercise 7（練習 7 · Slides 62–66）：</p>
+
+                    <!-- Exercise 7 (Slides 62–66 — Variations 6(i), 6(ii), 6(iii) in PPT) -->
+                    <div class="space-y-2 border-t border-slate-200 pt-3">
+                        <p class="font-bold text-slate-900">◦ Exercise 7（練習 7 · Slides 62–66 · 含 Variation 6(i)–6(iii) 三種分支）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>(p $\land$ q) &rarr; r</p>
                             <p>~p $\lor$ ~q</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; ~r</p>
                         </div>
+                        <!-- Variation 6(i) Slide 64 -->
+                        <div class="pl-5 space-y-1">
+                            <p class="text-sm md:text-base font-semibold text-indigo-900">Variation 6(i)（Slide 64：假設 ~p 為 T、~q 為 F）：</p>
+                            <div class="overflow-x-auto">
+                                <svg viewBox="0 0 640 112" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                    <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">(p &and; q) &rarr; r ,</text>
+                                    <text x="205" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ p &or; ~ q</text>
+                                    <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                    <text x="395" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ r</text>
+
+                                    <text x="34" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="64" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="92" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="132" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="166" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="210" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="234" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="268" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="296" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="318" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="402" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                    <text x="424" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="32" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                    <text x="61" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">12</text>
+                                    <text x="89" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                    <text x="134" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                    <text x="168" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                    <text x="212" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                    <text x="236" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                    <text x="270" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                    <text x="298" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                    <text x="320" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                    <text x="404" y="90" font-size="13" font-weight="bold" fill="#b91c1c">3</text>
+                                    <text x="426" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Variation 6(ii) Slide 65 -->
+                        <div class="pl-5 space-y-1">
+                            <p class="text-sm md:text-base font-semibold text-indigo-900">Variation 6(ii)（Slide 65：假設 ~p 為 T、~q 為 T）：</p>
+                            <div class="overflow-x-auto">
+                                <svg viewBox="0 0 640 112" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                    <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">(p &and; q) &rarr; r ,</text>
+                                    <text x="205" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ p &or; ~ q</text>
+                                    <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                    <text x="395" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ r</text>
+
+                                    <text x="34" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="64" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="92" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="132" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="166" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="210" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="234" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="268" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="296" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="318" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="402" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+                                    <text x="424" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="32" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                    <text x="61" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                    <text x="88" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">12</text>
+                                    <text x="134" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                    <text x="168" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                    <text x="212" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                    <text x="236" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                    <text x="270" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                    <text x="298" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                    <text x="320" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                    <text x="404" y="90" font-size="13" font-weight="bold" fill="#b91c1c">3</text>
+                                    <text x="426" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                </svg>
+                            </div>
+                        </div>
+                        <!-- Variation 6(iii) Slide 66 -->
+                        <div class="pl-5 space-y-1">
+                            <p class="text-sm md:text-base font-semibold text-indigo-900">Variation 6(iii)（Slide 66：假設 ~p 為 F、~q 為 T）：</p>
+                            <div class="overflow-x-auto">
+                                <svg viewBox="0 0 640 112" class="w-full max-w-2xl h-auto bg-white rounded-xl border border-slate-200">
+                                    <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">(p &and; q) &rarr; r ,</text>
+                                    <text x="205" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ p &or; ~ q</text>
+                                    <text x="345" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                    <text x="395" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ r</text>
+
+                                    <text x="34" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="64" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="92" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="132" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="166" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="210" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="234" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="268" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="296" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                    <text x="318" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                    <text x="402" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                    <text x="424" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                    <text x="32" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                    <text x="61" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">12</text>
+                                    <text x="88" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                    <text x="134" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                    <text x="168" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">5</text>
+                                    <text x="212" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">6</text>
+                                    <text x="236" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">8</text>
+                                    <text x="270" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                    <text x="298" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">7</text>
+                                    <text x="320" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">9</text>
+                                    <text x="404" y="90" font-size="13" font-weight="bold" fill="#b91c1c">3</text>
+                                    <text x="426" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                </svg>
+                            </div>
+                        </div>
                         <p class="pl-5">假設前提皆為 T、結論 ~r = F（即 <strong>r = T</strong>）：因第二前提 ~p $\lor$ ~q = T 有 3 種可能分支（Variation 6(i): ~p=T, ~q=F &rArr; p=F, q=T；Variation 6(ii): p=F, q=F；Variation 6(iii): p=T, q=F），在任一分支下 (p $\land$ q) 皆為 F，使第一前提 (p $\land$ q) &rarr; r 自動為 T，<strong>無任何矛盾</strong>（只要第一分支無矛盾即可立即停止） &rArr; <strong class="text-rose-800">INVALID（無效）</strong>。</p>
                     </div>
-                    <div class="space-y-1 border-t border-slate-200 pt-3">
+
+                    <!-- Exercise 8 (Slides 67–68) -->
+                    <div class="space-y-2 border-t border-slate-200 pt-3">
                         <p class="font-bold text-slate-900">◦ Exercise 8（練習 8 · Slides 67–68）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>p</p>
@@ -4095,9 +4521,57 @@
                             <p>t &rarr; r</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; ~s &rarr; ~t</p>
                         </div>
+                        <!-- SVG Solution (Slide 68) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 760 112" class="w-full max-w-4xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="20" y="34" font-size="22" font-weight="bold" fill="#b91c1c">p ,</text>
+                                <text x="65" y="34" font-size="22" font-weight="bold" fill="#b91c1c">p &or; q ,</text>
+                                <text x="165" y="34" font-size="22" font-weight="bold" fill="#b91c1c">q &rarr; (r &rarr; s) ,</text>
+                                <text x="355" y="34" font-size="22" font-weight="bold" fill="#b91c1c">t &rarr; r</text>
+                                <text x="455" y="34" font-size="22" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="505" y="34" font-size="22" font-weight="bold" fill="#b91c1c">~ s &rarr; ~ t</text>
+
+                                <text x="24" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="70" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="104" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="132" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="172" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="205" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="236" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="268" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="298" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="362" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="394" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="424" y="68" font-size="22" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="514" y="68" font-size="22" font-weight="bold" fill="#b91c1c">T</text>
+                                <text x="546" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="576" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="608" y="68" font-size="22" font-weight="bold" fill="#b91c1c">F</text>
+
+                                <text x="26" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="66" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">16</text>
+                                <text x="106" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="128" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">17</text>
+                                <text x="168" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">15</text>
+                                <text x="207" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">3</text>
+                                <text x="232" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">12</text>
+                                <text x="264" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">14</text>
+                                <text x="294" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">13</text>
+                                <text x="358" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">10</text>
+                                <text x="396" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">4</text>
+                                <text x="420" y="90" font-size="13" font-weight="bold" fill="#1e3a8a">11</text>
+                                <text x="516" y="90" font-size="13" font-weight="bold" fill="#b91c1c">6</text>
+                                <text x="548" y="90" font-size="13" font-weight="bold" fill="#b91c1c">8</text>
+                                <text x="578" y="90" font-size="13" font-weight="bold" fill="#b91c1c">5</text>
+                                <text x="610" y="90" font-size="13" font-weight="bold" fill="#b91c1c">7</text>
+                                <text x="634" y="90" font-size="13" font-weight="bold" fill="#b91c1c">9</text>
+                            </svg>
+                        </div>
                         <p class="pl-5">假設前提皆為 T、結論 (~s &rarr; ~t) = F：得 ~s = T（<strong>s = F</strong>）且 ~t = F（<strong>t = T</strong>）；由 t &rarr; r = T 且 t = T 得 <strong>r = T</strong>；由 q &rarr; (r &rarr; s) = T 且 r = T, s = F 得 (r &rarr; s) = F，故 <strong>q = F</strong>；取 <strong>p = T</strong>（滿足 p = T 與 p $\lor$ q = T），所有前提皆為 T 而結論為 F，<strong>無矛盾</strong> &rArr; <strong class="text-rose-800">INVALID（無效）</strong>。</p>
                     </div>
-                    <div class="space-y-1 border-t border-slate-200 pt-3">
+
+                    <!-- Exercise 9 (Slides 69–70) -->
+                    <div class="space-y-2 border-t border-slate-200 pt-3">
                         <p class="font-bold text-slate-900">◦ Exercise 9（練習 9 · Slides 69–70）：</p>
                         <div class="pl-5 font-bold text-slate-900 leading-relaxed">
                             <p>(~p &rarr; r) $\land$ ~s</p>
@@ -4107,10 +4581,77 @@
                             <p>u $\lor$ w</p>
                             <p class="border-t border-slate-300 pt-0.5 mt-0.5 w-36">&there4; t &rarr; w</p>
                         </div>
+                        <!-- SVG Solution (Slide 70) -->
+                        <div class="pl-5 overflow-x-auto">
+                            <svg viewBox="0 0 800 112" class="w-full max-w-4xl h-auto bg-white rounded-xl border border-slate-200">
+                                <text x="16" y="34" font-size="20" font-weight="bold" fill="#b91c1c">(~p &rarr; r) &and; ~s ,</text>
+                                <text x="195" y="34" font-size="20" font-weight="bold" fill="#b91c1c">t &rarr; s ,</text>
+                                <text x="285" y="34" font-size="20" font-weight="bold" fill="#b91c1c">u &rarr; ~p ,</text>
+                                <text x="405" y="34" font-size="20" font-weight="bold" fill="#b91c1c">~w ,</text>
+                                <text x="465" y="34" font-size="20" font-weight="bold" fill="#b91c1c">u &or; w</text>
+                                <text x="565" y="34" font-size="20" font-weight="bold" fill="#b91c1c">||</text>
+                                <text x="610" y="34" font-size="20" font-weight="bold" fill="#b91c1c">t &rarr; w</text>
+
+                                <text x="24" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="52" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="80" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="115" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="148" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="172" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                <text x="202" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="228" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="252" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                <text x="292" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="322" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="352" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">F</text>
+                                <text x="372" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+
+                                <text x="412" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="434" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">F</text>
+
+                                <text x="472" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="502" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">T</text>
+                                <text x="530" y="68" font-size="20" font-weight="bold" fill="#1e3a8a">F</text>
+
+                                <text x="616" y="68" font-size="20" font-weight="bold" fill="#b91c1c">T</text>
+                                <text x="646" y="68" font-size="20" font-weight="bold" fill="#b91c1c">F</text>
+                                <text x="674" y="68" font-size="20" font-weight="bold" fill="#b91c1c">F</text>
+
+                                <text x="26" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">1</text>
+                                <text x="48" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">18</text>
+                                <text x="76" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">17</text>
+                                <text x="111" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">15</text>
+                                <text x="150" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">2</text>
+                                <text x="168" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">16</text>
+
+                                <text x="198" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">12</text>
+                                <text x="230" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">3</text>
+                                <text x="248" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">13</text>
+
+                                <text x="288" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">14</text>
+                                <text x="324" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">4</text>
+                                <text x="354" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">7</text>
+                                <text x="368" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">11</text>
+
+                                <text x="414" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">5</text>
+                                <text x="436" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">8</text>
+
+                                <text x="474" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">9</text>
+                                <text x="504" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">6</text>
+                                <text x="526" y="90" font-size="12" font-weight="bold" fill="#1e3a8a">10</text>
+
+                                <text x="618" y="90" font-size="12" font-weight="bold" fill="#b91c1c">19</text>
+                                <text x="648" y="90" font-size="12" font-weight="bold" fill="#b91c1c">4</text>
+                                <text x="676" y="90" font-size="12" font-weight="bold" fill="#b91c1c">5</text>
+                            </svg>
+                        </div>
                         <p class="pl-5">假設前提皆為 T、結論 (t &rarr; w) = F：得 <strong>t = T</strong> 且 <strong>w = F</strong>；由 u $\lor$ w = T 且 w = F 得 <strong>u = T</strong>；由 u &rarr; ~p = T 且 u = T 得 <strong>~p = T</strong>；由 t &rarr; s = T 且 t = T 得 <strong>s = T</strong>（即 <strong>~s = F</strong>）；代入第一前提 (~p &rarr; r) $\land$ ~s = T 時，因 ~s = F 令合取式不可能為 T（第 19 步無法給出合法真值），<strong>產生矛盾</strong> &rArr; <strong class="text-emerald-800">VALID（有效）</strong>。</p>
                     </div>
                 </div>
             </div>
+
         </div>
     </div>
 </section>
